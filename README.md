@@ -65,7 +65,8 @@ kept in your browser between visits, each profile's apart. To start
 over, choose **Start over** on your profile's home: it asks first, then
 forgets what that profile has won (its character and settings stay,
 and every other profile is untouched).
-Add `?debug` to the address to see and open every place.
+Add `?debug` to the address to see and open every place (as a
+throwaway profile: your saved profiles are neither read nor changed).
 
 Behind it: the shared libraries every game will use (seeded chance,
 the event loop, the world and its maps, the protocol a game follows,

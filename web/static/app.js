@@ -24,7 +24,9 @@
 // places won, deeds) is a text the program writes; the page stores it
 // in the browser, under one name, and gives it back when the program
 // starts. Starting over is the game's own (a profile's home: Start
-// over), never the page's. ?fresh neither reads nor stores it.
+// over), never the page's. ?fresh neither reads nor stores it, nor
+// does ?debug (its throwaway profile "debug" is made in an empty save,
+// so its keys never land on a stored profile's screens).
 // ?flat shows the flat picture only. ?sources, ?help and ?about open
 // those dialogs. ?hold
 // stops the clock (for tests: events are then given by window.game.feed).
@@ -51,7 +53,7 @@ const held = new Set(), look = [0, 0];
 const tunes = music();
 // the browser's store for the one text the game keeps
 const KEPT = 'evolving-game/castle.save';
-const store = q.has('fresh') ? null : (() => { try { return window.localStorage; } catch { return null; } })();
+const store = q.has('fresh') || q.has('debug') ? null : (() => { try { return window.localStorage; } catch { return null; } })();
 let lastKept = '';
 // the events given to the program, but the clock's (for tests to read)
 const said = [];

@@ -696,6 +696,13 @@ await page(`window.game.feed('key ${zed.slice(0, 1)}'), 1`);
 check(/3\. Treasury: earns while you play elsewhere/.test(await page("document.querySelector('#flat svg').textContent")) && !/War chest/.test(await page("document.querySelector('#flat svg').textContent")), `its home offers the treasury, third, and not the war chest (${zed})`);
 await page("window.game.feed('key 3'), 1");
 check(/^The treasury/.test(await page("document.querySelector('#flat svg').textContent")), "taken, it is the treasury");
+// ?debug with profiles stored: the map of every place all the same (it
+// once typed its keys into the first stored profile's screens, where D
+// is the hall of deeds), and the save left as it was.
+const stored = await page("localStorage.getItem('evolving-game/castle.save')");
+check(await open("?hold&debug"), "loaded with ?debug, profiles stored");
+check((await caption()).includes("24 of 24 places known"), `?debug opens the map of every place though profiles are stored (${(await caption()).slice(0, 60)})`);
+check(await page("localStorage.getItem('evolving-game/castle.save')") === stored, "and the stored save is untouched");
 
 // On foot: the second game, seen through an eye, walked with held keys.
 const ticks = (n) => page(`(() => { for (let i = 0; i < ${n}; i++) window.game.feed('tick 0.05'); return 1; })()`);
