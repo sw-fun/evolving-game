@@ -1,0 +1,1 @@
+F24: the attack crawled with a huge purse (a row per creep the purse could buy, every tower against each, every tick). Cap the rows by the level's cart (D29).

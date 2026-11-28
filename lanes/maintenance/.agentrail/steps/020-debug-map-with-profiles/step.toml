@@ -1,0 +1,9 @@
+number = 20
+slug = "debug-map-with-profiles"
+status = "completed"
+description = "F25: ?debug must open the map of every place even when profiles are stored."
+role = "production"
+context_files = []
+created_at = "2026-11-28T14:45:56"
+completed_at = "2026-11-28T14:45:56"
+commits = ["0245bd2b0a8daee929344ed499d4c7e6da0449c1"]

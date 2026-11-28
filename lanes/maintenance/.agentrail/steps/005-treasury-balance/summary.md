@@ -1,0 +1,1 @@
+The treasury and war chest earn only from places won (15 coins, 20 crowns a place before buying), nothing while waiting, strikes by hand capped per place won; idle-check.xtl measures it (D30, F18).

@@ -1,0 +1,1 @@
+The treasury is unlocked by the first bridge held, the war chest by the first stormed; an Unlock card says so once; home lines hidden until known (D27, F19).

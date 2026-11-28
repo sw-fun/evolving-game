@@ -1,0 +1,1 @@
+F25: ?debug must open the map of every place even when profiles are stored.

@@ -1,0 +1,1 @@
+?debug neither reads nor stores the save, so the debug profile is made in an empty one; browser test checks it with profiles stored (F25).

@@ -1,0 +1,1 @@
+The siege cart holds sixty: rows capped by start cart N; lost when the cart is empty; 80 s to 0.7 s natively with 262236 gold (D29, F24).
