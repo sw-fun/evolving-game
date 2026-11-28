@@ -34,3 +34,4 @@ commit), won't fix (why), duplicate (of which).
 | F21 | 2026-11-22 | The long bridge has no mouse support. | triaged | 013 |
 | F22 | 2026-11-27 | From F2, the user: a global setting giving every dark scene higher contrast. | triaged | 015 |
 | F23 | 2026-11-27 | The user: the city could use a mini map. It has one (M, as every walk; its help says so), but the caption on the screen does not say so, so it is easy to miss. | triaged | 016 |
+| F24 | 2026-11-28 | The user: in the summer bridge attack the creeps move very slowly (a debug report: 397 ms a tick, the budget 50, the profile holding 262236 gold). Confirmed natively: the attack kept room for every creep the purse could buy (26000) and weighed every tower against each, each tick. | fixed: the siege cart holds sixty (D29) | 019 |

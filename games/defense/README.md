@@ -93,9 +93,11 @@ the defender's towers do.
   takes the creep furthest along within its reach; armor is taken off
   every hit, never below 1, so shield bearers shrug off arrows.
 - Your purse is the gold you hold in the castle's world, and never
-  less than the level's `start`. Won when the level's number of creeps
-  (`win = ["through N"]`) reach the gate: the bridge is stormed and the
-  gold left is yours. Lost when your gold cannot pay for another creep
+  less than the level's `start` (`start = ["gold N", "cart M"]`). The
+  siege cart holds M creeps at most (sixty), however full the purse.
+  Won when the level's number of creeps (`win = ["through N"]`) reach
+  the gate: the bridge is stormed and the gold left is yours. Lost
+  when your gold cannot pay for another creep, or the cart is empty,
   and none is left on the road.
 
 Its levels: [`attack-1.toml`](attack-1.toml) (summer) and

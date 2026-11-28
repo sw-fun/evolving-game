@@ -512,6 +512,17 @@ defaults drawn from the repositories above.
   instead, with a reply that says why. The answers that lead to his
   riddle have the tag riddle, whose rules choose the node. Proven by
   `games/castle/talk-check.xtl`.
+- D29. The siege cart holds sixty creeps (a player's report,
+  2026-11-28: creeps moved very slowly; the report showed a tick of
+  397 ms against 50, with 262236 gold). The attack kept room for every
+  creep the purse could pay for and weighed every tower against each,
+  every tick: 26000 of them. A level's `start` now says how many the
+  cart holds (`cart 60`, checked: a level without it is a message
+  naming the file and the field); the siege is lost when the cart is
+  empty and none is left on the road, as when the gold is spent, and
+  says which. The same events with that purse: 80 s before, 0.7 s
+  after (as with 150 gold). Proven by `games/defense/attack.xtl`. The
+  purse itself grew from the idle games (F18).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

@@ -59,6 +59,32 @@ vw:t_ext ak:v_iew start
 ak:c_ount start
 ak:c_ount ak:n_ew ("attack-1.toml", md:nothing md:s_et ("resource.gold", 400), 1)
 ak:c_ount ak:n_ew ("attack-1.toml", md:nothing md:s_et ("resource.gold", 20), 1)
+# However full the purse, the siege cart holds sixty creeps (the
+# level's start = ["cart 60"]): room is kept for each creep the purse
+# could pay for up to that, so a purse of 262236 gold (as a player's
+# was, which made every tick weigh each tower against 26000 creeps)
+# plays as fast as one of 600. Room for fifteen, for sixty, for sixty.
+u:r_oom := { s ->
+  (_, _, _, _, foes, _) := s
+  t_ally f_irst_2 foes
+}
+u:r_oom start
+u:r_oom ak:n_ew ("attack-1.toml", md:nothing md:s_et ("resource.gold", 600), 1)
+u:r_oom ak:n_ew ("attack-1.toml", md:nothing md:s_et ("resource.gold", 262236), 1)
+# A cart of two (fixtures/attack-cart-2.toml): two runners sent, the
+# third finds the cart empty; with the two gone, the siege has failed,
+# the cart empty, though the gold would pay for more.
+two := ak:n_ew ("fixtures/attack-cart-2.toml", md:nothing md:s_et ("resource.gold", 1000), 1)
+sends := "key space" "tick 1" "key space" "tick 1" "key space"
+(_, sent) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (sends, two)
+vw:c_aption ak:v_iew sent
+(_, ended) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (sends c_at 120 r_eshape e_nclose "tick 1", two)
+ak:c_ount ended
+vw:c_aption ak:v_iew ended
+md:s_tatusName ak:s_tatus ended
+# A scenario whose start says no cart is wrong: a message naming the
+# file and the field.
+'{ @ -> _ := ak:n_ew ("fixtures/bad-attack-cart.toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
 
 # The levels, each won and lost by the scripts on standard input.
 (_, first) := u:g_ather 0 t_ake e_nclose ""

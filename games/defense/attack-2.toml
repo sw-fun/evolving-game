@@ -23,8 +23,9 @@ time = ["14.5"]
 # The weather: snow, and how thick it falls from 0 to 1.
 weather = ["snow 0.8"]
 
-# The purse: the world's gold, and never less than this.
-start = ["gold 200"]
+# The purse: the world's gold, and never less than this; and how
+# many creeps the siege cart holds, however full the purse.
+start = ["gold 200", "cart 60"]
 
 # Won when so many creeps reach the gate.
 win = ["through 5"]

@@ -49,7 +49,7 @@ l:mode := "attack"
 l:help := "You besiege the castle: send creeps out of the siege cart, up the road and over the bridge, to the gate. The defender builds towers as the fight goes on.\n1, 2, 3: choose a creep: runner (quick, frail), brute (slow, strong), shield bearer (armored). Or click its name.\nSpace (or a click on Send): send one of the kind chosen, if your gold pays for it.\nGet enough of them to the gate to win; when your gold is spent and none is left on the road, the siege has failed."
 
 ## What the game last said, by number (the first is nothing).
-h:said := "" "Sent." "Not enough gold." "Every creep you can pay for is sent."
+h:said := "" "Sent." "Not enough gold." "The cart is empty: every creep in it is sent."
 ## The buttons drawn on the board, in order: the three creeps, and Send.
 h:names := "runner" "brute" "shield bearer"
 
@@ -121,7 +121,10 @@ h:s_tanding := { (plan, now) -> now >= 4 s_elect_2 plan }
 ## as its hour is and seen from the camp, its road, its towers',
 ## creeps' and plan's numbers, nothing sent. The purse is the world's
 ## gold (resource.gold), and never less than the level's start = ["gold
-## N"]. A scenario that is wrong is the error bad-scenario.
+## N", "cart M"]; the siege cart holds M creeps at most, however full
+## the purse (room is kept for each creep the purse could pay for, up
+## to M: every tower is weighed against every one of them each tick).
+## A scenario that is wrong is the error bad-scenario.
 l:n_ew := { (file, world, seed) ->
   map := md:m_ap file
   stage := md:s_tage file
@@ -131,8 +134,10 @@ l:n_ew := { (file, world, seed) ->
   need := file md:r_ule ("win", "through")
   need < 1.0 ? (file, "win") h:f_ail "how many must get through: \"through N\", N at least 1"
   gold := (file md:r_ule ("start", "gold")) m_ax f_loat world md:g_et "resource.gold"
+  cart := file md:r_ule ("start", "cart")
+  cart < 1.0 ? (file, "start") h:f_ail "how many creeps the siege cart holds: \"cart N\", N at least 1"
   cheap := 'm_in r_/ 5 s_elect_2 enemies
-  slots := 1 m_ax f_loor gold / cheap
+  slots := 1 m_ax (f_loor cart) m_in f_loor gold / cheap
   foes := o_\ (5 c_at slots) r_eshape (slots r_eshape 0.0) c_at (slots r_eshape 0.0) c_at (slots r_eshape -1.0) c_at (slots r_eshape 0.0) c_at slots r_eshape 0.0
   made := o_\ (7 c_at t_ally plan) r_eshape (f_irst_2 plan) c_at (2 s_elect_2 plan) c_at (3 s_elect_2 plan) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at (t_ally plan) r_eshape 9.0
   n := gold c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at need c_at cheap
@@ -260,14 +265,14 @@ l:s_tep := { s e ->
 l:l_egal := { s -> "tick S" "key 1" "key 2" "key 3" "key space" "click X Y" }
 # :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), h, (Float, Float, Float), Float, Float, Float) -> Int
 ## Won when enough creeps are through; lost when the gold cannot pay
-## for the cheapest and none sent is still to come or on the road;
-## playing until then.
+## for the cheapest, or the cart is empty, and none sent is still to
+## come or on the road; playing until then.
 l:s_tatus := { s ->
   (_, road, _, _, foes, n) := s
   through := '+ r_/ h:t_hrough (road, foes)
   through >= f_loor 7 s_elect n ? md:won
   waiting := ((f_irst_2 foes) > 0.0) & ((3 s_elect_2 foes) < 0.0) | h:o_ut (road, 2 s_elect_2 foes, 3 s_elect_2 foes)
-  ((f_irst n) < 8 s_elect n) & 0 = '+ r_/ waiting ? md:lost
+  (((f_irst n) < 8 s_elect n) | (4 s_elect n) >= f_loat t_ally f_irst_2 foes) & 0 = '+ r_/ waiting ? md:lost
   md:playing
 }
 
@@ -295,7 +300,10 @@ h:c_aption := { s ->
   kind := f_loor 2 s_elect n
   name := d_isclose kind s_elect h:names
   how := @ f_ormat< "Gold {f_irst c}, through {5 s_elect c} of {f_loor 7 s_elect n}, sent {2 s_elect c}, towers {6 s_elect c}. Sending: {name} ({f_loor kind s_elect 5 s_elect_2 et} gold)."
-  end := d_isclose (1 + l:s_tatus s) s_elect "" " The gate is yours: enough of them got through." " The siege has failed: the gold is spent." ""
+  empty := (f_irst c) >= f_loor 8 s_elect n
+  spent := " The siege has failed: the gold is spent."
+  told := d_isclose (1 + l:s_tatus s) s_elect "" " The gate is yours: enough of them got through." " The siege has failed: the gold is spent." ""
+  end := told h:o_r ((told m_atch spent) & empty, " The siege has failed: the cart is empty.")
   said := d_isclose (1 + f_loor 5 s_elect n) s_elect h:said
   0 < t_ally end ? how c_at end
   0 < t_ally said ? how c_at " " c_at said
@@ -371,3 +379,5 @@ l:o_utcome := { s ->
   xp := 10 + 5 * '+ r_/ h:t_hrough (road, foes)
   (md:won, (md:nothing md:s_et ("fact.bridge-stormed", 1)) md:s_et ("resource.gold", f_loor f_irst n), md:nothing md:s_et ("resource.xp", xp))
 }
+## A text, or another in its place when the flag is set.
+h:o_r := { text (flag, other) -> flag ? other; text }
