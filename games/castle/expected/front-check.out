@@ -60,11 +60,10 @@ Ann the Soldier (he). Level 1. Experience 0, gold 0. Play
 0
 Play
 Hall of deeds
-Treasury
 Settings
 Another profile
 Start over
-6
+5
 Start over as Ann?. Your places, deeds, gold and experience are forgotten; your character and settings stay. No, keep my progress
 Ann the Soldier (he). Level 1. Experience 0, gold 0. Play
 Ann the Soldier (he). Level 1. Experience 0, gold 0. Play
@@ -90,3 +89,69 @@ p.ann.settings.level 4
 p.ann.front.name.ann 1
 p.ann.profile 1
 7
+Play
+Hall of deeds
+Treasury: earns while you play elsewhere
+Settings
+Another profile
+Start over
+6
+Play
+Hall of deeds
+War chest: earns while you fight elsewhere
+Settings
+Another profile
+Start over
+6
+Play
+Hall of deeds
+Treasury: earns while you play elsewhere
+War chest: earns while you fight elsewhere
+Settings
+Another profile
+Start over
+7
+outcome: won
+  changes character.calling 1
+  changes character.build 1
+  changes character.pronoun 1
+  changes character.title 1
+  changes character.cloak 1
+  changes session.side 1
+  changes session.level 3
+  changes settings.level 4
+  changes front.go 3
+  changes settings.music 6
+  changes settings.mute 0
+  changes front.name.ann 1
+outcome: won
+  changes character.calling 1
+  changes character.build 1
+  changes character.pronoun 1
+  changes character.title 1
+  changes character.cloak 1
+  changes session.side 1
+  changes session.level 3
+  changes settings.level 4
+  changes front.go 5
+  changes settings.music 6
+  changes settings.mute 0
+  changes front.name.ann 1
+outcome: won
+  changes character.calling 1
+  changes character.build 1
+  changes character.pronoun 1
+  changes character.title 1
+  changes character.cloak 1
+  changes session.side 1
+  changes session.level 3
+  changes settings.level 4
+  changes front.go 5
+  changes settings.music 6
+  changes settings.mute 0
+  changes front.name.ann 1
+Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Hard
+Start over as Ann?. Your places, deeds, gold and experience are forgotten; your character and settings stay. No, keep my progress
+0 0
+1 0
+1 1

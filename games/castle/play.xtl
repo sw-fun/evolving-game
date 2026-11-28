@@ -36,6 +36,7 @@
 "sm:" u_se< "Sim"
 "t:" u_se< "Text"
 "tk:" u_se< "Talk"
+"un:" u_se< "Unlock"
 "vn:" u_se< "Venues"
 
 file := "castle.toml"
@@ -121,7 +122,8 @@ u:t_une := { (kind, world) ->
 }
 ## The front door (who plays, their character, what to play), over the
 ## whole save; then what was chosen: the castle's map, the hall of
-## deeds, or the treasury, and back to the profile's home after; or
+## deeds, the treasury or the war chest, and back to the profile's
+## home after; or
 ## starting over, this profile's winnings forgotten (its character and
 ## settings kept, every other profile as it was), and home again. The
 ## events ended, the profile's world as it stands.
@@ -137,11 +139,12 @@ u:e_nter := { (save, start) ->
   go := world md:g_et "front.go"
   go = 2 ? u:t_hen (world, 17)
   go = 3 ? u:t_hen (world, 15)
+  go = 5 ? u:t_hen (world, 19)
   go = 4 ? u:h_ome u:k_eep fr:o_ver world
   u:r_ound world
 }
-## A venue gone to from home (the hall of deeds, 17, or the treasury,
-## 15), then home again.
+## A venue gone to from home (the hall of deeds, 17, the treasury, 15,
+## or the war chest, 19), then home again.
 u:t_hen := { (world, k) -> u:h_ome u:k_eep (world, k) u:a_fter u:v_isit (world, k) }
 ## The front door again, at the profile's home (straight away: the
 ## front door itself ends the game when the events have ended).
@@ -212,6 +215,16 @@ u:a_fter := { (world, k) outcome ->
   done := next md:s_et (vn:d_one (file, k), 1)
   dd:a_ward (file, done md:s_et ("stat.won", '+ r_/ 3 s_elect_2 vn:s_tanding (file, done)))
 }
+## An idle game unlocked, said: its card (Unlock.xtl), with the map's
+## music, until any key or a click goes on; what the sound's strip
+## changed kept. It is said only as it happens (the win that makes it
+## known), so it is said once. Nothing unlocked, nothing is said.
+u:t_old := { world new ->
+  0 = t_ally new ? world
+  start := un:n_ew (file, world md:s_et ("unlock.new", f_irst new), 1)
+  (heard, _) := (u:t_une ("roads", world)) 'un:o_utcome 'un:v_iew 'un:l_egal 'un:s_tatus 'un:s_tep mu:p_lay start
+  u:k_eep world md:m_erge heard
+}
 ## The map, then the venue chosen, then the map again, until the events
 ## end.
 u:r_ound := { world ->
@@ -222,12 +235,15 @@ u:r_ound := { world ->
   there := u:c_alm world md:m_erge going
   (there, k) u:o_n u:v_isit (there, k)
 }
-## After a venue: its outcome taken into the world and kept; then the
-## map again, or the profile's home when the settings panel (lib/Mode)
-## exited to the start menu (menu.go 1, not kept).
+## After a venue: its outcome taken into the world and kept; the reward
+## said, when the win made an idle game known (plan D27: the treasury,
+## the first bridge held; the war chest, the first bridge stormed); then
+## the map again, or the profile's home when the settings panel
+## (lib/Mode) exited to the start menu (menu.go 1, not kept).
 u:o_n := { (world, k) outcome ->
   (status, changes, _) := outcome
-  after := u:k_eep ((((world, k) u:a_fter outcome) md:s_et ("menu.go", 0)) md:s_et ("music.came", k)) md:s_et ("music.ended", status)
+  kept := u:k_eep ((((world, k) u:a_fter outcome) md:s_et ("menu.go", 0)) md:s_et ("music.came", k)) md:s_et ("music.ended", status)
+  after := kept u:t_old vn:u_nlocked (file, world, kept)
   1 = changes md:g_et "menu.go" ? u:h_ome after
   u:r_ound after
 }

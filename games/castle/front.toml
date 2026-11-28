@@ -21,3 +21,7 @@ cloak-colors = ["#9b2335", "#3f4a8a", "#2f6b3a", "#b8862b", "#5b6470", "#6b3a6e"
 # The difficulties, and what each means.
 levels = ["Novice", "Easy", "Normal", "Hard", "Impossible"]
 level-about = ["you cannot lose, and hints are shown", "fewer and weaker enemies, more gold", "as the game is meant", "more and stronger enemies, less gold", "for those who have won everything else"]
+
+# The castle's venues (a path from this file): what makes the idle
+# games known to a profile, so its home shows them (plan D27).
+castle = ["castle.toml"]

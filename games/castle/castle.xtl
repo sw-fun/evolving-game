@@ -18,6 +18,7 @@
 "sk:" u_se< "Sketch"
 "st:" u_se< "Strings"
 "t:" u_se< "Text"
+"un:" u_se< "Unlock"
 "vn:" u_se< "Venues"
 "vw:" u_se< "View"
 "w:" u_se< "World"
@@ -47,6 +48,25 @@ o_\ vn:s_tanding (file, held)
 o_\ (9 24) s_elect vn:s_tanding (file, held md:s_et ("fact.troll-way", -1))
 o_\ (9 24) s_elect vn:s_tanding (file, held md:s_et ("fact.troll-way", 1))
 
+# The idle games are a reward (plan D27, feedback F19). A new profile
+# knows neither the treasury (venue 15) nor the war chest (19); the
+# first bridge held makes the treasury known (and open: it needs
+# nothing more), the first bridge stormed the war chest.
+o_\ (15 19) s_elect vn:s_tanding (file, md:nothing)
+o_\ (15 19) s_elect vn:s_tanding (file, one)
+stormed := md:nothing md:s_et ("venue.bridge-attack-1.done", 1)
+o_\ (15 19) s_elect vn:s_tanding (file, stormed)
+# What a win unlocks, to be said as it happens: the first bridge held,
+# the treasury; won again (or another place won after), nothing, so it
+# is said once; the first bridge stormed, the war chest; the camp and
+# the dungeon, which once made them known, nothing.
+vn:u_nlocked (file, md:nothing, one)
+vn:u_nlocked (file, one, one)
+vn:u_nlocked (file, one, one md:s_et ("venue.bridge-2.done", 1))
+vn:u_nlocked (file, md:nothing, stormed)
+vn:u_nlocked (file, md:nothing, md:nothing md:s_et ("venue.camp.done", 1))
+vn:u_nlocked (file, md:nothing, md:nothing md:s_et ("venue.dungeon.done", 1))
+
 # The map in an empty world, shown: two places. The fourth is not known,
 # so choosing it does nothing; the second is open, and is chosen.
 u:m_ap := { (lines, world) -> u:l_ast 'at:v_iew 'at:l_egal 'at:s_tatus 'at:s_tep md:r_eplay (lines, at:n_ew (file, world, 1)) }
@@ -61,6 +81,22 @@ _ := u:s_ay at:o_utcome u:m_ap ("choose 1 4" "choose 1 2", md:nothing)
 # then it can be gone to.
 unheld := ((one md:s_et ("venue.bridge-2.done", 1)) md:s_et ("venue.bridge-3.done", 1))
 _ := u:s_ay at:o_utcome u:m_ap ("choose 1 9" "key D" "choose 1 9", unheld)
+# The map of a new profile has neither idle game; with the first bridge
+# held, the treasury is on it (its name in the picture).
+"The treasury" st:i_nfix? vw:p_icture at:v_iew at:n_ew (file, md:nothing, 1)
+"The treasury" st:i_nfix? vw:p_icture at:v_iew at:n_ew (file, one, 1)
+"The war chest" st:i_nfix? vw:p_icture at:v_iew at:n_ew (file, one, 1)
+# The reward's card (Unlock.xtl), shown by the castle's program after
+# the win that unlocks an idle game: what was unlocked, what it is and
+# where to find it, over the idle game's painting; any key or a click
+# goes on, and it brings nothing.
+u:u_nlock := { (lines, k) -> u:l_ast 'un:v_iew 'un:l_egal 'un:s_tatus 'un:s_tep md:r_eplay (lines, un:n_ew (file, md:nothing md:s_et ("unlock.new", k), 1)) }
+vw:c_aption un:v_iew u:u_nlock (0 t_ake e_nclose "x", 15)
+"art/block-castle-treasury.jpg" st:i_nfix? vw:p_icture un:v_iew u:u_nlock (0 t_ake e_nclose "x", 15)
+vw:c_aption un:v_iew u:u_nlock (0 t_ake e_nclose "x", 19)
+md:s_tatusName un:s_tatus u:u_nlock (0 t_ake e_nclose "x", 19)
+_ := u:s_ay un:o_utcome u:u_nlock (1 r_eshape e_nclose "key x", 19)
+_ := u:s_ay un:o_utcome u:u_nlock (1 r_eshape e_nclose "click 600 400", 15)
 # What a player is given to draw for the map: a piece a venue known.
 _ := t:l_ines '{ l -> e_nclose 70 t_ake d_isclose l } e_ach -3 t_ake st:l_ines vw:s_cene at:v_iew at:n_ew (file, one, 1)
 
