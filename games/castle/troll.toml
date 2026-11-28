@@ -30,7 +30,7 @@ ends = ["Grubb waves you over his bridge. The way is open.", "You climb out of t
 # one with no needs, no gold and no condition, so there is always one
 # to give). A line may show a measure of his: {toll} is the toll in
 # words, {Toll} the same capitalized.
-nodes = ["greet", "riddle", "again", "haggle", "praise", "name", "poem", "angry"]
+nodes = ["greet", "riddle", "riddle-2", "riddle-3", "riddle-4", "hard-1", "hard-2", "hard-3", "hard-4", "again", "haggle", "praise", "name", "poem", "angry"]
 # His portrait (art/NAME, served from docs/images: the user's own
 # painting docs/images/bridge-troll.webp), and the nodes where he is
 # shown cross (tinted red, as when you have lost).
@@ -46,43 +46,73 @@ node-fields = ["says", "answers"]
 # to be shown; learn, a fact it sets; way, "open" or "barred"; tags,
 # the kinds of answer it is, as the strategy knows them (a space
 # between); when, a condition of his measures for it to be shown.
-answers = ["greet-pay", "greet-riddle", "greet-praise", "greet-insult", "riddle-cat", "riddle-bridge", "riddle-you", "riddle-haggle", "again-retry", "again-haggle", "again-run", "haggle-pay", "haggle-none", "haggle-flatter", "haggle-plank", "praise-who", "praise-poem", "praise-damp", "name-grandpa", "name-poem", "name-toll", "poem-name", "poem-pay", "poem-roses", "poem-riddle", "angry-sorry", "angry-mushroom", "angry-run", "angry-leave"]
+answers = ["greet-pay", "greet-riddle", "greet-praise", "greet-insult", "riddle-cat", "riddle-bridge", "riddle-you", "riddle-haggle", "steps-coins", "steps-right", "steps-time", "river-right", "river-goat", "river-troll", "fire-cat", "fire-plant", "fire-right", "coffin-crown", "coffin-right", "coffin-toll", "mountain-right", "mountain-tower", "mountain-bean", "ton-gold", "ton-stone", "ton-right", "elbow-sword", "elbow-secret", "elbow-right", "again-retry", "again-haggle", "again-run", "haggle-pay", "haggle-none", "haggle-flatter", "haggle-plank", "praise-who", "praise-poem", "praise-damp", "name-grandpa", "name-poem", "name-toll", "poem-name", "poem-pay", "poem-roses", "poem-riddle", "angry-sorry", "angry-mushroom", "angry-run", "angry-leave"]
 answer-fields = ["says", "reply", "next", "gold", "needs", "learn", "way", "tags", "when"]
 
 # Grubb's strategy: greed and pride. His measures: patience (how many
-# insults he lets go), toll (what he asks: flattery lowers it, and
-# haggling, but never below six) and haggle (1 once a wrong answer to
-# his riddle has made him willing to haggle). Each tag (a kind of
+# insults he lets go), toll (what he asks: ten, or a quarter of the
+# gold you carry when that is more, up to fifty; flattery lowers it,
+# and haggling, but never below six), haggle (1 once a wrong answer to
+# his riddle has made him willing to haggle), riddle (which of his four
+# riddles he asks, dealt: another may come when you come back with
+# other gold) and purse (1 when you carry sixty gold or more: then he
+# asks one of his four hard riddles instead). Each tag (a kind of
 # answer) moves them: a measure and a whole number, pairs. The rules,
 # in order, then send the talk elsewhere or say another reply, when
 # their condition holds of the measures as moved; the first that holds
 # is his reaction (an answer that ends the talk ends it).
-measures = ["patience", "toll", "haggle"]
-measure-fields = ["start", "least", "most"]
-tags = ["pay", "ask", "ask-name", "flatter", "insult", "apologize", "riddle-right", "riddle-wrong", "haggle", "poem", "run", "leave"]
+measures = ["patience", "toll", "haggle", "riddle", "purse"]
+# A measure: where it starts, its floor and ceiling, deal (0, or how
+# many numbers from the start up it is dealt among) and purse (0, or
+# the gold you carry for each one it starts at, at least).
+measure-fields = ["start", "least", "most", "deal", "purse"]
+tags = ["pay", "ask", "riddle", "ask-name", "flatter", "insult", "apologize", "riddle-right", "riddle-wrong", "haggle", "poem", "run", "leave"]
 tag-fields = ["moves"]
-rules = ["angry", "floor"]
+rules = ["angry", "floor", "hard-1", "hard-2", "hard-3", "hard-4", "riddle-2", "riddle-3", "riddle-4"]
 rule-fields = ["tag", "when", "next", "reply"]
 
 [measure.patience]
 start = "2"
 least = "0"
 most = "2"
+deal = "0"
+purse = "0"
 
 [measure.toll]
 start = "10"
 least = "6"
-most = "10"
+most = "50"
+deal = "0"
+purse = "4"
 
 [measure.haggle]
 start = "0"
 least = "0"
 most = "1"
+deal = "0"
+purse = "0"
+
+[measure.riddle]
+start = "1"
+least = "1"
+most = "4"
+deal = "4"
+purse = "0"
+
+[measure.purse]
+start = "0"
+least = "0"
+most = "1"
+deal = "0"
+purse = "60"
 
 [tag.pay]
 moves = ""
 
 [tag.ask]
+moves = ""
+
+[tag.riddle]
 moves = ""
 
 [tag.ask-name]
@@ -127,6 +157,49 @@ tag = "flatter"
 when = "toll <= 6"
 reply = "Grubb is flattered. But {toll} gold is|as low as Grubb goes, however handsome."
 
+# Asked for his riddle (an answer of the tag riddle): with a full purse,
+# the hard riddle of the number dealt...
+[rule.hard-1]
+tag = "riddle"
+when = "purse >= 1 and riddle = 1"
+next = "hard-1"
+reply = "A full purse, a hard riddle. Grubb saves the best|for travelers who can afford to lose."
+
+[rule.hard-2]
+tag = "riddle"
+when = "purse >= 1 and riddle = 2"
+next = "hard-2"
+reply = "A full purse, a hard riddle. Grubb saves the best|for travelers who can afford to lose."
+
+[rule.hard-3]
+tag = "riddle"
+when = "purse >= 1 and riddle = 3"
+next = "hard-3"
+reply = "A full purse, a hard riddle. Grubb saves the best|for travelers who can afford to lose."
+
+[rule.hard-4]
+tag = "riddle"
+when = "purse >= 1 and riddle = 4"
+next = "hard-4"
+reply = "A full purse, a hard riddle. Grubb saves the best|for travelers who can afford to lose."
+
+# ...otherwise the riddle of the number dealt (the first is the node
+# riddle, where the answer leads).
+[rule.riddle-2]
+tag = "riddle"
+when = "riddle = 2"
+next = "riddle-2"
+
+[rule.riddle-3]
+tag = "riddle"
+when = "riddle = 3"
+next = "riddle-3"
+
+[rule.riddle-4]
+tag = "riddle"
+when = "riddle = 4"
+next = "riddle-4"
+
 [node.greet]
 says = "Halt! This is Grubb's bridge, and Grubb wants his toll.|{Toll} gold, or the answer to Grubb's riddle.|Grubb is not fussy which."
 answers = "greet-pay greet-riddle greet-praise greet-insult"
@@ -134,6 +207,34 @@ answers = "greet-pay greet-riddle greet-praise greet-insult"
 [node.riddle]
 says = "I have a back but no belly. I am crossed but never cross.|I sleep over water every night. What am I?"
 answers = "riddle-cat riddle-bridge riddle-you riddle-haggle"
+
+[node.riddle-2]
+says = "The more of me you take, the more of me you leave behind.|What am I?"
+answers = "steps-coins steps-right steps-time riddle-haggle"
+
+[node.riddle-3]
+says = "I run but never walk. I have a bed but never sleep.|I have a mouth but never eat. What am I?"
+answers = "river-right river-goat river-troll riddle-haggle"
+
+[node.riddle-4]
+says = "Feed me and I grow. Give me a drink and I die.|What am I?"
+answers = "fire-cat fire-plant fire-right riddle-haggle"
+
+[node.hard-1]
+says = "The one who makes me sells me. The one who buys me|never uses me. The one who uses me never knows. What am I?"
+answers = "coffin-crown coffin-right coffin-toll riddle-haggle"
+
+[node.hard-2]
+says = "My roots nobody sees. I am taller than trees.|Up and up I go, and yet I never grow. What am I?"
+answers = "mountain-right mountain-tower mountain-bean riddle-haggle"
+
+[node.hard-3]
+says = "Forward I am heavy, but backward I am not.|What am I?"
+answers = "ton-gold ton-stone ton-right riddle-haggle"
+
+[node.hard-4]
+says = "You can hold me in your right hand,|but never in your left. What am I?"
+answers = "elbow-sword elbow-secret elbow-right riddle-haggle"
 
 [node.again]
 says = "Grubb gives another go, because Grubb is generous.|Or Grubb takes the toll. Grubb is flexible."
@@ -171,7 +272,7 @@ tags = "pay"
 says = "I will take the riddle."
 reply = "Ooh. Grubb loves a riddle. Grubb made this one himself."
 next = "riddle"
-tags = "ask"
+tags = "riddle"
 
 [answer.greet-praise]
 says = "Before that: what a magnificent bridge!"
@@ -212,11 +313,151 @@ next = "haggle"
 tags = "haggle"
 when = "haggle >= 1"
 
+[answer.steps-coins]
+says = "Coins."
+reply = "Grubb wishes. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.steps-right]
+says = "Footsteps."
+reply = "Grr. Right. Grubb's grandpa made that one.|Go on, cross."
+next = "won"
+learn = "fact.troll-riddle"
+way = "open"
+tags = "riddle-right"
+
+[answer.steps-time]
+says = "Time."
+reply = "Time is what you are wasting. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.river-right]
+says = "A river."
+reply = "Grr. Right. It is right there, under Grubb.|Go on, cross."
+next = "won"
+learn = "fact.troll-riddle"
+way = "open"
+tags = "riddle-right"
+
+[answer.river-goat]
+says = "A goat."
+reply = "Goats eat everything. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.river-troll]
+says = "A troll."
+reply = "Grubb sleeps very well, thank you. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.fire-cat]
+says = "A cat."
+reply = "Cats hate a drink. But no. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.fire-plant]
+says = "A plant."
+reply = "Plants like a drink. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.fire-right]
+says = "A fire."
+reply = "Grr. Right. Grubb keeps his fire far from the river.|Go on, cross."
+next = "won"
+learn = "fact.troll-riddle"
+way = "open"
+tags = "riddle-right"
+
+[answer.coffin-crown]
+says = "A crown."
+reply = "A king knows his crown. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.coffin-right]
+says = "A coffin."
+reply = "Grr. Right, and gloomy. Grubb likes you.|Go on, cross."
+next = "won"
+learn = "fact.troll-riddle"
+way = "open"
+tags = "riddle-right"
+
+[answer.coffin-toll]
+says = "A toll."
+reply = "Grubb uses every toll. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.mountain-right]
+says = "A mountain."
+reply = "Grr. Right. Nobody gets that one.|Go on, cross."
+next = "won"
+learn = "fact.troll-riddle"
+way = "open"
+tags = "riddle-right"
+
+[answer.mountain-tower]
+says = "A tower."
+reply = "Towers are built, not rooted. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.mountain-bean]
+says = "A beanstalk."
+reply = "Beanstalks grow. That is the whole point. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.ton-gold]
+says = "A sack of gold."
+reply = "Heavy both ways. Grubb has checked. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.ton-stone]
+says = "A stone."
+reply = "Enots? That is not a word. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.ton-right]
+says = "A ton."
+reply = "Grr. Right. Backward, it is not. Clever.|Go on, cross."
+next = "won"
+learn = "fact.troll-riddle"
+way = "open"
+tags = "riddle-right"
+
+[answer.elbow-sword]
+says = "A sword."
+reply = "Swords go in either hand. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.elbow-secret]
+says = "A secret."
+reply = "Grubb holds secrets in both hands. Wrong!"
+next = "again"
+tags = "riddle-wrong"
+
+[answer.elbow-right]
+says = "Your left elbow."
+reply = "Grr. Right. Grubb tried it. It hurt.|Go on, cross."
+next = "won"
+learn = "fact.troll-riddle"
+way = "open"
+tags = "riddle-right"
+
 [answer.again-retry]
 says = "Ask the riddle again."
 reply = "Listen closer this time."
 next = "riddle"
-tags = "ask"
+tags = "riddle"
 
 [answer.again-haggle]
 says = "Is there a cheaper toll for a poor traveler?"
@@ -244,7 +485,7 @@ tags = "pay"
 says = "I do not have {toll} gold."
 reply = "Then you have a riddle to answer."
 next = "riddle"
-tags = "ask"
+tags = "riddle"
 
 [answer.haggle-flatter]
 says = "Surely a troll so handsome can do better than that?"
@@ -319,7 +560,7 @@ tags = "poem"
 says = "I am no poet. Ask me your riddle."
 reply = "Riddles Grubb can do."
 next = "riddle"
-tags = "ask"
+tags = "riddle"
 
 [answer.angry-sorry]
 says = "Sorry. That was rude of me, and you are very handsome."

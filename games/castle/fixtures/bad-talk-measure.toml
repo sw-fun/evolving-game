@@ -12,7 +12,7 @@ node-fields = ["says", "answers"]
 answers = ["greet-praise", "greet-leave"]
 answer-fields = ["says", "reply", "next", "gold", "needs", "learn", "way", "tags", "when"]
 measures = ["toll", "patience"]
-measure-fields = ["start", "least", "most"]
+measure-fields = ["start", "least", "most", "deal", "purse"]
 tags = ["flatter", "leave"]
 tag-fields = ["moves"]
 rules = []
@@ -22,11 +22,15 @@ rule-fields = ["tag", "when", "next", "reply"]
 start = "5"
 least = "1"
 most = "5"
+deal = "0"
+purse = "0"
 
 [measure.patience]
 start = "2"
 least = "0"
 most = "2"
+deal = "0"
+purse = "0"
 
 [tag.flatter]
 moves = "toll -1 mood 1"

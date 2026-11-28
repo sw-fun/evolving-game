@@ -175,7 +175,7 @@ h:t_ree := { file ->
   k := r_ange t_ally aids
   tags := '{ j -> (file, f_ield (j, "tags"), strategy) sg:t_ags d_isclose 8 s_elect j s_elect answers } m_ap k
   whens := '{ j -> (file, f_ield (j, "when"), sg:n_ames strategy) sg:c_ondition d_isclose 9 s_elect j s_elect answers } m_ap k
-  conds := k '{ j c -> c s_elect d_isclose j s_elect whens } t_able 1 2 3
+  conds := k '{ j c -> c s_elect d_isclose j s_elect whens } t_able r_ange 9
   portrait := t:j_oin h:o_ptional (file, "portrait")
   cross := h:o_ptional (file, "cross")
   far := w_here n_ot cross m_ember? ids
@@ -200,13 +200,13 @@ l:p_roblem := { file ->
 
 ### Playing
 
-# :: (Any a, Any b, Num c, Num d) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), a, (Box Char, Int), d, (Char, Char), Int)
+# :: (Num a, Num b) => (Char, (Box Char, Int), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), b, (Char, Char), Int)
 ## The talk from its file, in a world: at its first node, the
 ## character's measures where its strategy starts them.
 l:n_ew := { (file, world, seed) ->
   tree := h:t_ree file
   (_, _, _, _, _, _, _, _, strategy, _, _, _, _) := tree
-  (md:s_tage file, tree, world, md:nothing, 1 1 0 0, ("", ""), sg:s_tart strategy)
+  (md:s_tage file, tree, world, md:nothing, 1 1 0 0, ("", ""), sg:s_tart (strategy, world md:g_et "resource.gold", seed))
 }
 ## The world as it stands in the talk: the one it began in, with what
 ## it has changed.

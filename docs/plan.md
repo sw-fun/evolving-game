@@ -400,7 +400,8 @@ defaults drawn from the repositories above.
   the castle until a second game (a walk) opens a talk, then moves to
   `lib/`. A talk is a finite state machine (the user, 2026-11-26): its
   state is the node, what has been said, and the character's measures
-  (Grubb's patience, toll and willingness to haggle); an answer is a
+  (Grubb's patience, toll, willingness to haggle, riddle and purse:
+  D28); an answer is a
   step. The character's strategy (`games/castle/Strategy.xtl`, data in
   the same file) is one function, (state, answer) to reaction: an
   answer's tags (flatter, insult, pay, riddle-wrong ...) move the
@@ -485,6 +486,21 @@ defaults drawn from the repositories above.
   unlocking is said as a reward when it happens. This also answers
   feedback F19 (the treasury and the war chest came only after
   everything else, in order).
+- D28. The troll sizes up your purse, and has many riddles (the user,
+  2026-11-27: "if the player has lots of gold, the troll should
+  negotiate a higher toll ... or give a harder puzzle. The troll should
+  have many puzzles"). A measure of a talk's strategy has two more
+  fields: deal (0, or how many numbers from its start up it is dealt
+  among, through `lib/Rng` by the game's seed and the gold carried, so
+  a talk had again with other gold may deal another) and purse (0, or
+  the gold carried for each one it starts at, at least); a condition
+  may join up to three tests with `and`. Grubb's toll is ten, or a
+  quarter of the gold carried when that is more, up to fifty (flattery
+  and haggling still bring it down to six); his riddle is one of four
+  dealt, and carrying sixty gold or more he asks one of four hard ones
+  instead, with a reply that says why. The answers that lead to his
+  riddle have the tag riddle, whose rules choose the node. Proven by
+  `games/castle/talk-check.xtl`.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

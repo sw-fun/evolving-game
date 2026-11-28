@@ -117,6 +117,11 @@ the next. This is the game the others are parts of.
 - **The bridge troll.** A talk ([`Talk.xtl`](Talk.xtl), `talk`,
   [`troll.toml`](troll.toml)) with Grubb, who keeps the long bridge
   and wants ten gold, or the answer to his riddle, before you cross.
+  He sizes up your purse: carrying more than forty gold, his toll is a
+  quarter of it (up to fifty), and carrying sixty or more, he asks one
+  of his hard riddles. He has eight riddles, four of them hard, and
+  which one he asks is dealt by the game's seed and the gold you
+  carry, so coming back with other gold may bring another.
   Getting past him is what opens the long bridge; there is no fighting
   him. He says something; you choose an answer by its number, by Up
   and Down and Enter, or by a click; he replies, and the talk goes on.

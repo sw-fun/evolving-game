@@ -4,7 +4,7 @@
 │ │key KEY│ │click X Y│ │
 │ └───────┘ └─────────┘ │
 └∊──────────────────────┘
-measures: patience 2, toll 10, haggle 0
+measures: patience 2, toll 10, haggle 0, riddle 1, purse 0
 The bridge troll.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
 Ten gold, or the answer to Grubb's riddle.
@@ -58,7 +58,7 @@ I sleep over water every night. What am I?
   2. A bridge.
   3. You, on a good day.
   4. Forget the riddle. Will you take less gold?
-measures: patience 2, toll 10, haggle 1
+measures: patience 2, toll 10, haggle 1, riddle 1, purse 0
 The bridge troll.
 You: Is there a cheaper toll for a poor traveler?
 Cheaper? Grubb's mother says Grubb is too soft.
@@ -112,7 +112,7 @@ Do not tell the goats. The goats pay full.
 > 1. I do not have six gold.
   2. Surely a troll so handsome can do better than that?
   3. Six gold for a damp plank? Thief!
-measures: patience 2, toll 6, haggle 1
+measures: patience 2, toll 6, haggle 1, riddle 1, purse 0
 The bridge troll.
 You: It deserves a poem. May I?
 A poem! For Grubb's bridge! Go on, go on.
@@ -150,7 +150,7 @@ Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
   3. Out of my way, you overgrown turnip.
-measures: patience 1, toll 10, haggle 0
+measures: patience 1, toll 10, haggle 0, riddle 1, purse 0
 The bridge troll.
 You: Out of my way, you overgrown turnip.
 TURNIP? Grubb lets that go. Once.
@@ -160,7 +160,7 @@ Say sorry, or say goodbye.
   2. Make me, mushroom.
   3. Run for the far bank!
   4. Never mind. I will find another way.
-measures: patience 0, toll 10, haggle 0
+measures: patience 0, toll 10, haggle 0, riddle 1, purse 0
 The bridge troll.
 You: Sorry. That was rude of me, and you are very handsome.
 ...Grubb will allow it.
@@ -170,7 +170,7 @@ Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
   3. Out of my way, you overgrown turnip.
-measures: patience 2, toll 10, haggle 0
+measures: patience 2, toll 10, haggle 0, riddle 1, purse 0
 The bridge troll.
 You: Out of my way, you overgrown turnip.
 TURNIP? Grubb lets that go. Once.
@@ -187,6 +187,112 @@ outcome: lost
 outcome: lost
   changes fact.troll-way -1
 outcome: left
+measures: patience 2, toll 37, haggle 0, riddle 4, purse 1
+The bridge troll.
+Halt! This is Grubb's bridge, and Grubb wants his toll.
+37 gold, or the answer to Grubb's riddle.
+Grubb is not fussy which.
+> 1. 37 gold it is. Here.
+  2. I will take the riddle.
+  3. Before that: what a magnificent bridge!
+  4. Out of my way, you overgrown turnip.
+measures: patience 2, toll 50, haggle 0, riddle 2, purse 1
+measures: patience 2, toll 14, haggle 0, riddle 2, purse 0
+The bridge troll.
+You: I will take the riddle.
+A full purse, a hard riddle. Grubb saves the best
+for travelers who can afford to lose.
+You can hold me in your right hand,
+but never in your left. What am I?
+> 1. A sword.
+  2. A secret.
+  3. Your left elbow.
+outcome: won
+  changes fact.troll-riddle 1
+  changes fact.troll-way 1
+  brings resource.xp 5
+The bridge troll.
+You: Ask the riddle again.
+A full purse, a hard riddle. Grubb saves the best
+for travelers who can afford to lose.
+You can hold me in your right hand,
+but never in your left. What am I?
+> 1. A sword.
+  2. A secret.
+  3. Your left elbow.
+  4. Forget the riddle. Will you take less gold?
+The bridge troll.
+You: I will take the riddle.
+A full purse, a hard riddle. Grubb saves the best
+for travelers who can afford to lose.
+The one who makes me sells me. The one who buys me
+never uses me. The one who uses me never knows. What am I?
+> 1. A crown.
+  2. A coffin.
+  3. A toll.
+The bridge troll.
+You: I will take the riddle.
+A full purse, a hard riddle. Grubb saves the best
+for travelers who can afford to lose.
+My roots nobody sees. I am taller than trees.
+Up and up I go, and yet I never grow. What am I?
+> 1. A mountain.
+  2. A tower.
+  3. A beanstalk.
+The bridge troll.
+You: I will take the riddle.
+A full purse, a hard riddle. Grubb saves the best
+for travelers who can afford to lose.
+Forward I am heavy, but backward I am not.
+What am I?
+> 1. A sack of gold.
+  2. A stone.
+  3. A ton.
+The bridge troll.
+You: I will take the riddle.
+Ooh. Grubb loves a riddle. Grubb made this one himself.
+The more of me you take, the more of me you leave behind.
+What am I?
+> 1. Coins.
+  2. Footsteps.
+  3. Time.
+outcome: won
+  changes fact.troll-riddle 1
+  changes fact.troll-way 1
+  brings resource.xp 5
+The bridge troll.
+You: I will take the riddle.
+Ooh. Grubb loves a riddle. Grubb made this one himself.
+I run but never walk. I have a bed but never sleep.
+I have a mouth but never eat. What am I?
+> 1. A river.
+  2. A goat.
+  3. A troll.
+outcome: won
+  changes fact.troll-riddle 1
+  changes fact.troll-way 1
+  brings resource.xp 5
+The bridge troll.
+You: I will take the riddle.
+Ooh. Grubb loves a riddle. Grubb made this one himself.
+Feed me and I grow. Give me a drink and I die.
+What am I?
+> 1. A cat.
+  2. A plant.
+  3. A fire.
+outcome: won
+  changes fact.troll-riddle 1
+  changes fact.troll-way 1
+  brings resource.xp 5
+The bridge troll.
+You: A goat.
+Goats eat everything. Wrong!
+Grubb gives another go, because Grubb is generous.
+Or Grubb takes the toll. Grubb is flexible.
+> 1. Ask the riddle again.
+  2. Is there a cheaper toll for a poor traveler?
+  3. I will just run past you.
+measures: patience 2, toll 10, haggle 1, riddle 3, purse 0
 outcome: won
   changes fact.troll-riddle 1
   changes fact.troll-way 1
@@ -220,3 +326,5 @@ fixtures/bad-talk-answers.toml: node.riddle.answers: 2 to 4 answers, there are 1
 fixtures/bad-talk-tag.toml: answer.greet-praise.tags: no tag "flatery" in the strategy
 fixtures/bad-talk-measure.toml: tag.flatter.moves: "mood" is no measure (the measures: toll, patience)
 fixtures/bad-talk-shows.toml: answer.greet-pay.says: "{price}" is no measure of the character (the measures: toll)
+fixtures/bad-talk-when.toml: answer.greet-praise.when: a condition is a measure, one of <= >= < > =, and a whole number (as patience <= 0), up to three joined by and
+fixtures/bad-talk-deal.toml: measure.toll: a deal or a purse is 0 or more

@@ -9,8 +9,10 @@
 ## (Strategy.xtl): flattery lowering his toll to its floor, insults
 ## using up his patience until he is angry, an apology that calms him,
 ## a wrong answer to the riddle that makes him willing to haggle, the
-## toll shown in his words; a talk lost had again and won; and talk
-## files that are wrong, each a message naming the file and the field.
+## toll shown in his words; a full purse that raises his toll and gets
+## a hard riddle; his riddles dealt by the seed and the gold carried;
+## a talk lost had again and won; and talk files that are wrong, each a
+## message naming the file and the field.
 "md:" u_se< "Mode"
 "st:" u_se< "Strings"
 "t:" u_se< "Text"
@@ -19,8 +21,12 @@
 
 file := "troll.toml"
 u:l_ast := { (_, s) -> s }
+## The game's seed: 97 deals his first riddle to the worlds below with
+## no gold, eight and twenty (his riddles are dealt by the seed and the
+## gold carried).
+seed := 97
 ## The talk after a script of events, in a world.
-u:t_alk := { (lines, world) -> u:l_ast 'tk:l_egal 'tk:s_tatus 'tk:s_tep md:r_esult (lines, tk:n_ew (file, world, 1)) }
+u:t_alk := { (lines, world) -> u:l_ast 'tk:l_egal 'tk:s_tatus 'tk:s_tep md:r_esult (lines, tk:n_ew (file, world, seed)) }
 ## What the talk says after a script: its caption, a line a line.
 u:s_ays := { (lines, world) -> t:l_ines st:l_ines vw:c_aption tk:v_iew u:t_alk (lines, world) }
 ## The troll's measures after a script, on one line.
@@ -109,6 +115,42 @@ _ := u:e_nd ("key 1" "key 3" "key 3" "key space", poor)
 # Walking away when he is angry: left.
 _ := u:e_nd ("key 3" "key 3" "key 4" "key space", poor)
 
+# A full purse: carrying sixty gold or more, his toll is a quarter of
+# it (here 150, so thirty-seven), up to fifty however full.
+wealthy := md:nothing md:s_et ("resource.gold", 150)
+_ := u:m_ind (none, wealthy)
+_ := u:s_ays (none, wealthy)
+_ := u:m_ind (none, md:nothing md:s_et ("resource.gold", 400))
+# Under sixty, ten as ever (fifty-nine: a quarter is fourteen, but the
+# purse is not full).
+_ := u:m_ind (none, md:nothing md:s_et ("resource.gold", 59))
+# ...and asked for his riddle, a full purse gets a hard one (here the
+# fourth), said with his reply for the rich; answered right, through.
+_ := u:s_ays (1 r_eshape e_nclose "key 2", wealthy)
+_ := u:e_nd ("key 2" "key 3" "key space", wealthy)
+# A wrong answer to a hard riddle: another go asks the same one.
+_ := u:s_ays ("key 2" "key 1" "key 1", wealthy)
+# Sixty gold deals another hard riddle (the first), sixty-two another
+# (the second), sixty-one the third.
+_ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 60))
+_ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 62))
+_ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 61))
+
+# His four riddles, dealt by the gold carried: one gold the second,
+# three the third, two the fourth; each answered right is through.
+one := md:nothing md:s_et ("resource.gold", 1)
+two := md:nothing md:s_et ("resource.gold", 2)
+three := md:nothing md:s_et ("resource.gold", 3)
+_ := u:s_ays (1 r_eshape e_nclose "key 1", one)
+_ := u:e_nd ("key 1" "key 2" "key space", one)
+_ := u:s_ays (1 r_eshape e_nclose "key 1", three)
+_ := u:e_nd ("key 1" "key 1" "key space", three)
+_ := u:s_ays (1 r_eshape e_nclose "key 1", two)
+_ := u:e_nd ("key 1" "key 3" "key space", two)
+# A wrong answer to one is wrong, and he is willing to haggle.
+_ := u:s_ays ("key 1" "key 2", three)
+_ := u:m_ind ("key 1" "key 2", three)
+
 # Lost is not for good: with the way barred (-1), the talk is had
 # again, and won, it opens the way.
 _ := u:e_nd ("key 1" "key 2" "key enter", poor md:s_et ("fact.troll-way", -1))
@@ -134,3 +176,6 @@ tk:p_roblem "fixtures/bad-talk-answers.toml"
 tk:p_roblem "fixtures/bad-talk-tag.toml"
 tk:p_roblem "fixtures/bad-talk-measure.toml"
 tk:p_roblem "fixtures/bad-talk-shows.toml"
+# A condition joined by anything but and, and a deal below 0.
+tk:p_roblem "fixtures/bad-talk-when.toml"
+tk:p_roblem "fixtures/bad-talk-deal.toml"

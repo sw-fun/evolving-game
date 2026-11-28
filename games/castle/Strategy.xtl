@@ -11,8 +11,13 @@
 ##
 ## The strategy is data, in the character's file (troll.toml):
 ## measures, the ids of its measures, each a table measure.ID of the
-## measure-fields start, least and most (whole numbers: where it starts,
-## and the floor and the ceiling it is kept between); tags, the kinds of
+## measure-fields start, least, most, deal and purse (whole numbers:
+## where it starts, the floor and the ceiling it is kept between; deal,
+## 0 or how many numbers from the start up it is dealt among, by the
+## game's seed and the gold the player has, so a talk had again with
+## other gold may deal another; purse, 0 or the gold the player has
+## for each one it starts at, at least: a toll that rises with a full
+## purse); tags, the kinds of
 ## answer it knows (flatter, insult, pay ...), each a table tag.ID of
 ## the tag-fields moves: how an answer of that kind moves the measures
 ## ("toll -1 patience 1", a measure and a whole number, pairs); and
@@ -20,7 +25,8 @@
 ## next and reply: after an answer of that tag ("" any) that leads on
 ## to a node, when the condition holds of the measures as moved
 ## ("patience <= 0": a measure, one of <= >= < > =, a whole number;
-## "" always), the talk goes to next instead ("" the answer's), and the
+## up to three such joined by and, all holding; "" always), the talk
+## goes to next instead ("" the answer's), and the
 ## character says reply instead ("" the answer's). The first rule that
 ## holds is the reaction; an answer that ends the talk ends it. A file
 ## with no measures has no strategy: the tree alone decides.
@@ -29,14 +35,16 @@
 ## bad-scenario, naming the file and the field.
 ##
 ## A strategy is (measures, starts, leasts, mosts, tags, moves, rules):
-## the measures' ids and their numbers; the tags' ids and the moves, a
-## row a tag and a column a measure; and the rules, (tags, conditions,
-## nexts, replies): a tag's number (0 any), a condition a row (the
-## measure's number, 0 for always; the comparison's number among <= >=
-## < > =; the number), and the texts.
+## the measures' ids and their numbers (starts a row a measure: its
+## start, deal and purse); the tags' ids and the moves, a row a tag
+## and a column a measure; and the rules, (tags, conditions, nexts,
+## replies): a tag's number (0 any), a condition a row of three tests,
+## each three numbers (the measure's number, 0 for always; the
+## comparison's number among <= >= < > =; the number), and the texts.
 ## Import: "sg:" u_se< "Strategy"
 
 "md:" u_se< "Mode"
+"rg:" u_se< "Rng"
 "st:" u_se< "Strings"
 
 ## The comparisons a condition may make, in the order of their numbers.
@@ -67,21 +75,38 @@ h:m_easure := { (file, field, names) word ->
   k
 }
 # :: (Char, Char, Box Char) -> Char -> Int
-## A condition read and checked, as (measure, comparison, number); the
-## empty text is (0, 0, 0), always.
+## A condition read and checked, as nine numbers: three tests, each
+## (measure, comparison, number), those not written (0, 0, 0), always;
+## the empty text is always.
 l:c_ondition := { (file, field, names) text ->
   words := st:w_ords text
-  0 = t_ally words ? 0 0 0
-  n_ot 3 = t_ally words ? (file, field) h:f_ail "a condition is a measure, one of <= >= < > =, and a whole number (as patience <= 0)"
-  op := h:ops i_ndexOf e_nclose d_isclose 2 s_elect words
-  op > t_ally h:ops ? (file, field) h:f_ail "\"" c_at (d_isclose 2 s_elect words) c_at "\" is not one of <= >= < > ="
-  ((file, field, names) h:m_easure d_isclose f_irst words) c_at op c_at (file, field) h:w_hole d_isclose 3 s_elect words
+  n := t_ally words
+  0 = n ? 9 r_eshape 0
+  joins := (4 8 < n) r_eplicate 4 8
+  wrong := '+ r_/ 0 c_at '{ p -> n_ot "and" m_atch d_isclose p s_elect words } e_ach joins
+  ((n_ot 3 = n m_od 4) | (n > 11) | wrong > 0) ? (file, field) h:f_ail "a condition is a measure, one of <= >= < > =, and a whole number (as patience <= 0), up to three joined by and"
+  r_avel (r_ange 3) '{ j c -> c s_elect (file, field, names, words) h:t_est j } t_able r_ange 3
+}
+## The jth test of a condition's words, as (measure, comparison,
+## number), or (0, 0, 0) when the condition has fewer.
+h:t_est := { (file, field, names, words) j ->
+  at := (4 * j) - 3
+  at > t_ally words ? 0 0 0
+  op := h:ops i_ndexOf e_nclose d_isclose (at + 1) s_elect words
+  op > t_ally h:ops ? (file, field) h:f_ail "\"" c_at (d_isclose (at + 1) s_elect words) c_at "\" is not one of <= >= < > ="
+  ((file, field, names) h:m_easure d_isclose at s_elect words) c_at op c_at (file, field) h:w_hole d_isclose (at + 2) s_elect words
 }
 # :: Truthy a => Int -> Int -> a
-## Whether a condition holds of the measures (always, with no measure).
+## Whether a condition holds of the measures: every test of it (a test
+## with no measure always holds).
 l:h_olds := { measures cond ->
-  (m, op, n) := (f_irst cond, 2 s_elect cond, 3 s_elect cond)
-  m = 0 ? 0 = 0
+  c := 9 t_ake cond
+  3 = '+ r_/ 0 c_at '{ j -> measures h:o_ne ((3 * j) - 2 1 0) s_elect c } e_ach 1 2 3
+}
+## Whether one test holds of the measures (always, with no measure).
+h:o_ne := { measures test ->
+  (m, op, n) := (f_irst test, 2 s_elect test, 3 s_elect test)
+  m = 0 ? 1
   v := m s_elect measures
   op s_elect (v <= n) c_at (v >= n) c_at (v < n) c_at (v > n) c_at v = n
 }
@@ -95,22 +120,27 @@ h:m_oves := { (file, names) (id, text) ->
   by := '{ j -> (file, field) h:w_hole d_isclose (2 * j) s_elect words } e_ach k
   '{ m -> '+ r_/ 0 c_at (at = m) r_eplicate by } e_ach r_ange t_ally names
 }
-## The measures: their ids, and their starts, floors and ceilings, each
-## checked (the floor not above the start, nor the start above the
-## ceiling).
+## The measures: their ids, and their starts (with their deals and
+## purses), floors and ceilings, each checked (the floor not above the
+## start, nor the start above the ceiling; no deal or purse below 0).
 h:m_easures := { file ->
   names := file md:l_ist "measures"
-  _ := h:f_ields (file, "measure-fields", "start" "least" "most")
+  _ := h:f_ields (file, "measure-fields", h:measureFields)
   t := h:t_able (file, "measure", "measures", "measure-fields")
-  n_umber := { (j, f) -> (file, "measure." c_at (d_isclose j s_elect names) c_at "." c_at d_isclose f s_elect "start" "least" "most") h:w_hole d_isclose f s_elect j s_elect t }
+  n_umber := { (j, f) -> (file, "measure." c_at (d_isclose j s_elect names) c_at "." c_at d_isclose f s_elect h:measureFields) h:w_hole d_isclose f s_elect j s_elect t }
   k := r_ange t_ally names
   starts := '{ j -> n_umber (j, 1) } e_ach k
   leasts := '{ j -> n_umber (j, 2) } e_ach k
   mosts := '{ j -> n_umber (j, 3) } e_ach k
+  deals := '{ j -> n_umber (j, 4) } e_ach k
+  purses := '{ j -> n_umber (j, 5) } e_ach k
   odd := w_here (starts < leasts) | starts > mosts
   0 < t_ally odd ? (file, "measure." c_at (d_isclose f_irst odd s_elect names) c_at ".start") h:f_ail "the start is between least and most"
-  (names, starts, leasts, mosts)
+  under := w_here (deals < 0) | purses < 0
+  0 < t_ally under ? (file, "measure." c_at (d_isclose f_irst under s_elect names)) h:f_ail "a deal or a purse is 0 or more"
+  (names, k '{ j c -> n_umber (j, c s_elect 1 4 5) } t_able 1 2 3, leasts, mosts)
 }
+h:measureFields := "start" "least" "most" "deal" "purse"
 ## The rules, read and checked against the tags, the measures and the
 ## places a talk can go (its nodes and ends).
 h:r_ules := { (file, names, tags, places) ->
@@ -127,7 +157,7 @@ h:r_ules := { (file, names, tags, places) ->
   0 < t_ally far ? (file, f_ield (f_irst far, "next")) h:f_ail "no node \"" c_at (d_isclose (f_irst far) s_elect nexts) c_at "\" (a node, or won, lost or left)"
   idle := w_here '{ j -> (0 = t_ally d_isclose j s_elect nexts) & 0 = t_ally d_isclose j s_elect replies } e_ach k
   0 < t_ally idle ? (file, "rule." c_at d_isclose (f_irst idle) s_elect ids) h:f_ail "a rule sends the talk elsewhere (next) or says another reply (reply)"
-  (on, h:r_ows (3, when), nexts, replies)
+  (on, h:r_ows (9, when), nexts, replies)
 }
 ## Boxed rows, each of n numbers, as a matrix.
 h:r_ows := { (n, rows) -> (r_ange t_ally rows) '{ j m -> m s_elect d_isclose j s_elect rows } t_able r_ange n }
@@ -152,10 +182,21 @@ l:r_ead := { (file, places) ->
   (names, starts, leasts, mosts, tags, h:r_ows (t_ally names, moves), h:r_ules (file, names, tags, places))
 }
 ## No strategy: no measures, no tags, no rules.
-h:n_one := (0 t_ake e_nclose "", 0 r_eshape 0, 0 r_eshape 0, 0 r_eshape 0, 0 t_ake e_nclose "", (0 0) r_eshape 0, (0 r_eshape 0, (0 3) r_eshape 0, 0 t_ake e_nclose "", 0 t_ake e_nclose ""))
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> b
-## The measures a talk starts with.
-l:s_tart := { (_, starts, _, _, _, _, _) -> starts }
+h:n_one := (0 t_ake e_nclose "", (0 3) r_eshape 0, 0 r_eshape 0, 0 r_eshape 0, 0 t_ake e_nclose "", (0 0) r_eshape 0, (0 r_eshape 0, (0 3) r_eshape 0, 0 t_ake e_nclose "", 0 t_ake e_nclose ""))
+# :: (Any a, Any b, Any c, Any d) => ((a, Int, Int, Int, b, c, d), Int, Int) -> Int
+## The measures a talk starts with, for a player with the gold given,
+## in a game of the seed given: each at its start, or dealt from its
+## start up (by the seed and the gold), and at least the gold over its
+## purse; kept between its floor and its ceiling.
+l:s_tart := { ((_, starts, leasts, mosts, _, _, _), gold, seed) ->
+  n := t_ally leasts
+  at := 1 s_elect_2 starts
+  words := (rg:s_eed seed, 7) rg:w_ords (n * gold) + r_ange n
+  dealt := at + (words rg:b_elow 1 m_ax 2 s_elect_2 starts) - 1
+  purses := 3 s_elect_2 starts
+  rich := (purses > 0) * gold d_iv 1 m_ax purses
+  leasts m_ax mosts m_in dealt m_ax rich
+}
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> a
 ## The measures' ids.
 l:n_ames := { (names, _, _, _, _, _, _) -> names }
