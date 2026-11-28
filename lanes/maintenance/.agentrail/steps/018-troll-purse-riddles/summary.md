@@ -1,0 +1,1 @@
+Grubb's toll is 10 or a quarter of the gold carried (up to 50); eight riddles dealt by the seed and the gold, four hard ones for a purse of 60 or more; Strategy measures gain deal and purse, conditions join with and (D28). talk-check proves every riddle.

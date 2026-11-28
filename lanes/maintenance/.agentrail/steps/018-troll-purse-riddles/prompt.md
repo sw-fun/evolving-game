@@ -1,0 +1,1 @@
+The user's tweak: with lots of gold the troll negotiates a higher toll or asks a harder puzzle, and he has many puzzles. Strategy measures gain deal and purse, conditions join with and; Grubb's toll scales with the purse, eight riddles dealt, hard ones for a full purse (D28).

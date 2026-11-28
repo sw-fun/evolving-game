@@ -1,0 +1,1 @@
+Lightning over the dark fields (F2): strikes 4-10 s apart from the seed (lib/Rng), never closer than 3 s, a flash fading over 0.4 s; fields.toml lightning line checked by lib/Mode; scene and SVG flash through lib/View; storm.xtl golden; browser test sees a strike. No thunder (the music player has no one-shot sound).
