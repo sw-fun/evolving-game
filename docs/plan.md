@@ -484,7 +484,18 @@ defaults drawn from the repositories above.
   first bridge stormed), not at the end of a long road; their
   unlocking is said as a reward when it happens. This also answers
   feedback F19 (the treasury and the war chest came only after
-  everything else, in order).
+  everything else, in order). As built (maintenance step 017, pinned
+  by the castle's goldens `castle.xtl` and `front-check.xtl`): each
+  venue's `from` is `bridge-1` and `bridge-attack-1`; they are no
+  level of either road (an idle game is played between places, from
+  the profile's home, not in order); the home's line for each is
+  absent, not grayed, until it is known (a grayed line would show the
+  reward before it is earned; the lines below move down once, just
+  after the reward has said where to find it); the unlocking is a card of its own (`Unlock.xtl`)
+  after the winning outcome, shown only by the win that makes it known
+  (`vn:u_nlocked`), so once; the quest "Stand in the treasury" became
+  an achievement, hidden until earned, so the hall does not name the
+  treasury to a new profile either.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

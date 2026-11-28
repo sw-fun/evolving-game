@@ -1,0 +1,78 @@
+## Unlock: the reward card (the mode "unlock"), shown once, after the
+## win that makes an idle game known (plan D27): the treasury, when the
+## first bridge is held; the war chest, when the first bridge is
+## stormed. It says what was unlocked and what it is, over the idle
+## game's own painting, and where to find it (the profile's home). Any
+## key or a click goes on. Which venue it stands for is the world's
+## unlock.new, its number in the castle's file (Venues.xtl:
+## vn:u_nlocked says which a win made known).
+##
+## The state is (stage, title, about, painting, numbers): 1 when gone
+## on.
+## Import: "un:" u_se< "Unlock"
+
+"md:" u_se< "Mode"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"vn:" u_se< "Venues"
+"vw:" u_se< "View"
+
+# :: Char
+## The mode's name in scenarios.
+l:mode := "unlock"
+# :: Char
+## How it is used, a line a thing to know.
+l:help := "A reward: an idle game unlocked, and where to find it.\nAny key or a click: go on."
+## Where an unlocked idle game is found, said on its card.
+h:found := "It is on your home screen (H): it earns while you play elsewhere."
+
+# :: (Any a, Num b, Num c) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Char, Char, Char, c)
+## The card of the venue the world names (unlock.new): "Unlocked: " and
+## its title (in small letters), what it is about, and the painting its
+## scenario shows (picture), if any.
+l:n_ew := { (file, world, seed) ->
+  k := 1 m_ax (vn:c_ount file) m_in world md:g_et "unlock.new"
+  title := vn:t_itle (file, k)
+  path := vn:s_cenario (file, k)
+  painting := h:p_ainting path
+  (md:s_tage file, "Unlocked: " c_at (st:l_ower 1 t_ake title) c_at 1 d_rop title, vn:a_bout (file, k), painting, 1 r_eshape 0)
+}
+## The painting a scenario shows (its picture), or an empty text.
+h:p_ainting := { path ->
+  0 = t_ally path ? ""
+  n_ot path md:h_as "picture" ? ""
+  path md:f_ield "picture"
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g) => (a, b, c, d, e) -> f -> (a, b, c, d, g)
+## The state after an event: any key or click goes on.
+l:s_tep := { (stage, title, about, painting, n) e -> (stage, title, about, painting, 1 r_eshape 1) }
+# :: Any a => a -> Box Char
+## The events it takes: any key, and a click.
+l:l_egal := { s -> "key KEY" "click X Y" }
+# :: (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> Int
+## Won when gone on; shown until then.
+l:s_tatus := { (_, _, _, _, n) -> 0 < f_irst n ? md:won; md:playing }
+## The painting drawn over the whole picture, or nothing for none.
+h:i_mage := { painting ->
+  0 = t_ally painting ? ""
+  "<image href=\"" c_at painting c_at "\" x=\"0\" y=\"0\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/>"
+}
+## The card's picture: the painting over the whole of it (or the dark
+## ground, with none), darkened at the foot, and the words there.
+h:c_ard := { (title, about, painting) ->
+  head := "<svg id=\"unlock\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\">"
+  ground := "<rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/>"
+  image := h:i_mage painting
+  shade := "<rect y=\"520\" width=\"1200\" height=\"280\" fill=\"#0e0f15\" opacity=\"0.78\"/>"
+  name := "<text x=\"60\" y=\"590\" font-size=\"52\" fill=\"#f2c14e\">" c_at title c_at "</text>"
+  line := "<text x=\"60\" y=\"645\" font-size=\"24\" fill=\"#f2ead8\">" c_at about c_at "</text>"
+  where := "<text x=\"60\" y=\"690\" font-size=\"24\" fill=\"#d8d2c4\">" c_at h:found c_at "</text>"
+  how := "<text x=\"60\" y=\"750\" font-size=\"22\" fill=\"#c9a66b\">Any key or a click: go on.</text>"
+  head c_at ground c_at image c_at shade c_at name c_at line c_at where c_at how c_at "</svg>"
+}
+# :: (Any a, Any b) => (a, Char, Char, Char, b) -> (a, Box Char, Box Char, Float, Char)
+## What to show: the card, and its words as text.
+l:v_iew := { (stage, title, about, painting, _) -> vw:d_rawn (stage, h:c_ard (title, about, painting), title c_at ". " c_at about c_at " " c_at h:found c_at " Any key or a click: go on.") }
+# :: (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> (Int, (Box Char, Int), (Box Char, Int))
+## A card brings nothing: what was unlocked was won where it was won.
+l:o_utcome := { s -> (l:s_tatus s, md:nothing, md:nothing) }

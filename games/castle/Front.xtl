@@ -3,10 +3,19 @@
 ## name typed in the game), the character (a calling; a build from
 ## masculine to feminine; pronouns, chosen apart; a title for a
 ## Witch/Warlock; a cloak), the profile's home (play, the hall of
-## deeds, the treasury, settings, another profile, start over: asked
-## first, No chosen), and for play the
+## deeds, the treasury and the war chest once known, settings, another
+## profile, start over: asked first, No chosen), and for play the
 ## side (defend or attack) and how hard. What there is to choose is
 ## front.toml.
+##
+## The idle games are a reward (plan D27): a profile's home has a line
+## for the treasury, and one for the war chest, only once the castle's
+## file (castle.toml, its from) makes it known to that profile: the
+## first bridge held, the first bridge stormed. Until then the line is
+## not there at all, not grayed: a grayed line would show the reward
+## before it is earned. The lines after it move down one when it comes,
+## once, just after the reward's card (Unlock.xtl) has said where to
+## find it. The help says what each known one is.
 ##
 ## Every profile lives in the one save, its names prefixed p.NAME. (a
 ## world of worlds); the castle's program takes the chosen profile's
@@ -27,9 +36,10 @@
 ## the name typed
 ## or chosen, the picks (calling, build, pronoun, title, cloak, side,
 ## difficulty, the default difficulty, what to go to: 1 play, 2 the
-## hall of deeds, 3 the treasury, 4 start over; the music's volume, 0 to 10; muted,
-## 1 or 0; and 1 while the help is shown), front.toml's lists, and the
-## save.
+## hall of deeds, 3 the treasury, 4 start over, 5 the war chest; the
+## music's volume, 0 to 10; muted, 1 or 0; and 1 while the help is
+## shown), front.toml's lists (and the castle's file, its path), and
+## the save.
 ## Import: "fr:" u_se< "Front"
 
 "md:" u_se< "Mode"
@@ -38,6 +48,7 @@
 "sm:" u_se< "Sim"
 "st:" u_se< "Strings"
 "t:" u_se< "Text"
+"vn:" u_se< "Venues"
 "vw:" u_se< "View"
 
 # :: Char
@@ -46,26 +57,38 @@ l:mode := "front"
 # :: Char
 ## How it is used, a line a thing to know.
 l:help := "The front door: who is playing, their character, and what to play.\nUp Down: choose a line. Left Right: change it.\nEnter, Space, a click or its number: take it.\nBackspace: back (or erase, typing a name).\n" c_at mn:help c_at "\nTyping a name, the letters are the name's: click the bar, or ? for help."
+## What each idle game is, said in the help once a profile knows it:
+## the treasury, the war chest.
+h:idleHelp := "Treasury (home): an idle game; the castle's coffers fill while you play elsewhere." "War chest (home): an idle game; the camp's crowns pile up while you fight elsewhere."
+## The help shown: l:help, and for a profile, what each idle game it
+## knows is.
+h:h_elp := { s ->
+  (_, screen, _, name, _, data, save) := s
+  n_ot h:w_ho s ? l:help
+  known := (h:k_nown (data, save, name)) r_eplicate h:idleHelp
+  0 = t_ally known ? l:help
+  l:help c_at t:j_oin '{ x -> e_nclose "\n" c_at d_isclose x } e_ach known
+}
 
 ### The save: profiles in one world
 
-# :: Any a => (Box Char, a) -> Box Char
+# :: (Box Char, Int) -> Box Char
 ## The profiles a save holds, by name (each has p.NAME.profile).
 l:p_rofiles := { (names, values) ->
   is := '{ x -> ("p." m_atch 2 t_ake (d_isclose x) c_at "  ") & ".profile" m_atch -8 t_ake "        " c_at d_isclose x } e_ach names
   '{ x -> e_nclose -8 d_rop 2 d_rop d_isclose x } e_ach is r_eplicate names
 }
-# :: Num a => (Box Char, a) -> (Char, Char) -> a
+# :: (Box Char, Int) -> (Char, Char) -> Int
 ## A number of a profile's world in the save: save l:f_ield (name, key).
 l:f_ield := { save (name, key) -> save md:g_et "p." c_at name c_at "." c_at key }
-# :: (Box Char, a) -> Char -> (Box Char, a)
+# :: (Box Char, Int) -> Char -> (Box Char, Int)
 ## A profile's own world, out of the save (its names without p.NAME.).
 l:o_ut := { (names, values) name ->
   pre := "p." c_at name c_at "."
   mine := '{ x -> pre m_atch (t_ally pre) t_ake (d_isclose x) c_at (t_ally pre) r_eshape " " } e_ach names
   ('{ x -> e_nclose (t_ally pre) d_rop d_isclose x } e_ach mine r_eplicate names, mine r_eplicate values)
 }
-# :: Num a => ((Box Char, a), Char) -> (Box Char, a) -> (Box Char, a)
+# :: ((Box Char, Int), Char) -> (Box Char, Int) -> (Box Char, Int)
 ## The save with a profile's world put back in it (in place of what it
 ## held for that name), the profile marked.
 l:i_n := { (save, name) (names, values) ->
@@ -103,13 +126,16 @@ l:m_igrate := { (names, values) ->
 
 ## A list from front.toml.
 h:l_ist := { (file, field) -> file []L_IST field }
+## The directory part of a path, with its last slash.
+h:d_ir := { file -> ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file }
 
-# :: (Any a, Num b, Num c, Num d) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), c, d, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char), (Box Char, Int))
+# :: (Any a, Num b, Num c, Num d) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), c, d, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char), (Box Char, Int))
 ## The front door, from its file and the save: at the profiles, or, if
 ## the save says front.home.NAME, at that profile's home (or, when it
 ## is 2, at its settings).
 l:n_ew := { (file, save, seed) ->
-  data := (h:l_ist (file, "callings"), h:l_ist (file, "calling-about"), h:l_ist (file, "pronouns"), h:l_ist (file, "titles"), h:l_ist (file, "cloaks"), h:l_ist (file, "cloak-colors"), h:l_ist (file, "levels"), h:l_ist (file, "level-about"))
+  castle := e_nclose (h:d_ir file) c_at d_isclose f_irst h:l_ist (file, "castle")
+  data := (h:l_ist (file, "callings"), h:l_ist (file, "calling-about"), h:l_ist (file, "pronouns"), h:l_ist (file, "titles"), h:l_ist (file, "cloaks"), h:l_ist (file, "cloak-colors"), h:l_ist (file, "levels"), h:l_ist (file, "level-about"), castle)
   (names, _) := save
   home := '{ x -> "front.home." m_atch 11 t_ake (d_isclose x) c_at "           " } e_ach names
   0 = '+ r_/ home ? (md:s_tage file, 1, 1, "", h:fresh, data, save)
@@ -135,24 +161,42 @@ h:m_usic := { (save, name) ->
 
 ### The lines of each screen
 
-# :: (Any a, Num b, Any c, Any d) => (a, b, c, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, d, Box Char, Box Char), (Box Char, Int)) -> Box Char
+# :: (Any a, Any b) => (a, Int, Int, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, b, Box Char, Box Char, Box Char), (Box Char, Int)) -> Box Char
 ## The lines of the screen shown.
 l:l_ines := { (_, screen, _, name, picks, data, save) ->
-  (callings, abouts, pronouns, titles, cloaks, _, levels, levelAbouts) := data
+  (callings, abouts, pronouns, titles, cloaks, _, levels, levelAbouts, _) := data
   screen = 1 ? ('{ n -> e_nclose h:s_ummary (save, d_isclose n, callings) } e_ach l:p_rofiles save) c_at "New profile" "Settings"
   screen = 2 ? e_nclose "Name: " c_at name c_at "_"
   screen = 3 ? '{ k -> e_nclose (d_isclose k s_elect callings) c_at ": " c_at d_isclose k s_elect abouts } e_ach r_ange t_ally callings
   screen = 4 ? h:l_ook (picks, data)
-  screen = 5 ? "Play" "Hall of deeds" "Treasury" "Settings" "Another profile" "Start over"
+  screen = 5 ? (h:s_hown (data, save, name)) r_eplicate h:home
   screen = 9 ? "No, keep my progress" "Yes, start over"
   screen = 6 ? "Defend the castle: build towers, hold the walls" "Attack the castle: raise an army, break the gate"
   screen = 7 ? '{ k -> e_nclose (d_isclose k s_elect levels) c_at ": " c_at d_isclose k s_elect levelAbouts } e_ach r_ange t_ally levels
   h:s_ettings (picks, data)
 }
+## Every line a profile's home may have, in order: play, the hall of
+## deeds, the treasury and the war chest (each once known), settings,
+## another profile, start over.
+h:home := "Play" "Hall of deeds" "Treasury: earns while you play elsewhere" "War chest: earns while you fight elsewhere" "Settings" "Another profile" "Start over"
+## The idle games' venues in the castle's file: the treasury, the war
+## chest.
+h:idle := "treasury" "warchest"
+## Which idle games a profile knows (the treasury, the war chest), 1 or
+## 0 each, by the castle's file and the profile's world in the save:
+## what makes each known is its from there (plan D27).
+h:k_nown := { (data, save, name) ->
+  (_, _, _, _, _, _, _, _, castle) := data
+  file := d_isclose f_irst castle
+  at := (vn:n_ames file) i_ndexOf h:idle
+  0 + 0 < at s_elect 1 s_elect_2 vn:s_tanding (file, save l:o_ut name)
+}
+## Which of the home's lines (h:home) a profile is shown, 1 or 0 each.
+h:s_hown := { dsn -> 1 1 c_at (h:k_nown dsn) c_at 1 1 1 }
 ## The settings' lines: the default difficulty, pronouns, title,
 ## cloak, the music's volume, muted or not, and Back.
 h:s_ettings := { (picks, data) ->
-  (_, _, pronouns, titles, cloaks, _, levels, _) := data
+  (_, _, pronouns, titles, cloaks, _, levels, _, _) := data
   mute := d_isclose (1 + 11 s_elect picks) s_elect "on" "muted"
   (e_nclose "Default difficulty: " c_at d_isclose (8 s_elect picks) s_elect levels) c_at (e_nclose "Pronouns: " c_at d_isclose (3 s_elect picks) s_elect pronouns) c_at (e_nclose h:t_itleLine (picks, titles)) c_at (e_nclose "Cloak: " c_at d_isclose (5 s_elect picks) s_elect cloaks) c_at (e_nclose "Music volume: " c_at (f_ormat 10 s_elect picks) c_at " of 10") c_at (e_nclose "Music: " c_at mute) c_at e_nclose "Back"
 }
@@ -168,7 +212,7 @@ h:c_ap := { name -> 0 = t_ally name ? name; (st:u_pper 1 t_ake name) c_at 1 d_ro
 h:t_itleLine := { (picks, titles) -> 5 = f_irst picks ? "Title: " c_at d_isclose (4 s_elect picks) s_elect titles; "Title: (only for a Witch/Warlock)" }
 ## The look's lines: build, pronouns, title, cloak, and Done.
 h:l_ook := { (picks, data) ->
-  (callings, _, pronouns, titles, cloaks, _, _, _) := data
+  (callings, _, pronouns, titles, cloaks, _, _, _, _) := data
   b := 2 s_elect picks
   slider := t:j_oin '{ k -> (1 + k = b) s_elect "- " "O " } e_ach r_ange 7
   title := h:t_itleLine (picks, titles)
@@ -189,7 +233,7 @@ h:h_eard := { (stage, screen, line, name, picks, data, save) n ->
 ## The music's settings of some picks, as the world names them.
 h:s_ound := { picks -> (md:nothing md:s_et ("settings.music", 10 s_elect picks)) md:s_et ("settings.mute", 11 s_elect picks) }
 
-# :: (Any a, Any b) => (a, Int, Int, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, b, Box Char, Box Char), (Box Char, Int)) -> (Char, Float, Char) -> (a, Int, Int, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, b, Box Char, Box Char), (Box Char, Int))
+# :: (Any a, Any b) => (a, Int, Int, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, b, Box Char, Box Char, Box Char), (Box Char, Int)) -> (Char, Float, Char) -> (a, Int, Int, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, b, Box Char, Box Char, Box Char), (Box Char, Int))
 ## The state after an event.
 l:s_tep := { s e ->
   (stage, screen, line, name, picks, data, save) := s
@@ -254,7 +298,7 @@ h:m_enu := { s k ->
 ## difficulty, pronouns, title, cloak, the music's volume, mute.
 h:c_hange := { s by ->
   (stage, screen, line, name, picks, data, save) := s
-  (_, _, pronouns, titles, cloaks, _, levels, _) := data
+  (_, _, pronouns, titles, cloaks, _, levels, _, _) := data
   (screen = 8) & line < 7 ? s h:s_etting by
   n_ot (screen = 4) & line < 5 ? s
   size := line s_elect 7 c_at (t_ally pronouns) c_at (t_ally titles) c_at t_ally cloaks
@@ -267,7 +311,7 @@ h:c_hange := { s by ->
 ## by 2 is the step a take gives, 10 then 0); the music is on or muted.
 h:s_etting := { s by ->
   (stage, screen, line, name, picks, data, save) := s
-  (_, _, pronouns, titles, cloaks, _, levels, _) := data
+  (_, _, pronouns, titles, cloaks, _, levels, _, _) := data
   music := 10 s_elect picks
   line = 5 ? (stage, screen, line, name, picks h:s_et (10, (1 + by = 2) s_elect (0 m_ax 10 m_in music + by) c_at (music + 1) m_od 11), data, save)
   line = 6 ? (stage, screen, line, name, picks h:s_et (11, 1 - 11 s_elect picks), data, save)
@@ -283,6 +327,18 @@ h:b_ack := { (stage, screen, line, name, picks, data, save) ->
   to = 1 ? (stage, 1, 1, "", picks, data, save)
   (stage, to, 1, name, picks, data, save)
 }
+## A home's item taken (its place in h:home, whichever lines are
+## shown): play asks the side; the hall of deeds, the treasury and the
+## war chest are gone to (front.go 2, 3, 5); settings; another profile;
+## start over asks first.
+h:g_o := { s item ->
+  (stage, screen, line, name, picks, data, save) := s
+  item = 1 ? (stage, 6, 1, name, picks, data, save)
+  item = 5 ? (stage, 8, 1, name, picks, data, save)
+  item = 6 ? (stage, 1, 1, "", picks, data, save)
+  item = 7 ? (stage, 9, 1, name, picks, data, save)
+  (stage, screen, line, name, picks h:s_et (9, item s_elect 0 2 3 5), data, save)
+}
 ## The line chosen taken.
 h:t_ake := { s ->
   (stage, screen, line, name, picks, data, save) := s
@@ -297,12 +353,7 @@ h:t_ake := { s ->
   screen = 3 ? (stage, 4, 1, name, picks h:s_et (1, line), data, save)
   (screen = 4) & line = 5 ? (stage, 5, 1, name, picks, data, save)
   screen = 4 ? s h:c_hange 1
-  (screen = 5) & line = 1 ? (stage, 6, 1, name, picks, data, save)
-  (screen = 5) & line = 2 ? (stage, screen, line, name, picks h:s_et (9, 2), data, save)
-  (screen = 5) & line = 3 ? (stage, screen, line, name, picks h:s_et (9, 3), data, save)
-  (screen = 5) & line = 4 ? (stage, 8, 1, name, picks, data, save)
-  (screen = 5) & line = 6 ? (stage, 9, 1, name, picks, data, save)
-  screen = 5 ? (stage, 1, 1, "", picks, data, save)
+  screen = 5 ? s h:g_o line s_elect w_here h:s_hown (data, save, name)
   (screen = 9) & line = 1 ? (stage, 5, 1, name, picks, data, save)
   screen = 9 ? (stage, screen, line, name, picks h:s_et (9, 4), data, save)
   screen = 6 ? (stage, 7, 8 s_elect picks, name, picks h:s_et (6, line), data, save)
@@ -329,7 +380,7 @@ l:s_tatus := { (_, _, _, _, picks, _, _) -> 0 < 9 s_elect picks ? md:won; md:pla
 h:c_alling := { (picks, callings, titles) -> 5 = f_irst picks ? d_isclose (4 s_elect picks) s_elect titles; d_isclose (f_irst picks) s_elect callings }
 ## Each screen's heading, and the line under it.
 h:h_eading := { (_, screen, _, name, picks, data, save) ->
-  (callings, _, pronouns, titles, _, _, levels, _) := data
+  (callings, _, pronouns, titles, _, _, levels, _, _) := data
   calling := h:c_alling (picks, callings, titles)
   who := (h:c_ap name) c_at " the " c_at calling c_at " (" c_at (d_isclose (3 s_elect picks) s_elect pronouns) c_at ")"
   xp := save l:f_ield (name, "resource.xp")
@@ -358,7 +409,7 @@ h:m_ark := { (on, y) -> n_ot on ? ""; "<rect x=\"100\" y=\"" c_at (f_ormat y - 4
 ## and on a profile's settings.
 h:f_igure := { (_, screen, _, name, picks, data, _) ->
   n_ot (screen m_ember? 4 5) | (screen = 8) & 0 < t_ally name ? ""
-  (_, _, _, _, _, colors, _, _) := data
+  (_, _, _, _, _, colors, _, _, _) := data
   pt:s_vg (f_irst picks, 2 s_elect picks, d_isclose (5 s_elect picks) s_elect colors, 1000, 700, 440)
 }
 ## The screen's picture: a painting behind, darkened; the menu bar; the
@@ -373,17 +424,17 @@ h:p_icture := { s ->
   words := "<text x=\"100\" y=\"115\" font-size=\"54\" fill=\"#f2ead8\">" c_at head c_at "</text><text x=\"102\" y=\"165\" font-size=\"25\" fill=\"#c9b98f\">" c_at under c_at "</text>"
   rows := t:j_oin '{ k -> e_nclose (lines, line) h:r_ow k } e_ach r_ange t_ally lines
   foot := "<text x=\"100\" y=\"765\" font-size=\"22\" fill=\"#a8a08a\">" c_at how c_at "</text>"
-  over := mn:o_verlay l:help
+  over := mn:o_verlay h:h_elp s
   help := ((0 < 12 s_elect picks) * t_ally over) t_ake over
   bar := mn:b_ar (1 - h:w_ho s) * 0 1 0 0 0
   back c_at bar c_at words c_at rows c_at (h:f_igure s) c_at foot c_at help c_at "</svg>"
 }
-# :: Any a => (a, Int, Int, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char), (Box Char, Int)) -> (a, Box Char, Box Char, Float, Char)
+# :: Any a => (a, Int, Int, Char, Int, (Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char, Box Char), (Box Char, Int)) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the screen, and its heading and chosen line in words
 ## (or the help, when it is shown).
 l:v_iew := { s ->
   (stage, _, line, _, picks, _, _) := s
-  0 < 12 s_elect picks ? vw:d_rawn (stage, h:p_icture s, mn:s_aid l:help)
+  0 < 12 s_elect picks ? vw:d_rawn (stage, h:p_icture s, mn:s_aid h:h_elp s)
   (head, under) := h:h_eading s
   vw:d_rawn (stage, h:p_icture s, head c_at ". " c_at under c_at " " c_at d_isclose line s_elect l:l_ines s)
 }

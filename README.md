@@ -41,7 +41,7 @@ level starts with; a wall lost in a siege is a ruin to explore later.
 | Siege Engineer | physics puzzle | topple a tower or break a wall's support with limited shots |
 | The Shattered Kingdom | exploration | the same castle before, during and after the siege |
 | Siege Commander | real-time strategy | attack or defend across several elevations |
-| An idler (not named yet) | idle game | the castle earns while you play something else, or nothing |
+| The treasury and the war chest | idle games | a reward, unlocked by the first bridge held (the treasury) or stormed (the war chest): the castle or the camp earns while you play something else |
 | The castle's maze and dungeon | a maze seen from inside; a top-down rogue-like | the portcullis shuts behind you; the maze's exits are the ways into the other games, and a stair leads down to a dungeon of monsters and treasure |
 | Worlds to walk and fly | exploration, side quests | places made from a seed: a siege in winter through deep snow, a medieval town of crooked streets, a bazaar and a shanty town, with smoke and banners |
 

@@ -17,9 +17,12 @@ zone = ["realm"]
 castle = ["castle.toml"]
 
 # The roads, a list of venue ids each, in the order they are played:
-# the tutorial first, the hard ones last.
-defend = ["bridge-1", "bridge-2", "bridge-3", "hill-fort", "troll", "crossing", "city", "gate-maze", "dungeon", "ray-maze", "treasury"]
-attack = ["camp", "bridge-attack-1", "bridge-attack-2", "on-foot", "fields", "troll", "crossing", "city", "gate-maze", "dungeon", "ray-maze", "warchest"]
+# the tutorial first, the hard ones last. The idle games (the treasury,
+# the war chest) are no level of a road: they are a reward, unlocked by
+# the first bridge held or stormed and reached from the profile's home
+# (castle.toml, plan D27).
+defend = ["bridge-1", "bridge-2", "bridge-3", "hill-fort", "troll", "crossing", "city", "gate-maze", "dungeon", "ray-maze"]
+attack = ["camp", "bridge-attack-1", "bridge-attack-2", "on-foot", "fields", "troll", "crossing", "city", "gate-maze", "dungeon", "ray-maze"]
 
 # An entry of a road (a table defend-level.ID or attack-level.ID, ID
 # the venue's id): its label (short: it is written under its circle),
@@ -86,11 +89,6 @@ label = "Second maze"
 tier = "hard"
 coming = "no"
 
-[defend-level.treasury]
-label = "Treasury"
-tier = "hard"
-coming = "no"
-
 [attack-level.camp]
 label = "Winter camp"
 tier = "tutorial"
@@ -147,8 +145,3 @@ coming = "yes"
 label = "Second maze"
 tier = "hard"
 coming = "yes"
-
-[attack-level.warchest]
-label = "War chest"
-tier = "hard"
-coming = "no"

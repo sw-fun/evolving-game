@@ -84,3 +84,15 @@ h:s_et := { (world, names) ->
 ## What a venue needs of the world, as names, a space between ("" for
 ## nothing).
 l:n_eeds := { fk -> fk h:f_ield 7 }
+# :: (Num a, Num b) => (Char, (Box Char, a), (Box Char, b)) -> Int
+## The idle games (the venues of kind idle, the treasury, and chest, the
+## war chest) a change of the world made known: the numbers of those
+## known in the world after and not before, so a reward is said once,
+## as it happens (plan D27). None, for most wins.
+l:u_nlocked := { (file, before, after) ->
+  kinds := 2 s_elect_2 h:t_able file
+  idle := '{ x -> ("idle" m_atch d_isclose x) | "chest" m_atch d_isclose x } e_ach kinds
+  was := 1 s_elect_2 l:s_tanding (file, before)
+  now := 1 s_elect_2 l:s_tanding (file, after)
+  w_here idle & (0 < now) & 0 = was
+}

@@ -158,6 +158,17 @@ the next. This is the game the others are parts of.
   strategy; [`images/look/troll.png`](../../images/look/troll.png)
   shows the talk.
 
+- **The idle games are a reward.** A new profile sees neither the
+  treasury nor the war chest: not on the map, not on a road, not on its
+  home. Holding the first bridge (Defend the Bridge: summer) unlocks
+  the treasury; storming it (Storm the Bridge: summer) unlocks the war
+  chest (each venue's `from` in [`castle.toml`](castle.toml)). The win
+  that unlocks one says so once, on a card of its own over the idle
+  game's painting ([`Unlock.xtl`](Unlock.xtl), `unlock`: "Unlocked: the
+  treasury", what it is and where to find it; any key or a click goes
+  on). From then on the profile's home has its line, saying what it
+  is, and the front door's help says it too. They are no level of a
+  road: an idle game is played from the home, between the places.
 - **The treasury.** An idle game ([`Hoard.xtl`](Hoard.xtl), `idle`,
   [`treasury.toml`](treasury.toml)): coins come in by the second;
   1 2 3 4 buy a mint, a counting house, a merchant fleet and a royal
@@ -170,8 +181,7 @@ the next. This is the game the others are parts of.
   waiting. Its picture lies over the treasury painting.
 - **The war chest.** The attacker's idle game, the camp's counterpart
   of the treasury ([`Warchest.xtl`](Warchest.xtl), `chest`,
-  [`warchest.toml`](warchest.toml)), the last place of the attack
-  road: crowns come in by the second; 1 2 3 4 5 buy foragers, a
+  [`warchest.toml`](warchest.toml)): crowns come in by the second; 1 2 3 4 5 buy foragers, a
   raiding party, a siege workshop, a mercenary company and a war
   council (which doubles everything), each opening when you own enough
   of the one before; space or B carries the chest out as gold. R, or a
@@ -206,8 +216,9 @@ the next. This is the game the others are parts of.
   `front`, [`front.toml`](front.toml)): who is playing (a profile, or
   a new one with a typed name), the character (a calling, a build,
   pronouns, a title for a Witch/Warlock, a cloak), the profile's home
-  (play, the hall of deeds, the treasury, settings, another profile),
-  then the side and how hard. Up and Down choose a line, Left and
+  (play, the hall of deeds, the treasury and the war chest once each
+  is unlocked, settings, another profile, start over), then the side
+  and how hard. Up and Down choose a line, Left and
   Right change it, Enter, space, a click or its number takes it,
   Backspace goes back. Settings is a list: the default difficulty,
   pronouns, title, cloak, the music's volume (0 to 10, 6 at first,

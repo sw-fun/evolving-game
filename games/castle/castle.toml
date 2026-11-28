@@ -34,7 +34,7 @@ venue-fields = ["title", "kind", "scenario", "row", "column", "from", "needs", "
 # it needs (names of the world state, a space between) is at least its
 # least; achieving it brings its experience (xp). They are shown in the
 # hall of deeds.
-deeds = ["season-summer", "every-season", "way-in", "cross", "inside", "first-win", "purse", "veteran", "wanderer", "cartographer", "breached"]
+deeds = ["season-summer", "every-season", "way-in", "cross", "first-win", "inside", "purse", "veteran", "wanderer", "cartographer", "breached"]
 deed-fields = ["title", "kind", "needs", "least", "xp", "about"]
 
 # A venue: its title; its kind (the mode that plays it: defense, attack
@@ -49,7 +49,12 @@ deed-fields = ["title", "kind", "needs", "least", "xp", "about"]
 # set (above 0) for it to be entered, a space between ("" for none);
 # marker, the piece that stands for it on the map; and what it is
 # about. The long bridge needs the bridge held and the way past the
-# bridge troll (fact.troll-way, set by winning his talk).
+# bridge troll (fact.troll-way, set by winning his talk). The idle
+# games are a reward (plan D27): hidden from a new profile, the
+# treasury is made known by the first bridge held (bridge-1), the war
+# chest by the first bridge stormed (bridge-attack-1); the win that
+# makes one known says so once (Unlock.xtl), and it is then reached
+# from the profile's home (Front.xtl), not from a road.
 
 [venue.bridge-1]
 title = "Defend the Bridge: summer"
@@ -211,10 +216,10 @@ kind = "idle"
 scenario = "treasury.toml"
 row = "6"
 column = "18"
-from = "dungeon"
-needs = "resource.gold"
+from = "bridge-1"
+needs = ""
 marker = "shield"
-about = "The castle earns while you play elsewhere, or nothing: an idle game."
+about = "The castle's coffers fill while you play elsewhere: mints, counting houses, a bank."
 
 [venue.automata]
 title = "Siege Automata"
@@ -255,10 +260,10 @@ kind = "chest"
 scenario = "warchest.toml"
 row = "12"
 column = "21"
-from = "camp"
+from = "bridge-attack-1"
 needs = ""
 marker = "brute"
-about = "The besiegers' camp earns while you fight elsewhere: raiders, workshops and hired companies fill the war chest, an idle game."
+about = "The besiegers' camp earns while you fight elsewhere: raiders and hired companies fill it."
 
 [venue.bridge-attack-1]
 title = "Storm the Bridge: summer"
@@ -352,11 +357,11 @@ about = "Hold the bridge, get past its troll, then cross to the castle."
 
 [deed.inside]
 title = "Stand in the treasury"
-kind = "quest"
+kind = "achievement"
 needs = "venue.treasury.done"
 least = "1"
-xp = "40"
-about = "Find your way through the gate maze and the dungeon to the castle's gold."
+xp = "10"
+about = "Stood in the castle's treasury, the reward for holding the summer bridge."
 
 [deed.first-win]
 title = "First blood"
