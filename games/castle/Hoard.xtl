@@ -1,12 +1,14 @@
-## Hoard: the treasury (the mode "idle"), the idle game. Coins come in
-## by the second while you are there. There is a ladder of things to
-## buy (treasury.toml): a mint, then a counting house once you own five
-## mints, a merchant fleet once you own five counting houses, a royal
-## bank (which doubles everything) once you own five fleets; each next
-## one of a thing costs more than the last. Every place you have won
-## elsewhere since your last visit has filled the coffers while you
-## were away (time enters only as ticks, so "away" is counted in places
-## won, not in hours). You carry the coins out as gold; what you bought
+## Hoard: the treasury (the mode "idle"), the idle game. It multiplies
+## your winnings (docs/plan.md D30: playing pays more than waiting):
+## every place you have won elsewhere since your last visit has filled
+## the coffers while you were away, so many coins a place won, and
+## nothing comes in while you sit there (time enters only as ticks, so
+## "away" is counted in places won, not in hours). There is a ladder of
+## things to buy (treasury.toml) that make each place won bring more: a
+## mint, then a counting house once you own five mints, a merchant
+## fleet once you own five counting houses, a royal bank (which doubles
+## everything) once you own five fleets; each next one of a thing costs
+## more than the last. You carry the coins out as gold; what you bought
 ## stays, kept in the world (idle.1, idle.2 ... and idle.seen, the
 ## places won at the last visit; idle.mints, from before the ladder,
 ## counts as mints).
@@ -18,21 +20,23 @@
 ## so the two never share a name of the world.
 ##
 ## Coins can also be struck by hand (the key C, or a click on the
-## picture), and every deed earned in the hall of deeds is renown,
-## which makes all the coins come a little faster. Relics found in the
+## picture), so many strikes for each place won since the last visit;
+## and every deed earned in the hall of deeds is renown, which makes
+## each place won bring a little more. Relics found in the
 ## other games (the dungeon's hoard, the gate maze's map, the bridge
 ## toll, the second maze's key) each make one thing better: what things
 ## cost, the rate, what waits while you are away, or a strike.
 ##
 ## The state is (stage, numbers, owned, ladder): the numbers are the
 ## coins, the seconds spent, the coins found waiting, 1 when carried
-## out, the rate before anything is bought, how much dearer each next
-## one is, the renown (what the rate is multiplied by), the coins a
-## strike (both with their relics), how many deeds the renown is for,
-## what things cost (by the relics: 1 for full price), and how many
-## relics are held, the places won by now, and how many relics there
-## are; owned is how many of each thing you have; the ladder is the
-## things' names, first costs, coins a second, doubling, how many of
+## out, the rate (coins a place won) before anything is bought, how
+## much dearer each next one is, the renown (what the rate is
+## multiplied by), the coins a strike (both with their relics), how
+## many deeds the renown is for, what things cost (by the relics: 1 for
+## full price), how many relics are held, the places won by now, how
+## many relics there are, and the strikes by hand left; owned is how
+## many of each thing you have; the ladder is the things' names, first
+## costs, coins a place won, doubling, how many of
 ## the thing before each needs, and the file's words (h:w_ords).
 ## Import: "hd:" u_se< "Hoard"
 
@@ -46,7 +50,7 @@
 l:mode := "idle"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The treasury: coins come in by the second.\nC, or a click on the treasury: strike a coin by hand.\n1 2 3 4: buy a mint, a counting house, a merchant fleet, a royal bank. Each opens when you own five of the one before; each costs more than the last.\nSpace or B: carry the coins out as gold. Esc: leave them.\nEvery place you win elsewhere fills the coffers while you are away."
+l:help := "The treasury multiplies your winnings: every place you win elsewhere fills the coffers while you are away; nothing comes in while you wait here.\nC, or a click on the treasury: strike a coin by hand (so many strikes for each place won).\n1 2 3 4: buy a mint, a counting house, a merchant fleet, a royal bank: each makes every place won bring more. Each opens when you own five of the one before; each costs more than the last.\nSpace or B: carry the coins out as gold. Esc: leave them."
 
 # :: (Num a, Truthy b) => (Char, (Box Char, a)) -> b
 ## Which relics a world holds (1 for each whose fact it has).
@@ -56,8 +60,9 @@ h:d_eeds := { (names, values) -> '+ r_/ (values > 0) & '{ x -> "deed." m_atch 5 
 ## The file's words, in this order: what it keeps in the world, its
 ## title, its painting, the word for what comes in, the hand action's
 ## key, the line saying what to do, the line saying how to carry out,
-## then for relics, renown and the coins from away the words said.
-h:w_ords := { file -> '{ f -> e_nclose file md:f_ield d_isclose f } e_ach "keep" "title" "picture" "unit" "hand" "how" "carry" "relic-word" "relics-none" "renown-word" "renown-count" "renown-none" "away-none" }
+## then for relics, renown and the coins from away the words said, and
+## the words for the strikes by hand left.
+h:w_ords := { file -> '{ f -> e_nclose file md:f_ield d_isclose f } e_ach "keep" "title" "picture" "unit" "hand" "how" "carry" "relic-word" "relics-none" "renown-word" "renown-count" "renown-none" "away-none" "hands" }
 ## The i-th of a state's words.
 h:w_ord := { (_, _, _, (_, _, _, _, _, words)) i -> d_isclose i s_elect words }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, b, c, (d, e, f, g, h, Box i)) -> i
@@ -85,12 +90,13 @@ l:n_ew := { (file, world, seed) ->
   more := (file md:n_umber "rate") c_at (file md:n_umber "growth") c_at ((m_ul "rate") * 1.0 + deeds * file md:n_umber "renown") c_at ((m_ul "strike") * file md:n_umber "strike") c_at deeds c_at (m_ul "cost") c_at (f_loat '+ r_/ held) c_at (f_loat world md:g_et "stat.won") c_at f_loat t_ally kinds
   bare := (md:s_tage file, 0.0 0.0 0.0 0.0 c_at more, owned, ladder)
   since := f_loat 0 m_ax (world md:g_et "stat.won") - world md:g_et keep c_at "seen"
-  waiting := (m_ul "away") * since * (file md:n_umber "away") * l:r_ate bare
-  (md:s_tage file, waiting c_at 0.0 c_at waiting c_at 0.0 c_at more, owned, ladder)
+  waiting := (m_ul "away") * since * l:r_ate bare
+  hands := since * file md:n_umber "strikes"
+  (md:s_tage file, waiting c_at 0.0 c_at waiting c_at 0.0 c_at more c_at hands, owned, ladder)
 }
 # :: Num a => (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char)) -> Float
-## Coins a second: the rate before anything, and what each thing owned
-## brings, doubled for every bank, and all of it by the renown.
+## Coins a place won: the rate before anything, and what each thing
+## owned brings, doubled for every bank, and all of it by the renown.
 l:r_ate := { (_, n, owned, (_, _, gives, doubles, _, _)) -> (7 s_elect n) * ((5 s_elect n) + '+ r_/ owned * gives) * 2.0 ^ '+ r_/ owned * doubles }
 # :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, b, b, (c, b, d, e, f, g)) -> b
 ## What the next one of each thing costs.
@@ -98,8 +104,12 @@ l:c_osts := { (_, n, owned, (_, costs, _, _, _, _)) -> (10 s_elect n) * costs * 
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Truthy h) => (a, b, Float, (c, d, e, f, Float, g)) -> h
 ## Which things can be bought yet: those with enough of the thing before.
 l:o_pen := { (_, _, owned, (_, _, _, _, needs, _)) -> (0.0 c_at -1 d_rop owned) >= needs }
-## A coin struck by hand (or as many as a strike makes).
-h:s_trike := { (stage, n, owned, ladder) z -> (stage, ((f_irst n) + 8 s_elect n) c_at 1 d_rop n, owned, ladder) }
+## A coin struck by hand (or as many as a strike makes), while strikes
+## are left.
+h:s_trike := { (stage, n, owned, ladder) z ->
+  1.0 > 14 s_elect n ? (stage, n, owned, ladder)
+  (stage, ((f_irst n) + 8 s_elect n) c_at (-1 d_rop 1 d_rop n) c_at (14 s_elect n) - 1.0, owned, ladder)
+}
 ## One of the k-th thing bought, if it is open and the coins are there.
 h:b_uy := { s k ->
   (stage, n, owned, ladder) := s
@@ -108,14 +118,14 @@ h:b_uy := { s k ->
   cost > f_irst n ? s
   (stage, ((f_irst n) - cost) c_at 1 d_rop n, owned + f_loat k = r_ange t_ally owned, ladder)
 }
-# :: Num a => (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char)) -> (Char, Float, Char) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char))
-## The state after an event: a tick brings coins; the hand action's key
-## (or a click) strikes; a number buys that thing; space or B carries
-## the coins out.
+# :: (Any a, Any b, Any c, Any d) => (a, Float, Float, (b, Float, c, d, Float, Box Char)) -> (Char, Float, Char) -> (a, Float, Float, (b, Float, c, d, Float, Box Char))
+## The state after an event: a tick is counted and brings nothing; the
+## hand action's key (or a click) strikes; a number buys that thing;
+## space or B carries the coins out.
 l:s_tep := { s e ->
   (stage, n, owned, ladder) := s
   dt := '{ @ -> f_irst sm:n_umbers e } []T_RAP '{ err -> []R_ECOVER 0.0 }
-  e sm:i_s "tick" ? (stage, ((f_irst n) + dt * l:r_ate s) c_at ((2 s_elect n) + dt) c_at 2 d_rop n, owned, ladder)
+  e sm:i_s "tick" ? (stage, (f_irst n) c_at ((2 s_elect n) + dt) c_at 2 d_rop n, owned, ladder)
   e sm:i_s "click" ? s h:s_trike 0
   n_ot e sm:i_s "key" ? s
   (s h:w_ord 5) m_atch sm:t_ext e ? s h:s_trike 0
@@ -134,7 +144,7 @@ l:s_tatus := { (_, n, _, _) -> 0.0 < 4 s_elect n ? md:won; md:playing }
 ## What the k-th thing brings, said.
 h:g_ives := { ((_, _, _, (_, _, gives, doubles, _, _)), k) ->
   0.0 < k s_elect doubles ? "doubles everything"
-  @ f_ormat< "+{f_loor k s_elect gives} a second"
+  @ f_ormat< "+{f_loor k s_elect gives} a place won"
 }
 # :: (Any a, Num c) => (a, Float, Float, (Box b, Float, c, Float, Float, Box d)) -> Int -> Char
 ## The k-th thing's line: its key, name and how many you own, and what
@@ -155,7 +165,7 @@ h:p_icture := { s ->
   (_, n, owned, _) := s
   head := "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 640\" width=\"1000\" height=\"640\" font-family=\"Georgia, serif\"><rect width=\"1000\" height=\"640\" fill=\"#17130d\"/><image href=\"" c_at (s h:w_ord 3) c_at "\" width=\"1000\" height=\"640\" preserveAspectRatio=\"xMidYMid slice\"/><rect x=\"30\" y=\"30\" width=\"940\" height=\"580\" rx=\"18\" fill=\"#140f08\" opacity=\"0.66\" stroke=\"#c9a66b\" stroke-width=\"3\"/>"
   title := "<text x=\"500\" y=\"95\" font-size=\"42\" text-anchor=\"middle\" fill=\"#e9d6a6\">" c_at (s h:w_ord 2) c_at "</text>"
-  pile := "<text x=\"500\" y=\"205\" font-size=\"96\" text-anchor=\"middle\" fill=\"#f2c14e\">" c_at (f_ormat f_loor f_irst n) c_at "</text><text x=\"500\" y=\"245\" font-size=\"26\" text-anchor=\"middle\" fill=\"#c9a66b\">" c_at (s h:w_ord 4) c_at ", " c_at (f_ormat h:s_hown s) c_at " a second</text>"
+  pile := "<text x=\"500\" y=\"205\" font-size=\"96\" text-anchor=\"middle\" fill=\"#f2c14e\">" c_at (f_ormat f_loor f_irst n) c_at "</text><text x=\"500\" y=\"245\" font-size=\"26\" text-anchor=\"middle\" fill=\"#c9a66b\">" c_at (s h:w_ord 4) c_at ", " c_at (f_ormat h:s_hown s) c_at " a place won</text>"
   open := l:o_pen s
   can := open & (l:c_osts s) <= f_irst n
   step := f_loor 176 / t_ally owned
@@ -180,20 +190,20 @@ h:r_elics := { s ->
 h:f_ame := { s ->
   (_, n, _, _) := s
   0.0 = 9 s_elect n ? s h:w_ord 12
-  @ f_ormat< "{s h:w_ord 10} {f_loor 9 s_elect n} {s h:w_ord 11}, the {s h:w_ord 4} come {f_loor 0.5 + 100.0 * (7 s_elect n) - 1.0} in a hundred faster."
+  @ f_ormat< "{s h:w_ord 10} {f_loor 9 s_elect n} {s h:w_ord 11}, each place won brings {f_loor 0.5 + 100.0 * (7 s_elect n) - 1.0} in a hundred more {s h:w_ord 4}."
 }
 ## What came in while you were away, said.
 h:a_way := { s ->
   (_, n, _, _) := s
   0.0 = 3 s_elect n ? s h:w_ord 13
-  @ f_ormat< "{f_loor 3 s_elect n} {s h:w_ord 4} came in while you were away."
+  @ f_ormat< "{f_loor 3 s_elect n} {s h:w_ord 4} came in while you were away; {f_loor 14 s_elect n} {s h:w_ord 14}."
 }
 # :: Num a => (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char)) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), Box Char, Box Char, Float, Char)
 ## What to show: the picture, and the same in words.
 l:v_iew := { s ->
   (stage, n, owned, _) := s
   lines := t:j_oin '{ k -> e_nclose (s l:l_ine k) c_at ". " } e_ach r_ange t_ally owned
-  vw:d_rawn (stage, h:p_icture s, (@ f_ormat< "{s h:w_ord 2}. {f_loor f_irst n} {s h:w_ord 4}, {h:s_hown s} a second. ") c_at lines c_at s h:w_ord 7)
+  vw:d_rawn (stage, h:p_icture s, (@ f_ormat< "{s h:w_ord 2}. {f_loor f_irst n} {s h:w_ord 4}, {h:s_hown s} a place won. ") c_at lines c_at s h:w_ord 7)
 }
 ## The world with how many of each thing you own, from the i-th on,
 ## under the names the file keeps (keep.1, keep.2 ...).

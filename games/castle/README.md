@@ -177,23 +177,28 @@ the next. This is the game the others are parts of.
   is, and the front door's help says it too. They are no level of a
   road: an idle game is played from the home, between the places.
 - **The treasury.** An idle game ([`Hoard.xtl`](Hoard.xtl), `idle`,
-  [`treasury.toml`](treasury.toml)): coins come in by the second;
-  1 2 3 4 buy a mint, a counting house, a merchant fleet and a royal
-  bank, each opening when you own five of the one before; space or B
-  carries the coins out as gold. C, or a click, strikes a coin by hand.
-  Every deed in the hall of deeds is renown (the coins come faster), and
-  relics found in the dungeon, the mazes and at the bridge each make one
-  thing better: what things cost, the rate, what waits for you, or a
-  strike. Places won elsewhere since your last visit leave coins
-  waiting. Its picture lies over the treasury painting.
+  [`treasury.toml`](treasury.toml)) that multiplies your winnings:
+  every place won elsewhere since your last visit leaves coins waiting
+  (15 a place, before anything is bought), and nothing comes in while
+  you sit there. 1 2 3 4 buy a mint, a counting house, a merchant fleet
+  and a royal bank, each making every place won bring more and each
+  opening when you own five of the one before; space or B carries the
+  coins out as gold. C, or a click, strikes a coin by hand, ten strikes
+  for each place won. Every deed in the hall of deeds is renown (each
+  place won brings more), and relics found in the dungeon, the mazes
+  and at the bridge each make one thing better: what things cost, the
+  rate, what waits for you, or a strike. Its picture lies over the
+  treasury painting. [`idle-check.xtl`](idle-check.xtl) measures what
+  the treasury and the war chest pay against a won battle.
 - **The war chest.** The attacker's idle game, the camp's counterpart
   of the treasury ([`Warchest.xtl`](Warchest.xtl), `chest`,
-  [`warchest.toml`](warchest.toml)): crowns come in by the second; 1 2 3 4 5 buy foragers, a
-  raiding party, a siege workshop, a mercenary company and a war
-  council (which doubles everything), each opening when you own enough
-  of the one before; space or B carries the chest out as gold. R, or a
-  click, raids by hand. Every deed raises a war banner (the crowns come
-  faster), and trophies taken at the gate, in the dungeon and in the
+  [`warchest.toml`](warchest.toml)), multiplying your winnings the same way (20 crowns a place won
+  before anything is bought): 1 2 3 4 5 buy foragers, a raiding party,
+  a siege workshop, a mercenary company and a war council (which
+  doubles everything), each opening when you own enough of the one
+  before; space or B carries the chest out as gold. R, or a click,
+  raids by hand, five raids for each place won. Every deed raises a war
+  banner (each place won brings more), and trophies taken at the gate, in the dungeon and in the
   mazes each make one thing better. It is the treasury's game on its
   own file: the file names what it keeps in the world (`chest.*`, never
   the treasury's `idle.*`), its words, its painting and its hand key.
