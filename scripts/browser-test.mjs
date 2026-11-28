@@ -501,10 +501,12 @@ await space();
 check(await until("document.querySelector('#flat svg').textContent.includes('The castle and its country')"), "a key goes back to the map");
 check((await caption()).includes("1 won") && /experience 5\./.test(await caption()), "where the talk is counted won, and brought experience");
 
-// The treasury: coins come in with the clock; 1 buys a mint.
-check(await open("?debug&fresh&hold"), "the map opens for the treasury");
+// The treasury, from the same map: it multiplies the places won (the
+// talk just won left 15 coins waiting), the clock brings nothing, and
+// 1 buys a mint.
 await page("window.game.feed('choose 1 15'), window.game.feed('tick 6.0'), 1");
-check(/^The treasury6coins/.test(await page("document.querySelector('#flat svg').textContent")), "six seconds bring six coins");
+check(/^The treasury15coins, 15\.0 a place won/.test(await page("document.querySelector('#flat svg').textContent")), "the place won left 15 coins waiting, and six seconds brought none");
+check(/15 coins came in while you were away; 10 strikes by hand left/.test(await page("document.querySelector('#flat svg').textContent")), "and it says so, with the strikes by hand the place won gives");
 await page("window.game.feed('tick 6.0'), window.game.feed('key 1'), 1");
 check(/1: Mint x1/.test(await page("document.querySelector('#flat svg').textContent")), "1 buys a mint");
 check(/2: Counting house: opens with 5 of Mint \(4 more\)/.test(await page("document.querySelector('#flat svg').textContent")), "and the counting house says what opens it");

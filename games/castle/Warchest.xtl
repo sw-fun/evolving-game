@@ -1,22 +1,25 @@
 ## Warchest: the camp's war chest (the mode "chest"), the attacker's
 ## idle game, the counterpart of the defender's treasury (Hoard.xtl).
-## Crowns come in by the second while you are there. There is a ladder
-## of things to buy (warchest.toml): foragers, then a raiding party once
+## It multiplies your winnings as the treasury does (docs/plan.md D28):
+## every place you have won elsewhere since your last visit has filled
+## the chest while you were away, and nothing comes in while you sit
+## there. There is a ladder of things to buy (warchest.toml), each
+## making every place won bring more: foragers, then a raiding party once
 ## you own five foragers, a siege workshop once you own five raiding
 ## parties, a mercenary company once you own five workshops, and a war
 ## council (which doubles everything) once you own three companies;
-## each next one of a thing costs more than the last. Every place you
-## have won elsewhere since your last visit has filled the chest while
-## you were away. You carry the crowns out as gold, the world's gold
-## that every other game spends (Castle Defense starts a level with
-## it), the same gold the treasury brings; what you bought stays, kept
+## each next one of a thing costs more than the last. You carry the
+## crowns out as gold, the world's gold that every other game spends
+## (Castle Defense starts a level with it), the same gold the treasury
+## brings; what you bought stays, kept
 ## in the world under the chest's own names (chest.1, chest.2 ... and
 ## chest.seen, the places won at the last visit), never the
 ## treasury's.
 ##
-## Raid by hand (the key R, or a click on the picture). Every deed
-## earned in the hall of deeds raises a war banner, which makes all the
-## crowns come a little faster. Trophies taken in the other games (the
+## Raid by hand (the key R, or a click on the picture), so many raids
+## for each place won since the last visit. Every deed earned in the
+## hall of deeds raises a war banner, which makes each place won bring
+## a little more. Trophies taken in the other games (the
 ## gate walked to, the dungeon cleared, the two mazes) each make one
 ## thing better: what things cost, the crowns waiting from away, a
 ## raid, or the rate.
@@ -36,7 +39,7 @@
 l:mode := "chest"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The war chest: crowns come in by the second.\nR, or a click on the camp: raid by hand.\n1 2 3 4 5: buy foragers, a raiding party, a siege workshop, a mercenary company, a war council. Each opens when you own enough of the one before; each costs more than the last.\nSpace or B: carry the chest out as gold. Esc: leave it.\nEvery place you win elsewhere fills the chest while you are away."
+l:help := "The war chest multiplies your winnings: every place you win elsewhere fills the chest while you are away; nothing comes in while you wait here.\nR, or a click on the camp: raid by hand (so many raids for each place won).\n1 2 3 4 5: buy foragers, a raiding party, a siege workshop, a mercenary company, a war council: each makes every place won bring more. Each opens when you own enough of the one before; each costs more than the last.\nSpace or B: carry the chest out as gold. Esc: leave it."
 
 # :: (Num a, Truthy b) => (Char, (Box Char, a)) -> b
 ## Which trophies a world holds (1 for each whose fact it has).
@@ -45,8 +48,8 @@ l:h_eld := { fw -> hd:h_eld fw }
 ## The war chest from its file and the world: what you own, and what
 ## came in while you were away.
 l:n_ew := { fws -> hd:n_ew fws }
-# :: Num a => (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char)) -> (Char, Float, Char) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char))
-## The state after an event: a tick brings crowns; R or a click raids;
+# :: (Any a, Any b, Any c, Any d) => (a, Float, Float, (b, Float, c, d, Float, Box Char)) -> (Char, Float, Char) -> (a, Float, Float, (b, Float, c, d, Float, Box Char))
+## The state after an event: a tick brings nothing; R or a click raids;
 ## a number buys that thing; space or B carries the chest out.
 l:s_tep := { s e -> s hd:s_tep e }
 # :: Any a => a -> Box Char

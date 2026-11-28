@@ -3,20 +3,20 @@ battle ../defense/defend.toml: at most 371 gold a win, 123 a minute
 battle ../defense/level-3.toml: at most 484 gold a win, 161 a minute
 battle ../defense/hill-fort.toml: at most 418 gold a win, 139 a minute
 idle treasury.toml, sat at and buying:
-  by minute 1: 200 came in, 300 a minute
-  by minute 10: 70640 came in, 17760 a minute
-  by minute 20: 341170 came in, 56760 a minute
-  by hand, two strikes a second for a minute: 120
+  by minute 1: 0 came in, 0 a minute
+  by minute 10: 0 came in, 0 a minute
+  by minute 20: 0 came in, 0 a minute
+  by hand, two strikes a second for a minute: 10
   visited after every place won:
   place 1: 5 carried out, 5 in all
   place 5: 9 carried out, 66 in all
   place 10: 90 carried out, 516 in all
   place 20: 90 carried out, 1416 in all
 idle warchest.toml, sat at and buying:
-  by minute 1: 460 came in, 840 a minute
-  by minute 10: 157080 came in, 36120 a minute
-  by minute 20: 1003380 came in, 148080 a minute
-  by hand, two strikes a second for a minute: 360
+  by minute 1: 0 came in, 0 a minute
+  by minute 10: 0 came in, 0 a minute
+  by minute 20: 0 came in, 0 a minute
+  by hand, two strikes a second for a minute: 15
   visited after every place won:
   place 1: 5 carried out, 5 in all
   place 5: 24 carried out, 101 in all

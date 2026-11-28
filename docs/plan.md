@@ -486,6 +486,36 @@ defaults drawn from the repositories above.
   feedback F19 (the treasury and the war chest came only after
   everything else, in order).
 
+- D28. The idle games multiply winnings; waiting pays nothing
+  (feedback F18: "the treasury seems to give you more money than
+  playing the games themselves. It could have multipliers."). Measured
+  first (`games/castle/idle-check.xtl` and its golden): a won battle
+  of Castle Defense brings at most 281 to 484 gold (start gold and
+  every bounty, before towers), 93 to 161 a minute at three minutes a
+  battle. Sat at, buying everything as soon as it could, the treasury
+  brought 200 coins by the first minute, 70640 by the tenth (17760 a
+  minute then) and 341170 by the twentieth; the war chest 460, 157080
+  and 1003380; striking by hand, two a second, 120 coins or 360
+  crowns a minute, without end. Lowering the rates was rejected: the
+  ladder compounds, so any rate sat at long enough passes any battle,
+  only later. So the rule is the other one the user named, a
+  multiplier: an idle game earns only from places won elsewhere. Every
+  place won since the last visit leaves so many coins waiting (the
+  treasury's `rate`, 15 coins a place before anything is bought; the
+  war chest's, 20 crowns), and the ladder's things, the renown and the
+  relics raise how many; a tick brings nothing; and each place won
+  gives so many strikes by hand (`strikes`: 10 for the treasury, 5
+  raids for the war chest), no more. The coins a place won are the
+  same as the old 15 seconds' worth (`away` times the rate a second,
+  folded into one number), so visiting after every place won pays as
+  before: 1416 coins and 2067 crowns over twenty places, a share of
+  what the twenty wins themselves bring. After: sat at, 0 a minute at
+  any minute; by hand, 10 coins or 15 crowns for a place won. It is
+  the simpler rule (one source of coins, said in one line on the
+  screen: "15 coins came in while you were away; 10 strikes by hand
+  left") and it cannot be outgrown by waiting, since only so many
+  places can be won.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
@@ -1228,7 +1258,8 @@ The framework (`games/castle`, Saga 3's castle-map step):
   that make them faster (each dearer), carried out as gold; the mints
   are kept in the world. "While you play elsewhere" is counted in
   places won since the last visit (time enters only as ticks, D6), not
-  in hours away.
+  in hours away. (Since D28 coins come only from the places won: no
+  longer by the second.)
 - **The treasury as an idle game** (the user, 2026-11-18, asking what
   else from Cookie Clicker could be had, then "y, go" to the order
   proposed): a ladder of things to buy (mint, counting house, merchant
@@ -1255,7 +1286,7 @@ The framework (`games/castle`, Saga 3's castle-map step):
   other games the one way every mode's does: both idle games' outcomes
   bring `resource.gold`, `md:a_fter` adds it to the world, and Castle
   Defense starts a level with the world's gold (a golden: 7 + 10 + 10
-  = 27). It is the attack road's last place (`levels.toml`), where the
+  = 27; since D28, a place won: 7 + 15 + 20 = 42). It is the attack road's last place (`levels.toml`), where the
   treasury stood with its attack version coming.
 - **The look wanted, a second reference** (the user, 2026-11-17: "for
   example of the kind of improved graphics I want the game to have"):
