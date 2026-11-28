@@ -109,7 +109,9 @@ the next. This is the game the others are parts of.
   (the scenario `../walk/fields.toml`, its map
   [`world/fields.toml`](../../world/fields.toml)). The field walls stop
   you; the road goes through their gaps. It opens with the painting
-  from the tower.
+  from the tower. It is dusk, and lightning now and then shows the
+  dark fields under a cold white light that fades in under half a
+  second (never two strikes in three seconds).
 - **The hill fort.** A level of Castle Defense on the outlying fort's
   hill: the road winds to and fro up the hill to the fort's gate (the
   scenario `../defense/hill-fort.toml`, its map

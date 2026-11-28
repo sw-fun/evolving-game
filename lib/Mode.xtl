@@ -38,7 +38,8 @@
 ##
 ## A scenario is a TOML file of lists of strings: mode, title, zones (a
 ## zones file, beside or relative to the scenario), zone, win, loss,
-## reward, time and weather (md:s_tage), and the mode's own tables. What is wrong with one is the
+## reward, time and weather (md:s_tage), lightning (md:l_ightning),
+## and the mode's own tables. What is wrong with one is the
 ## error "bad-scenario", its message naming the file and the field.
 ## Import: "md:" u_se< "Mode"
 
@@ -223,9 +224,35 @@ l:s_tage := { file ->
   snow := 0.0 m_ax 1.0 m_in h:w_eather file
   stage := (file, map) h:c_amp (file, map) h:v_illage h:g_round (map, snow)
   n_ot file l:h_as "time" ? stage
-  light := sk:a_t file l:n_umber "time"
-  snow > 0.0 ? vw:l_it (stage, sk:s_now (light, snow))
-  vw:l_it (stage, light)
+  vw:l_it (stage, l:l_ight file)
+}
+# :: Char -> Float
+## A scenario's light (lib/Sky): the hour it says (time = ["18.25"];
+## noon when it says none), under the snow its weather says.
+l:l_ight := { file ->
+  snow := 0.0 m_ax 1.0 m_in h:w_eather file
+  light := sk:a_t h:h_our file
+  snow > 0.0 ? sk:s_now (light, snow)
+  light
+}
+h:h_our := { file -> n_ot file l:h_as "time" ? 12.0; file l:n_umber "time" }
+# :: Char -> Float
+## A scenario's lightning (lib/Sky's storm), as three numbers: the least
+## and the most seconds between two strikes and how bright a strike is
+## (lightning = ["least 4", "most 10", "strength 0.8"]); none when it
+## says none. Strikes are never closer than sk:apart seconds, so a
+## least under that, a most under the least, or a strength that is
+## not more than 0 and at most 1, is the scenario's error.
+l:l_ightning := { file ->
+  n_ot file l:h_as "lightning" ? 0 r_eshape 0.0
+  least := file l:r_ule ("lightning", "least")
+  most := file l:r_ule ("lightning", "most")
+  strength := file l:r_ule ("lightning", "strength")
+  (least < 0.0) | (most < 0.0) | strength < 0.0 ? (file, "lightning") h:f_ail "it says least, most and strength (\"least 4\", \"most 10\", \"strength 0.8\")"
+  least < sk:apart ? (file, "lightning") h:f_ail "least is " c_at (f_ormat least) c_at ": strikes are at least " c_at (f_ormat sk:apart) c_at " seconds apart"
+  most < least ? (file, "lightning") h:f_ail "most is " c_at (f_ormat most) c_at ", under least"
+  (strength <= 0.0) | strength > 1.0 ? (file, "lightning") h:f_ail "strength is " c_at (f_ormat strength) c_at ": more than 0 and at most 1 is wanted"
+  least c_at most c_at strength
 }
 ## A stage with the scenario's village behind its map's wall, if it
 ## says one (village = ["seed 7", "wide 34", "deep 20"]: lib/Village); with
