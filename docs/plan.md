@@ -1074,6 +1074,23 @@ cloud and fog, then lightning. Weather that is only seen first;
 weather that changes a game's rules (snow slows, rain puts out fire,
 fog shortens a tower's reach) is a rule of that game, added after.
 
+**Lightning** came first where it was needed (F2, maintenance step
+002: the fields at dusk were too dark; the user's answer, lightning
+that now and then shows the field). `lib/Sky`'s storm: a scenario
+says `lightning = ["least 4", "most 10", "strength 0.8"]`
+(`md:l_ightning`, checked), the seed draws each gap between the least
+and the most (Rng stream 7), and a strike is one flash, as bright as
+the strength, fading over 0.4 s. For players sensitive to flashing
+light: never two strikes closer than 3 seconds (`sk:apart`: a least
+under it is the scenario's error), one flash a strike, so never more
+than three flashes a second; the strength is the one number a
+high-contrast setting (F22, step 015) would scale. A view carries a
+flash as a `!` model: its light's calls written after the stage's
+(the player counts the later line, and the stage's comes back when
+the flash's line goes), and a cold white wash over the flat picture.
+No thunder yet: the page's music player plays only the music's
+phrases and bridges, not a one-shot sound.
+
 **The bridge.** The user's picture, `block-bridge-far.jpg`: a long
 mossy bridge of stone blocks over a chasm of waterfalls under a storm,
 its far end small in the distance; asked: how can it be the bridging

@@ -24,6 +24,12 @@ time = ["18.25"]
 # The weather: snow, and how thick it falls from 0 to 1.
 weather = ["snow 0.0"]
 
+# Lightning, so the dark fields are seen now and then: a strike at least
+# and at most so many seconds after the last (the seed draws each gap
+# between them; never less than 3, lib/Sky), each a flash over the
+# whole field that fades back to dark; how bright a flash is, from 0 to 1.
+lightning = ["least 4", "most 10", "strength 0.8"]
+
 # How fast you walk, in tiles a second (Shift doubles it), and how fast
 # the arrow keys turn you, in degrees a second.
 speed = ["2.5"]

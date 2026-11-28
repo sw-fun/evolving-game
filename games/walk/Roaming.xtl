@@ -20,9 +20,15 @@
 ## right, turn left, turn right, run), the time passed in milliseconds,
 ## your speed and turning speed, and 1 when the mini map is shown (M
 ## shows and hides it: a map of where you may walk, with you on it,
-## over the picture). Each tick moves you by what is
+## over the picture); then, where the scenario says lightning
+## (lightning = ["least 4", "most 10", "strength 0.8"]: lib/Mode), its
+## storm (lib/Sky's numbers: the strikes drawn by the seed, the light
+## they fall on). Each tick moves you by what is
 ## held; a move that would take you into a tile that stops you is not
 ## made, along x and along y separately, so you slide along a wall.
+## Lightning strikes as the time passed comes to it: a flash over the
+## whole field, in the scene's light and over the flat picture, fading
+## back to dark in sk:fade seconds.
 ## Import: "rm:" u_se< "Roaming"
 
 "md:" u_se< "Mode"
@@ -86,7 +92,7 @@ h:s_tart := { (file, map, blocked) z ->
   way := f_irst g_rade steps + 999 * n_ot inside
   (f_loat r) c_at (f_loat c) c_at 0.5 * (p_i @) * f_loat way - 1
 }
-# :: (Any a, Any b, Num c, Truthy d) => (Char, a, b) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, c), Float, (d, Char))
+# :: (Any a, Num b, Num c, Truthy d) => (Char, a, b) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, c), Float, (d, Char))
 ## You at a scenario's entrance (or deep in its maze), facing north, in a world, with a seed.
 ## A scenario that is wrong is the error bad-scenario.
 l:n_ew := { (file, world, seed) ->
@@ -94,7 +100,7 @@ l:n_ew := { (file, world, seed) ->
   stage := md:s_tage file
   blocked := md:b_locked file
   start := (file, map, blocked) h:s_tart 0
-  n := ((2 s_elect start) - 0.5) c_at ((f_irst start) - 0.5) c_at (3 s_elect start) c_at 0.0 c_at (7 r_eshape 0.0) c_at 0.0 c_at (file md:n_umber "speed") c_at (file md:n_umber "turn") c_at 0.0
+  n := ((2 s_elect start) - 0.5) c_at ((f_irst start) - 0.5) c_at (3 s_elect start) c_at 0.0 c_at (7 r_eshape 0.0) c_at 0.0 c_at (file md:n_umber "speed") c_at (file md:n_umber "turn") c_at 0.0 c_at h:s_torm (file, seed)
   mini := vw:m_ini (stage, blocked | (w:t_iles map) m_ember? h:stops)
   (h:g_oal file, stage, n, (blocked, mini))
 }
@@ -124,14 +130,47 @@ h:w_alk := { (stage, n, blocked) s ->
   y2 := y + dy * f_loat (stage, blocked) h:o_pen x2 c_at y + dy
   x2 c_at y2 c_at h c_at (4 s_elect n) c_at held c_at ((12 s_elect n) + 1000.0 * s) c_at 12 d_rop n
 }
+## The scenario's storm (lib/Sky), from the seed: none (no numbers)
+## where it says no lightning.
+h:s_torm := { (file, seed) ->
+  settings := md:l_ightning file
+  0 = t_ally settings ? settings
+  sk:s_torm (md:l_ight file, seed, settings)
+}
+## How many numbers a state has before its storm.
+h:own := 15
+## The seconds passed, from the numbers.
+h:s_econds := { n -> 0.001 * 12 s_elect n }
+## The numbers when their time has passed: the storm has struck as
+## often as it was due to.
+h:s_kies := { n ->
+  h:own >= t_ally n ? n
+  (h:own t_ake n) c_at (h:own d_rop n) sk:p_assed h:s_econds n
+}
+## The view with the lightning's flash as it is now (lib/View's flash
+## model: the storm's light flashed, and how bright), or as it was
+## between strikes.
+h:f_lashed := { n seen ->
+  h:own >= t_ally n ? seen
+  storm := h:own d_rop n
+  t := h:s_econds n
+  a := storm sk:b_right t
+  a <= 0.0 ? seen
+  vw:w_ith (seen, "!" c_at sk:c_alls storm sk:l_ightAt t, "", (4 r_eshape 0.0) c_at a c_at 3 r_eshape 0.0)
+}
+## The view with the mini map over it, when it is shown.
+h:m_apped := { (n, mini, eye) seen ->
+  0.0 = 15 s_elect n ? seen
+  vw:w_ith (seen, mini, "", eye)
+}
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Truthy i, Any j) => (a, ((b, Int, c), d, e, f, g, h), Float, (i, j)) -> (Char, Float, Char) -> (a, ((b, Int, c), d, e, f, g, h), Float, (i, j))
 ## The state after an event: a key down or up, the pointer moved, time
 ## passed, or M (the mini map shown or hidden).
 l:s_tep := { (zone, stage, n, kept) e ->
   (blocked, _) := kept
   at := sm:n_umbers e
-  "key m" m_atch sm:l_ine e ? (zone, stage, (14 t_ake n) c_at 1.0 - 15 s_elect n, kept)
-  e sm:i_s "tick" ? (zone, stage, (stage, n, blocked) h:w_alk 0.001 * f_loat sm:m_illis e, kept)
+  "key m" m_atch sm:l_ine e ? (zone, stage, (14 t_ake n) c_at (1.0 - 15 s_elect n) c_at 15 d_rop n, kept)
+  e sm:i_s "tick" ? (zone, stage, h:s_kies (stage, n, blocked) h:w_alk 0.001 * f_loat sm:m_illis e, kept)
   e sm:i_s "move" ? (zone, stage, n h:l_ook at, kept)
   (f_irst at) = 2.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 1.0), kept)
   (f_irst at) = 3.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 0.0), kept)
@@ -168,8 +207,7 @@ l:v_iew := { s ->
   where := @ f_ormat< "Row {f_irst rk}, column {2 s_elect rk}, facing {h:f_acing h}."
   eye := (2 t_ake n) c_at (s_in h) c_at (0.0 - c_os h) c_at (4 s_elect n) c_at 0.0 0.0 0.05
   seen := vw:w_ith (vw:e_mpty (stage, where c_at h:s_ays s), "eye", "", eye)
-  0.0 = 15 s_elect n ? seen
-  vw:w_ith (seen, mini, "", eye)
+  n h:f_lashed (n, mini, eye) h:m_apped seen
 }
 h:s_ays := { s ->
   (zone, _, _, _) := s

@@ -391,6 +391,45 @@ washed := vw:p_icture atnight
 # A scenario may say a time or not.
 "../games/walk/evening.toml" md:h_as "time"
 "../games/walk/bridge.toml" md:h_as "time"
+# A scenario's light: the hour it says (noon when none), as its stage is lit.
+(md:l_ight "../games/walk/evening.toml") m_atch sk:a_t "../games/walk/evening.toml" md:n_umber "time"
+(md:l_ight lights) m_atch sk:a_t 12.0
+
+# Lightning (lib/Sky's storm): a storm at dusk, seed 5, a strike 4 to 10
+# seconds after the last, 0.8 bright. Its numbers before the first
+# strike (none struck: -1000; the first due), then a minute on: how
+# many gaps drawn, the last strike and the next; the same again.
+dusk := sk:a_t 18.25
+storm := sk:s_torm (dusk, 5, 4.0 10.0 0.8)
+7 t_ake storm
+7 t_ake storm sk:p_assed 60.0
+(storm sk:p_assed 60.0) m_atch storm sk:p_assed 60.0
+# The light it falls on is kept, and between strikes is its light.
+(7 d_rop storm) m_atch dusk
+(storm sk:l_ightAt 1.0) m_atch dusk
+# How bright: nothing before the first strike, 0.8 at it, half of that
+# 0.2 s later, dark again 0.4 s after it (sk:fade).
+at := 7 s_elect storm
+(f_loat f_loor 0.5 + 1000.0 * '{ t -> (storm sk:p_assed t) sk:b_right t } e_ach (at - 0.1) c_at at + 0.0 0.2 0.4) / 1000.0
+# A flash: light from high overhead, cold and strong, the sky paled, the
+# haze thinned; none is the light as it was.
+sk:c_alls sk:f_lash (dusk, 1.0)
+(sk:f_lash (dusk, 0.0)) m_atch dusk
+# A scenario's lightning: none when it says none; the fields' settings;
+# each wrong one is a message naming the file and the field.
+t_ally md:l_ightning lights
+md:l_ightning "../games/walk/fields.toml"
+u:l_ightning := { name -> '{ @ -> f_ormat md:l_ightning "fixtures/" c_at name c_at ".toml" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+_ := t:l_ines '{ n -> e_nclose u:l_ightning d_isclose n } e_ach "bad-lightning-least" "bad-lightning-most" "bad-lightning-strength" "bad-lightning-missing" "bad-lightning-number"
+# A flash in a view: the scene writes its light after the stage's own
+# (so it counts while it lasts), and the picture's flat group ends with
+# a cold white wash as strong as the flash; the text does not show it.
+flashed := vw:w_ith (atnight, "!" c_at sk:c_alls sk:f_lash (sk:a_t 22.0, 0.5), "", 0.0 0.0 0.0 0.0 0.5 0.0 0.0 0.0)
+"\n" st:j_oin -3 t_ake st:l_ines vw:s_cene flashed
+shone := vw:p_icture flashed
+wash := (-1 + f_irst "<rect class=\"flash\"" st:f_ind shone) d_rop shone
+(5 + f_irst "/>" st:f_ind wash) t_ake wash
+(vw:t_ext flashed) m_atch vw:t_ext atnight
 
 # Terrain beyond the map: the band of ground round the small map, three
 # tiles wide (42 corners, two triangles for each of 18 pieces of edge and

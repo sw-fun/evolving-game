@@ -323,6 +323,12 @@ l:m_any := { (stage, models, clips, pieces, caption) ->
 ## map's tiles you may walk on, the gate, and the piece's place and
 ## heading on them, drawn small at the picture's top left, over a 3D
 ## view too; no part of the scene or the text.
+## A model that begins with ! is a flash of light (lightning: lib/Sky's
+## storm): after the ! the light's calls (sk:c_alls), which the scene
+## writes after the stage's own, so they light it while the flash
+## lasts; its t is how bright the flash is, 0 to 1, and the flat
+## picture is washed with a cold white that strongly, over its tiles
+## and pieces. No part of the text.
 ## The model "eye" is not a thing to draw but where you look from: its
 ## place and heading, its pitch in degrees where a piece has its
 ## clip's time, and the tick's length last. The scene is then seen
@@ -360,7 +366,7 @@ l:t_ext := { (stage, models, _, every, caption) ->
 
 ## Which of a view's pieces are things standing on the board: not a
 ## burst (a model that begins with a star), which only a scene shows.
-h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@" } e_ach models }
+h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!" } e_ach models }
 ## The text after a mark, of the first model that begins with it, or an
 ## empty text.
 h:m_arked := { mark models ->
@@ -631,7 +637,16 @@ l:p_icture := { view ->
   front := head c_at "<metadata id=\"scene\">"
   middle := "</metadata>" c_at (h:t_une models) c_at back c_at "<g class=\"flat\">"
   after := "</g>" c_at (h:l_abels (stage, models, pieces)) c_at words c_at (h:m_iniSvg (models, pieces)) c_at (h:s_tripSvg (models, h:p_lace ("", frame))) c_at (h:p_anelSvg (models, h:p_anelAt ("", frame))) c_at "</svg>"
-  (front c_at l:s_cene view) c_at (middle c_at t:j_oin order s_elect all) c_at after
+  (front c_at l:s_cene view) c_at (middle c_at (t:j_oin order s_elect all) c_at h:f_lashSvg (models, pieces, w, h)) c_at after
+}
+## A flash's wash over the flat picture (a model that begins with !, its
+## t how bright), last in the flat group: over the tiles, the pieces and
+## the hour's own wash; nothing when there is no flash.
+h:f_lashSvg := { (models, pieces, w, h) ->
+  is := '{ m -> "!" m_atch 1 t_ake d_isclose m } e_ach models
+  0 = '+ r_/ is ? ""
+  a := 0.0 m_ax 1.0 m_in 5 s_elect f_irst is r_eplicate pieces
+  "<rect class=\"flash\" width=\"" c_at w c_at "\" height=\"" c_at h c_at "\" fill=\"#dfe8ff\" fill-opacity=\"" c_at (f_ormat h:f_ine 0.6 * a) c_at "\"/>"
 }
 
 ### The scene
@@ -667,6 +682,7 @@ h:tall := 0.5
 h:p_ieceCall := { (model, clip, y, y2, n) ->
   model m_atch "eye" ? h:e_yeCall (y, n)
   "#" m_atch 1 t_ake model ? ""
+  "!" m_atch 1 t_ake model ? 1 d_rop model
   (f_irst model) m_ember? "~^%@" ? ""
   "*" m_atch 1 t_ake model ? h:b_urstCall (1 d_rop model, y, n)
   from := (2 t_ake n) c_at y c_at 2 t_ake 2 d_rop n

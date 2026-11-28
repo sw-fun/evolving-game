@@ -439,6 +439,31 @@ tiles('entrance', '#c9b27f', nums('0.5 0.5 0.0', 3))
 1
 1
 1
+1
+1
+5.0 4.0 10.0 0.8 1.0 -1000.0 9.431799054145813
+5.0 4.0 10.0 0.8 9.0 56.28354597091675 63.15113317966461
+1
+1
+1
+0.0 0.8 0.4 0.0
+sun(nums('0.25 0.95 0.2', 3)[0], '#d1e0ff', 4.25)
+sky('#8c99c7', '#b3bfe6', 2.005)
+fog('#99a6cc', 0.007)
+
+1
+0
+4.0 10.0 0.8
+fixtures/bad-lightning-least.toml: lightning: least is 2.0: strikes are at least 3.0 seconds apart
+fixtures/bad-lightning-most.toml: lightning: most is 5.0, under least
+fixtures/bad-lightning-strength.toml: lightning: strength is 1.5: more than 0 and at most 1 is wanted
+fixtures/bad-lightning-missing.toml: lightning: it says least, most and strength ("least 4", "most 10", "strength 0.8")
+fixtures/bad-lightning-number.toml: lightning: many is not a number
+sun(nums('0.341 0.727 0.474', 3)[0], '#afc3f2', 2.25)
+sky('#49506e', '#616a85', 1.05)
+fog('#535c76', 0.011)
+<rect class="flash" width="188" height="172" fill="#dfe8ff" fill-opacity="0.3"/></g>
+1
 42 3 36 3 42 3
 -3.0 -3.0 0.0
  7.0 -3.0 0.0

@@ -1,0 +1,23 @@
+4.0 10.0 0.8
+3.0
+0.4
+1.0 4.0 10.0 0.8 1.0 -1000.0 5.712969899177551
+5.713 14.909 21.381 29.964 39.92 46.669 52.341 59.277
+9.196 6.471 8.583 9.956 6.749 5.672 6.936
+1
+1
+1
+1
+0
+0.8 0.6 0.4 0.2 0.02 0.0 0.0
+8
+8
+1
+2
+sun(nums('0.997 0.04 0.065', 3)[0], '#8ca6e6', 0.25)
+sun(nums('0.455 0.701 0.163', 3)[0], '#bed0f8', 3.154)
+sky('#6a749b', '#9298b4', 1.566)
+fog('#7e84a1', 0.009)
+<rect class="flash" width="1028" height="629" fill="#dfe8ff" fill-opacity="0.436"/></g><text x="24" y="605" font-size="16" fill="#e8e6df">Row 24, column 4, facing north. W A S D walk; the arrows or the mouse look. Follow the road through the fields to the town gate.</text></svg>
+1
+0

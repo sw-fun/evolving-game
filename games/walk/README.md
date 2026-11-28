@@ -44,6 +44,19 @@ castle's `castle.xtl` walks it to the gate. [`city.toml`](city.toml)
 is the city inside the gate, a maze of streets between the village's
 houses, walked from deep in it to the keep's door.
 
+The fields are walked at dusk, so they are dark; lightning shows them.
+A scenario may say `lightning = ["least 4", "most 10", "strength
+0.8"]`: a strike comes at least and at most so many seconds after the
+last (the seed draws each gap, so a replay storms the same), and each
+is one flash over the whole field, as bright as the strength (0 to 1),
+fading back to dark in 0.4 seconds. Strikes are never closer than 3
+seconds (a least under that is the scenario's error, as is a most
+under the least or a strength outside 0 to 1), so a flash never comes
+more than once in three seconds. The flash is in the scene's light
+(the 3D view brightens) and washes the flat picture with a cold white;
+there is no thunder. `storm.xtl` shows the strikes of a minute and the
+view at a strike and between strikes.
+
 M shows a mini map and M again hides it: at the picture's top left,
 the tiles you may walk on (the streets, in the city), the gate or
 door you are looking for, and you on them, a dot with a line the way
@@ -57,6 +70,7 @@ just run walk          # the scripted game: scripts of events, shown
 just play walk         # play it at the terminal
 just run walk roam.xtl      # the battlefield on foot, scripted
 just run walk picture.xtl   # the scene and the picture at two moments, as text
+just run walk storm.xtl     # the fields' lightning: a minute's strikes, a flash
 just test-game walk    # compare with the expected output
 ```
 

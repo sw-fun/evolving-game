@@ -1,0 +1,5 @@
+mode = ["lights"]
+title = ["Three lights"]
+zones = ["zones-small.toml"]
+zone = ["battlefield"]
+lightning = ["least 4", "most many", "strength 0.8"]

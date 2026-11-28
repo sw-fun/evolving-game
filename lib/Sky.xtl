@@ -16,6 +16,8 @@
 ## color and how thick it is (the part of the light lost in a tile).
 ## Import: "sk:" u_se< "Sky"
 
+"rg:" u_se< "Rng"
+
 ## The highest the sun climbs, in degrees.
 h:noon := 35.0
 h:d_eg := { a -> a * (p_i @) / 180.0 }
@@ -87,6 +89,82 @@ l:s_now := { (light, amount) ->
   haze := (3 t_ake 14 d_rop light, h:white) h:m_ix a
   (3 t_ake light) c_at sun c_at ((7 s_elect light) * 1.0 - 0.65 * a) c_at top c_at low c_at ((14 s_elect light) + 0.1 * a) c_at haze c_at (18 s_elect light) + 0.008 * a
 }
+
+### Lightning
+
+## A storm: lightning that now and then lights a dark scene, each strike
+## a flash that fades back to dark. Its numbers: the seed, the least
+## and the most seconds between two strikes and how bright a strike is
+## (0 to 1: the one number a setting would soften), how many gaps have
+## been drawn, when the last strike was and when the next will be (in
+## seconds from the start; the last -1000 before the first), then the
+## light it falls on (18 numbers). Each gap is drawn by the seed (lib/Rng,
+## its own stream), so a replay storms the same.
+# :: Float
+## The fewest seconds between two strikes: at most one strike in any
+## three seconds, one flash a strike, for players sensitive to flashing
+## light (never more than three flashes a second).
+l:apart := 3.0
+# :: Float
+## How long a strike's light takes to fade back to dark, in seconds.
+l:fade := 0.4
+## Lightning's stream of chance.
+h:stream := 7
+## The gap before strike k, in seconds: between the storm's least and
+## most, as its seed draws it.
+h:g_ap := { storm k ->
+  u := f_irst (f_loor f_irst storm, h:stream) rg:u_nit k
+  (2 s_elect storm) + u * (3 s_elect storm) - 2 s_elect storm
+}
+# :: Num a => (Float, a, Float) -> Float
+## A storm over a light, before its first strike: (light, seed,
+## settings), the settings the least and most seconds between strikes
+## and how bright one is.
+l:s_torm := { (light, seed, settings) ->
+  s := (f_loat seed) c_at (3 t_ake settings) c_at 1.0 -1000.0 0.0
+  (6 t_ake s) c_at (s h:g_ap 1) c_at light
+}
+# :: Float -> Float -> Float
+## The storm when t seconds have passed: every strike due by then has
+## struck, the last of them is the last, and the gap to the next is
+## drawn.
+l:p_assed := { storm t ->
+  t < 7 s_elect storm ? storm
+  k := 1.0 + 5 s_elect storm
+  next := (7 s_elect storm) + storm h:g_ap f_loor k
+  ((4 t_ake storm) c_at k c_at (7 s_elect storm) c_at next c_at 7 d_rop storm) l:p_assed t
+}
+# :: Float -> Float -> Float
+## How bright the lightning is t seconds from the start: the storm's
+## strength at a strike, fading to 0 over sk:fade seconds, and 0
+## between strikes.
+l:b_right := { storm t ->
+  since := t - 6 s_elect storm
+  (since < 0.0) | since >= l:fade ? 0.0
+  (4 s_elect storm) * 1.0 - since / l:fade
+}
+## The color of a strike's light, a cold blue-white; its sky overhead
+## and at the horizon, and its haze.
+h:bolt := 0.82 0.88 1.0
+h:struck := 3 3 r_eshape 0.55 0.6 0.78  0.7 0.75 0.9  0.6 0.65 0.8
+# :: (Float, Float) -> Float
+## A light under a flash of lightning: (light, amount), amount from 0
+## (none: the light as it was) to 1. Light from high overhead, cold and
+## strong; the sky paled and brightened; the haze thinned: the field
+## shows under it.
+l:f_lash := { (light, amount) ->
+  a := h:u_nit amount
+  to := (3 t_ake light, 0.25 0.95 0.2) h:m_ix a
+  sun := (3 t_ake 3 d_rop light, h:bolt) h:m_ix a
+  top := (3 t_ake 7 d_rop light, f_irst h:struck) h:m_ix a
+  low := (3 t_ake 10 d_rop light, 2 s_elect h:struck) h:m_ix a
+  haze := (3 t_ake 14 d_rop light, 3 s_elect h:struck) h:m_ix a
+  to c_at sun c_at ((7 s_elect light) + 4.0 * a) c_at top c_at low c_at ((14 s_elect light) + 1.6 * a) c_at haze c_at (18 s_elect light) * 1.0 - 0.5 * a
+}
+# :: Float -> Float -> Float
+## The light of a storm t seconds from the start: its light, flashed as
+## brightly as the lightning is then.
+l:l_ightAt := { storm t -> l:f_lash (7 d_rop storm, storm l:b_right t) }
 
 ### The scene's calls
 

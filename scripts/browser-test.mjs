@@ -447,6 +447,58 @@ if (capture) {
 }
 await page("document.getElementById('leave').click(), 1");
 
+// The road through the fields, at dusk: lightning now and then shows
+// the dark field. The clock held, ticks are fed one at a time until
+// the scene carries a strike's light (a second sun line, after the
+// stage's), and the 3D view is brighter then than between strikes;
+// half a second on it is dark again.
+check(await open("?hold&debug&fresh"), "the map opens for the fields");
+await page("window.game.feed('choose 1 22'), 1");
+check(await page("document.querySelector('#flat svg image')?.getAttribute('href') === 'art/block-view-from-tower.jpg'"), "the fields open with the painting from the tower");
+await space();
+check((await caption()).includes("Follow the road through the fields"), "space goes on to the walk through the fields");
+const suns = () => page("(document.querySelector('#flat svg metadata').textContent.match(/^sun\\(/gm) || []).length");
+// how bright the window is as it is shown, a mean of 0 to 255: a
+// screenshot, read back in the page
+const luma = async () => {
+  const shot = await send("Page.captureScreenshot", { format: "png" });
+  return page(`new Promise((ok) => {
+    const i = new Image();
+    i.onload = () => {
+      const d = document.createElement('canvas');
+      d.width = 128; d.height = 80;
+      const g = d.getContext('2d');
+      g.drawImage(i, 0, 0, 128, 80);
+      const p = g.getImageData(0, 0, 128, 80).data;
+      let s = 0;
+      for (let k = 0; k < p.length; k += 4) s += p[k] + p[k + 1] + p[k + 2];
+      ok(s / (p.length / 4) / 3);
+    };
+    i.src = 'data:image/png;base64,${shot.data}';
+  })`);
+};
+const tick = () => page("(() => { const t = performance.now(); window.game.feed('tick 0.05'); return performance.now() - t; })()");
+for (let i = 0; i < 10; i++) await tick();
+await sleep(600);
+const dark = await luma();
+check((await suns()) === 1 && (await page("window.game.player().count().lights")) === 3, "between strikes the scene has the dusk's light alone");
+let fed = 10, took = 0;
+while (fed < 400 && (await suns()) < 2) { took += await tick(); fed += 1; }
+const perTick = took / Math.max(1, fed - 10);
+await sleep(600);
+const lit = await luma();
+check((await suns()) === 2 && (await page("window.game.player().count().lights")) === 6 && /class="flash"/.test(await page("window.game.picture()")), `lightning strikes ${(fed * 0.05).toFixed(2)} s in: the scene carries its light and the flat picture its wash`);
+check(lit > dark * 1.3 + 4, `and the 3D view is brighter during the strike (mean ${lit.toFixed(1)} against ${dark.toFixed(1)})`);
+console.log(`info: the fields' tick, X_eTaL and the scene shown: ${perTick.toFixed(1)} ms (the budget is about 28)`);
+if (capture) {
+  const img = await send("Page.captureScreenshot", { format: "png" });
+  writeFileSync(join(root, "images/look/fields-lightning.png"), Buffer.from(img.data, "base64"));
+}
+for (let i = 0; i < 10; i++) await tick();
+await sleep(600);
+check((await suns()) === 1 && (await luma()) < lit, "half a second later it is dark again");
+await page("document.getElementById('leave').click(), 1");
+
 // The long bridge: a card with the bridge painting, then the walk. It
 // needs the bridge held and the way past the bridge troll; the debug
 // profile's map opens every place, so it is walked here without them
