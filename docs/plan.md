@@ -553,6 +553,16 @@ defaults drawn from the repositories above.
   screen: "15 coins came in while you were away; 10 strikes by hand
   left") and it cannot be outgrown by waiting, since only so many
   places can be won.
+- D-NEW-maze. The gate maze's way out is not always its longest walk
+  (feedback F10: X_eTaL-games' `Walls.xtl` puts it at the open block
+  farthest from the start). `Warren.xtl` chooses it after the maze is
+  carved (the way out is the last field of the maze's state, so no
+  ask of X_eTaL-games is needed): an open block at least half the
+  longest walk from the start, chosen through `lib/Rng` by the seed
+  and the maze's own shape. Eight mazes walk 28 to 45 steps to the
+  way out against longest walks of 44 to 58. Proven by
+  `games/castle/maze-check.xtl`, which also floods each maze from the
+  start (a solver) to show its way out can be reached.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

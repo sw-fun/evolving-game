@@ -2,13 +2,15 @@
 ## rules and its picture are X_eTaL-games' maze (Walls.xtl, used as it
 ## is at the pin); this is what makes it a mode of the castle: it is
 ## entered from the map, takes the page's keys, and its way out is an
-## outcome. Its size and colors are maze.toml here.
+## outcome. Its size and colors are maze.toml here. Its way out is
+## chosen here, by the seed (feedback F10), not where Walls.xtl puts it.
 ##
 ## The state is (stage, the maze's own state).
 ## Import: "wr:" u_se< "Warren"
 
 "md:" u_se< "Mode"
 "mz:" u_se< "Walls"
+"rg:" u_se< "Rng"
 "sm:" u_se< "Sim"
 "vw:" u_se< "View"
 
@@ -19,9 +21,20 @@ l:mode := "maze"
 ## How it is used, a line a thing to know.
 l:help := "The gate maze: find the way out.\nW or Up: a step forward. S or Down: a step back. A D or Left Right: turn.\nM: the map of what you have seen.\nEsc or the Map button leaves it."
 
-# :: (Any a, Any b, Num c, Num d, Num e, Truthy f, Num g) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Int, Int, d, e, f, g, Int))
-## A new maze, carved from the program's seed.
-l:n_ew := { (file, world, seed) -> (md:s_tage file, mz:n_ew seed) }
+# :: (Any a, Num b, Num c, Num d, Truthy e, Num f) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, c, d, e, f, Int))
+## A new maze, carved from the program's seed, its way out chosen.
+l:n_ew := { (file, world, seed) -> (md:s_tage file, h:o_ut (mz:n_ew seed, seed)) }
+## The maze with its way out moved (Walls.xtl puts it at the open block
+## farthest from the start, so every maze would be its longest walk):
+## an open block at least half the longest walk from the start, chosen
+## by the seed and the maze's own shape (each maze a new draw).
+h:o_ut := { (m, seed) ->
+  (G, at, f, n, seen, mp, goal) := m
+  d := r_avel mz:d_istances m
+  far := w_here d >= ('m_ax r_/ d) d_iv 2
+  key := rg:s_eed seed + '+ r_/ d * r_ange t_ally d
+  (G, at, f, n, seen, mp, (f_irst ((key, 1) rg:w_ords 1) rg:b_elow t_ally far) s_elect far)
+}
 # :: (Any a, Num b, Truthy c, Num d, Any e, Any f) => (a, (Int, Int, Int, b, c, d, e)) -> (Char, f, Char) -> (a, (Int, Int, Int, b, c, d, e))
 ## The state after an event: a key moves or turns you.
 l:s_tep := { (stage, m) e ->
@@ -38,6 +51,13 @@ l:s_tatus := { (_, m) -> 0 < mz:s_tatus m ? md:won; md:playing }
 ## What to show: the maze's own picture, and how far you have come.
 l:v_iew := { (stage, m) ->
   vw:d_rawn (stage, mz:d_raw m, @ f_ormat< "The gate maze. Steps {f_irst mz:y_ou m}. W S: walk, A D: turn, M: map.")
+}
+# :: (Any a, Any b, Any c) => (a, (Int, Int, Int, Int, b, c, Int)) -> Int
+## The steps from where you are to the way out (every block flooded
+## from you: a solver), and the longest walk from there.
+l:l_engths := { (_, m) ->
+  d := r_avel mz:d_istances m
+  ((f_irst -1 t_ake mz:y_ou m) s_elect d) c_at 'm_ax r_/ d
 }
 # :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f, g, c)) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: the maze is known walked, and it brings experience.

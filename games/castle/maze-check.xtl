@@ -1,0 +1,16 @@
+#!/usr/bin/env xetal
+## The gate maze (Warren, the mode "maze"): where its way out is.
+"md:" u_se< "Mode"
+"t:" u_se< "Text"
+"wr:" u_se< "Warren"
+
+file := "castle.toml"
+
+# The way out (feedback F10): X_eTaL-games' maze puts it at the open
+# block farthest from the start, so every maze was its longest walk.
+# It is chosen by the seed among the open blocks at least half the
+# longest walk from the start. For eight mazes, a row each: the steps
+# from the start to the way out (a solver: every block flooded from
+# where you stand, so the way out can be reached), and the longest walk
+# there is; not all as long as they can be.
+_ := t:l_ines '{ k -> e_nclose f_ormat wr:l_engths wr:n_ew (file, md:nothing, k) } e_ach r_ange 8
