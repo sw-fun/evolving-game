@@ -69,6 +69,20 @@ its gate ([`world/hill-fort.toml`](../../world/hill-fort.toml)), with
 heavier waves. `defense.xtl` wins it with a written order of building
 and loses it with nothing built.
 
+[`level-3.toml`](level-3.toml), the storm, has a road that branches:
+a track leaves the road where it first turns and joins it again before
+the bridge, so there is more than one way to the bridge. A level says
+its branches as `branches = ["16 4, 13 4, 13 7"]`: each branch's
+corners, rows and columns of the map as its file draws it (not
+turned), joined by straight runs. Its first and last corners are on
+the road, the last nearer the gate; the tiles between are open ground,
+and are laid on the map as road, so the board shows the track. Each
+enemy takes the road or a branch, as the level's seed chooses, the
+same seed always the same. A branch that is wrong is a message naming
+the file and the field. `defense.xtl` wins the storm with a written
+order of building (towers where the ways have met) and loses it with
+nothing built.
+
 [`effects.toml`](effects.toml), named by every level: what the
 difficulty chosen (Novice to Impossible) and the character's calling
 do to the level: the starting gold, the lives, the towers' costs and
@@ -103,7 +117,9 @@ the defender's towers do.
 Its levels: [`attack-1.toml`](attack-1.toml) (summer) and
 [`attack-2.toml`](attack-2.toml) (snow). Each is the defender's level
 format with a `cost` for each creep, the defender's plan (`defender`:
-a tower, its row and column, the second it stands) and the win. In the
+a tower, its row and column, the second it stands) and the win. The
+snow level's road branches as the storm's does (`branches`), and each
+creep takes the road or the track, as the seed chooses. In the
 castle they are the attack road's second and third places.
 
 ```bash

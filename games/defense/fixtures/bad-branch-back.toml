@@ -1,0 +1,9 @@
+# A level whose branch runs backward: it leaves the road nearer the gate
+# than it joins it again. Read by defense.xtl, which prints the message
+# naming the file and the field.
+mode = ["defense"]
+title = ["Defend the Bridge: a branch that runs back"]
+zones = ["../../../world/zones.toml"]
+zone = ["battlefield"]
+facing = ["out"]
+branches = ["13 7, 13 4, 16 4"]

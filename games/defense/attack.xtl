@@ -85,6 +85,16 @@ md:s_tatusName ak:s_tatus ended
 # A scenario whose start says no cart is wrong: a message naming the
 # file and the field.
 '{ @ -> _ := ak:n_ew ("fixtures/bad-attack-cart.toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
+# The second level's road branches (attack-2.toml, branches = ["16 4,
+# 13 4, 13 7"]): a track cuts the corner of the road's loop before the
+# bridge. Each creep the cart holds takes the road (37 steps from the
+# cart to the gate) or the track (23), as the seed chooses: the steps of
+# each one's way, in the order they are sent.
+u:w_ays := { s ->
+  (_, (_, _, ends), _, _, _, _) := s
+  ends
+}
+u:w_ays ak:n_ew ("attack-2.toml", md:nothing, 1)
 
 # The levels, each won and lost by the scripts on standard input.
 (_, first) := u:g_ather 0 t_ake e_nclose ""

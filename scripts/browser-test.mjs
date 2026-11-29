@@ -769,6 +769,21 @@ if (capture) {
   mkdirSync(join(root, "images/look"), { recursive: true });
   writeFileSync(join(root, "images/look/defense.png"), Buffer.from(shot.data, "base64"));
 }
+// A road that branches (the storm, the castle's sixth place): each
+// enemy takes the road or a track cutting the corner of the road's
+// loop, as the seed chooses, and one is seen on the track (rows 6 and
+// 7 of column 17 of the map seen from behind the wall), where the road
+// itself never runs.
+check(await open("?hold&debug&fresh"), "the castle's map of every place");
+await page("window.game.feed('choose 1 6'), 1");
+check((await caption()).startsWith("Gold 100, lives 12, wave 0 of 5."), "its sixth place is a level of Castle Defense, the storm");
+await space();
+let onTrack = false;
+for (let k = 0; k < 60 && !onTrack; k++) {
+  await ticks(4);
+  onTrack = await page("[...window.game.picture().matchAll(/piece\\('runner', nums\\('([-0-9.]+) ([-0-9.]+) /g)].some((m) => Math.abs(Number(m[1]) - 16.5) < 0.01 && Number(m[2]) > 5.0 && Number(m[2]) < 7.4)");
+}
+check(onTrack, "an enemy walks the track beside the road's loop: the road branches");
 
 // The flat picture alone.
 check(await open("?flat&hold&game=walk&fresh"), "the flat page starts");

@@ -553,6 +553,35 @@ defaults drawn from the repositories above.
   screen: "15 coins came in while you were away; 10 strikes by hand
   left") and it cannot be outgrown by waiting, since only so many
   places can be won.
+- D-NEW-paths. A road may branch: more than one way to the bridge
+  (feedback F8). A scenario says its branches, `branches = ["16 4, 13
+  4, 13 7"]`: each branch's corners, in the rows and columns of the
+  zone's map as its file draws it (never turned, so a defender's level
+  and an attacker's on one map say the same line), joined by straight
+  runs. The first and last corners are on the map's road, the last
+  nearer the gate; the tiles between are open ground and are laid on
+  the map as road (`md:m_ap`), so the board and the scene show the
+  branch, and every mode on that scenario sees it. Branches are the
+  scenario's, not the zone map's: the battlefield's own file is shared
+  by the walk, the on-foot walk and five levels, and only the levels
+  that branch change. `md:r_oads` gives the walkers' ways: every route
+  (the map's own road, then for each branch that road with the stretch
+  between the branch's ends taken by the branch) stacked in one table,
+  and for each walker its route's start in it and its length; a tower
+  against every walker stays one table, each walker's place looked up
+  by its own start. Which way a walker takes is chosen by the seed
+  (`lib/Rng`, stream 1), each walker independently, so the same seed
+  is the same game; alternating was rejected as too easy to read. A
+  map without branches has one route and draws nothing from the
+  generator, so those levels play byte for byte as before. A branch
+  that is wrong (corners that are not rows and columns, a run not
+  along a row or a column, a corner off the map, a tile met twice,
+  water or wall between its ends, an end off the road, a branch that
+  runs back from the gate) is a message naming the file and the field
+  (`md:p_roblem` checks it). The first levels to branch: the storm
+  (`level-3.toml`) and Storm the Bridge in snow (`attack-2.toml`), a
+  track cutting the corner of the road's loop before the bridge (23
+  steps against the road's 37).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
