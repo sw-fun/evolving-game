@@ -227,7 +227,7 @@ l:v_iew := { s ->
 h:s_ays := { s ->
   (zone, _, _, _) := s
   md:won = l:s_tatus s ? " You are there."
-  " W A S D walk; the arrows or the mouse look. " c_at zone
+  " W A S D walk; the arrows or the mouse look; M: map. " c_at zone
 }
 ## What to find, as the scenario says it (goal = ["..."]), or the gate.
 h:g_oal := { file -> n_ot file md:h_as "goal" ? "Find the gate."; file md:f_ield "goal" }

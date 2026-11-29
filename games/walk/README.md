@@ -64,7 +64,8 @@ M shows a mini map and M again hides it: at the picture's top left,
 the tiles you may walk on (the streets, in the city), the gate or
 door you are looking for, and you on them, a dot with a line the way
 you face. It is drawn by `lib/View` (`vw:m_ini`), over the 3D view
-too; `roam.xtl` shows it in the city.
+too; `roam.xtl` shows it in the city. The caption under every walk
+says so (`M: map.`), as the mazes' do.
 
 ## Play it
 

@@ -583,7 +583,11 @@ defaults drawn from the repositories above.
   (`assets/Castle.xtl`), not a tint, as the player draws a model in
   its own colors. Proven by `lib/test.xtl` (seed 7: 90 white, 98 ochre
   and 98 rose houses, 39 white and 40 blue halls) and
-  `assets/expected/pieces.out` (every opening).
+  `assets/expected/pieces.out` (every opening). And the mini map is
+  named where it is used (feedback F23: the city's mini map was easy
+  to miss, said only in the help): every walk's caption (the city, the
+  battlefield on foot, the camp, the long bridge, the fields) says "M:
+  map.", as the mazes' do.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
