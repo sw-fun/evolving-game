@@ -1,0 +1,1 @@
+Plan D31: a sarcastic, discouraging guard at a camp (the winter camp or the battlefield on foot). Lines and a strategy as data: sarcasm and discouragement that never block the way; answered well, a grudging hint or praise. Goldens: every ending of its talk; the attack still winnable.

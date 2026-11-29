@@ -16,6 +16,10 @@
 ## turned: no facing).
 ##
 ## The state is (stage, road, level, towers, foes, numbers):
+##   road     the ways the creeps walk (md:r_oads): every route from the
+##            cart to the gate stacked, a row a tile, and for each creep
+##            the row its route starts after and its steps; a level
+##            whose road branches has a route for each way
 ##   level    (tower table, enemy table, plan): a row a kind of tower
 ##            (cost, range, damage, cooldown, splash, slow) and of
 ##            creep (hit points, speed, armor, bounty, cost); the plan
@@ -99,24 +103,28 @@ h:p_lan := { (file, map) ->
 
 ## Where creeps so far along a road are on the board, a row each: x,
 ## y, and the way each faces (hx hy): between the middles of two tiles.
-h:o_nRoad := { road prog ->
-  i := 1 + 0 m_ax ((t_ally road) - 2) m_in f_loor prog
-  from := f_loat i s_elect road
-  to := f_loat (i + 1) s_elect road
+h:o_nRoad := { (tiles, starts, ends) prog ->
+  i := 1 + 0 m_ax (ends - 1) m_in f_loor prog
+  from := f_loat (starts + i) s_elect tiles
+  to := f_loat (starts + i + 1) s_elect tiles
   part := 0.0 m_ax prog - f_loat i - 1
   at := (from + (o_\ (2 c_at t_ally prog) r_eshape part c_at part) * to - from) - 0.5
   o_\ (4 c_at t_ally prog) r_eshape (2 s_elect_2 at) c_at (f_irst_2 at) c_at (2 s_elect_2 to - from) c_at f_irst_2 to - from
 }
 ## Which creeps are on the road: come, alive, and not yet at the gate.
-h:o_ut := { (road, hp, prog) -> (prog >= 0.0) & (hp > 0.0) & prog < f_loat (t_ally road) - 1 }
+h:o_ut := { (road, hp, prog) -> (prog >= 0.0) & (hp > 0.0) & prog < h:e_nd road }
+## How far along its road each walker is at the gate, in tiles.
+h:e_nd := { (_, _, ends) -> f_loat ends }
+## A road for one walker, the first route's: where the cart stands.
+h:o_ne := { (tiles, _, _) -> (tiles, 1 r_eshape 0, 1 r_eshape 1) }
 ## The creeps through the gate.
-h:t_hrough := { (road, foes) -> ((f_irst_2 foes) > 0.0) & (3 s_elect_2 foes) >= f_loat (t_ally road) - 1 }
+h:t_hrough := { (road, foes) -> ((f_irst_2 foes) > 0.0) & (3 s_elect_2 foes) >= h:e_nd road }
 ## The defender's towers standing at a time.
 h:s_tanding := { (plan, now) -> now >= 4 s_elect_2 plan }
 
 ### The protocol
 
-# :: (Num a, Any b, Num c) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Int, (Float, Float, Float), Float, Float, Float)
+# :: (Num a, Num b) => (Char, (Box Char, a), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int), (Float, Float, Float), Float, Float, Float)
 ## A level from a scenario's file, in a world, with a seed: its map lit
 ## as its hour is and seen from the camp, its road, its towers',
 ## creeps' and plan's numbers, nothing sent. The purse is the world's
@@ -141,7 +149,7 @@ l:n_ew := { (file, world, seed) ->
   foes := o_\ (5 c_at slots) r_eshape (slots r_eshape 0.0) c_at (slots r_eshape 0.0) c_at (slots r_eshape -1.0) c_at (slots r_eshape 0.0) c_at slots r_eshape 0.0
   made := o_\ (7 c_at t_ally plan) r_eshape (f_irst_2 plan) c_at (2 s_elect_2 plan) c_at (3 s_elect_2 plan) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at (t_ally plan) r_eshape 9.0
   n := gold c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at need c_at cheap
-  (stage, map w:r_oad 1, (towers, enemies, plan), made, foes, n)
+  (stage, (file, seed) md:r_oads slots, (towers, enemies, plan), made, foes, n)
 }
 
 ### A tick
@@ -199,7 +207,7 @@ h:t_ick := { s dt ->
   (stage, road, level, towers, foes, n) := s
   (tt, et, plan) := level
   now := dt + 3 s_elect n
-  long := f_loat (t_ally road) - 1
+  long := h:e_nd road
   kind := f_loor f_irst_2 foes
   due := (kind > 0) & now >= 5 s_elect_2 foes
   hp := 2 s_elect_2 foes
@@ -250,7 +258,7 @@ h:c_lick := { s p ->
   j = 4 ? h:s_end s
   s h:c_hoose j
 }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), h, (Float, Float, Float), Float, Float, Float) -> (Char, Float, Char) -> (((a, b, c), Float, d, e, f, g), h, (Float, Float, Float), Float, Float, Float)
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (Char, Float, Char) -> (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float)
 ## The state after an event: time passes; a key chooses a creep (1 2
 ## 3) or sends one (space); a click on a creep's name or on Send does
 ## the same.
@@ -263,7 +271,7 @@ l:s_tep := { s e ->
 # :: Any a => a -> Box Char
 ## The events it takes: time, the keys 1 2 3 and space, a click.
 l:l_egal := { s -> "tick S" "key 1" "key 2" "key 3" "key space" "click X Y" }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), h, (Float, Float, Float), Float, Float, Float) -> Int
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> Int
 ## Won when enough creeps are through; lost when the gold cannot pay
 ## for the cheapest, or the cart is empty, and none sent is still to
 ## come or on the road; playing until then.
@@ -278,7 +286,7 @@ l:s_tatus := { s ->
 
 ### What it shows
 
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), h, (Float, Float, Float), Float, Float, Float) -> Int
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> Int
 ## The game in numbers: gold, creeps sent, on the road, fallen, through,
 ## and the defender's towers standing.
 l:c_ount := { s ->
@@ -320,7 +328,7 @@ h:b_uttons := { (map, et, kind) ->
   words := ('{ k -> e_nclose "#" c_at (d_isclose k s_elect mark) c_at (f_ormat k) c_at " " c_at (d_isclose k s_elect h:names) c_at " (" c_at (d_isclose k s_elect costs) c_at " gold)" } e_ach r_ange 3) c_at e_nclose "#Send"
   (words, o_\ (8 c_at 4) r_eshape x c_at y c_at (4 r_eshape 0.0) c_at (4 r_eshape 1.0) c_at (4 r_eshape 0.0) c_at x c_at y c_at 4 r_eshape 0.05)
 }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), h, (Float, Float, Float), Float, Float, Float) -> (((a, b, c), Float, d, e, f, g), Box Char, Box Char, Float, Char)
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (((a, b, c), Float, d, e, f, g), Box Char, Box Char, Float, Char)
 ## What to show (lib/View): the battlefield seen from the camp, every
 ## creep sent and every tower of the plan a piece, the siege cart, the
 ## buttons, and the line under it. A creep keeps its piece from when it
@@ -340,8 +348,10 @@ l:v_iew := { s ->
   hp := sent s_elect 2 s_elect_2 foes
   prog := sent s_elect 3 s_elect_2 foes
   fn := t_ally hp
-  out := f_loat h:o_ut (road, hp, prog)
-  at := road h:o_nRoad 0.0 m_ax prog
+  (tiles, starts, ends) := road
+  mine := (tiles, sent s_elect starts, sent s_elect ends)
+  out := f_loat h:o_ut (mine, hp, prog)
+  at := mine h:o_nRoad 0.0 m_ax prog
   step := 0.05 * out * kind s_elect 2 s_elect_2 et
   x := (out * f_irst_2 at) - 300.0 * 1.0 - out
   y := (out * 2 s_elect_2 at) - 300.0 * 1.0 - out
@@ -358,14 +368,14 @@ l:v_iew := { s ->
   tk := f_loor f_irst_2 towers
   models := (kind s_elect "runner" "brute" "shield") c_at (tk s_elect "archer" "fire" "ice") c_at (lit s_elect tk) s_elect "*dust" "*fire" "*splash"
   clips := (fn r_eshape e_nclose "walk") c_at ((1 + age < 0.4) s_elect "idle" "fire") c_at (t_ally lit) r_eshape e_nclose ""
-  from := road h:o_nRoad 1 r_eshape 0.0
+  from := (h:o_ne road) h:o_nRoad 1 r_eshape 0.0
   cx := (f_irst_2 from) - 0.7 * 3 s_elect_2 from
   cy := (2 s_elect_2 from) - 0.7 * 4 s_elect_2 from
   cart := 1 8 r_eshape cx c_at cy c_at (3 s_elect_2 from) c_at (4 s_elect_2 from) c_at 0.0 c_at cx c_at cy c_at 0.05
   (words, buttons) := h:b_uttons (map, et, f_loor 2 s_elect n)
   vw:m_any (stage, models c_at (e_nclose "cart") c_at words, clips c_at (e_nclose "") c_at 4 r_eshape e_nclose "", walk c_at stand c_at burst c_at cart c_at buttons, h:c_aption s)
 }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), h, (Float, Float, Float), Float, Float, Float) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left while playing; lost, and nothing changes in the
 ## world (the gold was never spent there); won, and the bridge is
 ## stormed and the world's gold is what was left at the end (it was

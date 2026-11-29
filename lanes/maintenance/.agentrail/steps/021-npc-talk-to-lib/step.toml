@@ -1,0 +1,8 @@
+number = 21
+slug = "npc-talk-to-lib"
+status = "pending"
+description = "Plan D31, first: a character stands on a cell of a walk's map (data, checked:..."
+role = "production"
+context_files = []
+created_at = "2026-11-29T13:31:30"
+commits = []

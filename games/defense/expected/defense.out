@@ -399,3 +399,44 @@ resource.xp 70
 outcome: lost
 zone.hill-fort.gate-breached 1
 fact.gate-breached 1
+0
+................S...
+................:...
+................:...
+................:...
+......:::::::::::...
+......:.........:...
+......:.........:...
+......:::::::::::...
+.............:......
+~~~~~~~~~~~~~=~~~~~~
+~~~~~~~~~~~~~=~~~~~~
+.............:......
+^............:.....^
+^^.......:::::....^^
+^^^......:.......^^^
+^^^^.....:.....^^^^^
+#########G##########
+....................
+....................
+....................
+23 23 23 37 23 37 23 37 37 23 23 37 37 23 23 23 23 23 37 23 37 37 37 23 23 23 23 37 37 23 23 37 37 37 23 23 23 23 37 23 37 23 37 37 23 37 23 23
+37 37 23 37 37 23 23 37 37 37 37 37 23 37 23 23 37 37 23 23 37 23 37 23 37 23 37 37 37 23 37 37 37 37 37 23 37 37 37 23 23 37 23 23 37 23 37 23
+1
+60 10 1 2 0 8 0
+76 10 2 3 1 15 0
+73 7 3 4 0 21 3
+91 7 4 5 0 29 3
+139 7 5 7 0 45 3
+outcome: won
+fact.bridge-held 1
+fact.defense-won 1
+resource.gold 139
+resource.xp 64
+100 -1 5 0 37 0 11
+outcome: lost
+zone.battlefield.gate-breached 1
+fact.gate-breached 1
+fixtures/bad-branch-water.toml: branches: "16 4, 9 4, 9 7": a tile between its ends is not open ground
+fixtures/bad-branch-back.toml: branches: "13 7, 13 4, 16 4": it joins the road no nearer the gate than it leaves it
+fixtures/bad-branch-corners.toml: branches: "16 4, 13": its corners, a row and a column each ("16 4, 13 4"), two at least

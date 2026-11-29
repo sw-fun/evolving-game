@@ -1,0 +1,1 @@
+Plan D31: a prankster in the gate maze. Lines and a strategy as data: small tricks (a few coins hidden, a false turn named) that cost little and never trap; its pranks are catchable (its look and lines say what it is). Goldens: every ending of its talk, the coins taken capped, the maze still completable after any prank.

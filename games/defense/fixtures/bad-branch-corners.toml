@@ -1,0 +1,9 @@
+# A level whose branch is drawn wrong: a corner without its column.
+# Read by defense.xtl, which prints the message naming the file and
+# the field.
+mode = ["defense"]
+title = ["Defend the Bridge: a branch drawn wrong"]
+zones = ["../../../world/zones.toml"]
+zone = ["battlefield"]
+facing = ["out"]
+branches = ["16 4, 13"]

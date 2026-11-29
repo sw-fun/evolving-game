@@ -1,0 +1,1 @@
+Plan D31: a merchant in the city who sells and sometimes gives items (the gear F17 brings: armor, health kits, revives). Lines and a strategy as data; prices checked against the gold a battle brings (D30's measures); an item bought reaches the inventory through the outcome and is usable where F17 says. Goldens: buying with and without enough gold, a gift, every ending.

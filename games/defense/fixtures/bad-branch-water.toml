@@ -1,0 +1,9 @@
+# A level whose branch would cross the river: the tiles between a
+# branch's ends must be open ground. Read by defense.xtl, which prints
+# the message naming the file and the field.
+mode = ["defense"]
+title = ["Defend the Bridge: a branch through the river"]
+zones = ["../../../world/zones.toml"]
+zone = ["battlefield"]
+facing = ["out"]
+branches = ["16 4, 9 4, 9 7"]

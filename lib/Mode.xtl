@@ -45,6 +45,7 @@
 
 "cp:" u_se< "Camp"
 "sk:" u_se< "Sky"
+"rg:" u_se< "Rng"
 "sm:" u_se< "Sim"
 "st:" u_se< "Strings"
 "vg:" u_se< "Village"
@@ -200,16 +201,139 @@ l:z_ones := { file -> (h:d_ir file) c_at file l:f_ield "zones" }
 ## turned half round when the scenario says facing = ["out"] (seen from
 ## behind its wall, as a defender sees it). A wrong map is the
 ## scenario's error.
-l:m_ap := { file ->
+## The map has the scenario's branches laid on it as road (md:r_oads).
+l:m_ap := { file -> file h:s_een h:p_aved (file, h:z_oneMap file) }
+## A scenario's zone's map, as its file has it.
+h:z_oneMap := { file ->
   zones := l:z_ones file
   zone := file l:f_ield "zone"
-  map := '{ @ -> zones w:z_oneMap zone } []T_RAP '{ err ->
+  '{ @ -> zones w:z_oneMap zone } []T_RAP '{ err ->
     n_ot "bad-map" m_atch []E_CODE err ? []H_ALT err
     (file, "zone") h:f_ail []E_MESSAGE err
   }
+}
+## A map as the scenario sees it: turned half round when it faces out.
+h:s_een := { file map ->
   n_ot file l:h_as "facing" ? map
   n_ot "out" m_atch file l:f_ield "facing" ? (file, "facing") h:f_ail "it says how the map is seen: \"out\" (from behind its wall, looking out), or leave it out"
   w:t_urned map
+}
+
+### Roads that branch
+
+## A sign: -1, 0 or 1.
+h:s_ign := { v -> (v > 0) - v < 0 }
+## A place's number along the raveled map, in a map so many columns wide.
+h:f_lat := { c places -> (2 s_elect_2 places) + c * (f_irst_2 places) - 1 }
+## A branch's text, "16 4, 13 4, 13 7": its corners, a row each (row,
+## column); anything else is the scenario's error, naming the branch.
+h:c_orners := { file text ->
+  clean := []U_CHAR ([]U_CS text) - 12 * text = f_irst ","
+  n := '{ @ -> n_umbers clean } []T_RAP '{ err -> []R_ECOVER 0 r_eshape 0.5 }
+  whole := '& r_/ (f_loat n) = f_loat f_loor n
+  ok := whole & (0 = (t_ally n) m_od 2) & 4 <= t_ally n
+  n_ot ok ? (file, "branches") h:f_ail "\"" c_at text c_at "\": its corners, a row and a column each (\"16 4, 13 4\"), two at least"
+  (((t_ally n) d_iv 2) c_at 2) r_eshape f_loor n
+}
+## A branch's tiles, from its first corner to its last, in a map: the
+## corners joined by straight runs along a row or a column. A run that
+## is not straight, a corner off the map, a tile met twice, or one
+## between its ends that is not open ground, is the scenario's error.
+h:b_ranch := { (file, map) text ->
+  corners := file h:c_orners text
+  f_ail := { what -> (file, "branches") h:f_ail "\"" c_at text c_at "\": " c_at what }
+  rc := w:s_ize map
+  off := (1 > 'm_in r_/ r_avel corners) | ((f_irst rc) < 'm_ax r_/ f_irst_2 corners) | (2 s_elect rc) < 'm_ax r_/ 2 s_elect_2 corners
+  off ? f_ail "a corner is off the map"
+  from := -1 d_rop corners
+  d := (1 d_rop corners) - from
+  bent := n_ot '& r_/ ((0 = f_irst_2 d) | 0 = 2 s_elect_2 d) & (0 < (a_bs f_irst_2 d) + a_bs 2 s_elect_2 d)
+  bent ? f_ail "each run from a corner to the next goes along a row or a column"
+  n := (a_bs f_irst_2 d) + a_bs 2 s_elect_2 d
+  run := n r_eplicate r_ange t_ally n
+  k := ((r_ange t_ally run) - run s_elect 0 c_at '+ s_\ n) - 1
+  rows := (run s_elect f_irst_2 from) + k * run s_elect h:s_ign f_irst_2 d
+  cols := (run s_elect 2 s_elect_2 from) + k * run s_elect h:s_ign 2 s_elect_2 d
+  tiles := (o_\ (2 c_at t_ally run) r_eshape rows c_at cols) c_at 1 2 r_eshape r_avel -1 t_ake corners
+  at := (2 s_elect rc) h:f_lat tiles
+  n_ot (t_ally at) = t_ally u_nique at ? f_ail "it meets a tile twice"
+  inner := 1 d_rop -1 d_rop at
+  n_ot '& r_/ (0 = 0) c_at 1 = inner s_elect r_avel w:t_iles map ? f_ail "a tile between its ends is not open ground"
+  tiles
+}
+## A scenario's branches (branches = ["16 4, 13 4, 13 7"], rows and
+## columns of the map as its file has them, not turned); none when it
+## says none.
+h:b_ranches := { file ->
+  n_ot file l:h_as "branches" ? 0 t_ake e_nclose ""
+  file l:l_ist "branches"
+}
+## A map with the tiles between the ends of each branch laid as road.
+h:p_aved := { (file, map) -> (file, map) h:l_ay h:b_ranches file }
+h:l_ay := { (file, map) texts ->
+  0 = t_ally texts ? map
+  (name, kinds, heights) := map
+  tiles := (file, map) h:b_ranch d_isclose f_irst texts
+  on := (r_ange t_ally r_avel kinds) m_ember? 1 d_rop -1 d_rop (2 s_elect s_hape kinds) h:f_lat tiles
+  laid := (s_hape kinds) r_eshape (4 * on) + (r_avel kinds) * n_ot on
+  (file, (name, laid, heights)) h:l_ay 1 d_rop texts
+}
+## Places of a map as a scenario sees them: turned half round with the
+## map when it faces out.
+h:s_eenAt := { (file, map) places ->
+  n_ot file l:h_as "facing" ? places
+  (((t_ally places) c_at 2) r_eshape 1 + w:s_ize map) - places
+}
+## The routes from the map's first entrance to its gate, stacked, and
+## each one's length: the map's own road, then for each branch that
+## road with the stretch between the branch's ends taken by the branch.
+## A branch whose first or last corner is not on the road, or that
+## joins it again no nearer the gate than it leaves it, is the
+## scenario's error.
+h:r_outes := { file ->
+  map := h:z_oneMap file
+  road := (file h:s_een map) w:r_oad 1
+  (road, t_ally road) h:a_long (file, map, road, h:b_ranches file)
+}
+h:a_long := { (tiles, lengths) (file, map, road, texts) ->
+  0 = t_ally texts ? (tiles, lengths)
+  text := d_isclose f_irst texts
+  f_ail := { what -> (file, "branches") h:f_ail "\"" c_at text c_at "\": " c_at what }
+  b := (file, map) h:s_eenAt (file, map) h:b_ranch text
+  c := 2 s_elect w:s_ize map
+  on := c h:f_lat road
+  at := c h:f_lat b
+  s := on i_ndexOf f_irst at
+  e := on i_ndexOf f_irst -1 t_ake at
+  s > t_ally on ? f_ail "its first corner is not on the road"
+  e > t_ally on ? f_ail "its last corner is not on the road"
+  e <= s ? f_ail "it joins the road no nearer the gate than it leaves it"
+  route := ((s - 1) t_ake road) c_at b c_at e d_rop road
+  (tiles c_at route, lengths c_at t_ally route) h:a_long (file, map, road, 1 d_rop texts)
+}
+## How many routes there are, and the route each of n walkers takes:
+## the seed chooses (lib/Rng, stream 1), so the same seed gives the
+## same choices; with one route, every walker takes it.
+h:p_ick := { (seed, k) n ->
+  k = 1 ? n r_eshape 1
+  ((rg:s_eed seed, 1) rg:w_ords r_ange n) rg:b_elow k
+}
+# :: (Char, Int) -> Int -> (Int, Int, Int)
+## The roads n walkers take from a scenario's map's first entrance to
+## its gate, seen as the scenario sees the map: (file, seed) md:r_oads
+## n is (tiles, starts, ends): every route's places stacked (a row a
+## place, row and column), then for each walker the row its route
+## starts after (0 for the first) and the number of steps it is long.
+## A map with no branches has one route, its own road; a scenario's
+## branches (branches = ["16 4, 13 4, 13 7"]: corners, joined by
+## straight runs over open ground, leaving the road and joining it again
+## nearer the gate) are each one more, and are laid on its map as road
+## (md:m_ap). Which route a walker takes is the seed's choice.
+l:r_oads := { (file, seed) n ->
+  (tiles, lengths) := h:r_outes file
+  first := -1 d_rop 0 c_at '+ s_\ lengths
+  pick := (seed, t_ally lengths) h:p_ick n
+  (tiles, pick s_elect first, (pick s_elect lengths) - 1)
 }
 # :: Num a => Char -> ((Char, Int, Int), Float, Box Char, Float, Char, a)
 ## A scenario's stage (lib/View), ready to draw: its zone's map made
@@ -292,13 +416,16 @@ h:g_round := { (map, snow) -> snow > 0.0 ? vw:w_inter (map, snow); vw:s_mooth ma
 # :: Char -> Char -> Char
 ## What is wrong with a scenario for a mode, as a message, or the empty
 ## text: mode md:p_roblem file. It must name that mode, have a title,
-## and a zone with a good map.
+## and a zone with a good map, and any branches it says must branch
+## from the road and join it again (md:r_oads).
 l:p_roblem := { mode file ->
   '{ @ ->
     named := file l:f_ield "mode"
     n_ot mode m_atch named ? (file, "mode") h:f_ail "this scenario is for the mode " c_at named c_at ", not " c_at mode
     _ := file l:f_ield "title"
     _ := l:m_ap file
+    n_ot file l:h_as "branches" ? ""
+    _ := h:r_outes file
     ""
   } []T_RAP '{ err ->
     n_ot "bad-scenario" m_atch []E_CODE err ? []H_ALT err

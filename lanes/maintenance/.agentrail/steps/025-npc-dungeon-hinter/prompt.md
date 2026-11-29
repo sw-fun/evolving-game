@@ -1,0 +1,1 @@
+Plan D31: a hint-giver in the dungeon who is sometimes wrong. Lines and a strategy as data; a hint is a fact the player can check in the dungeon; whether it is true is dealt by lib/Rng from the seed (D6), and the character warns it is not always right, so a lie is catchable. Goldens: a true hint, a false one, every ending; the dungeon still completable either way.

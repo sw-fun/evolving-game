@@ -14,6 +14,13 @@ zone = ["battlefield"]
 # out at the road the enemy comes along (the map turned half round).
 facing = ["out"]
 
+# A second way to the bridge: a track leaves the road and joins it
+# again nearer the gate, laid as road over the grass between. Its
+# corners are rows and columns of the zone's map as its file draws it
+# (world/battlefield.toml, not turned), joined by straight runs. Each
+# enemy takes the road or the track, as the level's seed chooses.
+branches = ["16 4, 13 4, 13 7"]
+
 # What stands behind the wall: the village, made from a seed, so many
 # tiles wide and deep (lib/Village). The same line in every scenario
 # is the same village.

@@ -13,6 +13,7 @@
 "df:" u_se< "Defending"
 "md:" u_se< "Mode"
 "t:" u_se< "Text"
+"w:" u_se< "World"
 
 scenario := "defend.toml"
 start := df:n_ew (scenario, md:nothing, 1)
@@ -125,3 +126,53 @@ _ := u:s_ay df:o_utcome held
 taken := u:h_eld (5 r_eshape e_nclose "key space") c_at u:t_icks 1200
 df:c_ount taken
 _ := u:s_ay df:o_utcome taken
+
+# The storm (level-3.toml): its road branches. A track leaves the road
+# where it first turns and joins it again before the bridge (branches =
+# ["16 4, 13 4, 13 7"], rows and columns of the map as its file draws
+# it), laid on the map as road: seen from behind the wall, the track
+# runs down the right of the loop. The scenario is right for this mode.
+# Each enemy takes the road (37 steps from the entrance to the gate) or
+# the track (23), as the seed chooses: the steps of each enemy's way,
+# in the level's order, with seed 1 and with seed 2; the same seed
+# chooses the same.
+t_ally df:mode md:p_roblem "level-3.toml"
+w:d_raw md:m_ap "level-3.toml"
+u:w_ays := { seed ->
+  (_, (_, _, ends), _, _, _, _) := df:n_ew ("level-3.toml", md:nothing, seed)
+  ends
+}
+u:w_ays 1
+u:w_ays 2
+(u:w_ays 1) m_atch u:w_ays 1
+# A written order of building wins it: archers where the two ways have
+# met, above the bridge, then ice, fire and more archers about them and
+# below the bridge (the counts after each wave, and how it ends; some
+# builds are refused for want of gold); every wave sent at once with
+# nothing built loses it.
+storm := df:n_ew ("level-3.toml", md:nothing, 1)
+u:s_torm := { lines ->
+  (_, s) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (lines, storm)
+  s
+}
+s1 := "key 1" "choose 9 13" "choose 9 15" "key space" c_at u:t_icks 500
+s2 := s1 c_at "choose 12 13" "key space" c_at u:t_icks 600
+s3 := s2 c_at "key 3" "choose 7 14" "key 1" "choose 12 15" "key space" c_at u:t_icks 600
+s4 := s3 c_at "key 2" "choose 9 12" "key 1" "choose 7 13" "key space" c_at u:t_icks 800
+s5 := s4 c_at "key 2" "choose 14 11" "key 1" "choose 14 9" "choose 7 15" "key 3" "choose 12 12" "key space" c_at u:t_icks 1000
+df:c_ount u:s_torm s1
+df:c_ount u:s_torm s2
+df:c_ount u:s_torm s3
+df:c_ount u:s_torm s4
+calm := u:s_torm s5
+df:c_ount calm
+_ := u:s_ay df:o_utcome calm
+lashed := u:s_torm (5 r_eshape e_nclose "key space") c_at u:t_icks 1200
+df:c_ount lashed
+_ := u:s_ay df:o_utcome lashed
+# A branch that is wrong is a message naming the file and the field: one
+# through the river, one that runs back from the bridge, one drawn
+# without a corner's column.
+df:mode md:p_roblem "fixtures/bad-branch-water.toml"
+df:mode md:p_roblem "fixtures/bad-branch-back.toml"
+df:mode md:p_roblem "fixtures/bad-branch-corners.toml"

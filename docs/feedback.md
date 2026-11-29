@@ -18,7 +18,7 @@ commit), won't fix (why), duplicate (of which).
 | F5 | 2026-11-23 | Path colors; characters that move too fast; the restart buttons. Only a summary was forwarded. | new: needs the email's text | |
 | F6 | 2026-11-23 | The music and map keys (M for the mini map, \ to mute) and the music's transitions. | fixed: M is the map in every game, \ mutes, [ ] the volume; bridges between music sets (D21, D23) | |
 | F7 | 2026-11-21 | Praise: the look is professional; the order of the places suits the progression; attack and defend both there. | no action | |
-| F8 | 2026-11-21 | The bridges' approaches could branch: more than one path to the bridge. | triaged | 008 |
+| F8 | 2026-11-21 | The bridges' approaches could branch: more than one path to the bridge. | fixed (D32): the storm and the snow attack have a track cutting the road's loop, each walker's way dealt from the seed | 008 |
 | F9 | 2026-11-21 | The storm bridge is hard to see: the path approaching the bridge is lost in the low visibility (summer and snow are fine). | moved to the year's saga: the storm becomes Spring's showers, lit by lightning (D26) | 003, reserved |
 | F10 | 2026-11-21 | The gate maze seems made as you play, always as long as it can be. Confirmed in the code: X_eTaL-games' maze puts the way out at the open block farthest from the start, so every maze is its longest walk. | triaged | 006 |
 | F11 | 2026-11-21 | The city needs a map, or a key for a view from above. | fixed: the city's mini map (M) | |
