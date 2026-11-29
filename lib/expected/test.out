@@ -459,6 +459,13 @@ fixtures/bad-lightning-most.toml: lightning: most is 5.0, under least
 fixtures/bad-lightning-strength.toml: lightning: strength is 1.5: more than 0 and at most 1 is wanted
 fixtures/bad-lightning-missing.toml: lightning: it says least, most and strength ("least 4", "most 10", "strength 0.8")
 fixtures/bad-lightning-number.toml: lightning: many is not a number
+0 0 1 1
+1 0 0 0
+1 1 1 1
+12
+fixtures/bad-road-margin.toml: road: it says how far from the road you may walk, a whole number of tiles ("margin 1")
+fixtures/bad-road-whole.toml: road: it says how far from the road you may walk, a whole number of tiles ("margin 1")
+fixtures/bad-road-missing.toml: road: it says how far from the road you may walk, a whole number of tiles ("margin 1")
 sun(nums('0.341 0.727 0.474', 3)[0], '#afc3f2', 2.25)
 sky('#49506e', '#616a85', 1.05)
 fog('#535c76', 0.011)

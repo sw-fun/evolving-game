@@ -440,6 +440,13 @@ check(/tiles\('tent'/.test(await page("document.querySelector('#flat svg metadat
 await page("window.game.feed('choose 2 87'), 1");
 await sleep(1500);
 await page("window.game.feed('choose 3 87'), 1");
+// Kept to the road (road = ["margin 1"]): D held two and a half
+// seconds would step six tiles east; the ground a tile off the road
+// stops you at column 15.
+await page("window.game.feed('choose 2 68'), 1");
+await sleep(2500);
+await page("window.game.feed('choose 3 68'), 1");
+check(/^Row \d+, column 15,/.test(await caption()), `walking east off the road, you stop a tile from it (${(await caption()).slice(0, 30)})`);
 if (capture) {
   await sleep(600);
   const img = await send("Page.captureScreenshot", { format: "png" });

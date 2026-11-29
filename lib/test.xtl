@@ -421,6 +421,14 @@ t_ally md:l_ightning lights
 md:l_ightning "../games/walk/fields.toml"
 u:l_ightning := { name -> '{ @ -> f_ormat md:l_ightning "fixtures/" c_at name c_at ".toml" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
 _ := t:l_ines '{ n -> e_nclose u:l_ightning d_isclose n } e_ach "bad-lightning-least" "bad-lightning-most" "bad-lightning-strength" "bad-lightning-missing" "bad-lightning-number"
+# A scenario's road and its margin (road = ["margin 0"]): every tile
+# off the road is blocked to a walk on foot; past a margin of 1, none
+# on this small map; each wrong margin is a message naming the file and
+# the field.
+0 + md:b_locked "fixtures/road-margin.toml"
+'+ r_/ r_avel (w:r_ead "fixtures/small.toml") w:a_long 1
+u:b_locked := { name -> '{ @ -> f_ormat '+ r_/ r_avel 0 + md:b_locked "fixtures/" c_at name c_at ".toml" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+_ := t:l_ines '{ n -> e_nclose u:b_locked d_isclose n } e_ach "bad-road-margin" "bad-road-whole" "bad-road-missing"
 # A flash in a view: the scene writes its light after the stage's own
 # (so it counts while it lasts), and the picture's flat group ends with
 # a cold white wash as strong as the flash; the text does not show it.

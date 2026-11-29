@@ -286,8 +286,8 @@ Row 16, column 9, facing east. W A S D walk, or click the ground; the arrows or 
 (78, 3900, 86)
 16 9
 eye(nums('8.277 15.978 0.5', 3)[0], nums('0.955 0.296 6.0', 3)[0], 60, 0.05)
-12 4
-20 1
+15 4
+20 3
 4 11
 won
 fact.walked-in 1

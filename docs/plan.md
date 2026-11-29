@@ -571,6 +571,22 @@ defaults drawn from the repositories above.
   next click walks the way you look. Every walk on foot (`roam`) has
   it. Proven by `games/walk/pointer.xtl` and the browser test.
 
+- D-NEW-foot-road. Attacking on foot keeps to the road (feedback F20:
+  in the winter camp and on the battlefield on foot you could walk
+  off the path straight to the gate or the bridge, which will matter
+  once defense towers stand along it). A scenario may say how far
+  from the road you may walk: `road = ["margin 1"]`, in whole tiles,
+  the diagonal counted as one, from every entrance's road to the gate
+  (`w:a_long`). Past it the ground stops you as a wall does: it is
+  part of `md:b_locked`, with a village's houses and a camp's tents,
+  so the mini map draws the way you may walk. Blocked, not slowed:
+  the simpler rule, and nothing to tune. A margin that is not a whole
+  number of 0 or more is a message naming the file and the field. The
+  camp and the battlefield on foot say `margin 1`; the long bridge,
+  the city and the fields say nothing (their walls and water keep
+  you). Proven by `games/walk/road.xtl` (off the road stopped, along
+  it the gate reached) and `lib/test.xtl`.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
