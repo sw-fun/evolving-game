@@ -562,7 +562,13 @@ defaults drawn from the repositories above.
   and the maze's own shape. Eight mazes walk 28 to 45 steps to the
   way out against longest walks of 44 to 58. Proven by
   `games/castle/maze-check.xtl`, which also floods each maze from the
-  start (a solver) to show its way out can be reached.
+  start (a solver) to show its way out can be reached. A light grows
+  as you near the way out (feedback F15, asked for as a strobe): a
+  steady warm glow over the view, never a flash or a pulse fast enough
+  to trouble a player sensitive to it, from nothing at `maze.toml`'s
+  `glow` (20 steps from the way out) to its brightest on it. The same
+  check walks a maze to its way out by the keys a solver gives
+  (`wr:w_ay`) and wins it.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

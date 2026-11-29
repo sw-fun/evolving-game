@@ -14,3 +14,8 @@ size = ["8", "8"]
 walls = ["#c9a66b", "#a8875a", "#866b48", "#655136", "#463826"]
 floor = ["#3b3a36"]
 ceiling = ["#1c1d26"]
+
+# Read by Warren.xtl (the castle's mode for the maze). The light that
+# grows as you near the way out: how many steps from it it begins to
+# show; it is brightest on the way out, and steady (never a flash).
+glow = ["20"]

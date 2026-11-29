@@ -86,8 +86,9 @@ the next. This is the game the others are parts of.
   with you). Their data are `maze.toml`, `dungeon.toml` and
   `raycaster.toml` here. The gate maze's way out is chosen by the
   seed among the open blocks at least half the longest walk from the
-  start, so a maze is not always as long as it can be
-  ([`maze-check.xtl`](maze-check.xtl)).
+  start, so a maze is not always as long as it can be, and a steady
+  light grows over the view as you near it (from `glow` steps away in
+  `maze.toml`) ([`maze-check.xtl`](maze-check.xtl)).
 
 - **The city.** Inside the gate, the village seen behind the wall is
   walked on foot (the walk's `Roaming`, the scenario

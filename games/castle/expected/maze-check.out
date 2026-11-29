@@ -6,3 +6,13 @@
 28 48
 33 46
 29 56
+48
+outcome: won
+  changes fact.maze-walked 1
+  brings resource.xp 20
+0.0
+0
+0.28
+1
+0.8
+1

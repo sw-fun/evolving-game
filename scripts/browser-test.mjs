@@ -380,6 +380,28 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
     check((await caption()).includes("Steps 1"), `the gate maze takes the Up arrow: a step (${(await caption()).slice(0, 50)})`);
     for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40, nativeVirtualKeyCode: 40 });
     check((await caption()).includes("Steps 2"), `and the Down arrow: a step back, the second step (${(await caption()).slice(0, 30)})`);
+    // The light that grows near the way out (F15): walked by the left
+    // hand on the wall (a perfect maze: it passes every block) until
+    // the glow shows; it is steady (no animation) and not at full.
+    const steps = async () => Number(((await caption()).match(/Steps (\d+)/) || [0, -1])[1]);
+    const glows = () => page("!!document.querySelector('#flat svg .glow')");
+    let at = await steps();
+    for (let i = 0; i < 1500 && at >= 0 && !(await glows()); i++) {
+      await page("window.game.feed('key a'), 1");
+      for (let t = 0; t < 4; t++) {
+        await page("window.game.feed('key w'), 1");
+        const now = await steps();
+        if (now !== at) { at = now; break; }
+        await page("window.game.feed('key d'), 1");
+      }
+    }
+    check(await glows(), `walking the gate maze, a glow shows near the way out (${(await caption()).slice(0, 30)})`);
+    check(await page("(() => { const g = document.querySelector('#flat svg .glow'); const o = Number(g && g.getAttribute('opacity')); return o > 0 && o < 0.8 && !document.querySelector('#flat svg animate, #flat svg animateTransform'); })()"), "a steady glow, dimmer than on the way out");
+    if (capture) {
+      await sleep(300);
+      const img = await send("Page.captureScreenshot", { format: "png" });
+      writeFileSync(join(root, "images/look/maze-glow.png"), Buffer.from(img.data, "base64"));
+    }
   }
   check(await page("(() => { const r = document.querySelector('#flat svg').getBoundingClientRect(); return r.width > 300 && r.height > 200 && getComputedStyle(document.getElementById('flat')).display !== 'none'; })()"), "and its own picture is shown");
   check(await page("getComputedStyle(document.getElementById('view')).visibility === 'hidden'"), "alone, the 3D board hidden behind it");

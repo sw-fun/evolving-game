@@ -1,10 +1,24 @@
 #!/usr/bin/env xetal
-## The gate maze (Warren, the mode "maze"): where its way out is.
+## The gate maze (Warren, the mode "maze"): where its way out is, that
+## it can be walked to, and the light that grows as you near it.
 "md:" u_se< "Mode"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
 "t:" u_se< "Text"
+"vw:" u_se< "View"
 "wr:" u_se< "Warren"
 
 file := "castle.toml"
+u:s_ay := { (status, changes, rewards) ->
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+  t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
+}
+## The state after the keys, a step each (quietly: no caption a step).
+u:p_lay := { (keys, s) ->
+  0 = t_ally keys ? s
+  u:p_lay (1 d_rop keys, s wr:s_tep sm:p_arse d_isclose f_irst keys)
+}
 
 # The way out (feedback F10): X_eTaL-games' maze puts it at the open
 # block farthest from the start, so every maze was its longest walk.
@@ -14,3 +28,26 @@ file := "castle.toml"
 # where you stand, so the way out can be reached), and the longest walk
 # there is; not all as long as they can be.
 _ := t:l_ines '{ k -> e_nclose f_ormat wr:l_engths wr:n_ew (file, md:nothing, k) } e_ach r_ange 8
+
+# The way out can be walked to: the keys a solver gives (every block
+# flooded from the way out; each step to a neighbor one nearer), played
+# on a maze, win it: how many keys, and the outcome.
+maze := wr:n_ew (file, md:nothing, 9)
+keys := wr:w_ay (maze, wr:o_ut maze)
+t_ally keys
+_ := u:s_ay wr:o_utcome u:p_lay (keys, maze)
+
+# A light grows as you near the way out (feedback F15): a steady glow
+# over the view (never a flash), brighter the fewer steps from it, and
+# none farther than maze.toml's glow. Its opacity, and whether the
+# picture draws it so: at the start, two thirds of the way there, and
+# on the way out.
+u:g_lows := { s ->
+  g := wr:g_low s
+  _ := p_rint! f_ormat g
+  pic := vw:p_icture wr:v_iew s
+  ("class=\"glow\"" st:i_nfix? pic) & ("opacity=\"" c_at (f_ormat g) c_at "\"") st:i_nfix? pic
+}
+u:g_lows maze
+u:g_lows u:p_lay (((2 * t_ally keys) d_iv 3) t_ake keys, maze)
+u:g_lows u:p_lay (keys, maze)
