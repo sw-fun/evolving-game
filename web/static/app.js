@@ -5,8 +5,9 @@
 //     a click on the board, "click X Y" in the picture's own units;
 //     for a game that holds keys, each key as it goes down and comes
 //     up, "choose 2 CODE" and "choose 3 CODE" (the key's number), and
-//     how far a locked pointer went since the last tick, "move DX DY".
-//     Every game is given all of these; each takes what it knows
+//     how far a locked pointer went since the last tick, "move DX DY";
+//     a click on a view seen through an eye, "down U V" (from its
+//     middle, in its heights). Every game is given all of these; each takes what it knows
 //   - which of the page's programs to play: the header's two buttons
 //     (the castle first; ?game=walk, ?game=foot or ?game=defense
 //     starts with one of its games alone); the Map button gives the
@@ -327,9 +328,19 @@ function answered(key) {
 const release = (code) => { if (held.delete(code)) feed(`choose 3 ${code}`); };
 window.addEventListener('keyup', (e) => release(e.keyCode));
 window.addEventListener('blur', () => [...held].forEach(release));
-// Looking round: in a scene seen through an eye, a click takes the
-// pointer (Esc gives it back) and its movement is told to the game.
-el('stage').addEventListener('click', (e) => { if (eyed && solid && !document.pointerLockElement && !e.target.closest?.('.sound')) el('stage').requestPointerLock?.(); });
+// Looking round: in a scene seen through an eye, a click is told to the
+// game as "down U V", where on the view it was from its middle (U right,
+// V down, in the view's heights; 0 0 with the pointer locked, the middle);
+// the first takes the pointer (Esc gives it back), and its movement is
+// told to the game.
+el('stage').addEventListener('click', (e) => {
+  if (!eyed || !solid || e.target.closest?.('.sound')) return;
+  const r = view.getBoundingClientRect(), locked = !!document.pointerLockElement;
+  const u = locked ? 0 : (e.clientX - r.left - r.width / 2) / r.height;
+  const v = locked ? 0 : (e.clientY - r.top - r.height / 2) / r.height;
+  feed(`down ${u.toFixed(3)} ${v.toFixed(3)}`);
+  if (!locked) el('stage').requestPointerLock?.();
+});
 document.addEventListener('mousemove', (e) => {
   if (document.pointerLockElement !== el('stage')) return;
   look[0] += e.movementX;

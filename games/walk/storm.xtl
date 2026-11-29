@@ -21,12 +21,12 @@ sk:apart
 sk:fade
 
 # The fields at seed 1, played a tick (0.05 s) at a time for a minute:
-# the storm's numbers are the last of the state's.
+# the storm's numbers are the last of the state's, after its own eighteen.
 u:a_fter := { (seed, ticks) ->
   (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult ((ticks r_eshape e_nclose "tick 0.05"), rm:n_ew (scenario, md:nothing, seed))
   s
 }
-u:s_torm := { s -> (_, _, n, _) := s; 15 d_rop n }
+u:s_torm := { s -> (_, _, n, _) := s; 18 d_rop n }
 storm := u:s_torm u:a_fter (1, 0)
 # Before the first strike: seed 1, the settings, no gap drawn past the
 # first, none struck yet (-1000), the first strike due.
