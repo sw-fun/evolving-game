@@ -554,6 +554,37 @@ defaults drawn from the repositories above.
   left") and it cannot be outgrown by waiting, since only so many
   places can be won.
 
+- D31. Characters in every kind of place, of every temper (the user,
+  2026-11-29: "more NPCs, perhaps in mazes, or camps, or the city ...
+  similar to the bridge troll, but not always obstacles, some can give
+  hints or praise, some can be sarcastic, discouraging, misleading, or
+  pranksters. Some can give or sell items."). This widens D26's cast
+  and brings part of it forward, breadth first, into the maintenance
+  saga (D25), before the year's saga:
+  - Where: inside the walks (the mazes, the dungeon, the camps, the
+    city), not only on the map and the road. A character stands on a
+    cell of a walk's map, as data; walking into it opens its talk
+    (D24), and the walk goes on where it was when the talk ends. A
+    talk opened from a walk is the second game to use it, so `Talk.xtl`
+    and `Strategy.xtl` move to `lib/`, as D24 said they would.
+  - Tempers, as data (lines and a strategy, no code per character):
+    helpers (hints, praise, encouragement), sarcastic, discouraging,
+    misleading, pranksters (a small trick: a few coins hidden, a
+    false turn named), obstacles (as Grubb), and traders who give or
+    sell an item.
+  - Effects go through the talk's outcome only (rule 6): gold given
+    or taken, an item given or sold (the gear the dungeon brings,
+    F17), a fact known (a hint), a mood kept for the next meeting.
+  - A lie must be catchable, so it feels like a trick and not a bug:
+    a misleading character is known as one (its look, its lines, or a
+    helper's warning), or its hint can be checked in the walk; a
+    prank costs little and never traps.
+  - First, one rough character in each kind of place: a prankster in
+    the gate maze, a sarcastic guard at a camp, a merchant in the
+    city, and a hint-giver in the dungeon who is sometimes wrong. More
+    characters and lines come later as data; the year's saga (D26)
+    casts them in the journey's roles and the seasons.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
