@@ -1,4 +1,4 @@
-walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner
+walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue
 walker: 2
 ground: 0
 water: 0
@@ -20,6 +20,9 @@ cart: 0
 tent: 0
 campfire: 0
 banner: 0
+house-ochre: 0
+house-rose: 0
+hall-blue: 0
 
 # Skins: surfaces that look like what they are. A texture is a picture
 # baked from Blender's own nodes (courses of stone, boards, a grain)
@@ -151,6 +154,10 @@ texture("planks", "boards", (0.61, 0.48, 0.3), (0.52, 0.4, 0.24), (0.2, 0.15, 0.
 texture("timber", "boards", (0.4, 0.3, 0.18), (0.33, 0.24, 0.14), (0.14, 0.1, 0.06), 8.0, 0.85, 256)
 texture("doorwood", "boards", (0.36, 0.27, 0.19), (0.3, 0.22, 0.15), (0.1, 0.07, 0.05), 6.0, 0.75, 256)
 texture("plaster", "grain", (0.86, 0.82, 0.72), (0.74, 0.69, 0.58), (0.5, 0.5, 0.5), 14.0, 0.95, 256)
+texture("plaster-ochre", "grain", (0.84, 0.66, 0.38), (0.72, 0.55, 0.3), (0.5, 0.5, 0.5), 14.0, 0.95, 256)
+texture("plaster-rose", "grain", (0.82, 0.56, 0.52), (0.7, 0.46, 0.42), (0.5, 0.5, 0.5), 14.0, 0.95, 256)
+texture("plaster-blue", "grain", (0.6, 0.7, 0.78), (0.5, 0.6, 0.68), (0.5, 0.5, 0.5), 14.0, 0.95, 256)
+texture("slate", "bricks", (0.36, 0.38, 0.44), (0.3, 0.32, 0.38), (0.18, 0.19, 0.22), 9.0, 0.8, 256)
 texture("rooftile", "bricks", (0.6, 0.27, 0.18), (0.5, 0.22, 0.15), (0.3, 0.14, 0.1), 7.0, 0.85, 256)
 texture("thatch", "boards", (0.62, 0.52, 0.3), (0.52, 0.43, 0.24), (0.36, 0.29, 0.15), 14.0, 0.97, 256)
 pc = piece("walker")
@@ -709,6 +716,22 @@ bpy.ops.mesh.primitive_cube_add(size=1.0)
 o = made("house window")
 o.scale = nums("0.18 0.03 0.16", 3)[0]
 attach(o, pc, material("house window", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.25 -0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house window back 1")
+o.scale = nums("0.18 0.03 0.16", 3)[0]
+attach(o, pc, material("house window back 1", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.25 0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house window back 2")
+o.scale = nums("0.18 0.03 0.16", 3)[0]
+attach(o, pc, material("house window back 2", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.25 0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house window west")
+o.scale = nums("0.03 0.18 0.16", 3)[0]
+attach(o, pc, material("house window west", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.51 0.0 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house window east")
+o.scale = nums("0.03 0.18 0.16", 3)[0]
+attach(o, pc, material("house window east", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.51 0.0 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
 o = mesh_object("house roof", nums("""-0.6 -0.48 0.0 0.6 -0.48 0.0 0.6 0.48 0.0 -0.6 0.48 0.0 0.0 -0.48 0.5 0.0 0.48 0.5""", 3), [tuple(int(i) for i in f) for f in nums("""0 4 5 0 5 3 1 2 5 1 5 4 0 1 4 3 5 2""", 3)])
 attach(o, pc, material("house roof", nums("0.6 0.3 0.2", 3)[0], 0.0), nums("0.0 0.0 0.66", 3)[0], nums("0.0 0.0 0.0", 3)[0])
 skin("house roof", "thatch")
@@ -748,6 +771,22 @@ bpy.ops.mesh.primitive_cube_add(size=1.0)
 o = made("hall window 2")
 o.scale = nums("0.2 0.03 0.2", 3)[0]
 attach(o, pc, material("hall window 2", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.4 -0.6 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall window back 1")
+o.scale = nums("0.2 0.03 0.2", 3)[0]
+attach(o, pc, material("hall window back 1", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.4 0.52 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall window back 2")
+o.scale = nums("0.2 0.03 0.2", 3)[0]
+attach(o, pc, material("hall window back 2", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.4 0.52 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall window west")
+o.scale = nums("0.03 0.2 0.2", 3)[0]
+attach(o, pc, material("hall window west", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.71 -0.04 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall window east")
+o.scale = nums("0.03 0.2 0.2", 3)[0]
+attach(o, pc, material("hall window east", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.71 -0.04 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
 o = mesh_object("hall roof", nums("""-0.8 -0.65 0.0 0.8 -0.65 0.0 0.8 0.65 0.0 -0.8 0.65 0.0 0.0 -0.65 0.62 0.0 0.65 0.62""", 3), [tuple(int(i) for i in f) for f in nums("""0 4 5 0 5 3 1 2 5 1 5 4 0 1 4 3 5 2""", 3)])
 attach(o, pc, material("hall roof", nums("0.6 0.3 0.2", 3)[0], 0.0), nums("0.0 0.0 1.12", 3)[0], nums("0.0 0.0 0.0", 3)[0])
 skin("hall roof", "rooftile")
@@ -1001,8 +1040,171 @@ attach(o, pc, material("banner cloth", nums("0.78 0.14 0.1", 3)[0], 0.0), nums("
 export_piece(bpy.data.objects["banner"], os.path.join(out, "banner.glb"))
 with open(os.path.join(out, "banner-clips.txt"), "w") as f:
     f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "banner.glb"))))
+pc = piece("house-ochre")
+top = pc
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre walls")
+o.scale = nums("1.0 0.8 0.6", 3)[0]
+attach(o, pc, material("house-ochre walls", nums("0.84 0.66 0.38", 3)[0], 0.0), nums("0.0 0.0 0.36", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("house-ochre walls", "plaster-ochre")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre sill")
+o.scale = nums("1.06 0.86 0.08", 3)[0]
+attach(o, pc, material("house-ochre sill", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("0.0 0.0 0.04", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("house-ochre sill", "timber")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre post 1")
+o.scale = nums("0.06 0.06 0.6", 3)[0]
+attach(o, pc, material("house-ochre post 1", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("-0.5 -0.4 0.36", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre post 2")
+o.scale = nums("0.06 0.06 0.6", 3)[0]
+attach(o, pc, material("house-ochre post 2", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("0.5 -0.4 0.36", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre door")
+o.scale = nums("0.2 0.03 0.4", 3)[0]
+attach(o, pc, material("house-ochre door", nums("0.36 0.27 0.19", 3)[0], 0.0), nums("0.15 -0.41 0.26", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre window")
+o.scale = nums("0.18 0.03 0.16", 3)[0]
+attach(o, pc, material("house-ochre window", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.25 -0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre window back 1")
+o.scale = nums("0.18 0.03 0.16", 3)[0]
+attach(o, pc, material("house-ochre window back 1", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.25 0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre window back 2")
+o.scale = nums("0.18 0.03 0.16", 3)[0]
+attach(o, pc, material("house-ochre window back 2", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.25 0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre window west")
+o.scale = nums("0.03 0.18 0.16", 3)[0]
+attach(o, pc, material("house-ochre window west", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.51 0.0 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre window east")
+o.scale = nums("0.03 0.18 0.16", 3)[0]
+attach(o, pc, material("house-ochre window east", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.51 0.0 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+o = mesh_object("house-ochre roof", nums("""-0.6 -0.48 0.0 0.6 -0.48 0.0 0.6 0.48 0.0 -0.6 0.48 0.0 0.0 -0.48 0.5 0.0 0.48 0.5""", 3), [tuple(int(i) for i in f) for f in nums("""0 4 5 0 5 3 1 2 5 1 5 4 0 1 4 3 5 2""", 3)])
+attach(o, pc, material("house-ochre roof", nums("0.6 0.3 0.2", 3)[0], 0.0), nums("0.0 0.0 0.66", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("house-ochre roof", "rooftile")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-ochre chimney")
+o.scale = nums("0.14 0.14 0.5", 3)[0]
+attach(o, pc, material("house-ochre chimney", nums("0.42 0.44 0.48", 3)[0], 0.0), nums("0.32 0.2 0.98", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["house-ochre"], os.path.join(out, "house-ochre.glb"))
+with open(os.path.join(out, "house-ochre-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "house-ochre.glb"))))
+pc = piece("house-rose")
+top = pc
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose walls")
+o.scale = nums("1.0 0.8 0.6", 3)[0]
+attach(o, pc, material("house-rose walls", nums("0.82 0.56 0.52", 3)[0], 0.0), nums("0.0 0.0 0.36", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("house-rose walls", "plaster-rose")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose sill")
+o.scale = nums("1.06 0.86 0.08", 3)[0]
+attach(o, pc, material("house-rose sill", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("0.0 0.0 0.04", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("house-rose sill", "timber")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose post 1")
+o.scale = nums("0.06 0.06 0.6", 3)[0]
+attach(o, pc, material("house-rose post 1", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("-0.5 -0.4 0.36", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose post 2")
+o.scale = nums("0.06 0.06 0.6", 3)[0]
+attach(o, pc, material("house-rose post 2", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("0.5 -0.4 0.36", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose door")
+o.scale = nums("0.2 0.03 0.4", 3)[0]
+attach(o, pc, material("house-rose door", nums("0.36 0.27 0.19", 3)[0], 0.0), nums("0.15 -0.41 0.26", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose window")
+o.scale = nums("0.18 0.03 0.16", 3)[0]
+attach(o, pc, material("house-rose window", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.25 -0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose window back 1")
+o.scale = nums("0.18 0.03 0.16", 3)[0]
+attach(o, pc, material("house-rose window back 1", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.25 0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose window back 2")
+o.scale = nums("0.18 0.03 0.16", 3)[0]
+attach(o, pc, material("house-rose window back 2", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.25 0.41 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose window west")
+o.scale = nums("0.03 0.18 0.16", 3)[0]
+attach(o, pc, material("house-rose window west", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.51 0.0 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose window east")
+o.scale = nums("0.03 0.18 0.16", 3)[0]
+attach(o, pc, material("house-rose window east", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.51 0.0 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+o = mesh_object("house-rose roof", nums("""-0.6 -0.48 0.0 0.6 -0.48 0.0 0.6 0.48 0.0 -0.6 0.48 0.0 0.0 -0.48 0.5 0.0 0.48 0.5""", 3), [tuple(int(i) for i in f) for f in nums("""0 4 5 0 5 3 1 2 5 1 5 4 0 1 4 3 5 2""", 3)])
+attach(o, pc, material("house-rose roof", nums("0.6 0.3 0.2", 3)[0], 0.0), nums("0.0 0.0 0.66", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("house-rose roof", "slate")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("house-rose chimney")
+o.scale = nums("0.14 0.14 0.5", 3)[0]
+attach(o, pc, material("house-rose chimney", nums("0.42 0.44 0.48", 3)[0], 0.0), nums("0.32 0.2 0.98", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["house-rose"], os.path.join(out, "house-rose.glb"))
+with open(os.path.join(out, "house-rose-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "house-rose.glb"))))
+pc = piece("hall-blue")
+top = pc
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue ground")
+o.scale = nums("1.3 1.0 0.6", 3)[0]
+attach(o, pc, material("hall-blue ground", nums("0.6 0.63 0.67", 3)[0], 0.0), nums("0.0 0.0 0.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("hall-blue ground", "stone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue upper")
+o.scale = nums("1.4 1.1 0.52", 3)[0]
+attach(o, pc, material("hall-blue upper", nums("0.6 0.7 0.78", 3)[0], 0.0), nums("0.0 -0.04 0.86", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("hall-blue upper", "plaster-blue")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue beam")
+o.scale = nums("1.44 1.14 0.07", 3)[0]
+attach(o, pc, material("hall-blue beam", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("0.0 -0.04 0.6", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("hall-blue beam", "timber")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue door")
+o.scale = nums("0.26 0.03 0.44", 3)[0]
+attach(o, pc, material("hall-blue door", nums("0.36 0.27 0.19", 3)[0], 0.0), nums("0.0 -0.51 0.26", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue window 1")
+o.scale = nums("0.2 0.03 0.2", 3)[0]
+attach(o, pc, material("hall-blue window 1", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.4 -0.6 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue window 2")
+o.scale = nums("0.2 0.03 0.2", 3)[0]
+attach(o, pc, material("hall-blue window 2", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.4 -0.6 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue window back 1")
+o.scale = nums("0.2 0.03 0.2", 3)[0]
+attach(o, pc, material("hall-blue window back 1", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.4 0.52 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue window back 2")
+o.scale = nums("0.2 0.03 0.2", 3)[0]
+attach(o, pc, material("hall-blue window back 2", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.4 0.52 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue window west")
+o.scale = nums("0.03 0.2 0.2", 3)[0]
+attach(o, pc, material("hall-blue window west", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("-0.71 -0.04 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue window east")
+o.scale = nums("0.03 0.2 0.2", 3)[0]
+attach(o, pc, material("hall-blue window east", nums("0.2 0.18 0.15", 3)[0], 0.0), nums("0.71 -0.04 0.88", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+o = mesh_object("hall-blue roof", nums("""-0.8 -0.65 0.0 0.8 -0.65 0.0 0.8 0.65 0.0 -0.8 0.65 0.0 0.0 -0.65 0.62 0.0 0.65 0.62""", 3), [tuple(int(i) for i in f) for f in nums("""0 4 5 0 5 3 1 2 5 1 5 4 0 1 4 3 5 2""", 3)])
+attach(o, pc, material("hall-blue roof", nums("0.6 0.3 0.2", 3)[0], 0.0), nums("0.0 0.0 1.12", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("hall-blue roof", "slate")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("hall-blue chimney")
+o.scale = nums("0.16 0.16 0.6", 3)[0]
+attach(o, pc, material("hall-blue chimney", nums("0.42 0.44 0.48", 3)[0], 0.0), nums("-0.45 0.3 1.5", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["hall-blue"], os.path.join(out, "hall-blue.glb"))
+with open(os.path.join(out, "hall-blue-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "hall-blue.glb"))))
 with open(os.path.join(out, "clips.txt"), "w") as f:
-    for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner".split():
+    for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue".split():
         f.write(n + "\n" + open(os.path.join(out, n + "-clips.txt")).read())
 
 cam = bpy.data.cameras.new("still")
@@ -1021,8 +1223,8 @@ look.up_axis = "UP_Y"
 scene.camera = eye
 scene.render.film_transparent = True
 scene.render.resolution_x = scene.render.resolution_y = 256
-for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner".split():
-    for m in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner".split():
+for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue".split():
+    for m in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue".split():
         o = bpy.data.objects[m]
         for p in [o] + list(o.children_recursive):
             p.hide_render = m != n

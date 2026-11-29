@@ -409,6 +409,7 @@ if (capture) {
 await space();
 check(/^Row 2, column 10, facing \w+\./.test(await caption()) && (await caption()).includes("Find the way through the streets to the keep's door."), "space goes on into the city, deep in its maze, and it says what to find");
 check((await page("window.game.player().count().pieces")) >= 0 && /tiles\('house'/.test(await page("document.querySelector('#flat svg metadata').textContent")), "its scene has the village's houses");
+check(await page("(() => { const t = document.querySelector('#flat svg metadata').textContent; return ['house-ochre', 'house-rose', 'hall-blue'].every((m) => t.includes(`tiles('${m}'`)); })()") && await page("fetch('models/house-rose.glb').then((r) => r.ok)"), "and houses and halls of other colors, whose models the page serves");
 await hold(900, (c) => /^Row \d+, column \d+/.test(c) && !c.startsWith("Row 2, column 10,"));
 check(/^Row \d+, column \d+/.test(await caption()) && !(await caption()).startsWith("Row 2, column 10,"), "W held walks you on along the street you face");
 if (capture) {

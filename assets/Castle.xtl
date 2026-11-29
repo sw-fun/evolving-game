@@ -54,13 +54,18 @@ h:t_urned := { (part, name) z -> "skin(\"" c_at part c_at "\", \"" c_at name c_a
 # :: Char
 ## Python baking the textures the pieces wear: dressed stone in
 ## courses, darker stone for lintels and copings, boards for a deck,
-## darker timber, a door's planks, plaster, roof tiles and thatch.
+## darker timber, a door's planks, plaster (white, ochre, rose and
+## pale blue), roof tiles, slate and thatch.
 l:textures := ((("stone", "bricks", stone, 0.52 0.55 0.6, 0.33 0.34 0.36, 4.0, 0.92) h:t_exture 0) c_at
   (("darkstone", "bricks", darkstone, 0.36 0.38 0.42, 0.25 0.26 0.28, 5.0, 0.95) h:t_exture 0) c_at
   (("planks", "boards", plank, 0.52 0.4 0.24, 0.2 0.15 0.09, 5.0, 0.8) h:t_exture 0) c_at
   (("timber", "boards", beam, 0.33 0.24 0.14, 0.14 0.1 0.06, 8.0, 0.85) h:t_exture 0) c_at
   (("doorwood", "boards", door, 0.3 0.22 0.15, 0.1 0.07 0.05, 6.0, 0.75) h:t_exture 0) c_at
   (("plaster", "grain", 0.86 0.82 0.72, 0.74 0.69 0.58, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
+  (("plaster-ochre", "grain", 0.84 0.66 0.38, 0.72 0.55 0.3, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
+  (("plaster-rose", "grain", 0.82 0.56 0.52, 0.7 0.46 0.42, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
+  (("plaster-blue", "grain", 0.6 0.7 0.78, 0.5 0.6 0.68, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
+  (("slate", "bricks", 0.36 0.38 0.44, 0.3 0.32 0.38, 0.18 0.19 0.22, 9.0, 0.8) h:t_exture 0) c_at
   (("rooftile", "bricks", 0.6 0.27 0.18, 0.5 0.22 0.15, 0.3 0.14 0.1, 7.0, 0.85) h:t_exture 0) c_at
   ("thatch", "boards", 0.62 0.52 0.3, 0.52 0.43 0.24, 0.36 0.29 0.15, 14.0, 0.97) h:t_exture 0)
 
@@ -212,29 +217,52 @@ h:r_oof := { (name, w, d, z, r, skin) z0 ->
   f := 6 3 r_eshape 0 4 5  0 5 3  1 2 5  1 5 4  0 1 4  3 5 2
   ((name, 0.0 0.0 c_at z, v, f, flat, 0.6 0.3 0.2, 0.0) bp:m_esh 0) c_at (name, skin) h:s_kin 0
 }
-## A house: plastered walls, a timber sill and corner posts, a door, a
-## thatched roof and a chimney.
-h:h_ouse := { z ->
-  ((bp:p_iece "house") c_at
-    ((("house walls", 0.0 0.0 0.36, 1.0 0.8 0.6, flat, 0.86 0.82 0.72, 0.0) bp:b_ox 0) c_at (("house walls", "plaster") h:s_kin 0)) c_at
-    ((("house sill", 0.0 0.0 0.04, 1.06 0.86 0.08, flat, beam, 0.0) bp:b_ox 0) c_at (("house sill", "timber") h:s_kin 0)) c_at
-    ((("house post 1", -0.5 -0.4 0.36, 0.06 0.06 0.6, flat, beam, 0.0) bp:b_ox 0) c_at (("house post 2", 0.5 -0.4 0.36, 0.06 0.06 0.6, flat, beam, 0.0) bp:b_ox 0)) c_at
-    ((("house door", 0.15 -0.41 0.26, 0.2 0.03 0.4, flat, door, 0.0) bp:b_ox 0) c_at (("house window", -0.25 -0.41 0.42, 0.18 0.03 0.16, flat, 0.2 0.18 0.15, 0.0) bp:b_ox 0)) c_at
-    (("house roof", 0.6, 0.48, 0.66, 0.5, "thatch") h:r_oof 0) c_at
-    ("house chimney", 0.32 0.2 0.98, 0.14 0.14 0.5, flat, darkstone, 0.0) bp:b_ox 0)
+## A pane of glass, dark, set in a wall: (name, at, size) h:p_ane 0.
+pane := 0.2 0.18 0.15
+h:p_ane := { (name, at, size) z -> (name, at, size, flat, pane, 0.0) bp:b_ox 0 }
+## A house: plastered walls, a timber sill and corner posts, a door and
+## a window in front, two windows behind and one in each end, a roof and
+## a chimney: (name, wall, plaster, roof), the plaster's color and
+## texture and the roof's texture (the village's houses differ in them).
+h:h_ome := { (name, wall, plaster, roof) z ->
+  ((bp:p_iece name) c_at
+    ((((name c_at " walls"), 0.0 0.0 0.36, 1.0 0.8 0.6, flat, wall, 0.0) bp:b_ox 0) c_at (((name c_at " walls"), plaster) h:s_kin 0)) c_at
+    ((((name c_at " sill"), 0.0 0.0 0.04, 1.06 0.86 0.08, flat, beam, 0.0) bp:b_ox 0) c_at (((name c_at " sill"), "timber") h:s_kin 0)) c_at
+    ((((name c_at " post 1"), -0.5 -0.4 0.36, 0.06 0.06 0.6, flat, beam, 0.0) bp:b_ox 0) c_at (((name c_at " post 2"), 0.5 -0.4 0.36, 0.06 0.06 0.6, flat, beam, 0.0) bp:b_ox 0)) c_at
+    ((((name c_at " door"), 0.15 -0.41 0.26, 0.2 0.03 0.4, flat, door, 0.0) bp:b_ox 0) c_at (((name c_at " window"), -0.25 -0.41 0.42, 0.18 0.03 0.16) h:p_ane 0)) c_at
+    ((((name c_at " window back 1"), -0.25 0.41 0.42, 0.18 0.03 0.16) h:p_ane 0) c_at (((name c_at " window back 2"), 0.25 0.41 0.42, 0.18 0.03 0.16) h:p_ane 0)) c_at
+    ((((name c_at " window west"), -0.51 0.0 0.42, 0.03 0.18 0.16) h:p_ane 0) c_at (((name c_at " window east"), 0.51 0.0 0.42, 0.03 0.18 0.16) h:p_ane 0)) c_at
+    (((name c_at " roof"), 0.6, 0.48, 0.66, 0.5, roof) h:r_oof 0) c_at
+    ((name c_at " chimney"), 0.32 0.2 0.98, 0.14 0.14 0.5, flat, darkstone, 0.0) bp:b_ox 0)
 }
 ## A hall: two floors, stone below and plaster above jutting over it,
-## under a tiled roof.
-h:h_all := { z ->
-  ((bp:p_iece "hall") c_at
-    ((("hall ground", 0.0 0.0 0.3, 1.3 1.0 0.6, flat, stone, 0.0) bp:b_ox 0) c_at (("hall ground", "stone") h:s_kin 0)) c_at
-    ((("hall upper", 0.0 -0.04 0.86, 1.4 1.1 0.52, flat, 0.86 0.82 0.72, 0.0) bp:b_ox 0) c_at (("hall upper", "plaster") h:s_kin 0)) c_at
-    ((("hall beam", 0.0 -0.04 0.6, 1.44 1.14 0.07, flat, beam, 0.0) bp:b_ox 0) c_at (("hall beam", "timber") h:s_kin 0)) c_at
-    ((("hall door", 0.0 -0.51 0.26, 0.26 0.03 0.44, flat, door, 0.0) bp:b_ox 0) c_at (("hall window 1", -0.4 -0.6 0.88, 0.2 0.03 0.2, flat, 0.2 0.18 0.15, 0.0) bp:b_ox 0)) c_at
-    ((("hall window 2", 0.4 -0.6 0.88, 0.2 0.03 0.2, flat, 0.2 0.18 0.15, 0.0) bp:b_ox 0)) c_at
-    (("hall roof", 0.8, 0.65, 1.12, 0.62, "rooftile") h:r_oof 0) c_at
-    ("hall chimney", -0.45 0.3 1.5, 0.16 0.16 0.6, flat, darkstone, 0.0) bp:b_ox 0)
+## under a roof; a door and two windows above in front, two windows
+## above behind and one at each end (no more: a hall's file is near the
+## size a piece may be): (name, wall, plaster, roof) as a house's.
+h:h_allOf := { (name, wall, plaster, roof) z ->
+  ((bp:p_iece name) c_at
+    ((((name c_at " ground"), 0.0 0.0 0.3, 1.3 1.0 0.6, flat, stone, 0.0) bp:b_ox 0) c_at (((name c_at " ground"), "stone") h:s_kin 0)) c_at
+    ((((name c_at " upper"), 0.0 -0.04 0.86, 1.4 1.1 0.52, flat, wall, 0.0) bp:b_ox 0) c_at (((name c_at " upper"), plaster) h:s_kin 0)) c_at
+    ((((name c_at " beam"), 0.0 -0.04 0.6, 1.44 1.14 0.07, flat, beam, 0.0) bp:b_ox 0) c_at (((name c_at " beam"), "timber") h:s_kin 0)) c_at
+    ((((name c_at " door"), 0.0 -0.51 0.26, 0.26 0.03 0.44, flat, door, 0.0) bp:b_ox 0) c_at (((name c_at " window 1"), -0.4 -0.6 0.88, 0.2 0.03 0.2) h:p_ane 0)) c_at
+    ((((name c_at " window 2"), 0.4 -0.6 0.88, 0.2 0.03 0.2) h:p_ane 0)) c_at
+    ((((name c_at " window back 1"), -0.4 0.52 0.88, 0.2 0.03 0.2) h:p_ane 0) c_at (((name c_at " window back 2"), 0.4 0.52 0.88, 0.2 0.03 0.2) h:p_ane 0)) c_at
+    ((((name c_at " window west"), -0.71 -0.04 0.88, 0.03 0.2 0.2) h:p_ane 0) c_at (((name c_at " window east"), 0.71 -0.04 0.88, 0.03 0.2 0.2) h:p_ane 0)) c_at
+    (((name c_at " roof"), 0.8, 0.65, 1.12, 0.62, roof) h:r_oof 0) c_at
+    ((name c_at " chimney"), -0.45 0.3 1.5, 0.16 0.16 0.6, flat, darkstone, 0.0) bp:b_ox 0)
 }
+## The village's houses and halls, by their colors: white plaster under
+## thatch, ochre under red tiles, rose under gray slate; a hall white
+## under red tiles, or pale blue under slate.
+white := 0.86 0.82 0.72
+ochre := 0.84 0.66 0.38
+rose := 0.82 0.56 0.52
+blue := 0.6 0.7 0.78
+h:h_ouse := { z -> ("house", white, "plaster", "thatch") h:h_ome 0 }
+h:h_ouseOchre := { z -> ("house-ochre", ochre, "plaster-ochre", "rooftile") h:h_ome 0 }
+h:h_ouseRose := { z -> ("house-rose", rose, "plaster-rose", "slate") h:h_ome 0 }
+h:h_all := { z -> ("hall", white, "plaster", "rooftile") h:h_allOf 0 }
+h:h_allBlue := { z -> ("hall-blue", blue, "plaster-blue", "slate") h:h_allOf 0 }
 ## A market stall: four posts, a counter, and an awning of cloth.
 h:s_tall := { z ->
   p_ost := { (n, x, y) z1 -> ("stall post " c_at n, x c_at y c_at 0.4, 0.05 0.05 0.8, flat, beam, 0.0) bp:b_ox 0 }
@@ -352,10 +380,10 @@ h:g_ate := { z ->
 
 # :: Char
 ## The pieces' names, a space between: the files are NAME.glb.
-l:names := "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner"
+l:names := "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue"
 # :: Box Char
 ## The same, a text each.
-l:list := "walker" "ground" "water" "bridge" "wall" "gate" "archer" "fire" "ice" "runner" "brute" "shield" "house" "hall" "stall" "watch" "keep" "cart" "tent" "campfire" "banner"
+l:list := "walker" "ground" "water" "bridge" "wall" "gate" "archer" "fire" "ice" "runner" "brute" "shield" "house" "hall" "stall" "watch" "keep" "cart" "tent" "campfire" "banner" "house-ochre" "house-rose" "hall-blue"
 # :: Char -> Char
 ## Python making the piece NAME and keying its clips; "" for another
 ## name.
@@ -381,6 +409,9 @@ l:m_odel := { name ->
   name m_atch "tent" ? h:t_ent 0
   name m_atch "campfire" ? h:c_ampfire 0
   name m_atch "banner" ? h:b_anner 0
+  name m_atch "house-ochre" ? h:h_ouseOchre 0
+  name m_atch "house-rose" ? h:h_ouseRose 0
+  name m_atch "hall-blue" ? h:h_allBlue 0
   ""
 }
 # :: Char -> Box Char
@@ -402,7 +433,7 @@ l:e_xport := { name -> (l:m_odel name) c_at (bp:e_xportPiece name) c_at bp:c_lip
 ## then writing out/clips.txt:
 ## each piece's name and, under it, its clips as read back from its
 ## file.
-l:all := l:skins c_at l:textures c_at (l:e_xport "walker") c_at (l:e_xport "ground") c_at (l:e_xport "water") c_at (l:e_xport "bridge") c_at (l:e_xport "wall") c_at (l:e_xport "gate") c_at (l:e_xport "archer") c_at (l:e_xport "fire") c_at (l:e_xport "ice") c_at (l:e_xport "runner") c_at (l:e_xport "brute") c_at (l:e_xport "shield") c_at (l:e_xport "house") c_at (l:e_xport "hall") c_at (l:e_xport "stall") c_at (l:e_xport "watch") c_at (l:e_xport "keep") c_at (l:e_xport "cart") c_at (l:e_xport "tent") c_at (l:e_xport "campfire") c_at (l:e_xport "banner") c_at "with open(os.path.join(out, \"clips.txt\"), \"w\") as f:\n    for n in \"" c_at l:names c_at "\".split():\n        f.write(n + \"\\n\" + open(os.path.join(out, n + \"-clips.txt\")).read())\n"
+l:all := l:skins c_at l:textures c_at (l:e_xport "walker") c_at (l:e_xport "ground") c_at (l:e_xport "water") c_at (l:e_xport "bridge") c_at (l:e_xport "wall") c_at (l:e_xport "gate") c_at (l:e_xport "archer") c_at (l:e_xport "fire") c_at (l:e_xport "ice") c_at (l:e_xport "runner") c_at (l:e_xport "brute") c_at (l:e_xport "shield") c_at (l:e_xport "house") c_at (l:e_xport "hall") c_at (l:e_xport "stall") c_at (l:e_xport "watch") c_at (l:e_xport "keep") c_at (l:e_xport "cart") c_at (l:e_xport "tent") c_at (l:e_xport "campfire") c_at (l:e_xport "banner") c_at (l:e_xport "house-ochre") c_at (l:e_xport "house-rose") c_at (l:e_xport "hall-blue") c_at "with open(os.path.join(out, \"clips.txt\"), \"w\") as f:\n    for n in \"" c_at l:names c_at "\".split():\n        f.write(n + \"\\n\" + open(os.path.join(out, n + \"-clips.txt\")).read())\n"
 # :: Int -> Char
 ## Python rendering each piece alone as out/NAME.png, size pixels
 ## square on a transparent ground, from the front a little to the right

@@ -529,6 +529,15 @@ there := vg:b_ehind (realm, 7, 35.0, 21.0, -1.0)
 calls := st:l_ines vg:c_alls (plain, 7, 35.0, 21.0, -1.0)
 _ := t:l_ines '{ line -> e_nclose 12 t_ake d_isclose line } e_ach 5 t_ake calls
 '+ r_/ '{ line -> "particles('smoke'" m_atch 17 t_ake d_isclose line } e_ach calls
+# Its buildings are of several colors, drawn from the seed: how many of
+# each model (white, ochre and rose houses; white and blue halls; the
+# stalls, watch towers and keep as before), each model a line of the
+# scene; another seed colors them otherwise. Every house and hall has
+# a door and windows on its outer walls (assets/expected/pieces.out).
+painted := vg:c_olors (7, here)
+_ := t:l_ines '{ k -> e_nclose (d_isclose k s_elect vg:models) c_at " " c_at f_ormat '+ r_/ painted = f_loat k } e_ach r_ange t_ally vg:models
+_ := t:l_ines '{ line -> e_nclose 18 t_ake d_isclose line } e_ach 8 t_ake calls
+painted m_atch vg:c_olors (8, here)
 
 # The village on a map of its own (the city: its wall line 21 tiles
 # down, the wall below it): the tiles its buildings stand on, drawn

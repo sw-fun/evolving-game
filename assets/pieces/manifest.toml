@@ -98,16 +98,16 @@ clips = ["idle 2.0", "walk 1.0", "hit 0.3"]
 
 [pieces.house]
 glb = "house.glb"
-glb-sha256 = "96fe086bf29632c71c4cb5b4bf17e7e8b7212f4d800c09fd2fb1192e190195a3"
+glb-sha256 = "0519f1a2dac3afa0cd3a5267df1e70edc785d579b3950935943dba26a9bdca2e"
 preview = "house.png"
-preview-sha256 = "1f3713cb1897f863e02830bd88e041487776ee643f6343fb4a5db54961283e38"
+preview-sha256 = "54ebc5e0d23311e1f70efbe4ca335d3f50b2690976e55260cab88c55bf53951b"
 clips = []
 
 [pieces.hall]
 glb = "hall.glb"
-glb-sha256 = "a09e8dbe3f3117d0e9e06e25aa896005eb7424dffb73b9e6258bfb10b297dfea"
+glb-sha256 = "1e63ed1b0b27699c763ed11b7dd5ead6122c0c3fc10be3c54cd2c8181cdda534"
 preview = "hall.png"
-preview-sha256 = "bb54b31c0ab2d00b6295fb8c40b6604960d2771e56ba6a3a579b6104d151b474"
+preview-sha256 = "8ab4afb1516b6a7bdbd767cc6789ea6611b7cbbff0ae92561c90d20ccc0ce053"
 clips = []
 
 [pieces.stall]
@@ -157,4 +157,24 @@ glb = "banner.glb"
 glb-sha256 = "c4f955cf5ddd2873c75a7d169c8ff9bbc8a4d5e14e34dbba81fa2650380f0bf2"
 preview = "banner.png"
 preview-sha256 = "7451ef1aa32bdcc0b00db1eb89261adc0522b8deb624aad100a6ee802dbf0d3f"
+clips = []
+[pieces.house-ochre]
+glb = "house-ochre.glb"
+glb-sha256 = "fb0afc53a31224bcbfbb291e0779f1406bcd5e524db013dde068c6b078b7b865"
+preview = "house-ochre.png"
+preview-sha256 = "65073ad44ff71529c675da0d298e77a48d00451877594887f465005c18b1e00b"
+clips = []
+
+[pieces.house-rose]
+glb = "house-rose.glb"
+glb-sha256 = "8f6fd9ca6c5ca784a9ef0697be9e3de9c8ecef65ac723fe1fb29a26f9b88de52"
+preview = "house-rose.png"
+preview-sha256 = "c27b028c21bd562ae6bdc36b467a1435f54914fc3706f33fc93cec3fab779fa7"
+clips = []
+
+[pieces.hall-blue]
+glb = "hall-blue.glb"
+glb-sha256 = "aecd06040cb5a40c9a8bb7b19a5de572fc12767db93b211a348425fab7ba1d6b"
+preview = "hall-blue.png"
+preview-sha256 = "26fce9848cad7770cc972f4f8685b5f630d99432a9ba567b9d59659d6eb6124a"
 clips = []

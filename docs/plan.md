@@ -567,6 +567,23 @@ defaults drawn from the repositories above.
   edge (the bridge is one tile wide). Proven by `games/walk/roam.xtl`
   (W held against the house at the street's end stops at x 1.375, its
   wall at 1.0; W and D held slide on west along the north houses).
+  Its buildings are of several colors, with doors and windows on their
+  outer walls (feedback F13: the city's buildings were all white, the
+  door and window on one side only, often facing a neighbor). A house
+  has a door and a window in front, two windows behind and one at each
+  end; a hall a door and two windows above in front, two above behind
+  and one at each end (a hall's file is then 261048 bytes of the
+  262144 a piece may be: more openings would need a lighter way to
+  draw them).
+  The seed draws each house's model, a third each (`house` white under
+  thatch, `house-ochre` under red tiles, `house-rose` under slate), and
+  each hall's, a half each (`hall` white under red tiles, `hall-blue`
+  under slate): `vg:c_olors`, so the same seed is the same colors
+  wherever the village stands. A model is a piece of its own
+  (`assets/Castle.xtl`), not a tint, as the player draws a model in
+  its own colors. Proven by `lib/test.xtl` (seed 7: 90 white, 98 ochre
+  and 98 rose houses, 39 white and 40 blue halls) and
+  `assets/expected/pieces.out` (every opening).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
