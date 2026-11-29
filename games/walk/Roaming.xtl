@@ -58,15 +58,30 @@ h:h_eading := { (_, _, n, _) -> 3 s_elect n }
 h:h_eld := { (_, _, n, _) -> 7 t_ake 4 d_rop n }
 ## The place (row, column) of the tile a point (x, y) is on.
 h:p_lace := { xy -> (1 + f_loor 2 s_elect xy) c_at 1 + f_loor f_irst xy }
+## How far you keep off a building's walls, in tiles: a hall juts a
+## fifth of a tile past its lot and a lot sits up to a thirteenth off
+## its tile's middle, and your eye must stay outside them all, so you
+## stop this far short of a building's tile, and slide along it.
+h:margin := 0.3
+## Is a point on a tile a building stands on (or within the margin of
+## one)? The corners of a square the margin round it are looked at.
+h:b_uilt := { (rc, blocked) xy ->
+  dx := h:margin * -1.0 1.0 -1.0 1.0
+  dy := h:margin * -1.0 -1.0 1.0 1.0
+  r := (f_irst rc) m_in 1 m_ax 1 + f_loor (2 s_elect xy) + dy
+  c := (2 s_elect rc) m_in 1 m_ax 1 + f_loor (f_irst xy) + dx
+  '| r_/ '{ k -> (k s_elect c) s_elect (k s_elect r) s_elect blocked } e_ach r_ange 4
+}
 ## Can you stand at a point? On the map, not on a tile that stops, and
-## not where a building of the scenario's village stands.
+## not where a building of the scenario's village stands, nor within
+## the margin of one.
 h:o_pen := { (stage, blocked) xy ->
   (map, _, _, _, _, _) := stage
   rc := w:s_ize map
   rk := h:p_lace xy
   inside := (0.1 <= f_irst xy) & (0.1 <= 2 s_elect xy) & ((f_irst xy) <= (f_loat 2 s_elect rc) - 0.1) & (2 s_elect xy) <= (f_loat f_irst rc) - 0.1
   n_ot inside ? 0 = 1
-  (2 s_elect rk) s_elect (f_irst rk) s_elect blocked ? 0 = 1
+  (rc, blocked) h:b_uilt xy ? 0 = 1
   n_ot ((2 s_elect rk) s_elect (f_irst rk) s_elect w:t_iles map) m_ember? h:stops
 }
 

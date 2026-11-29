@@ -416,6 +416,15 @@ if (capture) {
   const img = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(root, "images/look/city.png"), Buffer.from(img.data, "base64"));
 }
+// W held on against the house at the street's end (its wall at x 1.0):
+// you stop a margin short of it, so the camera stays outside.
+const eyeAt = () => page("(() => { const m = /eye\\(nums\\('([-\\d.]+) ([-\\d.]+)/.exec(document.querySelector('#flat svg metadata').textContent); return m ? [Number(m[1]), Number(m[2])] : null; })()");
+await hold(3000, (c) => c.startsWith("Row 2, column 2,"));
+await page("window.game.feed('choose 2 87'), 1");
+await sleep(1500);
+await page("window.game.feed('choose 3 87'), 1");
+const stopped = await eyeAt();
+check((await caption()).startsWith("Row 2, column 2,") && !!stopped && stopped[0] >= 1.3, `W held against a house stops you a margin off its wall, the camera outside it (eye at ${stopped})`);
 // M, a real key, shows the mini map of the streets over the 3D view,
 // with you on it; M again hides it.
 const mini = () => page("(() => { const g = document.querySelector('#flat svg g.minimap'); return !!g && g.querySelectorAll('rect.street').length > 20 && !!g.querySelector('g.you') && g.getBoundingClientRect().width > 100 && getComputedStyle(g).display !== 'none'; })()");

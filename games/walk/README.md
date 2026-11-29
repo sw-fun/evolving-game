@@ -42,7 +42,10 @@ the forest along a winding road whose field walls stop you, to a
 town's gate ([`world/fields.toml`](../../world/fields.toml)); the
 castle's `castle.xtl` walks it to the gate. [`city.toml`](city.toml)
 is the city inside the gate, a maze of streets between the village's
-houses, walked from deep in it to the keep's door.
+houses, walked from deep in it to the keep's door. Its buildings (and a
+camp's tents and fires) stop you 0.3 of a tile short of their walls, so
+your eyes never go inside one; walking into one at a slant, you slide
+along its wall.
 
 The fields are walked at dusk, so they are dark; lightning shows them.
 A scenario may say `lightning = ["least 4", "most 10", "strength

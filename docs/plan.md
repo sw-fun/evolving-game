@@ -554,6 +554,20 @@ defaults drawn from the repositories above.
   left") and it cannot be outgrown by waiting, since only so many
   places can be won.
 
+- D-NEW-city. The city's streets are walked outside its buildings
+  (feedback F12: walking against the white buildings went into them,
+  a door and a window showing inside). On foot (`roam`), a building's
+  tile (a house, a hall, a watch tower, the keep, a camp's tent or
+  fire) stops you 0.3 of a tile short of it, not at its edge: a hall
+  juts a fifth of a tile past its lot and a lot sits up to a
+  thirteenth off its tile's middle, so the eye stays outside them all.
+  The four corners of a square that far round you are looked at, and
+  each axis is moved on its own, so walking into a wall at a slant
+  slides along it. Walls, water and cliffs still stop you at their
+  edge (the bridge is one tile wide). Proven by `games/walk/roam.xtl`
+  (W held against the house at the street's end stops at x 1.375, its
+  wall at 1.0; W and D held slide on west along the north houses).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
