@@ -553,6 +553,28 @@ defaults drawn from the repositories above.
   screen: "15 coins came in while you were away; 10 strikes by hand
   left") and it cannot be outgrown by waiting, since only so many
   places can be won.
+- D-NEW-dungeon. The dungeon's gear is spent in the next siege
+  (feedback F17: "more items as letters: armor, health kits, revives,
+  won there and used when attacking the tower"). Gear is a kind of
+  `dungeon.toml` with no component, a letter each (A armor, H a
+  health kit, R a revive, one of each on every map): X_eTaL-games'
+  Crawl.xtl, used as it is at the pin, draws it but picks up only what
+  heals or is gold, so `Depths.xtl` picks it up (by the kind's name,
+  with the world's layout written again by the same Ecs macro) and
+  carries it in its own state. Only the dungeon won brings it out, as
+  rewards added to the world: `gear.armor`, `gear.healthkit`,
+  `gear.revive` (beaten, it is lost with the gold). The home screen
+  names it when there is any. The attack (`Attacking.xtl`) reads it
+  from the world at its start (rule 6: nothing else carries it): each
+  armor takes one more off every hit on every creep (a hit still does
+  at least 1); `key h`, legal only while a kit is carried, makes every
+  creep on the road whole; a revive stands the next creep to fall up
+  again, whole, where it fell, by itself. The gear goes into the
+  siege: played to its end, won or lost, the outcome sets what is
+  left (kits and revives not used; armor worn out, 0); left before
+  it ends, nothing changes. A siege without gear plays and reads as
+  before. Proven by `games/castle/gear-check.xtl` and
+  `games/defense/gear.xtl`.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

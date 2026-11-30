@@ -84,7 +84,13 @@ the next. This is the game the others are parts of.
   each mode here enters one from the map, hands it the keys, and makes
   its way out an outcome (experience; the dungeon's gold comes out
   with you). Their data are `maze.toml`, `dungeon.toml` and
-  `raycaster.toml` here.
+  `raycaster.toml` here. The dungeon also holds gear, a letter each:
+  A armor, H a health kit, R a revive. Walk onto one to pick it up;
+  found the way out, it comes out with you into the world
+  (`gear.armor`, `gear.healthkit`, `gear.revive`), is shown on your
+  home screen, and goes into your next siege as the attacker (the
+  defense game's `attack` mode). [`gear-check.xtl`](gear-check.xtl)
+  proves it.
 
 - **The city.** Inside the gate, the village seen behind the wall is
   walked on foot (the walk's `Roaming`, the scenario

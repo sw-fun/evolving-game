@@ -2,57 +2,110 @@
 ## above. Its rules and its picture are X_eTaL-games' dungeon
 ## (Crawl.xtl, used as it is at the pin); this is what makes it a mode
 ## of the castle. Its maps and its kinds of monsters and things are
-## dungeon.toml here. The gold found is brought out.
+## dungeon.toml here. The gold found is brought out, and so is the
+## gear: armor (A), health kits (H) and revives (R) lie on the floor as
+## letters (kinds of dungeon.toml with no component, which Crawl.xtl
+## draws but never picks up); walking onto one picks it up here, and
+## the dungeon won brings it into the world (gear.armor,
+## gear.healthkit, gear.revive) for the next siege (the mode attack,
+## Attacking.xtl, which spends it).
 ##
-## The state is (stage, the dungeon's own state).
+## The state is (stage, the dungeon's own state, the gear carried:
+## armor, health kits, revives).
 ## Import: "dp:" u_se< "Depths"
 
 "cr:" u_se< "Crawl"
+"ec:" u_se< "Ecs"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
 "vw:" u_se< "View"
+
+## The layout of the dungeon's world, as Crawl.xtl writes it: where its
+## entities stand and their kinds, to pick up the gear.
+"h" ec:c_omponents< "pos:2 hp atk kind chase heal gold player goal"
+## The gear's kinds, by their names in dungeon.toml (armor, a health
+## kit, a revive); the world's names they come out as; what picking
+## each up says.
+gear := ("dungeon.toml" []L_IST "kinds") i_ndexOf "armor" "kit" "revive"
+h:names := "gear.armor" "gear.healthkit" "gear.revive"
+h:found := "You pick up armor, worn in the next siege. " "You pick up a health kit, for the next siege. " "You pick up a revive, for the next siege. "
 
 # :: Char
 ## The mode's name in scenarios.
 l:mode := "dungeon"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nEsc or the Map button leaves it."
+l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nA is armor, H a health kit, R a revive: gear for the next siege, brought out when you find the way out.\nEsc or the Map button leaves it."
 
-# :: (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int))
-## A new dungeon, from the program's seed.
-l:n_ew := { (file, world, seed) -> (md:s_tage file, cr:n_ew seed) }
+# :: (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float)
+## A new dungeon, from the program's seed, no gear carried.
+l:n_ew := { (file, world, seed) -> (md:s_tage file, cr:n_ew seed, 0.0 0.0 0.0) }
 ## The step a key asks for (row, column), or none.
 h:w_ay := { e ->
   k := ("UP" "DOWN" "LEFT" "RIGHT" "w" "s" "a" "d") i_ndexOf e_nclose sm:o_ld e
   f_loat ((1 + (k - 1) m_od 4) s_elect 4 2 r_eshape -1 0 1 0 0 -1 0 1) * k <= 8
 }
-# :: (Any a, Num b, Any c) => (a, (Float, Int, b, Char, Int)) -> (Char, c, Char) -> (a, (Float, Int, b, Char, Int))
-## The state after an event: a key is a turn (you, then the monsters).
-l:s_tep := { (stage, c) e ->
-  n_ot e sm:i_s "key" ? (stage, c)
-  0 < cr:s_tatus c ? (stage, c)
-  0.0 = '+ r_/ a_bs h:w_ay e ? (stage, c)
-  (stage, c cr:t_urn h:w_ay e)
+# :: (Any a, Num b, Any c) => (a, (Float, Int, b, Char, Int), Float) -> (Char, c, Char) -> (a, (Float, Int, b, Char, Int), Float)
+## The state after an event: a key is a turn (you, then the monsters),
+## then the gear where you stand is picked up.
+l:s_tep := { (stage, c, carried) e ->
+  n_ot e sm:i_s "key" ? (stage, c, carried)
+  0 < cr:s_tatus c ? (stage, c, carried)
+  0.0 = '+ r_/ a_bs h:w_ay e ? (stage, c, carried)
+  (moved, got) := h:p_ickUp c cr:t_urn h:w_ay e
+  (stage, moved, carried + got)
 }
+## The gear where you stand picked up: (the dungeon's state with it gone
+## and what was found said, how many of each kind were picked up).
+h:p_ickUp := { c ->
+  (W, g, n, m, lv) := c
+  me := f_irst w_here 0 < h:p_layer W
+  p := me s_elect h:p_os W
+  here := (ec:a_live W) & '& r_/_2 (h:p_os W) = ((t_ally W) c_at 2) r_eshape p
+  k := (f_loor h:k_ind W) * here
+  got := '+ r_/_2 f_loat gear '= t_able k
+  0.0 = '+ r_/ got ? (c, got)
+  ((W ec:d_espawn w_here k m_ember? gear, g, n, m c_at t:j_oin (got > 0.0) r_eplicate h:found, lv), got)
+}
+## The dungeon's picture with a band under it saying the gear carried
+## (armor, kits, revives): its frame made taller by the band. A
+## picture not drawn as Crawl.xtl draws it at the pin is left as it is.
+h:b_and := { svg (a, kits, r) ->
+  frame := "viewBox=\"0 0 2500 1000 \" width=\"1000\" height=\"400\""
+  at := frame st:f_ind svg
+  0 = t_ally at ? svg
+  taller := "viewBox=\"0 0 2500 1080 \" width=\"1000\" height=\"432\""
+  band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"44\" fill=\"#e9ecef\">Gear for the next siege: armor {a} (A), health kits {kits} (H), revives {r} (R)</text>"
+  (((f_irst at) - 1) t_ake svg) c_at taller c_at (-6 d_rop ((f_irst at) + (t_ally frame) - 1) d_rop svg) c_at band c_at "</svg>"
+}
+# :: (Any a, Any b, Any c) => (a, b, c) -> c
+## The gear carried: armor, health kits, revives.
+l:g_ear := { (_, _, carried) -> carried }
 # :: Any a => a -> Box Char
 ## The events it takes.
 l:l_egal := { s -> "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" }
-# :: (Any a, Num b, Any c, Any d, Any e, Any f) => (a, (b, c, d, e, f)) -> Int
+# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f), g) -> Int
 ## Won on the way out; lost when beaten; playing until then.
-l:s_tatus := { (_, c) -> 1 = cr:s_tatus c ? md:won; 2 = cr:s_tatus c ? md:lost; md:playing }
-# :: Any a => (a, (Float, Int, Int, Char, Int)) -> (a, Box Char, Box Char, Float, Char)
-## What to show: the dungeon's own picture, and what just happened.
-l:v_iew := { (stage, c) ->
+l:s_tatus := { (_, c, _) -> 1 = cr:s_tatus c ? md:won; 2 = cr:s_tatus c ? md:lost; md:playing }
+# :: (Any a, Num b) => (a, (Float, Int, Int, Char, Int), b) -> (a, Box Char, Box Char, Float, Char)
+## What to show: the dungeon's own picture, and how you stand, the gear
+## carried and what just happened.
+l:v_iew := { (stage, c, carried) ->
   (_, _, _, said, _) := c
   y := cr:y_ou c
-  vw:d_rawn (stage, cr:d_raw c, (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. ") c_at said)
+  (a, kits, r) := (f_loor f_irst carried, f_loor 2 s_elect carried, f_loor 3 s_elect carried)
+  vw:d_rawn (stage, (cr:d_raw c) h:b_and (a, kits, r), (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. Gear: armor {a}, health kits {kits}, revives {r}. ") c_at said)
 }
-# :: (Any a, Num b, Any c, Any d) => (a, (b, Int, Int, c, d)) -> (Int, (Box Char, Int), (Box Char, Int))
-## Out of it: the gold found comes with you, and experience; beaten,
-## nothing does.
+# :: (Any a, Num b, Any c, Any d) => (a, (b, Int, Int, c, d), Float) -> (Int, (Box Char, Int), (Box Char, Int))
+## Out of it: the gold found comes with you, and experience, and the
+## gear picked up (added to what the world holds; a kind none of which
+## was found is not named); beaten, nothing does.
 l:o_utcome := { s ->
-  (_, c) := s
+  (_, c, carried) := s
   n_ot md:won = l:s_tatus s ? (l:s_tatus s, md:nothing, md:nothing)
-  (md:won, md:nothing md:s_et ("fact.dungeon-cleared", 1), (md:nothing md:s_et ("resource.gold", 2 s_elect cr:y_ou c)) md:s_et ("resource.xp", 25))
+  some := w_here carried > 0.0
+  rewards := ((some s_elect h:names, f_loor some s_elect carried) md:m_erge md:nothing) md:s_et ("resource.gold", 2 s_elect cr:y_ou c)
+  (md:won, md:nothing md:s_et ("fact.dungeon-cleared", 1), rewards md:s_et ("resource.xp", 25))
 }

@@ -15,20 +15,26 @@
 # it come after you, heal and gold make it something to pick up. Adding
 # a kind of monster or item is adding a table here (and its glyph to the
 # map): the systems in Crawl.xtl act on components, never on kinds.
+#
+# Gear is a kind with no component (it neither fights nor is picked up
+# by Crawl.xtl): Depths.xtl picks it up, by the kind's name (armor, kit,
+# revive), and brings it out of the dungeon won into the world
+# (gear.armor, gear.healthkit, gear.revive), for the next siege (the
+# mode attack). A letter each: A armor, H a health kit, R a revive.
 maps = [
   "#########################",
   "#....#.......r......#...#",
-  "#....#..###.....#...#.!.#",
+  "#....#..###..A..#...#.!.#",
   "#.r..+..#$#.....#...+...#",
   "#....#..#.#..g..#####...#",
   "##.###..........#..$....#",
-  "#.......#####...+.......#",
+  "#..H....#####...+...R...#",
   "#...!...#...#...#....g..#",
   "#########################",
   "#########################",
   "#.......#.......#.......#",
   "#.r.....+...g...+.....$.#",
-  "#.......#.......#.......#",
+  "#...A...#...H...#...R...#",
   "####+#######+#######+####",
   "#.......#.......#.......#",
   "#.!.....+...$...+..r..g.#",
@@ -38,9 +44,9 @@ maps = [
   "#...........#...........#",
   "#.#####.###.#.###.#####.#",
   "#.#..r#...#...#...#g..#.#",
-  "#.#.$.#.#.#####.#.#.!.#.#",
+  "#.#.$.#.#A#####.#.#.!.#.#",
   "#.#...#.#...$...#.#...#.#",
-  "#.##+##.###.#.###.##+##.#",
+  "#.##+##.###H#R###.##+##.#",
   "#.....g.....#.....!..r..#",
   "#########################",
 ]
@@ -48,7 +54,7 @@ maps = [
 # You: your hit points, then your attack.
 player = ["12", "2"]
 
-kinds = ["rat", "goblin", "potion", "gold"]
+kinds = ["rat", "goblin", "potion", "gold", "armor", "kit", "revive"]
 fields = ["glyph", "hp", "atk", "chase", "heal", "gold", "color"]
 
 [kind.rat]
@@ -86,3 +92,30 @@ chase = "0"
 heal = "0"
 gold = "5"
 color = "#ffd166"
+
+[kind.armor]
+glyph = "A"
+hp = "0"
+atk = "0"
+chase = "0"
+heal = "0"
+gold = "0"
+color = "#c0c7d1"
+
+[kind.kit]
+glyph = "H"
+hp = "0"
+atk = "0"
+chase = "0"
+heal = "0"
+gold = "0"
+color = "#80ed99"
+
+[kind.revive]
+glyph = "R"
+hp = "0"
+atk = "0"
+chase = "0"
+heal = "0"
+gold = "0"
+color = "#f4a6ff"

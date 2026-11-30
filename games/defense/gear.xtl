@@ -1,0 +1,57 @@
+#!/usr/bin/env xetal
+## The gear won in the dungeon, spent in a siege, proved: the world's
+## gear.armor, gear.healthkit and gear.revive (brought out of the
+## dungeon, games/castle/Depths.xtl, whose golden is
+## games/castle/gear-check.xtl) as the attacker uses them on the first
+## level of Storm the Bridge. Armor is worn by every creep sent (each
+## piece takes one more from every hit, which still does at least 1);
+## a health kit (the key h, listed only while one is carried) heals
+## every creep on the road to its full hit points; a revive stands a
+## creep up again, whole, where it fell. The gear goes into the siege:
+## played to its end, won or lost, the world keeps what was not used
+## (armor is worn out by one siege). The same events in each world:
+## six runners and three brutes sent (the purse spent), and a minute
+## of the march, a kit used at the twelfth second. The rules are
+## Attacking.xtl's.
+"ak:" u_se< "Attacking"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+## The events: five runners, three brutes, a runner, then the march,
+## a kit used twelve seconds in.
+sends := ("key 1" "key space" "key space" "key space" "key space" "key space" "key 2" "key space" "key space" "key space" "key 1" "key space")
+march := sends c_at (120 r_eshape e_nclose "tick 0.1") c_at (e_nclose "key h") c_at 480 r_eshape e_nclose "tick 0.1"
+## A world with so much of each gear: armor, kits, revives.
+u:g_eared := { (a, k, r) -> ((md:nothing md:s_et ("gear.armor", a)) md:s_et ("gear.healthkit", k)) md:s_et ("gear.revive", r) }
+## The siege played in a world: the events it takes at the start, how
+## it stood at the end in numbers (gold, sent, on the road, fallen,
+## through, towers) and in words, how it ended, and the world after
+## (the world's own names, then the outcome's).
+u:s_iege := { world ->
+  start := ak:n_ew ("attack-1.toml", world, 1)
+  _ := p_rint! " " st:j_oin ak:l_egal start
+  (_, s) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (march, start)
+  _ := p_rint! f_ormat ak:c_ount s
+  _ := p_rint! vw:c_aption ak:v_iew s
+  outcome := ak:o_utcome s
+  (status, _, _) := outcome
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  t_ally t:l_ines md:l_ines world md:a_fter outcome
+}
+
+# No gear: as ever.
+_ := u:s_iege md:nothing
+# Two pieces of armor: every hit does two less.
+_ := u:s_iege u:g_eared (2, 0, 0)
+# A health kit, used at the twelfth second (and another kept).
+_ := u:s_iege u:g_eared (0, 2, 0)
+# Three revives: the first three creeps to fall stand up again.
+_ := u:s_iege u:g_eared (0, 0, 3)
+# All of it.
+_ := u:s_iege u:g_eared (2, 2, 3)
+# No kit carried, h is not taken (the loop never hands it on).
+start := ak:n_ew ("attack-1.toml", md:nothing, 1)
+(_, plain) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (sends c_at e_nclose "key h", start)
+vw:c_aption ak:v_iew plain
