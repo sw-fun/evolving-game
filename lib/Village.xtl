@@ -171,13 +171,33 @@ l:b_locked := { (map, seed, wide, deep, south) ->
   near := ((a_bs cx - f_irst keep) < 2.0) & (a_bs cz - 2 s_elect keep) < 2.0
   rc r_eshape (all m_ember? at) | near
 }
+# :: Box Char
+## The models a village is stood with: its five kinds (as l:l_ots
+## numbers them), then the houses and the hall of other colors
+## (assets/Castle.xtl): a house is white under thatch, ochre under red
+## tiles or rose under slate; a hall white under red tiles or pale blue
+## under slate. Every one has a door and windows on its outer walls.
+l:models := "house" "hall" "stall" "watch" "keep" "house-ochre" "house-rose" "hall-blue"
+# :: Num a => (Int, a) -> Float
+## The model of each lot (a number into l:models), (seed, lots): a house
+## is one of the three houses and a hall one of the two halls, a third
+## or a half each, drawn from the seed; the rest are their kind.
+l:c_olors := { (seed, lots) ->
+  kind := f_loor 3 s_elect_2 lots
+  u := (seed, 14) rg:u_nit r_ange t_ally lots
+  house := (kind = 1) * (1 + (5 * u >= 1.0 / 3.0) + u >= 2.0 / 3.0)
+  hall := (kind = 2) * (2 + 6 * u >= 0.5)
+  f_loat (house + hall) + (kind > 2) * kind
+}
 # :: (Any a, Num b) => ((a, Int, b), Int, Float, Float, Float) -> Char
 ## A village as a scene's lines: (map, seed, wide, deep, south). Every
-## lot of a kind is one line (a model stood many times), and from one
+## lot of a model is one line (a model stood many times), and from one
 ## house or hall in six smoke rises (the wind from the west).
 l:c_alls := { (map, seed, wide, deep, south) ->
   lots := l:b_ehind (map, seed, wide, deep, south)
-  built := l:s_tood (map, lots, "house" "hall" "stall" "watch" "keep")
+  model := l:c_olors (seed, lots)
+  painted := o_\ (5 c_at t_ally lots) r_eshape (f_irst_2 lots) c_at (2 s_elect_2 lots) c_at model c_at (4 s_elect_2 lots) c_at 5 s_elect_2 lots
+  built := l:s_tood (map, painted, l:models)
   homes := ((3 s_elect_2 lots) < 3.0) r_eplicate lots
   smoking := (0 = ((r_ange t_ally homes) m_od 6)) r_eplicate homes
   y := map h:g_round (1 2) s_elect_2 smoking

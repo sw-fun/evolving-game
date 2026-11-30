@@ -647,6 +647,41 @@ defaults drawn from the repositories above.
   you). Proven by `games/walk/road.xtl` (off the road stopped, along
   it the gate reached) and `lib/test.xtl`.
 
+- D35. The city's streets are walked outside its buildings
+  (feedback F12: walking against the white buildings went into them,
+  a door and a window showing inside). On foot (`roam`), a building's
+  tile (a house, a hall, a watch tower, the keep, a camp's tent or
+  fire) stops you 0.3 of a tile short of it, not at its edge: a hall
+  juts a fifth of a tile past its lot and a lot sits up to a
+  thirteenth off its tile's middle, so the eye stays outside them all.
+  The four corners of a square that far round you are looked at, and
+  each axis is moved on its own, so walking into a wall at a slant
+  slides along it. Walls, water and cliffs still stop you at their
+  edge (the bridge is one tile wide). Proven by `games/walk/roam.xtl`
+  (W held against the house at the street's end stops at x 1.375, its
+  wall at 1.0; W and D held slide on west along the north houses).
+  Its buildings are of several colors, with doors and windows on their
+  outer walls (feedback F13: the city's buildings were all white, the
+  door and window on one side only, often facing a neighbor). A house
+  has a door and a window in front, two windows behind and one at each
+  end; a hall a door and two windows above in front, two above behind
+  and one at each end (a hall's file is then 261048 bytes of the
+  262144 a piece may be: more openings would need a lighter way to
+  draw them).
+  The seed draws each house's model, a third each (`house` white under
+  thatch, `house-ochre` under red tiles, `house-rose` under slate), and
+  each hall's, a half each (`hall` white under red tiles, `hall-blue`
+  under slate): `vg:c_olors`, so the same seed is the same colors
+  wherever the village stands. A model is a piece of its own
+  (`assets/Castle.xtl`), not a tint, as the player draws a model in
+  its own colors. Proven by `lib/test.xtl` (seed 7: 90 white, 98 ochre
+  and 98 rose houses, 39 white and 40 blue halls) and
+  `assets/expected/pieces.out` (every opening). And the mini map is
+  named where it is used (feedback F23: the city's mini map was easy
+  to miss, said only in the help): every walk's caption (the city, the
+  battlefield on foot, the camp, the long bridge, the fields) says "M:
+  map.", as the mazes' do.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

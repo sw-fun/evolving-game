@@ -571,6 +571,23 @@ tiles('stall
 tiles('watch
 tiles('keep'
 60
+house 90
+hall 39
+stall 13
+watch 4
+keep 1
+house-ochre 98
+house-rose 98
+hall-blue 40
+tiles('house', '#8
+tiles('hall', '#8a
+tiles('stall', '#8
+tiles('watch', '#8
+tiles('keep', '#8a
+tiles('house-ochre
+tiles('house-rose'
+tiles('hall-blue',
+0
 #############.........#############
 #.........#....####.....#.#.....#.#
 #.###########..####...###.#####.#.#

@@ -36,3 +36,6 @@ cart
 tent
 campfire
 banner
+house-ochre
+house-rose
+hall-blue

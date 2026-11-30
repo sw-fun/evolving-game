@@ -77,3 +77,19 @@ mini := u:s_een (e_nclose "key m") c_at (e_nclose "choose 2 87") c_at u:t_icks 2
 "class=\"door\"" st:i_nfix? mini
 you := (-1 + f_irst "<g class=\"you\"" st:f_ind mini) d_rop mini
 (3 + f_irst "</g>" st:f_ind you) t_ake you
+
+# Kept off the walls: from the start, facing west down the street, W
+# held five seconds runs you to the house at its end (column 1, whose
+# wall is at x 1.0), and you stop short of it, a margin of 0.3 off it
+# and more, so your eye never goes inside. Where you are, x and y.
+u:a_t := { (_, _, n, _) -> 2 t_ake n }
+u:w_alked := { lines ->
+  (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, city)
+  u:a_t s
+}
+u:a_t city
+u:w_alked (e_nclose "choose 2 87") c_at u:t_icks 100
+# W and D held at once (forward, and right, which is north) for half a
+# second: the house north of the street stops you going north a margin
+# off its wall, and you slide on west along it, not stopped dead.
+u:w_alked (e_nclose "choose 2 87") c_at (e_nclose "choose 2 68") c_at u:t_icks 10
