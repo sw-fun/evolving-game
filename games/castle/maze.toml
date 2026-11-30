@@ -19,3 +19,44 @@ ceiling = ["#1c1d26"]
 # grows as you near the way out: how many steps from it it begins to
 # show; it is brightest on the way out, and steady (never a flash).
 glow = ["20"]
+
+# What lies at the ends of dead ends: the deck is dealt, shuffled by the
+# seed, one find to a dead end (but where you start and the way out),
+# as many as there are dead ends or cards. Each card names a find.
+# Taking one sets a name of the world to its amount (a fact: gear), or
+# adds its amount to a resource (gold, experience); a find with back 1
+# is a monster: you beat it off, and it drives you a step back. Its
+# words are said as you take it, and its mark is its color in the view
+# and on the mini map. What you take comes out with you by the way out.
+finds = ["gold", "shield", "helm", "rat"]
+find-fields = ["says", "name", "amount", "back", "mark"]
+deck = ["gold", "gold", "gold", "shield", "helm", "rat", "rat"]
+
+[find.gold]
+says = "A purse in the dust: 15 gold."
+name = "resource.gold"
+amount = "15"
+back = "0"
+mark = "#f4c430"
+
+[find.shield]
+says = "A shield on a hook: yours now."
+name = "fact.maze-shield"
+amount = "1"
+back = "0"
+mark = "#9db4c0"
+
+[find.helm]
+says = "A helm under the cobwebs: yours now."
+name = "fact.maze-helm"
+amount = "1"
+back = "0"
+mark = "#c0c0c0"
+
+[find.rat]
+says = "A giant rat! You beat it off and fall back a step (5 experience)."
+name = "resource.xp"
+amount = "5"
+back = "1"
+mark = "#e63946"
+

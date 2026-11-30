@@ -1,12 +1,14 @@
 l:mode : Char
 l:help : Char
-l:n_ew : (Any a, Num b, Truthy c, Num d) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int, Int, c, d, Int), Int, Float)
-l:s_tep : (Any a, Num b, Truthy c, Num d, Any e, Any f, Any g, Any h) => (a, (Int, Int, Int, b, c, d, e), f, g) -> (Char, h, Char) -> (a, (Int, Int, Int, b, c, d, e), f, g)
+l:n_ew : (Any a, Num b, Truthy c, Num d, Num e) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int, Int, c, d, Int), Int, Float, Int, e, Char, (Box Char, Box Char, Int, Int, Int, Box Char))
+l:f_inds : (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, Int, e, f, g) -> Int
+l:f_ound : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (a, b, c, d, e, f, g, h) -> f
+l:s_tep : (Any a, Truthy b, Num c, Any d, Any e, Num f, Truthy f, Any g) => (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char)) -> (Char, g, Char) -> (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char))
 l:l_egal : Any a => a -> Box Char
-l:s_tatus : (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, (b, c, d, e, f, g, c), h, i) -> Int
-l:g_low : (Any a, Any b, Any c, Any d, Num e) => (a, (b, Int, Int, Int, c, d, Int), e, Float) -> Float
-l:v_iew : (Any a, Truthy b, Num c, Num d) => (a, (Int, Int, Int, Int, b, c, Int), d, Float) -> (a, Box Char, Box Char, Float, Char)
-l:l_engths : (Any a, Any b, Any c, Any d, Any e) => (a, (Int, Int, Int, Int, b, c, Int), d, e) -> Int
-l:o_ut : (Any a, Any b, Any d, Any e, Any f, Any g) => (a, (b, c, c, c, d, e, c), f, g) -> c
-l:w_ay : (Any a, Truthy b, Num c, Any d, Any e) => ((a, (Int, Int, Int, Int, b, c, Int), d, e), Int) -> Box Char
-l:o_utcome : (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, (b, c, d, e, f, g, c), h, i) -> (Int, (Box Char, Int), (Box Char, Int))
+l:s_tatus : (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m) => (a, (b, c, d, e, f, g, c), h, i, j, k, l, m) -> Int
+l:g_low : (Any a, Any b, Any c, Any d, Num e, Any f, Any g, Any h, Any i) => (a, (b, Int, Int, Int, c, d, Int), e, Float, f, g, h, i) -> Float
+l:v_iew : (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any j) => (a, (Int, Int, Int, Int, b, c, Int), d, Float, Int, e, Char, (f, g, h, i, j, Box k)) -> (a, Box Char, Box Char, Float, Char)
+l:l_engths : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i) -> Int
+l:o_ut : (Any a, Any b, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (b, c, c, c, d, e, c), f, g, h, i, j, k) -> c
+l:w_ay : (Any a, Truthy b, Num c, Any d, Any e, Any f, Any g, Any h, Any i) => ((a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i), Int) -> Box Char
+l:o_utcome : (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o) => (a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o)) -> (Int, (Box Char, Int), (Box Char, Int))

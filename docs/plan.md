@@ -568,7 +568,21 @@ defaults drawn from the repositories above.
   to trouble a player sensitive to it, from nothing at `maze.toml`'s
   `glow` (20 steps from the way out) to its brightest on it. The same
   check walks a maze to its way out by the keys a solver gives
-  (`wr:w_ay`) and wins it.
+  (`wr:w_ay`) and wins it. The ends of the dead ends hold finds
+  (feedback F14), `maze.toml`'s: a deck of cards (three purses of 15
+  gold, a shield, a helm, two giant rats) shuffled through `lib/Rng`
+  and dealt to the dead ends, but where you start and the way out,
+  as many as there are of the fewer; a deck, not a draw a dead end, so
+  a maze holds no more than its deck and gear is not found twice.
+  Walking onto one takes it and the caption says what; a find with
+  `back` 1 is a monster, beaten off, that drives you a step back where
+  you came from (a short fight would be a mode of its own: not now).
+  Finds are seen ahead in the view (a disk of their color on the
+  floor) and on the mini map. What was taken comes out only by the way
+  out, as the dungeon's gold does: a resource's amount added for each
+  one (gold and the rats' experience, rewards), gear a fact set
+  (`fact.maze-shield`, changes). The check walks to every find in turn
+  and then out, and prints the outcome.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

@@ -51,3 +51,35 @@ u:g_lows := { s ->
 u:g_lows maze
 u:g_lows u:p_lay (((2 * t_ally keys) d_iv 3) t_ake keys, maze)
 u:g_lows u:p_lay (keys, maze)
+
+# Finds at the ends of dead ends (feedback F14), maze.toml's, drawn by
+# the seed: gold, gear, or a monster that drives you back a step. The
+# maze's finds, a row each: its block and its kind (1 gold, 2 a shield,
+# 3 a helm, 4 a rat).
+wr:f_inds maze
+# The way to the first: one step short of it, it is in sight ahead (a
+# disk on the floor of the view); M shows it on the mini map.
+first := wr:w_ay (maze, f_irst f_irst wr:f_inds maze)
+d_isclose f_irst -1 t_ake first
+short := u:p_lay (-1 d_rop first, maze)
+"<ellipse class=\"find\"" st:i_nfix? vw:p_icture wr:v_iew short
+"<rect class=\"find\"" st:i_nfix? vw:p_icture wr:v_iew u:p_lay (e_nclose "key m", short)
+# The step onto it takes it: the picture says what it was, at its foot.
+"A purse in the dust: 15 gold.</text>" st:i_nfix? vw:p_icture wr:v_iew u:p_lay (first, maze)
+# Walked to each in turn: what is said as each is taken (a monster
+# leaves you a step back), and the steps to the way out after.
+u:a_ll := { s ->
+  0 = t_ally wr:f_inds s ? s
+  next := u:p_lay (wr:w_ay (s, f_irst f_irst wr:f_inds s), s)
+  _ := p_rint! vw:c_aption wr:v_iew next
+  u:a_ll next
+}
+taken := u:a_ll maze
+f_irst wr:l_engths taken
+# How many of each kind were taken; then out by the way out, and the
+# outcome carries them: gold and experience added (rewards), the
+# shield a fact (changes).
+wr:f_ound taken
+_ := u:s_ay wr:o_utcome u:p_lay (wr:w_ay (taken, wr:o_ut taken), taken)
+# Left before the way out, nothing found comes out.
+_ := u:s_ay wr:o_utcome taken
