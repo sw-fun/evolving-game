@@ -380,6 +380,46 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
     check((await caption()).includes("Steps 1"), `the gate maze takes the Up arrow: a step (${(await caption()).slice(0, 50)})`);
     for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40, nativeVirtualKeyCode: 40 });
     check((await caption()).includes("Steps 2"), `and the Down arrow: a step back, the second step (${(await caption()).slice(0, 30)})`);
+    // The light that grows near the way out (F15): walked by the left
+    // hand on the wall (a perfect maze: it passes every block) until
+    // the glow shows; it is steady (no animation) and not at full.
+    const steps = async () => Number(((await caption()).match(/Steps (\d+)/) || [0, -1])[1]);
+    const glows = () => page("!!document.querySelector('#flat svg .glow')");
+    // The ends of dead ends hold finds (F14): on the way, one is seen
+    // ahead (a disk on the floor) and one is taken (the caption says
+    // what), unless the way out comes first.
+    let at = await steps(), steady = false, sawFind = false, took = "", brightest = 0;
+    const finding = /A purse in the dust|yours now|A giant rat/;
+    for (let i = 0; i < 1500 && at >= 0 && !(steady && sawFind && took && brightest >= 0.3); i++) {
+      await page("window.game.feed('key a'), 1");
+      for (let t = 0; t < 4; t++) {
+        sawFind ||= await page("!!document.querySelector('#flat svg ellipse.find')");
+        await page("window.game.feed('key w'), 1");
+        const now = await steps();
+        if (now !== at) { at = now; break; }
+        await page("window.game.feed('key d'), 1");
+      }
+      const said = await caption();
+      if (!took && finding.test(said)) took = said.match(finding)[0];
+      const glow = await page("Number(document.querySelector('#flat svg .glow')?.getAttribute('opacity') || 0)");
+      if (!steady && glow > 0) {
+        steady = await page("(() => { const g = document.querySelector('#flat svg .glow'); const o = Number(g && g.getAttribute('opacity')); return o > 0 && o < 0.8 && !document.querySelector('#flat svg animate, #flat svg animateTransform'); })()");
+        check(steady, `walking the gate maze, a steady glow shows near the way out, dimmer than on it (${said.slice(0, 30)})`);
+      }
+      // the picture kept: the glow once it is plain to see
+      if (glow > brightest) {
+        if (capture && brightest < 0.3 && glow >= 0.3) {
+          await sleep(300);
+          const img = await send("Page.captureScreenshot", { format: "png" });
+          writeFileSync(join(root, "images/look/maze-glow.png"), Buffer.from(img.data, "base64"));
+        }
+        brightest = glow;
+      }
+    }
+    check(brightest >= 0.3 && brightest < 0.8, `nearer the way out it grows brighter (${brightest})`);
+    check(steady, "the glow was seen on the way");
+    check(sawFind, "a find at a dead end is seen ahead, a disk on the floor");
+    check(took !== "", `and one is taken, the caption says what (${took})`);
   }
   check(await page("(() => { const r = document.querySelector('#flat svg').getBoundingClientRect(); return r.width > 300 && r.height > 200 && getComputedStyle(document.getElementById('flat')).display !== 'none'; })()"), "and its own picture is shown");
   check(await page("getComputedStyle(document.getElementById('view')).visibility === 'hidden'"), "alone, the 3D board hidden behind it");

@@ -1,0 +1,45 @@
+45 58
+44 54
+42 44
+35 50
+41 50
+28 48
+33 46
+29 56
+48
+outcome: won
+  changes fact.maze-walked 1
+  brings resource.xp 20
+0.0
+0
+0.28
+1
+0.8
+1
+ 33 1
+ 91 2
+155 4
+159 1
+203 4
+261 3
+269 1
+key w
+1
+1
+1
+The gate maze. Steps 36. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 50. A shield on a hook: yours now. W S: walk, A D: turn, M: map.
+The gate maze. Steps 70. A giant rat! You beat it off and fall back a step (5 experience). W S: walk, A D: turn, M: map.
+The gate maze. Steps 97. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 113. A giant rat! You beat it off and fall back a step (5 experience). W S: walk, A D: turn, M: map.
+The gate maze. Steps 134. A helm under the cobwebs: yours now. W S: walk, A D: turn, M: map.
+The gate maze. Steps 150. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
+29
+3 1 1 2
+outcome: won
+  changes fact.maze-walked 1
+  changes fact.maze-shield 1
+  changes fact.maze-helm 1
+  brings resource.gold 45
+  brings resource.xp 30
+outcome: left

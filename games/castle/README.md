@@ -84,7 +84,14 @@ the next. This is the game the others are parts of.
   each mode here enters one from the map, hands it the keys, and makes
   its way out an outcome (experience; the dungeon's gold comes out
   with you). Their data are `maze.toml`, `dungeon.toml` and
-  `raycaster.toml` here.
+  `raycaster.toml` here. The gate maze's way out is chosen by the
+  seed among the open blocks at least half the longest walk from the
+  start, so a maze is not always as long as it can be, and a steady
+  light grows over the view as you near it (from `glow` steps away in
+  `maze.toml`). The ends of its dead ends hold gold, gear, or a giant
+  rat that drives you a step back, dealt from the deck in `maze.toml`;
+  what you take comes out with you by the way out
+  ([`maze-check.xtl`](maze-check.xtl)).
 
 - **The city.** Inside the gate, the village seen behind the wall is
   walked on foot (the walk's `Roaming`, the scenario

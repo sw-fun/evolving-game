@@ -2,14 +2,23 @@
 ## rules and its picture are X_eTaL-games' maze (Walls.xtl, used as it
 ## is at the pin); this is what makes it a mode of the castle: it is
 ## entered from the map, takes the page's keys, and its way out is an
-## outcome. Its size and colors are maze.toml here.
+## outcome. Its size and colors are maze.toml here. Its way out is
+## chosen here, by the seed (feedback F10), not where Walls.xtl puts it;
+## a light over the view grows as you near it (F15); and the ends of its
+## dead ends hold finds, gold, gear or monsters (F14), maze.toml's.
 ##
-## The state is (stage, the maze's own state).
+## The state is (stage, the maze's own state, every block's steps from
+## the way out, the glow's reach in steps, every block's find (0 none,
+## else its kind), how many of each kind you have taken, what was last
+## said, the finds' data).
 ## Import: "wr:" u_se< "Warren"
 
 "md:" u_se< "Mode"
 "mz:" u_se< "Walls"
+"rg:" u_se< "Rng"
 "sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"sv:" u_se< "Svg"
 "vw:" u_se< "View"
 
 # :: Char
@@ -17,31 +26,255 @@
 l:mode := "maze"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The gate maze: find the way out.\nW or Up: a step forward. S or Down: a step back. A D or Left Right: turn.\nM: the map of what you have seen.\nEsc or the Map button leaves it."
+l:help := "The gate maze: find the way out. The light grows as you near it.\nDead ends hold gold, gear, or a monster that drives you back.\nW or Up: a step forward. S or Down: a step back. A D or Left Right: turn.\nM: the map of what you have seen.\nEsc or the Map button leaves it."
+## The maze's own data.
+h:file := "maze.toml"
 
-# :: (Any a, Any b, Num c, Num d, Num e, Truthy f, Num g) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Int, Int, d, e, f, g, Int))
-## A new maze, carved from the program's seed.
-l:n_ew := { (file, world, seed) -> (md:s_tage file, mz:n_ew seed) }
-# :: (Any a, Num b, Truthy c, Num d, Any e, Any f) => (a, (Int, Int, Int, b, c, d, e)) -> (Char, f, Char) -> (a, (Int, Int, Int, b, c, d, e))
-## The state after an event: a key moves or turns you.
-l:s_tep := { (stage, m) e ->
-  n_ot e sm:i_s "key" ? (stage, m)
-  (stage, m mz:k_ey sm:o_ld e)
+# :: (Any a, Num b, Truthy c, Num d, Num e) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int, Int, c, d, Int), Int, Float, Int, e, Char, (Box Char, Box Char, Int, Int, Int, Box Char))
+## A new maze, carved from the program's seed, its way out chosen and
+## its dead ends filled.
+l:n_ew := { (file, world, seed) ->
+  m := h:o_ut (mz:n_ew seed, seed)
+  data := h:d_ata h:file
+  (md:s_tage file, m, h:f_rom (m, f_irst -1 t_ake mz:y_ou m), h:file md:n_umber "glow", h:p_lace (m, seed, data), (t_ally h:s_ays data) r_eshape 0, "", data)
+}
+## The key the maze's draws are made with: the seed and the maze's own
+## shape (every block's steps from the start), so each maze is a new
+## draw.
+h:k_ey := { (m, seed) ->
+  d := r_avel mz:d_istances m
+  rg:s_eed seed + '+ r_/ d * r_ange t_ally d
+}
+## The maze with its way out moved (Walls.xtl puts it at the open block
+## farthest from the start, so every maze would be its longest walk):
+## an open block at least half the longest walk from the start, chosen
+## by the key.
+h:o_ut := { (m, seed) ->
+  (G, at, f, n, seen, mp, goal) := m
+  d := r_avel mz:d_istances m
+  far := w_here d >= ('m_ax r_/ d) d_iv 2
+  (G, at, f, n, seen, mp, (f_irst ((h:k_ey (m, seed), 1) rg:w_ords 1) rg:b_elow t_ally far) s_elect far)
+}
+## Every block's steps from the block to (walls -1), a vector.
+h:f_rom := { (m, to) ->
+  (G, at, f, n, seen, mp, goal) := m
+  r_avel mz:d_istances (G, to, f, n, seen, mp, goal)
+}
+
+### The finds
+
+## A field of the finds' table that is whole numbers, each checked: a
+## text that is not one is the error naming the file and the field.
+h:w_hole := { (file, field, xs) ->
+  ok := '{ x -> (0 < t_ally d_isclose x) & '& r_/ (d_isclose x) m_ember? "0123456789" } e_ach xs
+  n_ot '& r_/ ok ? "bad-scenario" []S_IGNAL file c_at ": find." c_at (d_isclose f_irst (n_ot ok) r_eplicate xs) c_at " " c_at field c_at " is not a whole number"
+  '{ x -> f_irst f_loor n_umbers d_isclose x } e_ach xs
+}
+## The finds' data, read and checked: (what each says, the world's name
+## it sets or adds to, by how much, the deck (a find's number a card),
+## whether each drives you back, its mark's color), in the order of
+## finds.
+h:d_ata := { file ->
+  t := '{ @ -> ((e_nclose file) c_at e_nclose "find") []T_ABLE ("finds" "find-fields") } []T_RAP '{ err -> "bad-scenario" []S_IGNAL []E_MESSAGE err }
+  kinds := file md:l_ist "finds"
+  deck := file md:l_ist "deck"
+  card := kinds i_ndexOf deck
+  n_ot '& r_/ card <= t_ally kinds ? "bad-scenario" []S_IGNAL file c_at ": deck: " c_at (d_isclose f_irst (card > t_ally kinds) r_eplicate deck) c_at " is not one of finds"
+  back := h:w_hole (file, "back", 4 s_elect_2 t)
+  n_ot '& r_/ back <= 1 ? "bad-scenario" []S_IGNAL file c_at ": find back: 0 or 1"
+  (1 s_elect_2 t, 2 s_elect_2 t, h:w_hole (file, "amount", 3 s_elect_2 t), card, back, 5 s_elect_2 t)
+}
+## The finds' data, a field each: what each says, the names, the
+## amounts, the deck, whether each drives you back, the colors.
+h:s_ays := { (x, _, _, _, _, _) -> x }
+h:n_ames := { (_, x, _, _, _, _) -> x }
+h:a_mounts := { (_, _, x, _, _, _) -> x }
+h:d_eck := { (_, _, _, x, _, _) -> x }
+h:b_acks := { (_, _, _, _, x, _) -> x }
+h:c_olors := { (_, _, _, _, _, x) -> x }
+## Every block's find (0 none): the deck shuffled by the key, dealt to
+## the ends of the dead ends (open blocks with one open neighbor) but
+## where you start and the way out, they shuffled too, as many as there
+## are of the fewer.
+h:p_lace := { (m, seed, data) ->
+  (G, at, f, n, seen, mp, goal) := m
+  NB := t_ally G
+  B := 2 s_elect s_hape mz:g_rid m
+  i := r_ange NB
+  op := 0 + n_ot G
+  near := ((1 m_ax i - 1) s_elect op) + ((NB m_in i + 1) s_elect op) + ((1 m_ax i - B) s_elect op) + (NB m_in i + B) s_elect op
+  ends := w_here (op = 1) & (near = 1) & (i != at) & i != goal
+  deck := h:d_eck data
+  k := (t_ally ends) m_in t_ally deck
+  0 = k ? NB r_eshape 0
+  key := h:k_ey (m, seed)
+  cards := k t_ake (rg:o_rder (key, 2) rg:w_ords r_ange t_ally deck) s_elect deck
+  spots := k t_ake (rg:o_rder (key, 3) rg:w_ords r_ange t_ally ends) s_elect ends
+  pos := spots i_ndexOf i
+  (0 + pos <= k) * (pos m_in k) s_elect cards
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, Int, e, f, g) -> Int
+## The finds still to take, a row each: (block, kind).
+l:f_inds := { (_, _, _, _, finds, _, _, _) ->
+  at := w_here finds > 0
+  o_\ (2 c_at t_ally at) r_eshape at c_at at s_elect finds
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (a, b, c, d, e, f, g, h) -> f
+## How many of each kind you have taken.
+l:f_ound := { (_, _, _, _, _, found, _, _) -> found }
+
+### Playing
+
+# :: (Any a, Truthy b, Num c, Any d, Any e, Num f, Truthy f, Any g) => (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char)) -> (Char, g, Char) -> (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char))
+## The state after an event: a key moves or turns you; walking onto a
+## find takes it.
+l:s_tep := { s e ->
+  (stage, m, togo, reach, finds, found, said, data) := s
+  n_ot e sm:i_s "key" ? s
+  h:t_ake (s, m mz:k_ey sm:o_ld e)
+}
+## The state with the maze moved to m2: on a new block, its find taken
+## (said, counted, gone; a monster drives you back where you were).
+h:t_ake := { (s, m2) ->
+  (stage, m, togo, reach, finds, found, said, data) := s
+  (G, at, f, n, seen, mp, goal) := m2
+  was := 3 s_elect mz:y_ou m
+  at = was ? (stage, m2, togo, reach, finds, found, said, data)
+  k := at s_elect finds
+  k = 0 ? (stage, m2, togo, reach, finds, found, "", data)
+  left := finds * 0 + (r_ange t_ally finds) != at
+  more := found + 0 + (r_ange t_ally found) = k
+  1 = k s_elect h:b_acks data ? (stage, (G, was, f, n, seen, mp, goal), togo, reach, left, more, d_isclose k s_elect h:s_ays data, data)
+  (stage, m2, togo, reach, left, more, d_isclose k s_elect h:s_ays data, data)
 }
 # :: Any a => a -> Box Char
 ## The events it takes.
 l:l_egal := { s -> "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key m" }
-# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f, g, c)) -> Int
+# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m) => (a, (b, c, d, e, f, g, c), h, i, j, k, l, m) -> Int
 ## Won on the way out; playing until then.
-l:s_tatus := { (_, m) -> 0 < mz:s_tatus m ? md:won; md:playing }
-# :: (Any a, Truthy b, Num c) => (a, (Int, Int, Int, Int, b, c, Int)) -> (a, Box Char, Box Char, Float, Char)
-## What to show: the maze's own picture, and how far you have come.
-l:v_iew := { (stage, m) ->
-  vw:d_rawn (stage, mz:d_raw m, @ f_ormat< "The gate maze. Steps {f_irst mz:y_ou m}. W S: walk, A D: turn, M: map.")
+l:s_tatus := { (_, m, _, _, _, _, _, _) -> 0 < mz:s_tatus m ? md:won; md:playing }
+
+### What it shows
+
+# :: (Any a, Any b, Any c, Any d, Num e, Any f, Any g, Any h, Any i) => (a, (b, Int, Int, Int, c, d, Int), e, Float, f, g, h, i) -> Float
+## How bright the light is where you stand, as the glow's opacity: from
+## 0 at the glow's reach (steps from the way out) or farther, to 0.8 on
+## the way out, in hundredths.
+l:g_low := { (_, m, togo, reach, _, _, _, _) ->
+  near := 0.0 m_ax 1.0 m_in (reach - f_loat (3 s_elect mz:y_ou m) s_elect togo) / reach
+  (f_loat f_loor 0.5 + 80.0 * near) / 100.0
 }
-# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f, g, c)) -> (Int, (Box Char, Int), (Box Char, Int))
-## Out of it: the maze is known walked, and it brings experience.
+## The glow as SVG: a warm light filling the view, steady (no flash),
+## as bright as g_low says; nothing when it is 0.
+h:g_lowSvg := { g ->
+  g <= 0.0 ? ""
+  "<defs><radialGradient id=\"glow-light\"><stop offset=\"0\" stop-color=\"#fff3c4\" stop-opacity=\"1\"/><stop offset=\"0.6\" stop-color=\"#ffd27a\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#ffb347\" stop-opacity=\"0\"/></radialGradient></defs><ellipse class=\"glow\" cx=\"400\" cy=\"310\" rx=\"420\" ry=\"270\" fill=\"url(#glow-light)\" opacity=\"" c_at (f_ormat g) c_at "\"/>"
+}
+## The view's planes, as Walls.xtl draws them: each plane's half width,
+## nearest first, and the view's middle.
+h:H := 400.0 230.0 130.0 74.0 42.0 24.0 14.0
+## The finds ahead in sight as SVG, far to near: on the floor of their
+## block, a disk of their mark's color, its size the depth's.
+h:a_head := { (m, finds, data) ->
+  (G, at, f, n, seen, mp, goal) := m
+  NB := t_ally G
+  B := 2 s_elect s_hape mz:g_rid m
+  k := r_ange 5
+  F := 1 m_ax NB m_in at + k * (1 + f) s_elect (n_eg B) c_at 1 c_at B c_at -1
+  D := f_irst (w_here F s_elect G) c_at 6
+  ks := r_ev ((k < D) & 0 < F s_elect finds) r_eplicate k
+  "" st:j_oin '{ j -> e_nclose h:d_isk (j, d_isclose ((j s_elect F) s_elect finds) s_elect h:c_olors data) } e_ach ks
+}
+## A find's disk at depth j, of the color c.
+h:d_isk := { (j, c) ->
+  a := (j + 1) s_elect h:H
+  @ f_ormat< "<ellipse class=\"find\" cx=\"400\" cy=\"{f_loor 0.5 + 310.0 + 0.6 * a}\" rx=\"{f_loor 0.5 + 0.22 * a}\" ry=\"{f_loor 0.5 + 0.1 * a}\" fill=\"{c}\" stroke=\"#000000\" stroke-width=\"2\"/>"
+}
+## The finds on the mini map, when it shows: a small square of its
+## mark's color on each block seen that holds one.
+h:m_arks := { (m, finds, data) ->
+  (G, at, f, n, seen, mp, goal) := m
+  mp = 0 ? ""
+  B := 2 s_elect s_hape mz:g_rid m
+  x0 := 788.0 - 12.0 * f_loat B
+  ids := w_here (finds > 0) & seen
+  "" st:j_oin '{ i -> e_nclose @ f_ormat< "<rect class=\"find\" x=\"{f_loor 3.5 + x0 + 12.0 * f_loat (i - 1) m_od B}\" y=\"{f_loor 75.5 + 12.0 * f_loat (i - 1) d_iv B}\" width=\"6\" height=\"6\" fill=\"{d_isclose (i s_elect finds) s_elect h:c_olors data}\"/>" } e_ach ids
+}
+## A picture with an overlay put over the view, under the mini map and
+## the top line: before the end of the view's group (its first </g>).
+h:o_ver := { (svg, more) ->
+  i := (f_irst "</g>" st:f_ind svg) - 1
+  (i t_ake svg) c_at more c_at i d_rop svg
+}
+## A picture with more drawn over all of it, at its end.
+h:t_op := { (svg, more) -> (-6 d_rop svg) c_at more c_at -6 t_ake svg }
+# :: (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any j) => (a, (Int, Int, Int, Int, b, c, Int), d, Float, Int, e, Char, (f, g, h, i, j, Box k)) -> (a, Box Char, Box Char, Float, Char)
+## What to show: the maze's own picture with the finds ahead and the
+## glow over it, the finds on the mini map, and how far you have come
+## and what you have just found.
+l:v_iew := { s ->
+  (stage, m, _, _, finds, _, said, data) := s
+  svg := h:t_op (h:o_ver (mz:d_raw m, (h:a_head (m, finds, data)) c_at h:g_lowSvg l:g_low s), (h:m_arks (m, finds, data)) c_at h:s_aid said)
+  vw:d_rawn (stage, svg, @ f_ormat< "The gate maze. Steps {f_irst mz:y_ou m}. {h:n_ews said}W S: walk, A D: turn, M: map.")
+}
+## What was just found, written at the foot of the picture (nothing when
+## nothing was).
+h:s_aid := { said -> 0 = t_ally said ? ""; d_isclose (20.0, 540.0, 22.0) sv:w_ords said }
+## What was just said, and a space after, or nothing.
+h:n_ews := { said -> 0 = t_ally said ? ""; said c_at " " }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i) -> Int
+## The steps from where you are to the way out (every block flooded
+## from you: a solver), and the longest walk from there.
+l:l_engths := { (_, m, _, _, _, _, _, _) ->
+  d := r_avel mz:d_istances m
+  ((f_irst -1 t_ake mz:y_ou m) s_elect d) c_at 'm_ax r_/ d
+}
+# :: (Any a, Any b, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (b, c, c, c, d, e, c), f, g, h, i, j, k) -> c
+## The way out's block.
+l:o_ut := { (_, m, _, _, _, _, _, _) -> f_irst -1 t_ake mz:y_ou m }
+# :: (Any a, Truthy b, Num c, Any d, Any e, Any f, Any g, Any h, Any i) => ((a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i), Int) -> Box Char
+## The keys that walk from where you are to the block to (a solver:
+## every block flooded from it, each step to a neighbor one nearer):
+## ahead W, back S, a turn first (A or D) to go sideways.
+l:w_ay := { (s, to) ->
+  (_, m, _, _, _, _, _, _) := s
+  y := mz:y_ou m
+  h:w_alk (h:f_rom (m, to), 2 s_elect s_hape mz:g_rid m, 3 s_elect y, 2 s_elect y, 0 t_ake e_nclose "")
+}
+## The walk's keys so far, from at facing f, to where d is 0.
+h:w_alk := { (d, B, at, f, keys) ->
+  here := at s_elect d
+  here <= 0 ? keys
+  near := at + (n_eg B) c_at 1 c_at B c_at -1
+  k := (f_irst w_here (near s_elect d) = here - 1) - 1
+  turn := (4 + k - f) m_od 4
+  to := (1 + k) s_elect near
+  turn = 0 ? h:w_alk (d, B, to, f, keys c_at e_nclose "key w")
+  turn = 2 ? h:w_alk (d, B, to, f, keys c_at e_nclose "key s")
+  turn = 1 ? h:w_alk (d, B, to, k, keys c_at "key d" "key w")
+  h:w_alk (d, B, to, k, keys c_at "key a" "key w")
+}
+
+### Out of it
+
+## The changes and rewards with what was taken of kinds k and on: a
+## resource's amount added for each one taken (it comes out as a
+## reward), any other name set to its amount (gear: a fact).
+h:b_ring := { (k, found, data, changes, rewards) ->
+  k > t_ally found ? (changes, rewards)
+  n := k s_elect found
+  name := d_isclose k s_elect h:n_ames data
+  amount := k s_elect h:a_mounts data
+  n = 0 ? h:b_ring (k + 1, found, data, changes, rewards)
+  "resource." st:p_refix? name ? h:b_ring (k + 1, found, data, changes, rewards md:a_dd (name, n * amount))
+  h:b_ring (k + 1, found, data, changes md:s_et (name, amount), rewards)
+}
+# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o) => (a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o)) -> (Int, (Box Char, Int), (Box Char, Int))
+## Out of it: the maze is known walked, and it brings experience, and
+## what was found in it comes out with you.
 l:o_utcome := { s ->
   n_ot md:won = l:s_tatus s ? (md:left, md:nothing, md:nothing)
-  (md:won, md:nothing md:s_et ("fact.maze-walked", 1), md:nothing md:s_et ("resource.xp", 20))
+  (_, _, _, _, _, found, _, data) := s
+  (changes, rewards) := h:b_ring (1, found, data, md:nothing md:s_et ("fact.maze-walked", 1), md:nothing md:s_et ("resource.xp", 20))
+  (md:won, changes, rewards)
 }

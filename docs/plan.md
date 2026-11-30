@@ -682,6 +682,37 @@ defaults drawn from the repositories above.
   battlefield on foot, the camp, the long bridge, the fields) says "M:
   map.", as the mazes' do.
 
+- D36. The gate maze's way out is not always its longest walk
+  (feedback F10: X_eTaL-games' `Walls.xtl` puts it at the open block
+  farthest from the start). `Warren.xtl` chooses it after the maze is
+  carved (the way out is the last field of the maze's state, so no
+  ask of X_eTaL-games is needed): an open block at least half the
+  longest walk from the start, chosen through `lib/Rng` by the seed
+  and the maze's own shape. Eight mazes walk 28 to 45 steps to the
+  way out against longest walks of 44 to 58. Proven by
+  `games/castle/maze-check.xtl`, which also floods each maze from the
+  start (a solver) to show its way out can be reached. A light grows
+  as you near the way out (feedback F15, asked for as a strobe): a
+  steady warm glow over the view, never a flash or a pulse fast enough
+  to trouble a player sensitive to it, from nothing at `maze.toml`'s
+  `glow` (20 steps from the way out) to its brightest on it. The same
+  check walks a maze to its way out by the keys a solver gives
+  (`wr:w_ay`) and wins it. The ends of the dead ends hold finds
+  (feedback F14), `maze.toml`'s: a deck of cards (three purses of 15
+  gold, a shield, a helm, two giant rats) shuffled through `lib/Rng`
+  and dealt to the dead ends, but where you start and the way out,
+  as many as there are of the fewer; a deck, not a draw a dead end, so
+  a maze holds no more than its deck and gear is not found twice.
+  Walking onto one takes it and the caption says what; a find with
+  `back` 1 is a monster, beaten off, that drives you a step back where
+  you came from (a short fight would be a mode of its own: not now).
+  Finds are seen ahead in the view (a disk of their color on the
+  floor) and on the mini map. What was taken comes out only by the way
+  out, as the dungeon's gold does: a resource's amount added for each
+  one (gold and the rats' experience, rewards), gear a fact set
+  (`fact.maze-shield`, changes). The check walks to every find in turn
+  and then out, and prints the outcome.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
