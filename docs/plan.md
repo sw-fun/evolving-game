@@ -614,6 +614,39 @@ defaults drawn from the repositories above.
   track cutting the corner of the road's loop before the bridge (23
   steps against the road's 37).
 
+- D33. On foot, a click on the ground walks you there
+  (feedback F21: "the long bridge has no mouse support"). The 3D
+  player never reports a click through an eye's lens (its numbers are
+  the board camera's), so the page tells a click on a view seen
+  through an eye as its own event, `down U V`: where on the view, from
+  its middle, U right and V down in the view's heights (`down 0 0`
+  with the pointer locked, the middle). The game turns that into a
+  line of sight (the eye's heading and pitch, the 60-degree lens, the
+  eye 0.5 tiles up) and walks to where it meets the ground you stand
+  on, at most 40 tiles away; on the flat picture a click is the usual
+  `click X Y`, the tile under it. You face the place and walk at your
+  speed (Shift runs) until you are there, a wall or the river stops
+  you, or a walking or turning key goes down. The first click on the
+  3D view also takes the pointer (look round, Esc lets it go), so the
+  next click walks the way you look. Every walk on foot (`roam`) has
+  it. Proven by `games/walk/pointer.xtl` and the browser test.
+
+- D34. Attacking on foot keeps to the road (feedback F20:
+  in the winter camp and on the battlefield on foot you could walk
+  off the path straight to the gate or the bridge, which will matter
+  once defense towers stand along it). A scenario may say how far
+  from the road you may walk: `road = ["margin 1"]`, in whole tiles,
+  the diagonal counted as one, from every entrance's road to the gate
+  (`w:a_long`). Past it the ground stops you as a wall does: it is
+  part of `md:b_locked`, with a village's houses and a camp's tents,
+  so the mini map draws the way you may walk. Blocked, not slowed:
+  the simpler rule, and nothing to tune. A margin that is not a whole
+  number of 0 or more is a message naming the file and the field. The
+  camp and the battlefield on foot say `margin 1`; the long bridge,
+  the city and the fields say nothing (their walls and water keep
+  you). Proven by `games/walk/road.xtl` (off the road stopped, along
+  it the gate reached) and `lib/test.xtl`.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

@@ -400,14 +400,25 @@ h:v_illageOn := { (file, map) z ->
   n_ot file l:h_as "village" ? (w:s_ize map) r_eshape 0 = 1
   vg:b_locked h:l_aid (file, map)
 }
+## The tiles off a scenario's road, farther from it than its margin
+## (road = ["margin 1"]: the road and a tile either side, the diagonal
+## counted as one; lib/World's w:a_long); none without a road. A margin
+## that is not a whole number, 0 or more, is the scenario's error.
+h:o_ffRoad := { (file, map) z ->
+  n_ot file l:h_as "road" ? (w:s_ize map) r_eshape 0 = 1
+  margin := file l:r_ule ("road", "margin")
+  (margin < 0.0) | margin != f_loat f_loor margin ? (file, "road") h:f_ail "it says how far from the road you may walk, a whole number of tiles (\"margin 1\")"
+  n_ot map w:a_long f_loor margin
+}
 # :: Truthy a => Char -> a
 ## The tiles of a scenario's map its village's buildings stand on, a
-## and its camp's tents and fires, a matrix of the map's shape (1 where
-## one does; none where the scenario has neither): what a game on foot
-## may not walk into.
+## and its camp's tents and fires, and those off its road past the
+## margin, a matrix of the map's shape (1 where one does; none where
+## the scenario has none of these): what a game on foot may not walk
+## into.
 l:b_locked := { file ->
   map := l:m_ap file
-  village := (file, map) h:v_illageOn 0
+  village := ((file, map) h:v_illageOn 0) | (file, map) h:o_ffRoad 0
   n_ot file l:h_as "camp" ? village
   village | cp:b_locked (map, f_loor file l:r_ule ("camp", "seed"), f_loor file l:r_ule ("camp", "fires"))
 }

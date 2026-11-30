@@ -36,6 +36,24 @@ events are a key going down and coming up (`choose 2 87`, `choose 3
 what is the game's to say, not a page's. `roam.xtl` is it scripted and
 `explore.xtl` played.
 
+A click on the ground walks you there by yourself: you face it and
+walk until you are there, a wall or the river stops you, or a key
+walks or turns you. On the flat picture the click is `click X Y` (a
+point of the picture: the tile under it); on the 3D view, seen through
+your eyes, it is `down U V`, where on the view from its middle (U
+right, V down, in the view's heights), and you walk to where that line
+of sight meets the ground. The first click there also takes the
+pointer, so the mouse looks round (Esc lets it go); a click then is
+`down 0 0`, the way you look. `pointer.xtl` shows it on the long
+bridge.
+
+A scenario may keep you to the road: `road = ["margin 1"]` lets you
+walk on the road and a tile either side of it (the diagonal counted
+as one), and the ground past that stops you as a wall does; the mini
+map shows the way you may walk. The battlefield on foot and the
+winter camp ([`camp.toml`](camp.toml)) say it, so an attacker keeps
+to the way the defenders watch. `road.xtl` shows it.
+
 The same mode walks other places, each a scenario naming its zone:
 [`fields.toml`](fields.toml) is the road through the fields, out of
 the forest along a winding road whose field walls stop you, to a
@@ -71,6 +89,8 @@ just play walk         # play it at the terminal
 just run walk roam.xtl      # the battlefield on foot, scripted
 just run walk picture.xtl   # the scene and the picture at two moments, as text
 just run walk storm.xtl     # the fields' lightning: a minute's strikes, a flash
+just run walk pointer.xtl   # the long bridge walked by clicks
+just run walk road.xtl      # kept to the road: off it stopped, along it the gate
 just test-game walk    # compare with the expected output
 ```
 

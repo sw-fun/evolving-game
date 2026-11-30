@@ -1,0 +1,57 @@
+#!/usr/bin/env xetal
+## The walk on foot with the mouse, scripted (the long bridge): a click
+## on the ground walks you toward it. On the flat picture a click is
+## "click X Y", a point of the picture, and you walk to the tile under
+## it; on the 3D view, seen through your eyes, a click is "down U V",
+## where on the view from its middle (U right, V down, in the view's
+## heights), and you walk to where that line of sight meets the ground
+## (with the pointer locked, "down 0 0": the middle, the way you look).
+## A walking key takes the walk back; a wall or the river ends it.
+"rm:" u_se< "Roaming"
+"md:" u_se< "Mode"
+"vw:" u_se< "View"
+
+scenario := "crossing.toml"
+start := rm:n_ew (scenario, md:nothing, 1)
+u:t_icks := { n -> n r_eshape e_nclose "tick 0.05" }
+u:e_nd := { lines ->
+  (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, start)
+  s
+}
+## The picture point of a tile's middle (row, column) at a height in
+## steps.
+u:a_t := { rcz ->
+  (_, stage, _, _) := start
+  p := r_avel stage vw:t_o 1 3 r_eshape ((2 s_elect rcz) - 0.5) c_at ((f_irst rcz) - 0.5) c_at 3 s_elect rcz
+  "click " c_at (f_ormat f_irst p) c_at " " c_at f_ormat 2 s_elect p
+}
+
+# It takes clicks on the picture and on the eye's view.
+((e_nclose "click X Y") m_ember? rm:l_egal start) c_at (e_nclose "down X Y") m_ember? rm:l_egal start
+# Where you start: row 30, column 11, facing north.
+rm:p_lace start
+
+# A click on the bridge's middle (row 20, column 11, four steps up): you
+# walk there by yourself and stop on it.
+rm:p_lace u:e_nd (e_nclose u:a_t 20 11 4) c_at u:t_icks 100
+# Half way, still going.
+rm:p_lace u:e_nd (e_nclose u:a_t 20 11 4) c_at u:t_icks 40
+vw:c_aption rm:v_iew u:e_nd (e_nclose u:a_t 20 11 4) c_at u:t_icks 40
+# A click off the board does nothing.
+rm:p_lace u:e_nd (e_nclose "click -900 -900") c_at u:t_icks 40
+
+# On the eye's view: a little below the middle is the ground some way
+# ahead (8 or 9 tiles), and you walk there; lower down is nearer.
+rm:p_lace u:e_nd (e_nclose "down 0 0.05") c_at u:t_icks 100
+rm:p_lace u:e_nd (e_nclose "down 0 0.2") c_at u:t_icks 100
+# The middle, looking level, is as far as you can see: you walk on,
+# over the bridge, to the gate, and are there.
+gate := u:e_nd (e_nclose "down 0 0") c_at u:t_icks 300
+rm:p_lace gate
+md:s_tatusName rm:s_tatus gate
+# Down and to the left: the river's bank, where the water stops you.
+rm:p_lace u:e_nd (e_nclose "down -0.5 0.1") c_at u:t_icks 200
+
+# A walking key takes over: W down after the click walks you straight
+# on as long as it is held, and the click is forgotten.
+rm:p_lace u:e_nd "down 0 0.05" "choose 2 87" c_at (u:t_icks 10) c_at (e_nclose "choose 3 87") c_at u:t_icks 100

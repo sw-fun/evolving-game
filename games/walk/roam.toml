@@ -19,6 +19,10 @@ time = ["14.5"]
 # The weather: snow, and how thick it falls from 0 to 1.
 weather = ["snow 0.8"]
 
+# How far from the road you may walk, in tiles (the diagonal counted
+# as one): an attacker keeps to the way the defenders' towers watch.
+road = ["margin 1"]
+
 # How fast you walk, in tiles a second (Shift doubles it), and how fast
 # the arrow keys turn you, in degrees a second.
 speed = ["2.5"]

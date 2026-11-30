@@ -440,6 +440,13 @@ check(/tiles\('tent'/.test(await page("document.querySelector('#flat svg metadat
 await page("window.game.feed('choose 2 87'), 1");
 await sleep(1500);
 await page("window.game.feed('choose 3 87'), 1");
+// Kept to the road (road = ["margin 1"]): D held two and a half
+// seconds would step six tiles east; the ground a tile off the road
+// stops you at column 15.
+await page("window.game.feed('choose 2 68'), 1");
+await sleep(2500);
+await page("window.game.feed('choose 3 68'), 1");
+check(/^Row \d+, column 15,/.test(await caption()), `walking east off the road, you stop a tile from it (${(await caption()).slice(0, 30)})`);
 if (capture) {
   await sleep(600);
   const img = await send("Page.captureScreenshot", { format: "png" });
@@ -517,6 +524,19 @@ await space();
 check((await caption()).startsWith("Row 30, column 11, facing north."), "space goes on to the walk across");
 await hold(2500, (c) => /^Row (1\d|2\d), column 11/.test(c));
 check(/^Row (1\d|2\d), column 11/.test(await caption()), "W held walks you onto the bridge");
+// The mouse: a click on the 3D view a little below its middle is the
+// bridge some tiles ahead; the page tells it as "down U V" and the
+// walker goes there by itself.
+{
+  const rowOf = "Number((/^Row (\\d+)/.exec([...document.querySelectorAll('#flat svg text:not([text-anchor])')].map((x) => x.textContent).join(' ')) || [0, 0])[1])";
+  const before = await page(rowOf);
+  const at = await page("(() => { const r = document.getElementById('view').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * 0.55]; })()");
+  for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: at[0], y: at[1], button: "left", clickCount: 1 });
+  const told = (await page("window.game.said().filter((l) => l.startsWith('down ')).join('|')")) || "nothing";
+  check(/^down -?0\.00\d 0\.0(49|50|51)$/.test(told), `a click on the view seen through your eyes is told as where on it, from its middle (${told})`);
+  check(await until(`${rowOf} > 0 && ${rowOf} <= ${before - 4}`, 15000), `and the walker walks by itself along the bridge toward it (row ${before} to ${await page(rowOf)})`);
+  await page("document.exitPointerLock?.(), 1");
+}
 if (capture) {
   await sleep(600);
   const img = await send("Page.captureScreenshot", { format: "png" });

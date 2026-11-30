@@ -1,0 +1,5 @@
+mode = ["roam"]
+title = ["The small road"]
+zones = ["zones-small.toml"]
+zone = ["battlefield"]
+road = ["wide 2"]

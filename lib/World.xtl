@@ -182,6 +182,33 @@ h:r_oad := { map n ->
   (r_avel l:s_teps map, c) h:w_alk (0 r_eshape 0, k + c * r - 1)
 }
 h:p_air := { v -> (f_irst v, 2 s_elect v) }
+## A matrix of 1s and 0s moved one row up or down, or one column left
+## or right, 0 coming in at the edge.
+h:a_bove := { d -> (1 d_rop d) c_at (1 c_at 2 s_elect s_hape d) r_eshape 0 }
+h:b_elow := { d -> ((1 c_at 2 s_elect s_hape d) r_eshape 0) c_at -1 d_rop d }
+## The roads from the first i entrances, as numbers along the raveled
+## map, one after another.
+h:r_oads := { map i -> i = 0 ? 0 r_eshape 0; (map h:r_oads i - 1) c_at map h:r_oad i }
+## A matrix of 1s and 0s grown n tiles every way, the diagonal too.
+h:g_row := { d n ->
+  n <= 0 ? d
+  rows := d m_ax (h:a_bove d) m_ax h:b_elow d
+  (rows m_ax o_\ (h:a_bove o_\ rows) m_ax h:b_elow o_\ rows) h:g_row n - 1
+}
+# :: (Num a, Num b, Truthy b) => (Char, Int, Int) -> a -> b
+## The tiles along the roads (from every entrance to the gate) and
+## within n tiles of them, the diagonal counted as one: map w:a_long n,
+## a matrix of 1s and 0s.
+## >> "w:" u_se< "World"
+## >> (w:r_ead "fixtures/small.toml") w:a_long 0
+## 1 1 0 0
+## 0 1 1 1
+## 0 0 0 0
+l:a_long := { map n ->
+  (_, kinds, _) := map
+  on := (r_ange t_ally r_avel kinds) m_ember? map h:r_oads t_ally l:e_ntrances map
+  ((s_hape kinds) r_eshape 0 + on) h:g_row n
+}
 # :: (Char, Int, Int) -> Int -> Int
 ## The road from an entrance (1 the first in reading order) to the gate:
 ## the places along it, a row each, the entrance first.

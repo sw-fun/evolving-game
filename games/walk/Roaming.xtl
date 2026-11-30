@@ -18,14 +18,21 @@
 ## south, in tiles), your heading in radians (0 north, turning east)
 ## and pitch in degrees, the seven things held (forward, back, left,
 ## right, turn left, turn right, run), the time passed in milliseconds,
-## your speed and turning speed, and 1 when the mini map is shown (M
+## your speed and turning speed, 1 when the mini map is shown (M
 ## shows and hides it: a map of where you may walk, with you on it,
-## over the picture); then, where the scenario says lightning
+## over the picture), and 1 while you walk by yourself to a place a
+## click chose, and that place (x, y); then, where the scenario says lightning
 ## (lightning = ["least 4", "most 10", "strength 0.8"]: lib/Mode), its
 ## storm (lib/Sky's numbers: the strikes drawn by the seed, the light
 ## they fall on). Each tick moves you by what is
 ## held; a move that would take you into a tile that stops you is not
 ## made, along x and along y separately, so you slide along a wall.
+## A click walks you toward the ground clicked: "click X Y" on the flat
+## picture (the tile under the point), "down U V" on the view seen
+## through your eyes (where on it, from its middle, U right and V down
+## in the view's heights; "down 0 0" with the pointer locked, the way
+## you look): you face it and walk there, until you are there, a wall
+## or the river stops you, or a key walks or turns you.
 ## Lightning strikes as the time passed comes to it: a flash over the
 ## whole field, in the scene's light and over the flat picture, fading
 ## back to dark in sk:fade seconds.
@@ -42,7 +49,7 @@
 l:mode := "roam"
 # :: Char
 ## How it is played, a line a thing to know.
-l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the picture to look round with the mouse (Esc lets it go).\nM: a map of where you may walk, with you on it.\nWalls, water and cliffs stop you."
+l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nWalls, water and cliffs stop you."
 
 ## The keys' numbers and what each holds: 1 forward, 2 back, 3 left, 4
 ## right, 5 turn left, 6 turn right, 7 run.
@@ -50,6 +57,12 @@ h:codes := 87 38 83 40 65 68 37 81 39 69 16
 h:holds := 1 1 2 2 3 4 5 5 6 6 7
 ## The kinds of tile that stop you: water, wall, cliff.
 h:stops := 2 5 6
+## How high your eyes are above the ground, in tiles (as lib/View's eye
+## stands), the farthest a click sends you, and how near a place is
+## reached.
+h:eye := 0.5
+h:far := 40.0
+h:near := 0.05
 
 ### The numbers of a state
 
@@ -100,15 +113,49 @@ l:n_ew := { (file, world, seed) ->
   stage := md:s_tage file
   blocked := md:b_locked file
   start := (file, map, blocked) h:s_tart 0
-  n := ((2 s_elect start) - 0.5) c_at ((f_irst start) - 0.5) c_at (3 s_elect start) c_at 0.0 c_at (7 r_eshape 0.0) c_at 0.0 c_at (file md:n_umber "speed") c_at (file md:n_umber "turn") c_at 0.0 c_at h:s_torm (file, seed)
+  n := ((2 s_elect start) - 0.5) c_at ((f_irst start) - 0.5) c_at (3 s_elect start) c_at 0.0 c_at (7 r_eshape 0.0) c_at 0.0 c_at (file md:n_umber "speed") c_at (file md:n_umber "turn") c_at 0.0 0.0 0.0 0.0 c_at h:s_torm (file, seed)
   mini := vw:m_ini (stage, blocked | (w:t_iles map) m_ember? h:stops)
   (h:g_oal file, stage, n, (blocked, mini))
 }
-## The numbers after a key goes down (1) or comes up (0).
+## The numbers after a key goes down (1) or comes up (0). A key that
+## walks or turns you, going down, ends a walk a click began.
 h:k_ey := { n (code, down) ->
   slot := (h:codes i_ndexOf code) s_elect h:holds c_at 0
   slot = 0 ? n
-  ((3 + slot) t_ake n) c_at down c_at (4 + slot) d_rop n
+  m := ((3 + slot) t_ake n) c_at down c_at (4 + slot) d_rop n
+  (15 t_ake m) c_at ((16 s_elect m) * f_loat (slot = 7) | down = 0.0) c_at 16 d_rop m
+}
+## The numbers going by themselves to a place (x, y), or as they were
+## when there is none (a click off the board).
+h:t_oward := { n xy ->
+  0 = t_ally xy ? n
+  (15 t_ake n) c_at 1.0 c_at xy c_at 18 d_rop n
+}
+## The middle of a tile (row, column) as a place, none for 0 0.
+h:m_iddle := { rk -> 0 = f_irst rk ? 0 r_eshape 0.0; ((f_loat 2 s_elect rk) - 0.5) c_at (f_loat f_irst rk) - 0.5 }
+## Where a line of sight through the eye's view at (u, v) from its
+## middle (in the view's heights; the lens is 60 degrees from bottom to
+## top) meets the ground you stand on, at most h:far away.
+h:s_ight := { n uv ->
+  h := 3 s_elect n
+  p := (p_i @) * (4 s_elect n) / 180.0
+  k := 2.0 * (s_in (p_i @) / 6.0) / c_os (p_i @) / 6.0
+  up := (s_in p) - k * (2 s_elect uv) * c_os p
+  ahead := (c_os p) + k * (2 s_elect uv) * s_in p
+  aside := k * f_irst uv
+  t := h:eye / (h:eye / h:far) m_ax 0.0 - up
+  ((f_irst n) + t * (ahead * s_in h) + aside * c_os h) c_at (2 s_elect n) + t * (aside * s_in h) - ahead * c_os h
+}
+## The heading that faces a way (dx east, dy south): 0 north, turning
+## east.
+h:a_im := { d ->
+  a := 0.0 - 2 s_elect d
+  b := f_irst d
+  sign := f_loat (b >= 0.0) - b < 0.0
+  a = 0.0 ? sign * 0.5 * p_i @
+  t := a_tan b / a
+  a > 0.0 ? t
+  t + sign * p_i @
 }
 ## The numbers after the pointer has gone dx, dy pixels: the head turns.
 h:l_ook := { n d ->
@@ -118,17 +165,23 @@ h:l_ook := { n d ->
 ## The numbers after s seconds: turned and moved by what is held.
 h:w_alk := { (stage, n, blocked) s ->
   held := 7 t_ake 4 d_rop n
-  h := (3 s_elect n) + s * (p_i @) * (14 s_elect n) * ((6 s_elect held) - 5 s_elect held) / 180.0
-  ahead := (f_irst held) - 2 s_elect held
+  keyed := (f_irst held) - 2 s_elect held
   aside := (4 s_elect held) - 3 s_elect held
-  pace := s * (13 s_elect n) * 1.0 + 7 s_elect held
+  way := ((17 s_elect n) - f_irst n) c_at (18 s_elect n) - 2 s_elect n
+  left := s_qrt '+ r_/ way * way
+  going := (0.0 < 16 s_elect n) & (0.0 = keyed) & (0.0 = aside) & h:near < left
+  turned := (3 s_elect n) + s * (p_i @) * (14 s_elect n) * ((6 s_elect held) - 5 s_elect held) / 180.0
+  h := ((f_loat going) * h:a_im way) + turned * f_loat n_ot going
+  ahead := keyed + f_loat going
+  pace := (left + h:far * f_loat n_ot going) m_in s * (13 s_elect n) * 1.0 + 7 s_elect held
   dx := pace * (ahead * s_in h) + aside * c_os h
   dy := pace * (aside * s_in h) - ahead * c_os h
   x := f_irst n
   y := 2 s_elect n
   x2 := x + dx * f_loat (stage, blocked) h:o_pen (x + dx) c_at y
   y2 := y + dy * f_loat (stage, blocked) h:o_pen x2 c_at y + dy
-  x2 c_at y2 c_at h c_at (4 s_elect n) c_at held c_at ((12 s_elect n) + 1000.0 * s) c_at 12 d_rop n
+  still := going & (h:near < left - pace) & (x2 != x) | y2 != y
+  x2 c_at y2 c_at h c_at (4 s_elect n) c_at held c_at ((12 s_elect n) + 1000.0 * s) c_at (3 t_ake 12 d_rop n) c_at (f_loat still) c_at 16 d_rop n
 }
 ## The scenario's storm (lib/Sky), from the seed: none (no numbers)
 ## where it says no lightning.
@@ -138,7 +191,7 @@ h:s_torm := { (file, seed) ->
   sk:s_torm (md:l_ight file, seed, settings)
 }
 ## How many numbers a state has before its storm.
-h:own := 15
+h:own := 18
 ## The seconds passed, from the numbers.
 h:s_econds := { n -> 0.001 * 12 s_elect n }
 ## The numbers when their time has passed: the storm has struck as
@@ -163,23 +216,25 @@ h:m_apped := { (n, mini, eye) seen ->
   0.0 = 15 s_elect n ? seen
   vw:w_ith (seen, mini, "", eye)
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Truthy i, Any j) => (a, ((b, Int, c), d, e, f, g, h), Float, (i, j)) -> (Char, Float, Char) -> (a, ((b, Int, c), d, e, f, g, h), Float, (i, j))
+# :: (Any a, Any b, Num c, Any d, Any e, Any f, Num g, Truthy h, Any i) => (a, ((b, Int, c), Float, d, e, f, g), Float, (h, i)) -> (Char, Float, Char) -> (a, ((b, Int, c), Float, d, e, f, g), Float, (h, i))
 ## The state after an event: a key down or up, the pointer moved, time
-## passed, or M (the mini map shown or hidden).
+## passed, M (the mini map shown or hidden), or a click on the ground.
 l:s_tep := { (zone, stage, n, kept) e ->
   (blocked, _) := kept
   at := sm:n_umbers e
   "key m" m_atch sm:l_ine e ? (zone, stage, (14 t_ake n) c_at (1.0 - 15 s_elect n) c_at 15 d_rop n, kept)
   e sm:i_s "tick" ? (zone, stage, h:s_kies (stage, n, blocked) h:w_alk 0.001 * f_loat sm:m_illis e, kept)
   e sm:i_s "move" ? (zone, stage, n h:l_ook at, kept)
+  e sm:i_s "click" ? (zone, stage, n h:t_oward h:m_iddle stage vw:t_ile 2 t_ake at, kept)
+  e sm:i_s "down" ? (zone, stage, n h:t_oward n h:s_ight 2 t_ake at, kept)
   (f_irst at) = 2.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 1.0), kept)
   (f_irst at) = 3.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 0.0), kept)
   (zone, stage, n, kept)
 }
 # :: Any a => a -> Box Char
-## The events it takes: time, keys down and up, the pointer, and M for
-## the mini map.
-l:l_egal := { s -> "tick S" "choose A N" "move X Y" "key m" }
+## The events it takes: time, keys down and up, the pointer, M for
+## the mini map, and clicks on the picture and on the eye's view.
+l:l_egal := { s -> "tick S" "choose A N" "move X Y" "key m" "click X Y" "down X Y" }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char)) -> Int
 ## Where you stand: a row and a column.
 l:p_lace := { s -> h:p_lace h:a_t s }
@@ -212,7 +267,7 @@ l:v_iew := { s ->
 h:s_ays := { s ->
   (zone, _, _, _) := s
   md:won = l:s_tatus s ? " You are there."
-  " W A S D walk; the arrows or the mouse look. " c_at zone
+  " W A S D walk, or click the ground; the arrows or the mouse look. " c_at zone
 }
 ## What to find, as the scenario says it (goal = ["..."]), or the gate.
 h:g_oal := { file -> n_ot file md:h_as "goal" ? "Find the gate."; file md:f_ield "goal" }

@@ -3,8 +3,8 @@
 ## lib/Mode's loop on scripts of events. Keys are held, so a script says
 ## when one goes down ("choose 2 CODE") and comes up ("choose 3 CODE");
 ## "move DX DY" is the pointer. A short walk is shown (the text view
-## marks where you stand); a wall, the river and a cliff stop you and
-## the bridge does not; and a whole walk to the gate is won.
+## marks where you stand); the ground past the road's margin stops you
+## (the long bridge's river: pointer.xtl); and a whole walk to the gate is won.
 "rm:" u_se< "Roaming"
 "md:" u_se< "Mode"
 "st:" u_se< "Strings"
@@ -37,10 +37,12 @@ rm:p_lace state
 # What a player is given to draw then: the eye, last in the scene.
 d_isclose f_irst -1 t_ake st:l_ines vw:s_cene rm:v_iew state
 
-# Stopped: walking north from the entrance for ten seconds ends against
-# the river (row 12), not in it.
+# Stopped: the scenario keeps you within a tile of the road (road =
+# ["margin 1"]), so walking north from the entrance for ten seconds
+# ends at row 15, a row past where the road turns east, short of the
+# river.
 rm:p_lace u:e_nd (e_nclose "choose 2 87") c_at u:t_icks 200
-# Walking west from the entrance ends at the map's edge, column 1.
+# Walking west from the entrance ends a tile off the road, column 3.
 rm:p_lace u:e_nd (u:t_urn "37") c_at (e_nclose "choose 2 87") c_at u:t_icks 200
 
 # The whole way: north, east along the road, north to the bridge's
