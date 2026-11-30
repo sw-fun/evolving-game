@@ -1,0 +1,1 @@
+F40: attacking, a click on a creep's button (1, 2, 3 in the picture) sends it at once; the Send button goes. Goldens: a click sends; keys 1 2 3 still choose and send as the help says (update the help).

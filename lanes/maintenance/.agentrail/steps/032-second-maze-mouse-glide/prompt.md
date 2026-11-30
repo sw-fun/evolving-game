@@ -1,0 +1,1 @@
+F35: the second maze (Passage.xtl): mouse support (a click walks toward where you look, as D33 on foot) and sliding along a wall instead of stopping (each axis on its own, as Roaming does). Goldens: a walk into a wall at a slant slides; a click walks. Browser check.

@@ -1,0 +1,1 @@
+F36: an unlocked idle game (the treasury, the war chest, D27) shows on the castle's map too, at its row and column in castle.toml, not only on the profile's home; hidden while locked. Goldens: the map before and after the first bridge held.

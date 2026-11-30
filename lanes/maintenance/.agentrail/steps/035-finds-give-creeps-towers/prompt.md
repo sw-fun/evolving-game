@@ -1,0 +1,1 @@
+F34: finds in the dungeon and the gate maze may give a free creep or a free tower, kept in the world state (an item, through the outcome) and spent in a battle: a free tower built at no cost, a free creep sent at no cost. Builds on the dungeon's gear (step 011) and the merchant's items (step 024). Goldens: found, carried, spent once.

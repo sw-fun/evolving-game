@@ -1,0 +1,1 @@
+F32: the mini map (vw:m_ini, every walk and maze) draws the ways dark and the walls light, so it reads as a maze. Goldens: the mini map's colors in lib/View's tests; the city's and a maze's map re-blessed after review; the look captures checked.

@@ -1,0 +1,8 @@
+number = 36
+slug = "attack-click-to-send"
+status = "pending"
+description = "F40: attacking, a click on a creep's button (1, 2, 3 in the picture) sends it..."
+role = "production"
+context_files = []
+created_at = "2026-11-30T10:51:42"
+commits = []

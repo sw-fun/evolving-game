@@ -36,3 +36,19 @@ commit), won't fix (why), duplicate (of which).
 | F23 | 2026-11-27 | The user: the city could use a mini map. It has one (M, as every walk; its help says so), but the caption on the screen does not say so, so it is easy to miss. | fixed (D35): the on-foot caption says M: map | 016 |
 | F24 | 2026-11-28 | The user: in the summer bridge attack the creeps move very slowly (a debug report: 397 ms a tick, the budget 50, the profile holding 262236 gold). Confirmed natively: the attack kept room for every creep the purse could buy (26000) and weighed every tower against each, each tick. | fixed: the siege cart holds sixty (D29) | 019 |
 | F25 | 2026-11-28 | The user: ?debug did not show the map of every place; D went to the hall of deeds. Confirmed: ?debug typed its keys (a profile named debug, then D) into the screens of the first stored profile, so it worked only in an empty save. | fixed: ?debug, like ?fresh, neither reads nor stores the save (the browser test checks it with profiles stored) | 020 |
+| F26 | 2026-11-29 | After a game, back on the menu, the mouse does nothing until Esc is pressed: the pointer stays locked from a walk seen through your eyes. | triaged | 026 |
+| F27 | 2026-11-29 | The hill front is too dark: the path can barely be seen, and the city behind the wall not at all. The storm bridge is darker than the snow bridge (F9 again). | triaged | 027 |
+| F28 | 2026-11-29 | No lightning was seen while defending a bridge. Lightning is only in the fields walk so far; the storm bridge's comes with the year (F9). | won't fix: as designed; the storm's lightning is F9 | 003 |
+| F29 | 2026-11-29 | The bridge troll's talk does not show the gold you carry, so his toll (up to 50, D28) cannot be weighed. | triaged | 028 |
+| F30 | 2026-11-29 | The troll: haggle to other amounts for other outcomes (a little less and he lets you by with a remark), or try to sneak past, with a chance of being caught. | triaged | 029 |
+| F31 | 2026-11-29 | In the city, brushing along the buildings still looks like being inside their walls. | duplicate (F12, fixed in D35, not yet live when reported) |  |
+| F32 | 2026-11-29 | The mini map reads inside out: the ways should be dark and the walls light, so it reads as a maze. | triaged | 030 |
+| F33 | 2026-11-29 | The dungeon answers a key about a second late. | triaged | 031 |
+| F34 | 2026-11-29 | The dungeon and the gate maze: more finds, some giving free creeps or towers for the battles. | triaged | 035 |
+| F35 | 2026-11-29 | The second maze: mouse support, and sliding along a wall instead of stopping at it. | triaged | 032 |
+| F36 | 2026-11-29 | The treasury, unlocked by the first bridge held (D27), shows on the profile's home but not on the map, and was missed; show it on the map too. | triaged | 033 |
+| F37 | 2026-11-29 | Attacking on foot you can walk off the path into the camp. | duplicate (F20, fixed in D34, not yet live when reported) |  |
+| F38 | 2026-11-29 | The winter camp: towers that rise as you near the wall, and you make your own way to the gate among them. | new: an open question in plan.md (it reverses F20's road) |  |
+| F39 | 2026-11-29 | Attacking is too dear and too hard (the summer siege can't be won without much gold): cheap weak creeps, creeps that pick up a little gold as they go, the treasury usable for attacks. | triaged | 034 |
+| F40 | 2026-11-30 | Attacking: click a creep to send it, without the Send button. | triaged | 036 |
+| F41 | 2026-11-30 | Attacking: the wave stays 0 and the reward does not grow; let it count up over time and pay more as it does. | triaged | 034 |

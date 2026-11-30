@@ -1,0 +1,1 @@
+F33: the dungeon answers a key about a second late. Measure first (a browser check of key to picture time in the dungeon against the gate maze), find where the delay is (the tick, the page's key queue, the step's cost), fix it, and keep the check so it stays under the budget.

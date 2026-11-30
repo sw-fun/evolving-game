@@ -1,0 +1,1 @@
+F26: after a walk seen through your eyes (pointer locked), back on a menu the mouse does nothing until Esc. Release the pointer lock whenever the shown view is not a first-person walk (web/static/app.js: the page's only part; X_eTaL decides nothing new). Browser check: lock in a walk, leave by Esc/Map, then a click on the menu acts without another Esc.

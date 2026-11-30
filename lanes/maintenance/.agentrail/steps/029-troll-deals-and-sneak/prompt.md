@@ -1,0 +1,1 @@
+F30: the troll haggles to tiers: a little under his toll and he lets you by with a remark; far under, no. And a sneak answer: a chance (lib/Rng, seeded) of slipping by, else caught (a fine or sent back, never a trap). All as data in troll.toml and the strategy (D28's measures). Goldens: every tier, a sneak that works, one caught.

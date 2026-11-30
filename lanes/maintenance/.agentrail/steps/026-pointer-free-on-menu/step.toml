@@ -1,0 +1,8 @@
+number = 26
+slug = "pointer-free-on-menu"
+status = "pending"
+description = "F26: after a walk seen through your eyes (pointer locked), back on a menu the..."
+role = "production"
+context_files = []
+created_at = "2026-11-30T10:51:42"
+commits = []

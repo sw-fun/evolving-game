@@ -1,0 +1,1 @@
+F29: the bridge troll's talk shows the gold you carry (in the talk's picture, from the world state), so his toll can be weighed. Golden: the line at 0, 20 and 150 gold.

@@ -1823,3 +1823,10 @@ Still open:
 Settled since: the repository exists and is public, and GitHub Pages
 is enabled on it, deploying from GitHub Actions (the user,
 2026-11-15).
+
+Open (feedback F38, 2026-11-29): the winter camp attacked on foot as
+a free roam, towers rising as you near the wall and you making your
+own way to the gate among them. It reverses D34 (the attack keeps to
+its road, F20). Either the camp becomes the free roam with rising
+towers and the battlefield on foot keeps its road, or both keep the
+road; not scheduled until the user chooses.
