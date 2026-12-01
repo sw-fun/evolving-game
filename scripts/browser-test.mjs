@@ -494,27 +494,55 @@ await key("keyUp", "m", "KeyM", 77);
 check(await until("!document.querySelector('#flat svg g.minimap')", 4000), "and M again hides it");
 await page("document.getElementById('leave').click(), 1");
 
-// The winter camp: tents and fires in the snow, walked on foot.
-check(await open("?debug&fresh"), "the map opens for the camp");
+// The winter camp: tents and fires in the snow, a free roam (no road
+// to keep to) where towers rise from the ground as you near the wall
+// and shoot while you are within their reach (games/walk/camp.xtl).
+// The clock held, ticks are fed one at a time, so the towers rise
+// where the goldens say.
+const campScene = () => page("document.querySelector('#flat svg metadata').textContent");
+const feedTicks = async (n) => { for (let i = 0; i < n; i++) await page("window.game.feed('tick 0.05'), 1"); };
+const heldFor = async (code, n) => {
+  await page(`window.game.feed('choose 2 ${code}'), 1`);
+  await feedTicks(n);
+  await page(`window.game.feed('choose 3 ${code}'), 1`);
+};
+check(await open("?hold&debug&fresh"), "the map opens for the camp");
 await page("window.game.feed('choose 1 4'), 1");
-check((await caption()).startsWith("Row 22, column 14, facing north."), "the winter camp is entered from the south");
-check(/tiles\('tent'/.test(await page("document.querySelector('#flat svg metadata').textContent")) && /particles\('fire'/.test(await page("document.querySelector('#flat svg metadata').textContent")), "its scene has tents and fires");
+check((await caption()).startsWith("Row 22, column 14, facing north. Health 5 of 5."), `the winter camp is entered from the south, in good health (${(await caption()).slice(0, 50)})`);
+check(/tiles\('tent'/.test(await campScene()) && /particles\('fire'/.test(await campScene()), "its scene has tents and fires");
+check(!/piece\('archer'/.test(await campScene()), "and no tower stands yet: they are hidden in the ground");
+// No road margin: D held two seconds steps five tiles east of the road,
+// to column 19, where the margin used to stop you at 15.
+await heldFor(68, 40);
+check(/^Row 22, column 19,/.test(await caption()), `walking east off the road, nothing stops you (${(await caption()).slice(0, 30)})`);
+// Running north (Shift and W) up the gap: the tower at row 9, column
+// 17 rises in its dust as you come within its reach.
+await page("window.game.feed('choose 2 16'), 1");
 await page("window.game.feed('choose 2 87'), 1");
-await sleep(1500);
-await page("window.game.feed('choose 3 87'), 1");
-// Kept to the road (road = ["margin 1"]): D held two and a half
-// seconds would step six tiles east; the ground a tile off the road
-// stops you at column 15.
-await page("window.game.feed('choose 2 68'), 1");
-await sleep(2500);
-await page("window.game.feed('choose 3 68'), 1");
-check(/^Row \d+, column 15,/.test(await caption()), `walking east off the road, you stop a tile from it (${(await caption()).slice(0, 30)})`);
+await feedTicks(48);
+check(/piece\('archer'/.test(await campScene()) && /particles\('dust'/.test(await campScene()), "running north, a tower rises in its dust as you near it");
 if (capture) {
   await sleep(600);
   const img = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(root, "images/look/camp.png"), Buffer.from(img.data, "base64"));
 }
-await page("document.getElementById('leave').click(), 1");
+await feedTicks(36);
+await page("window.game.feed('choose 3 87'), 1");
+check(/Health 4 of 5\./.test(await caption()), `it shoots once before you are out of its reach (${(await caption()).slice(0, 60)})`);
+// West along the wall and into the gate: won, and counted on the map.
+await heldFor(65, 20);
+await heldFor(87, 20);
+check(await until("document.title.endsWith(': ready')", 4000) && (await caption()).includes("1 won"), `running round the towers' reach to the gate wins the camp (${(await caption()).slice(0, 60)})`);
+// The losing way: W held straight up the road. The tower on the road
+// stops you and it and its neighbor shoot you down: the attack is lost
+// and nothing is won.
+check(await open("?hold&debug&fresh"), "the map opens for the camp again");
+await page("window.game.feed('choose 1 4'), 1");
+await page("window.game.feed('choose 2 87'), 1");
+await feedTicks(104);
+check(/Hit! Health 4 of 5\./.test(await caption()), `walking up the road, a tower's shot hits you (${(await caption()).slice(0, 60)})`);
+await feedTicks(60);
+check(!(await caption()).startsWith("Row ") && (await caption()).includes("0 won"), `shot down, the attack is lost and nothing is won (${(await caption()).slice(0, 60)})`);
 
 // The road through the fields, at dusk: lightning now and then shows
 // the dark field. The clock held, ticks are fed one at a time until
