@@ -383,11 +383,24 @@ h:c_hoice := { (choices, chosen) k ->
   mark := on r_eplicate ("<rect x=\"60\" y=\"" c_at (f_ormat y - 34) c_at "\" width=\"1080\" height=\"46\" rx=\"10\" fill=\"#c9a66b\" opacity=\"0.28\" stroke=\"#f2c14e\" stroke-width=\"2\"/>")
   mark c_at (90, y, 24, d_isclose (1 + on) s_elect "#e9e2d0" "#f2c14e") h:w_ords (f_ormat k) c_at ". " c_at d_isclose k s_elect choices
 }
+## The gold you carry in the world as it stands in the talk, in words:
+## what a price asked of you is weighed against.
+h:p_urse := { s ->
+  gold := (h:n_ow s) md:g_et "resource.gold"
+  gold <= 0 ? "You carry no gold."
+  "You carry " c_at (f_ormat gold) c_at " gold."
+}
+## The purse at the top right of the picture: a coin, and the gold you
+## carry.
+h:c_oin := { s ->
+  coin := "<circle class=\"coin\" cx=\"1128\" cy=\"60\" r=\"12\" fill=\"#f2c14e\" stroke=\"#8a6a1c\" stroke-width=\"3\"/>"
+  coin c_at "<text class=\"purse\" x=\"1106\" y=\"68\" font-size=\"24\" fill=\"#f2c14e\" text-anchor=\"end\">" c_at (h:p_urse s) c_at "</text>"
+}
 ## The talk's picture: a painting behind, darkened; the character's
 ## portrait at the left and his name under it; his words at the right,
-## your last words above them; the answers below, the chosen one lit
-## (or, at the end, what is said, and how to go on); how to answer at
-## the foot.
+## your last words above them; the gold you carry at the top right; the
+## answers below, the chosen one lit (or, at the end, what is said, and
+## how to go on); how to answer at the foot.
 h:p_icture := { s ->
   (_, tree, _, _, at, words, _) := s
   (_, _, _, _, _, _, title, _, _, _, _, portrait, _) := tree
@@ -404,10 +417,11 @@ h:p_icture := { s ->
   ended := (0 < t_ally ending) r_eplicate ((90, 575, 26, "#f2c14e") h:w_ords ending) c_at (90, 630, 22, "#c9b98f") h:w_ords "Any key or a click: go on."
   foot := (60, 780, 20, "#a8a08a") h:w_ords "1 to " c_at (f_ormat t_ally choices) c_at ", Up Down and Enter, or a click: answer. Esc: walk away."
   footed := (0 = t_ally ending) r_eplicate foot
-  back c_at (h:p_ortrait (portrait, h:c_ross s)) c_at name c_at head c_at yours c_at said c_at rows c_at ended c_at footed c_at "</svg>"
+  back c_at (h:p_ortrait (portrait, h:c_ross s)) c_at name c_at head c_at (h:c_oin s) c_at yours c_at said c_at rows c_at ended c_at footed c_at "</svg>"
 }
-## The talk in words: the title, your last words, the character's, and
-## the answers (the chosen one marked), or the end.
+## The talk in words: the title and the gold you carry, your last
+## words, the character's, and the answers (the chosen one marked), or
+## the end.
 h:c_aption := { s ->
   (_, tree, _, _, at, words, _) := s
   (_, _, _, _, _, _, title, _, _, _, _, _, _) := tree
@@ -417,8 +431,9 @@ h:c_aption := { s ->
   yours := (0 < t_ally you) r_eplicate "\nYou: " c_at you
   said := t:j_oin '{ l -> e_nclose "\n" c_at d_isclose l } e_ach h:l_ines s
   rows := t:j_oin '{ k -> e_nclose "\n" c_at (d_isclose (1 + k = 2 s_elect at) s_elect "  " "> ") c_at (f_ormat k) c_at ". " c_at d_isclose k s_elect choices } e_ach r_ange t_ally choices
-  0 < t_ally ending ? title c_at "." c_at yours c_at said c_at "\n" c_at ending c_at " Any key: go on."
-  title c_at "." c_at yours c_at said c_at rows
+  head := title c_at ". " c_at h:p_urse s
+  0 < t_ally ending ? head c_at yours c_at said c_at "\n" c_at ending c_at " Any key: go on."
+  head c_at yours c_at said c_at rows
 }
 # :: (Any a, Eq b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Box b, Box Char, Box Char, Box Char, c, d, Char, Box Char, (Box Char, e, f, g, h, i, j), k, Int, Char, Box b), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the talk's picture, and the same in words.

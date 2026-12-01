@@ -782,6 +782,13 @@ defaults drawn from the repositories above.
     after the first bridge held (D27); it is shown on the map as well
     as the home, and its coins pay for an attack (they are the
     world's gold already).
+- D-NEW-troll. A talk shows the gold you carry (feedback F29: Grubb's
+  toll, up to fifty by D28, could not be weighed). Every talk's
+  picture has it at its top right, a coin and "You carry 20 gold."
+  ("no gold" for none), from the world as it stands in the talk, so
+  it drops as soon as gold is paid; its words say the same after the
+  title. Proven by `games/castle/talk-check.xtl` (none, 20, 150, and
+  10 left after paying ten).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

@@ -143,6 +143,8 @@ the next. This is the game the others are parts of.
   of his hard riddles. He has eight riddles, four of them hard, and
   which one he asks is dealt by the game's seed and the gold you
   carry, so coming back with other gold may bring another.
+  The talk shows the gold you carry at its top right, so his toll can
+  be weighed against it.
   Getting past him is what opens the long bridge; there is no fighting
   him. He says something; you choose an answer by its number, by Up
   and Down and Enter, or by a click; he replies, and the talk goes on.

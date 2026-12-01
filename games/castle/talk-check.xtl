@@ -4,8 +4,9 @@
 ## the troll flattered with a poem of his own name) and every way to
 ## fail (thrown in the river after insults, or running for it), and
 ## walking away; answers by number, by the arrows and Enter, and by a
-## click; the answers the world decides (the toll shown only to one who
-## can pay it, the poem only to one who knows his name); his strategy
+## click; the gold you carry, in the picture; the answers the world
+## decides (the toll shown only to one who can pay it, the poem only to
+## one who knows his name); his strategy
 ## (Strategy.xtl): flattery lowering his toll to its floor, insults
 ## using up his patience until he is angry, an apology that calms him,
 ## a wrong answer to the riddle that makes him willing to haggle, the
@@ -53,6 +54,20 @@ _ := u:m_ind (none, poor)
 _ := u:s_ays (none, rich)
 # ...and without it, it is not.
 _ := u:s_ays (none, poor)
+
+# The gold you carry, in the talk's picture (and in its words), so his
+# toll can be weighed: none, twenty and 150; and, once paid, what is
+# left.
+u:p_urse := { (lines, world) ->
+  (_, models, _, _, _) := tk:v_iew u:t_alk (lines, world)
+  rest := d_isclose 2 s_elect "class=\"purse\"" st:s_plit d_isclose f_irst models
+  said := d_isclose f_irst "</text>" st:s_plit rest
+  p_rint! "purse: " c_at (f_irst w_here said = f_irst ">") d_rop said
+}
+_ := u:p_urse (none, poor)
+_ := u:p_urse (none, rich)
+_ := u:p_urse (none, md:nothing md:s_et ("resource.gold", 150))
+_ := u:p_urse (1 r_eshape e_nclose "key 1", rich)
 
 # Through, by paying: the reply, and the end said; any key goes on.
 _ := u:s_ays (1 r_eshape e_nclose "key 1", rich)
