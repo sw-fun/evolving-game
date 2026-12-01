@@ -575,6 +575,29 @@ defaults drawn from the repositories above.
   it ends, nothing changes. A siege without gear plays and reads as
   before. Proven by `games/castle/gear-check.xtl` and
   `games/defense/gear.xtl`.
+- D-NEW-maze. The second maze has a chaser, and the castle's stone
+  (feedback F16: "something chasing you to the exit; its look is too
+  busy, like a screen saver"). The chaser is `Passage.xtl`'s own (the
+  raycaster, X_eTaL-games' Rays.xtl, is used as it is at the pin): it
+  starts on an open tile drawn by the seed (`lib/Rng`) a few steps from
+  you and farther than you from the door, so behind you on the way
+  out; waits a few seconds, then walks a tile at a set pace, always to
+  the open neighbor with the fewest steps to you (every tile's steps
+  to you worked out at once, relaxed to a fixed point); within 0.4
+  tiles of you, it has caught you: the maze is lost, nothing changes
+  in the world, and the place stays open to try again. Only time (a
+  tick) moves it. Its numbers are data, `raycaster.toml`'s `chaser`
+  (0.75 s a tile, 3 s of waiting, 3 to 6 steps away): about half your
+  walking pace, so the way walked straight wins with time to spare and
+  a wrong turn or two still can. It is drawn among the walls as the
+  rays would see it (a dark hooded shape with two amber eyes, as tall
+  as a wall that near, hidden behind a nearer wall) and as an amber
+  dot on the mini map; the caption says whether it stirs, how many
+  steps behind it is, or that it caught you. The busy look was the
+  walls' four bright colors: they are now four close shades of the
+  castle's gray stone, the door the one color apart. Proven by
+  `games/castle/chase-check.xtl` (its start by seed, its steps, being
+  caught, the maze walked to the door with the clock running).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

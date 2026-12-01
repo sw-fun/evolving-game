@@ -90,7 +90,13 @@ the next. This is the game the others are parts of.
   (`gear.armor`, `gear.healthkit`, `gear.revive`), is shown on your
   home screen, and goes into your next siege as the attacker (the
   defense game's `attack` mode). [`gear-check.xtl`](gear-check.xtl)
-  proves it.
+  proves it. In the second maze something comes after you: it
+  stirs a few steps behind you, then walks the maze toward you by the
+  shortest way, about half your pace (`raycaster.toml`'s `chaser`);
+  if it reaches you, the maze is lost and stays open to try again.
+  It is drawn among the walls and on the mini map.
+  [`chase-check.xtl`](chase-check.xtl) proves it, and that the maze
+  can be walked to the door ahead of it.
 
 - **The city.** Inside the gate, the village seen behind the wall is
   walked on foot (the walk's `Roaming`, the scenario

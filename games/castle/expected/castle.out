@@ -349,9 +349,9 @@ The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0
 The dungeon. Health 12, gold 0, turns 1. Gear: armor 0, health kits 0, revives 0. A wall. 
 The dungeon. Health 12, gold 0, turns 2. Gear: armor 0, health kits 0, revives 0. A wall. 
 outcome: playing
-The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door.
+The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door. Something stirs in the dark.
 outcome: left
-The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door.
+The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door. Something stirs in the dark.
 1.5 1.5 0.2618
 0 0 0 0 0 0 0 0
 ...................................
