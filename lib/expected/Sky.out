@@ -3,6 +3,8 @@ l:d_aylight : Float -> Float
 l:a_t : Float -> Float
 l:s_now : (Float, Float) -> Float
 l:l_ift : (Float, Float) -> Float
+l:d_ark : Float -> Float
+l:r_ead : Char -> Float
 l:apart : Float
 l:fade : Float
 l:s_torm : Num a => (Float, a, Float) -> Float

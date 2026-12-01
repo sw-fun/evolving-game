@@ -65,7 +65,9 @@ the next. This is the game the others are parts of.
 
 - **Settings without leaving.** In every game the strip's gear (or
   the key ,) opens a settings panel and pauses the game as it stands:
-  the music's volume and on or muted, then Resume playing (the gear,
+  the music's volume and on or muted, Dark places (higher contrast in
+  every dark place, or as they are: kept as the world's
+  `settings.contrast`), then Resume playing (the gear,
   , or Esc too), or Exit to start menu (the profile's home on the
   front door) ([`pause-check.xtl`](pause-check.xtl)).
 

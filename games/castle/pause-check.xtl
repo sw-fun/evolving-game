@@ -25,8 +25,13 @@ paused := u:l_ast u:p_lay start c_at (e_nclose "key ,") c_at ten c_at (e_nclose 
 straight m_atch paused
 # Paused at the same place the state is the one before the pause.
 (u:l_ast u:p_lay start) m_atch u:l_ast u:p_lay start c_at (e_nclose "key ,") c_at ten
-# The panel's rows: Down to "Music: on", Right mutes; Enter on "Resume
-# playing" goes on; what comes back keeps the music muted.
-_ := t:l_ines md:l_ines u:h_eard u:p_lay start c_at "key ," "key DOWN" "key RIGHT" "key DOWN" "key ENTER"
+# The panel's rows: Down to "Music: on", Right mutes; Down twice and
+# Enter on "Resume playing" goes on; what comes back keeps the music
+# muted.
+_ := t:l_ines md:l_ines u:h_eard u:p_lay start c_at "key ," "key DOWN" "key RIGHT" "key DOWN" "key DOWN" "key ENTER"
+# The third row, "Dark places", turns higher contrast on (Enter on it,
+# or its number); resumed, what comes back keeps it (settings.contrast).
+_ := t:l_ines md:l_ines u:h_eard u:p_lay start c_at "key ," "key DOWN" "key DOWN" "key ENTER" "key ,"
+_ := t:l_ines md:l_ines u:h_eard u:p_lay start c_at "key ," "key 3" "key 4"
 # Its last row exits to the start menu: menu.go 1, the game left.
-_ := t:l_ines md:l_ines u:h_eard u:p_lay start c_at "key ," "key 4"
+_ := t:l_ines md:l_ines u:h_eard u:p_lay start c_at "key ," "key 5"

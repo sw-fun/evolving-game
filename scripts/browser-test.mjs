@@ -566,6 +566,25 @@ if (capture) {
 for (let i = 0; i < 10; i++) await tick();
 await sleep(600);
 check((await suns()) === 1 && (await luma()) < lit, "half a second later it is dark again");
+// Higher contrast in dark places (the settings panel's third row, kept
+// in the world as settings.contrast): turned on, the fields' light is
+// lifted (the sky's light stronger, the sun higher), the 3D view is
+// brighter, and the flat picture is drawn through the filter; turned
+// off again, it is as it was.
+{
+  const sky = () => page("Number((/^sky\\('[^']*', '[^']*', ([\\d.]+)\\)/m.exec(document.querySelector('#flat svg metadata#scene').textContent) || [0, -1])[1])");
+  const turn = async () => { for (const k of ["key ,", "key 3", "key ,"]) await page(`window.game.feed('${k}'), 1`); await sleep(600); };
+  const [before, plain] = [await sky(), await luma()];
+  await page("window.game.feed('key ,'), 1");
+  check(await page("[...document.querySelectorAll('#flat svg .panel text')].some((t) => t.textContent === 'Dark places: as they are')"), "the settings panel has a row for dark places, off at first");
+  await page("window.game.feed('key ,'), 1");
+  await turn();
+  const [after, raised] = [await sky(), await luma()];
+  check(after > before + 1 && raised > plain + 10, `turned on, the fields' light is lifted: the sky's light ${before} to ${after}, the view's brightness ${plain.toFixed(1)} to ${raised.toFixed(1)}`);
+  check(await page("document.querySelector('#flat svg g.flat').getAttribute('filter') === 'url(#contrast)' && !!document.querySelector('#flat svg filter#contrast')"), "and the flat picture is drawn through the filter that lightens it");
+  await turn();
+  check((await sky()) === before && !(await page("document.querySelector('#flat svg g.flat').getAttribute('filter')")), "turned off, the light is as it was");
+}
 await page("document.getElementById('leave').click(), 1");
 
 // The long bridge: a card with the bridge painting, then the walk. It

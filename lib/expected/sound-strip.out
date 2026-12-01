@@ -1,6 +1,6 @@
-(6, 0)
-(3, 1)
-(10, 0)
+(6, 0, 0)
+(3, 1, 0)
+(10, 0, 0)
 0.6
 0.0
 0.0
@@ -14,6 +14,7 @@ S:~.
 Seen: key space
 settings.music 3
 settings.mute 1
+settings.contrast 0
  key space
 S:~.
 .:=G
@@ -52,6 +53,7 @@ S:~.
 Seen: key [
 settings.music 2
 settings.mute 1
+settings.contrast 0
  key [
 music('calm', 'calm-A calm-B calm-D')
 seconds('calm', 26.666667)
@@ -70,7 +72,104 @@ S:~.
 Seen:
 settings.music 3
 settings.mute 1
+settings.contrast 0
 
 </svg> <metadata id="music">volume(0.
 1
 3
+(6, 0, 1)
+S:~.
+.:=G
+..~^
+Seen:
+S:~.
+.:=G
+..~^
+Seen:
+Paused: settings (Up Down, Left Right, Enter)
+> Music volume: 2 of 10
+  Music: on
+  Dark places: as they are
+  Resume playing
+  Exit to start menu
+S:~.
+.:=G
+..~^
+Seen:
+Paused: settings (Up Down, Left Right, Enter)
+  Music volume: 2 of 10
+  Music: on
+> Dark places: higher contrast
+  Resume playing
+  Exit to start menu
+S:~.
+.:=G
+..~^
+Seen:
+settings.music 2
+settings.mute 0
+settings.contrast 1
+S:~.
+.:=G
+..~^
+Seen:
+S:~.
+.:=G
+..~^
+Seen:
+Paused: settings (Up Down, Left Right, Enter)
+> Music volume: 2 of 10
+  Music: on
+  Dark places: higher contrast
+  Resume playing
+  Exit to start menu
+S:~.
+.:=G
+..~^
+Seen:
+Paused: settings (Up Down, Left Right, Enter)
+  Music volume: 2 of 10
+> Music: on
+  Dark places: higher contrast
+  Resume playing
+  Exit to start menu
+S:~.
+.:=G
+..~^
+Seen:
+Paused: settings (Up Down, Left Right, Enter)
+  Music volume: 2 of 10
+  Music: on
+> Dark places: higher contrast
+  Resume playing
+  Exit to start menu
+S:~.
+.:=G
+..~^
+Seen:
+Paused: settings (Up Down, Left Right, Enter)
+  Music volume: 2 of 10
+  Music: on
+> Dark places: as they are
+  Resume playing
+  Exit to start menu
+S:~.
+.:=G
+..~^
+Seen:
+settings.music 2
+settings.mute 0
+settings.contrast 0
+sun(nums('0.997 0.04 0.065', 3)[0], '#8ca6e6', 0.25)
+sky('#101326', '#3d3032', 0.405)
+fog('#372b2d', 0.014)
+sun(nums('0.997 0.45 0.065', 3)[0], '#8ca6e6', 2.0)
+sky('#9eadd1', '#3d3032', 3.5)
+fog('#372b2d', 0.006)
+0
+1
+1
+0
+0
+1
+0

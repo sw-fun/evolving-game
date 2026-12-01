@@ -811,6 +811,37 @@ defaults drawn from the repositories above.
   the check asks for two thirds. The storm's showers and lightning stay
   with the year's saga (D26); this is light only. The flat picture's
   wash follows the sky's strength (`sk:t_int`), so it lightens too.
+- D-NEW-contrast. A setting gives every dark place higher contrast
+  (feedback F22, from F2, the user, 2026-11-27). It is the settings
+  panel's third row, "Dark places: higher contrast" or "as they are"
+  (off at first; Left, Right, Enter or 3 turn it), so the panel's
+  rows are now five (Resume playing is 4, Exit to start menu 5). It is
+  kept in the world as `settings.contrast`, beside `settings.music`
+  and `settings.mute`: the loop's sound is now (level, mute, contrast),
+  `md:s_ound` reads it, `md:s_ettings` keeps it, and every view is
+  dressed with it (the model "^LEVEL MUTE CONTRAST"). A settings screen
+  of a mode's own that names the music (the front door's) keeps the
+  contrast as it was. It is applied in one place, `lib/View`, never per
+  game: a scene whose stage is lit by a dark light has its light lifted
+  as much as it is dark (`sk:d_ark`: 0 with the sky's light at its full
+  day strength, 1 at half or less; then `sk:l_ift`, D-NEW-light's, on
+  the light read back from the scene's calls, `sk:r_ead`); a flash of
+  lightning is lifted the same, so it stands out less from the lifted
+  dusk (softer), and its wash over the flat picture is halved; the flat
+  picture is drawn through an SVG gamma filter (0.55 at full) that
+  raises dark tones, so paths and edges lighten. A picture a game draws
+  itself is filtered only when its mode marks it as of a dark place
+  (`vw:d_ark`: the gate maze, the dungeon, the second maze), so a menu,
+  a card or a talk is never changed: the mode states a fact about the
+  place, the library alone decides what the setting does. A noon scene,
+  or one already lifted by its scenario (the storm, the hill fort), is
+  not dark and is unchanged. Proven by `lib/sound-strip.xtl` (the
+  world's setting, the panel row on and off, a dusk scene's calls and
+  picture on and off, noon unchanged, a drawn dark picture filtered and
+  an unmarked one not), `games/castle/pause-check.xtl` (the row in a
+  battle, kept in what comes back) and the browser test (in the fields
+  at dusk, turned on: the sky's light 0.4 to 3.5, the view's mean
+  brightness 27 to 91; turned off, as it was).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

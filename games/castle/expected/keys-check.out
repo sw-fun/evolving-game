@@ -9,3 +9,4 @@ The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find th
 The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door. Something stirs in the dark.
 settings.music 6
 settings.mute 1
+settings.contrast 0
