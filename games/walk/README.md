@@ -50,9 +50,28 @@ bridge.
 A scenario may keep you to the road: `road = ["margin 1"]` lets you
 walk on the road and a tile either side of it (the diagonal counted
 as one), and the ground past that stops you as a wall does; the mini
-map shows the way you may walk. The battlefield on foot and the
-winter camp ([`camp.toml`](camp.toml)) say it, so an attacker keeps
-to the way the defenders watch. `road.xtl` shows it.
+map shows the way you may walk. The battlefield on foot says it, so
+an attacker keeps to the way the defenders watch. `road.xtl` shows
+it.
+
+The winter camp ([`camp.toml`](camp.toml)) keeps you to no road: you
+make your own way over open ground to the palisade's gate, and towers
+rise from the ground as you near the wall. A scenario says them as
+`towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 1", "every
+0.8", "hurt 1", "health 5"]`: so many hidden sites in the rows
+nearest the gate, one in each strip of the map's columns, the tile in
+each drawn by the seed (never on water, a wall, a building or within
+two tiles of the gate). A site rises when you come within its reach,
+in tiles, and stands in your way from then on; rise seconds later it
+shoots, and again every so many seconds while you stay within reach.
+Each shot costs hurt of your health (the caption shows it, and a
+burst flares before your eyes); out of health you are shot down, the
+attack is lost and nothing changes in the world. Running (Shift) past
+a tower's reach before it has risen keeps you whole. Towers that are
+wrong (a word missing, half a site, a reach of 0, more sites than the
+ground near the gate has room for) are a message naming the file and
+the field. `camp.xtl` shows the towers rising, a way that is shot
+down and one that wins.
 
 The same mode walks other places, each a scenario naming its zone:
 [`fields.toml`](fields.toml) is the road through the fields, out of

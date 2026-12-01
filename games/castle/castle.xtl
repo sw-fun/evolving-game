@@ -164,10 +164,15 @@ town := md:m_ap "../walk/city.toml"
 ways := town w:d_istance (n_ot (w:t_iles town) m_ember? 2 5 6) & n_ot md:b_locked "../walk/city.toml"
 here := rm:p_lace u:c_ity 1 r_eshape e_nclose "tick 0.0"
 (2 s_elect here) s_elect (f_irst here) s_elect ways
-# The winter camp can be won: W held eleven seconds walks the road from
-# the south through the camp to the palisade's gate.
-u:c_amp := { lines -> u:l_ast 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_eplay (lines, rm:n_ew ("../walk/camp.toml", md:nothing, 1)) }
-_ := u:s_ay rm:o_utcome u:c_amp (e_nclose "choose 2 87") c_at 22 r_eshape e_nclose "tick 0.5"
+# The winter camp can be won: running (Shift), a step east of the road
+# (D a second), north to the palisade (W four seconds), west along it
+# (A a second) and into the gate, round the reach of the towers that
+# rise as you near the wall (../walk/camp.xtl). Walked straight up the
+# road, they shoot you down: lost, and nothing changes.
+u:c_amp := { lines -> u:l_ast 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, rm:n_ew ("../walk/camp.toml", md:nothing, 1)) }
+u:k_ept := { (code, n) -> (e_nclose "choose 2 " c_at code) c_at (n r_eshape e_nclose "tick 0.05") c_at e_nclose "choose 3 " c_at code }
+_ := u:s_ay rm:o_utcome u:c_amp (e_nclose "choose 2 16") c_at (u:k_ept ("68", 20)) c_at (u:k_ept ("87", 84)) c_at (u:k_ept ("65", 20)) c_at u:k_ept ("87", 20)
+_ := u:s_ay rm:o_utcome u:c_amp u:k_ept ("87", 400)
 
 # The long bridge opens with a card (the bridge painting): space goes
 # on, B goes back; it brings nothing itself.

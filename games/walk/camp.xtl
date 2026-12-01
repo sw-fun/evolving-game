@@ -1,0 +1,107 @@
+#!/usr/bin/env xetal
+## The winter camp attacked on foot: a free roam. No road to keep to
+## (camp.toml says no margin), so you make your own way to the gate,
+## and towers rise from the ground as you near the wall (towers = [...]:
+## Roaming.xtl). Six sites, placed by the seed, one in each strip of
+## the map's columns; each rises when you come within its reach, and
+## shoots while you stay in it. Walking straight up the road you are
+## shot down and the attack is lost; running round the towers' reach
+## you come to the gate and win it.
+"rm:" u_se< "Roaming"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+scenario := "camp.toml"
+start := rm:n_ew (scenario, md:nothing, 1)
+u:t_icks := { n -> n r_eshape e_nclose "tick 0.05" }
+## A key (its CODE) held n ticks, then let go.
+u:h_old := { (code, n) -> (e_nclose "choose 2 " c_at code) c_at (u:t_icks n) c_at e_nclose "choose 3 " c_at code }
+u:e_nd := { lines ->
+  (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, start)
+  s
+}
+## The tower sites of a state: x, y, when each rose and last shot (ms,
+## -1 for not yet).
+u:s_ites := { (_, _, _, (_, _, (sites, _))) -> sites }
+u:a_t := { (_, _, n, _) -> 2 t_ake n }
+
+# The scenario is right for the mode; it keeps you to no road: turned
+# east and walking ten seconds from the entrance (row 22, column 14),
+# you are not stopped a tile off the road, as you were, but walk on
+# to the map's east edge.
+t_ally rm:mode md:p_roblem scenario
+rm:p_lace u:e_nd (u:h_old ("39", 18)) c_at u:h_old ("87", 200)
+
+# The six sites, hidden at the start: a row each, x and y (column - 0.5
+# and row - 0.5), not risen (-1) and not shot (-1). One in each strip
+# of four or five columns, in the nine rows south of the wall, none
+# within two tiles of the gate (row 1, column 14).
+u:s_ites start
+vw:c_aption rm:v_iew start
+
+# The losing way: W held, walking straight up the road. The sites rise
+# as you come within their reach of 4 tiles: the one at column 17, row
+# 9 when you are at row 12 (4.15 s), the one on the road at row 5 when
+# you are 4 tiles short of it (5.2 s). The one on the road stands in
+# your way: you stop against it, and it and its neighbor shoot you
+# down. Each tower's distance from you when it rose: within 4, by less
+# than a tick's walk.
+lost := u:e_nd u:h_old ("87", 400)
+u:s_ites lost
+risen := w_here 0.0 <= 3 s_elect_2 u:s_ites lost
+when := 0.001 * risen s_elect 3 s_elect_2 u:s_ites lost
+dx := (risen s_elect f_irst_2 u:s_ites lost) - 13.5
+dy := (risen s_elect 2 s_elect_2 u:s_ites lost) - 21.5 - 2.5 * when
+s_qrt (dx * dx) + dy * dy
+u:a_t lost
+md:s_tatusName rm:s_tatus lost
+vw:c_aption rm:v_iew lost
+# Lost: nothing changes in the world.
+_ := t:l_ines md:l_ines md:nothing md:a_fter rm:o_utcome lost
+(gone, _, _) := rm:o_utcome lost
+md:s_tatusName gone
+
+# A tower that has risen is drawn: an archer's tower, facing you,
+# playing its fire clip just after a shot; dust about one rising; a
+# burst before your eyes when you are hit. How many towers, dust
+# clouds and fire bursts the scene has (the camp's six cook fires are
+# fire too): two seconds into the walk none has risen; at 4.2 s one is
+# rising in its dust; at 5.3 s the one on the road rises beside it, and
+# the first has just shot you.
+u:d_rawn := { n ->
+  scene := vw:s_cene rm:v_iew u:e_nd (e_nclose "choose 2 87") c_at u:t_icks n
+  ("piece('archer'" st:o_ccurrences scene) c_at ("particles('dust'" st:o_ccurrences scene) c_at "particles('fire'" st:o_ccurrences scene
+}
+u:d_rawn 40
+u:d_rawn 84
+u:d_rawn 106
+# A tick after the first shot (5.15 s, 1 s after it rose): hit, with
+# the burst before your eyes and the fire clip playing.
+hit := u:e_nd (e_nclose "choose 2 87") c_at u:t_icks 104
+vw:c_aption rm:v_iew hit
+"'fire'" st:o_ccurrences vw:s_cene rm:v_iew hit
+
+# The winning way, running (Shift held): sidestep east five tiles (D),
+# run north up the gap between the towers' reach to the wall (W),
+# sidestep west along it to the gate's column (A), and step in (W).
+# One tower glimpses you long enough to shoot once.
+way := (e_nclose "choose 2 16") c_at (u:h_old ("68", 20)) c_at (u:h_old ("87", 84)) c_at (u:h_old ("65", 20)) c_at u:h_old ("87", 20)
+won := u:e_nd way
+u:s_ites won
+u:a_t won
+md:s_tatusName rm:s_tatus won
+vw:c_aption rm:v_iew won
+_ := t:l_ines md:l_ines md:nothing md:a_fter rm:o_utcome won
+
+# The map on foot is all open ground now: the mini map draws a run of
+# street a row, but where the tents and fires stand.
+"class=\"street\"" st:o_ccurrences vw:p_icture rm:v_iew u:e_nd e_nclose "key m"
+
+# Towers that are wrong are a message naming the file and the field.
+u:w_rong := { name -> '{ @ -> _ := rm:n_ew ("fixtures/bad-towers-" c_at name c_at ".toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+u:w_rong "missing"
+u:w_rong "whole"
+u:w_rong "reach"
+u:w_rong "room"

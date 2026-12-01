@@ -2,9 +2,10 @@
 ## Attacking on foot, kept to the way: a scenario may say how far from
 ## the road you may walk (road = ["margin 1"]: the road and a tile
 ## either side, lib/Mode's md:b_locked), and past that the ground stops
-## you as a wall does. The winter camp and the battlefield on foot say
-## it; walking off the road is stopped, walking along it reaches the
-## gate. The mini map shows the way you may walk.
+## you as a wall does. The battlefield on foot says it (the winter camp
+## does not: it is a free roam among rising towers, camp.xtl); walking
+## off the road is stopped, walking along it reaches the gate
+## (roam.xtl). The mini map shows the way you may walk.
 "rm:" u_se< "Roaming"
 "md:" u_se< "Mode"
 "st:" u_se< "Strings"
@@ -18,28 +19,17 @@ u:e_nd := { (file, lines) ->
   s
 }
 
-# The winter camp: you come in at the south, on the road (row 22,
-# column 14). Turned east and walking ten seconds, you stop a tile off
-# the road (column 15), where the margin ends.
-rm:p_lace u:e_nd ("camp.toml", (u:t_urn "39") c_at u:g_o 200)
-# Turned west, the same: column 13.
-rm:p_lace u:e_nd ("camp.toml", (u:t_urn "37") c_at u:g_o 200)
-# A click straight on the palisade's far corner sends you off the road:
-# you go no farther than its margin.
-rm:p_lace u:e_nd ("camp.toml", (e_nclose "down 0.4 0.02") c_at u:t_icks 300)
-# Along the road, north: you reach the gate, and the walk is won.
-camp := u:e_nd ("camp.toml", u:g_o 400)
-rm:p_lace camp
-md:s_tatusName rm:s_tatus camp
-
 # The battlefield on foot: from the entrance (row 20, column 4) north
 # up the road, then east along it: the road turns north at column 14,
 # and you stop a tile past it, at column 15.
 rm:p_lace u:e_nd ("roam.toml", (u:g_o 32) c_at (u:t_urn "39") c_at u:g_o 200)
 # Off the road at once: east from the entrance, stopped at column 5.
 rm:p_lace u:e_nd ("roam.toml", (u:t_urn "39") c_at u:g_o 200)
+# Turned west, the same: column 3.
+rm:p_lace u:e_nd ("roam.toml", (u:t_urn "37") c_at u:g_o 200)
 
-# The mini map draws the way you may walk: the camp's road and a tile
-# either side: a run of three tiles in each of its 22 rows.
-mini := vw:p_icture rm:v_iew u:e_nd ("camp.toml", e_nclose "key m")
+# The mini map draws the way you may walk: the road and a tile either
+# side, a run of open tiles a row where it goes north, more where it
+# turns.
+mini := vw:p_icture rm:v_iew u:e_nd ("roam.toml", e_nclose "key m")
 "class=\"street\"" st:o_ccurrences mini
