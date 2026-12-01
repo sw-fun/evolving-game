@@ -783,6 +783,42 @@ defaults drawn from the repositories above.
     as the home, and its coins pay for an attack (they are the
     world's gold already).
 
+- D-NEW-camp. The winter camp is a free roam among rising towers
+  (D39, feedback F38). `camp.toml` drops its road margin (the
+  battlefield on foot keeps D34's) and says
+  `towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 1",
+  "every 0.8", "hurt 1", "health 5"]`, read by `Roaming.xtl` (any walk
+  on foot may say it). The sites are hidden in the rows nearest the
+  gate: the map's columns cut in as many strips as sites, one site a
+  strip, the tile in it the one whose `lib/Rng` word (the scenario's
+  seed, stream 1) is least among open ground (not water, wall, cliff
+  or a building, and not within two tiles of the gate, so the gate can
+  always be reached). Strips, not a free draw, so the towers spread
+  along the wall and no stretch of it is left bare or crowded. The
+  seed is the scenario's, not the game's, as the camp's own tents
+  are: one camp, proven by its goldens, that a player learns. A site
+  rises when you come within its reach (from its middle to you, in
+  tiles) and stands from then on, in your way as a building is; it
+  shoots rise seconds later and every so many seconds while you are
+  within reach. A shot always hits (no chance): it costs hurt of your
+  health; out of health the attack is lost and nothing changes in the
+  world. Towers do not shoot once you stand in the gate. Every site
+  against you is one table a tick. The rise is the player's chance: a
+  run (5 tiles a second) across the edge of a reach of 4 is out of it
+  before the first shot, and straight through it is shot once, where
+  a walk (2.5) straight through is shot three times; so walking
+  straight up the road is shot down, and running up a gap between
+  the reaches and along the wall wins with one hit of five taken.
+  A risen tower is an archer's tower facing you (its fire clip just
+  after a shot), with dust while it rises and a burst before your
+  eyes when you are hit; the caption gives your health. The mini map,
+  drawn once, does not show the towers. Towers that are wrong are a
+  message naming the file and the field. Proven by
+  `games/walk/camp.xtl` (the sites, each rising within 4 tiles, the
+  straight walk shot down, the run that wins, the scene's towers,
+  dust and hit, the messages) and `games/castle/castle.xtl` (won and
+  lost from the campaign's scenario).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

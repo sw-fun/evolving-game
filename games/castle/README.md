@@ -112,7 +112,10 @@ the next. This is the game the others are parts of.
 
 - **The winter camp.** The besiegers' tents and cook fires in the
   snow, walked on foot (the walk's `Roaming`, the scenario
-  `../walk/camp.toml`) from the south to the palisade's gate.
+  `../walk/camp.toml`) from the south to the palisade's gate, your own
+  way over open ground: towers rise from the ground as you near the
+  wall and shoot while you are within their reach. Shot down, the
+  attack is lost and nothing changes.
 
 - **Cards.** A walk whose scenario names a painting (`art`) opens with
   a card of it ([`Overture.xtl`](Overture.xtl), `card`): space goes

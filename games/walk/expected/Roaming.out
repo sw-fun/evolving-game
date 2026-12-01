@@ -1,9 +1,9 @@
 l:mode : Char
 l:help : Char
-l:n_ew : (Any a, Num b, Num c, Truthy d) => (Char, a, b) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, c), Float, (d, Char))
-l:s_tep : (Any a, Any b, Num c, Any d, Any e, Any f, Num g, Truthy h, Any i) => (a, ((b, Int, c), Float, d, e, f, g), Float, (h, i)) -> (Char, Float, Char) -> (a, ((b, Int, c), Float, d, e, f, g), Float, (h, i))
+l:n_ew : (Any a, Num b, Num c, Truthy d) => (Char, a, b) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, c), Float, (d, Char, (Float, Float)))
+l:s_tep : (Any a, Any b, Num c, Any d, Any e, Any f, Num g, Truthy h, Any i) => (a, ((b, Int, c), Float, d, e, f, g), Float, (h, i, (Float, Float))) -> (Char, Float, Char) -> (a, ((b, Int, c), Float, d, e, f, g), Float, (h, i, (Float, Float)))
 l:l_egal : Any a => a -> Box Char
-l:p_lace : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char)) -> Int
-l:s_tatus : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char)) -> Int
-l:v_iew : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char)) -> (((a, Int, b), c, d, e, f, g), Box Char, Box Char, Float, Char)
-l:o_utcome : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char)) -> (Int, (Box Char, Int), (Box Char, Int))
+l:p_lace : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char, (Float, Float))) -> Int
+l:s_tatus : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char, (Float, Float))) -> Int
+l:v_iew : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char, (Float, Float))) -> (((a, Int, b), c, d, e, f, g), Box Char, Box Char, Float, Char)
+l:o_utcome : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char, (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))

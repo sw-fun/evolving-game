@@ -1,0 +1,8 @@
+# Towers that do not say how much health you have (camp.xtl).
+mode = ["roam"]
+title = ["Towers, wrong"]
+zones = ["../../../world/zones.toml"]
+zone = ["camp"]
+towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 1", "every 0.8", "hurt 1"]
+speed = ["2.5"]
+turn = ["100"]
