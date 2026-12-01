@@ -1,0 +1,1 @@
+F38: the winter camp is a free roam among six rising towers (D44); camp.xtl proves a win and a loss.

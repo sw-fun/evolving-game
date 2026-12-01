@@ -1,0 +1,1 @@
+F29: every talk shows the gold you carry (D42).
