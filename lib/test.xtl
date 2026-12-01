@@ -243,6 +243,11 @@ u:b_efore := { (text, word) -> t_ally (word st:f_ind (f_irst "<ellipse" st:f_ind
 u:b_efore (vw:p_icture seen, "<polygon")
 # A view with no pieces.
 vw:t_ext vw:e_mpty (ground, "Nobody")
+# The mini map (vw:m_ini) reads as a maze: the ways you may walk are
+# dark runs (class street), drawn over a light ground, the walls and
+# whatever else you may not walk on; the gate is teal. Here the small
+# map with its bridges closed.
+vw:m_ini (ground, 2 = w:t_iles small)
 
 # The protocol on a game with no clock, written here as a stub: lights
 # in a row, a choice turns one over, won when all are lit, lost when

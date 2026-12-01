@@ -783,6 +783,15 @@ defaults drawn from the repositories above.
     as the home, and its coins pay for an attack (they are the
     world's gold already).
 
+- D-NEW-maps. The mini map reads as a maze (feedback F32: it read
+  inside out). Every map drawn small has its ways dark and its walls
+  light: the walks' (`vw:m_ini`: the ways you may walk `#2b2d42`, the
+  gate maze's own dark, over a light stone ground `#c8c2b0` that is
+  the walls, the houses, the water), as the gate maze's (X_eTaL-games'
+  Walls.xtl) and the second maze's (Rays.xtl) were already drawn; the
+  gate or door teal, you red. Proven by `lib/test.xtl` (the small
+  map's mini map) and the browser test (the city's).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

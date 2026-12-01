@@ -484,6 +484,9 @@ const mini = () => page("(() => { const g = document.querySelector('#flat svg g.
 await key("keyDown", "m", "KeyM", 77);
 await key("keyUp", "m", "KeyM", 77);
 check(await until("(() => !!document.querySelector('#flat svg g.minimap'))()", 4000) && await mini(), "M shows the city's mini map: its streets and you on them");
+// It reads as a maze: the streets you walk dark, the ground under them
+// (the walls, the houses) light.
+check(await page("(() => { const g = document.querySelector('#flat svg g.minimap'); const lum = (c) => { const n = parseInt(c.slice(1), 16); return (n >> 16) + ((n >> 8) & 255) + (n & 255); }; return lum(g.querySelector('rect.street').getAttribute('fill')) + 200 < lum(g.querySelector('rect:not([class])').getAttribute('fill')); })()"), "the city's mini map reads as a maze: its streets dark, its walls light");
 if (capture) {
   await sleep(600);
   const img = await send("Page.captureScreenshot", { format: "png" });
