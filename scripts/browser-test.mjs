@@ -373,6 +373,17 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
     await space();
   }
   check((await caption()).includes(says), `venue ${n} is a game, which says: ${says}`);
+  // the dungeon's gear, a letter each, for the next siege (F17)
+  if (n === 13) {
+    check((await caption()).includes("Gear for the next siege: armor 0 (A), health kits 0 (H), revives 0 (R)"), "the dungeon says the gear carried, under its map");
+    check(await page("['A', 'H', 'R'].every((g) => [...document.querySelectorAll('#flat svg text.entity')].some((t) => t.textContent === g))"), "and draws its gear on the floor: A armor, H a health kit, R a revive");
+  }
+  // the second maze's chaser, seen ahead in the corridor at the start
+  // and a dot on the mini map; its walls the castle's stone (F16)
+  if (n === 14) {
+    check(await page("!!document.querySelector('#flat svg g.chaser') && !!document.querySelector('#flat svg .chaser-dot')"), "the second maze draws its chaser among the walls and on the mini map");
+    check(await page("[...document.querySelectorAll('#flat svg rect[fill^=\"rgb(\"]')].every((r) => { const [red, green, blue] = r.getAttribute('fill').slice(4, -1).split(',').map(Number); return Math.max(red, green, blue) - Math.min(red, green, blue) <= 16 || (green > red && blue > red); })"), "its walls are the castle's gray stone (the door alone a color)");
+  }
   // the arrow keys as a player presses them (the user, 2026-11-26: "8
   // maze ... ignores arrow keys")
   if (n === 10) {

@@ -389,11 +389,18 @@ h:h_eading := { (_, screen, _, name, picks, data, save) ->
   screen = 2 ? ("A new profile", "Type a name (letters and digits), then Enter.")
   screen = 3 ? ("Choose a calling", "Each helps a little when you defend and when you attack.")
   screen = 4 ? (who, "Up and Down choose a line; Left and Right change it; Enter on Done.")
-  screen = 5 ? (who, @ f_ormat< "Level {1 + xp d_iv 100}. Experience {xp}, gold {gold}.")
+  screen = 5 ? (who, (@ f_ormat< "Level {1 + xp d_iv 100}. Experience {xp}, gold {gold}.") c_at h:g_ear (save, name))
   screen = 6 ? ("Defend or attack?", "Choose your side for this game.")
   screen = 7 ? ("How hard?", "Your settings say " c_at (d_isclose (8 s_elect picks) s_elect levels) c_at ".")
   screen = 9 ? ("Start over as " c_at (h:c_ap name) c_at "?", "Your places, deeds, gold and experience are forgotten; your character and settings stay.")
   ("Settings", "Up and Down choose a setting; Left and Right change it.")
+}
+## The gear brought out of the dungeon for the next siege, said on the
+## home screen when there is any.
+h:g_ear := { (save, name) ->
+  g := '{ k -> save l:f_ield (name, d_isclose k) } e_ach "gear.armor" "gear.healthkit" "gear.revive"
+  0 = '+ r_/ g ? ""
+  @ f_ormat< " Gear: armor {f_irst g}, health kits {2 s_elect g}, revives {3 s_elect g}."
 }
 ## A line's text, in the picture.
 h:r_ow := { (lines, line) k ->

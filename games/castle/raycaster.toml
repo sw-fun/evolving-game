@@ -24,11 +24,19 @@ map = [
 ]
 
 # The walls' colors by digit (red, green, blue: 0 to 255 each), then the
-# door's.
-colors = ["178 64 52", "70 120 180", "150 150 150", "90 150 80"]
+# door's. The castle's stone (its walls' gray, #9aa0aa, and a few
+# weathered shades of it), so the maze reads as one dim cellar rather
+# than four bright colors; the door is the one color apart.
+colors = ["150 152 156", "128 124 116", "140 138 132", "118 116 112"]
 door = ["42 157 143"]
 
 # How far a step goes (tiles), how far a turn turns (radians), the view's
 # width (the camera plane: 0.66 is about 66 degrees), how many rays (one
 # per column of the picture).
 moves = ["0.125", "0.1309", "0.66", "120"]
+
+# The chaser (Passage.xtl's own, not Rays.xtl's): the seconds it takes
+# to walk a tile, the seconds it waits before it comes, and how near and
+# how far from you, in steps, it may start (a tile drawn by the seed,
+# always farther than you from the door: behind you).
+chaser = ["0.75", "3", "3", "6"]

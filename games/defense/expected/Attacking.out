@@ -2,7 +2,7 @@ l:mode : Char
 l:help : Char
 l:n_ew : (Num a, Num b) => (Char, (Box Char, a), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int), (Float, Float, Float), Float, Float, Float)
 l:s_tep : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (Char, Float, Char) -> (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float)
-l:l_egal : Any a => a -> Box Char
+l:l_egal : (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, e, Float) -> Box Char
 l:s_tatus : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> Int
 l:c_ount : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> Int
 l:v_iew : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (((a, b, c), Float, d, e, f, g), Box Char, Box Char, Float, Char)

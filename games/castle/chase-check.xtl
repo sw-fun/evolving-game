@@ -1,0 +1,73 @@
+#!/usr/bin/env xetal
+## The second maze's chaser, proved (Passage.xtl; its numbers are
+## raycaster.toml's chaser): where it starts, by the seed, a few steps
+## behind you (farther than you from the door); its steps, a tile at a
+## set pace, by the shortest way to you; you caught when you stand
+## still, the place lost and still open; and the maze walked to the
+## door with the clock running, the chaser behind, won. The look: the
+## walls in the castle's stone, and the chaser drawn among them.
+"md:" u_se< "Mode"
+"ps:" u_se< "Passage"
+"rc:" u_se< "Rays"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+file := "castle.toml"
+## The state after events, from a new maze of a seed.
+u:p_lay := { (lines, seed) ->
+  (_, s) := 'ps:l_egal 'ps:s_tatus 'ps:s_tep md:r_esult (lines, ps:n_ew (file, md:nothing, seed))
+  s
+}
+## Where you are and the chaser (where it is, where it walks to, the
+## seconds it still waits), rounded to a hundredth.
+u:w_here := { s ->
+  (_, r, _, _, _) := s
+  (0.01 * f_loat f_loor 0.5 + 100.0 * 2 t_ake rc:y_ou r) c_at 0.01 * f_loat f_loor 0.5 + 100.0 * ps:c_haser s
+}
+## So many seconds of ticks (a quarter second each), standing still.
+u:w_ait := { n -> (4 * n) r_eshape e_nclose "tick 0.25" }
+## A leg of the run: so many tiles by a key (facing east: w east, s
+## west, a north, d south), the clock ticking a twentieth of a second
+## after each eighth of a tile.
+u:l_eg := { (k, n) -> (16 * n) r_eshape (e_nclose "key " c_at k) c_at e_nclose "tick 0.05" }
+
+# Where the chaser starts, for the seeds 1 to 5 (x, y: the middle of a
+# tile), and how long it waits; you start at 1.5 1.5.
+'{ k -> e_nclose ps:c_haser ps:n_ew (file, md:nothing, k) } e_ach r_ange 5
+# The first maze (seed 1) as it starts: it stirs, ahead of you in the
+# corridor you face (its figure is drawn), a dot on the mini map.
+start := ps:n_ew (file, md:nothing, 1)
+vw:c_aption ps:v_iew start
+svg := vw:p_icture ps:v_iew start
+("class=\"chaser\"" st:i_nfix? svg) c_at "class=\"chaser-dot\"" st:i_nfix? svg
+
+# Standing still: where it is each second, then the caption, until it
+# catches you; caught, the maze is lost and nothing changes (the place
+# stays open).
+'{ n -> e_nclose u:w_here u:p_lay (u:w_ait n, 1) } e_ach r_ange 8
+vw:c_aption ps:v_iew u:p_lay (u:w_ait 4, 1)
+caught := u:p_lay (u:w_ait 10, 1)
+vw:c_aption ps:v_iew caught
+md:s_tatusName ps:s_tatus caught
+(lost, _, _) := ps:o_utcome caught
+md:s_tatusName lost
+# Caught, nothing more moves.
+u:w_here caught
+u:w_here (caught ps:s_tep sm:p_arse "tick 0.25") ps:s_tep sm:p_arse "key w"
+
+# The run: down, along and up the maze to the door, the clock ticking,
+# the chaser behind: won, out of the door before it comes.
+run := (u:l_eg ("d", 4)) c_at (u:l_eg ("w", 2)) c_at (u:l_eg ("d", 2)) c_at (u:l_eg ("s", 2)) c_at (u:l_eg ("d", 2)) c_at (u:l_eg ("w", 5)) c_at (u:l_eg ("a", 2)) c_at (u:l_eg ("w", 2)) c_at (u:l_eg ("d", 3)) c_at (u:l_eg ("w", 4)) c_at (u:l_eg ("a", 1)) c_at u:l_eg ("w", 1)
+won := u:p_lay (run, 1)
+md:s_tatusName ps:s_tatus won
+u:w_here won
+(status, changes, rewards) := ps:o_utcome won
+_ := t:l_ines md:l_ines md:nothing md:a_fter (status, changes, rewards)
+
+# The look: the walls' colors (raycaster.toml's, drawn darker with
+# distance) are the castle's stone, every one a gray: its red, green
+# and blue within 16 of each other, where the maze had four bright
+# colors before.
+'{ c -> e_nclose ('m_ax r_/ n_umbers d_isclose c) - 'm_in r_/ n_umbers d_isclose c } e_ach "raycaster.toml" []L_IST "colors"

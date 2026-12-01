@@ -113,6 +113,14 @@ the defender's towers do.
   the gate: the bridge is stormed and the gold left is yours. Lost
   when your gold cannot pay for another creep, or the cart is empty,
   and none is left on the road.
+- Gear brought out of the castle's dungeon (the world's `gear.armor`,
+  `gear.healthkit` and `gear.revive`) goes into the next siege: each
+  piece of armor takes one more off every hit on every creep; `key h`
+  (taken only while a kit is carried) uses a health kit, which makes
+  every creep on the road whole again; a revive stands the next creep
+  to fall up again, whole, where it fell. Played to its end, won or
+  lost, the world keeps the kits and revives not used; the armor is
+  worn out. [`gear.xtl`](gear.xtl) proves each.
 
 Its levels: [`attack-1.toml`](attack-1.toml) (summer) and
 [`attack-2.toml`](attack-2.toml) (snow). Each is the defender's level
