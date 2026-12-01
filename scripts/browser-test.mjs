@@ -625,6 +625,7 @@ if (capture) {
 }
 for (const type of ["keyDown", "keyUp"]) await key(type, "2", "Digit2", 50);
 check(await until("document.querySelector('#flat svg').textContent.includes('Three hundred years')"), "the key 2 says the second answer, and he replies");
+check((await caption()).includes("4. (While he gazes at his bridge, tiptoe past him.)"), "praising his bridge, a sneak past him is an answer");
 await click(400, 560);
 check(await until("document.querySelector('#flat svg').textContent.includes('Grubb Stonebelly, of the under-bridge')"), "a click on the first answer says it: you learn his name");
 for (const k of [["ArrowDown", "ArrowDown", 40], ["Enter", "Enter", 13]]) for (const type of ["keyDown", "keyUp"]) await key(type, ...k);

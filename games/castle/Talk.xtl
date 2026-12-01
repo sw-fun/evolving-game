@@ -7,7 +7,10 @@
 ## way opened or barred. Which answers are shown depends on the world
 ## and on the character: one that costs gold only to one who has it,
 ## one that needs a fact only to one who knows it, one with a condition
-## only when the character's measures meet it.
+## only when the character's measures meet it. A node's answer may be a
+## slot of alternatives (greet-pay|greet-near|greet-far): the first of
+## them that may be given is shown in its place, so a node offers what
+## fits the world (the toll to one who can pay it, else less).
 ##
 ## A talk is a finite state machine. Its state is the node, the
 ## character's measures (patience, the toll asked ...) and what has been
@@ -18,7 +21,8 @@
 ## the written ones by its rules; the answer's effects on the world
 ## follow. A decision model could later stand behind that function. A
 ## line may show a measure: {toll} is written as the toll's number in
-## words ("eight"), {Toll} the same capitalized ("Eight").
+## words ("eight"), {Toll} the same capitalized ("Eight"), {toll-2} two
+## less; an answer's gold may be the same (toll, toll-2).
 ##
 ## Answers are chosen by their number (1 to 4), by Up and Down and then
 ## Enter or space, or by a click on one. Once it has ended, what was
@@ -27,7 +31,9 @@
 ##
 ## The talk's file: mode, title, zones and zone (lib/Mode); way, the
 ## name in the world the way is kept under (1 open, -1 barred: a talk
-## lost may be had again, and won later opens it); reward, the
+## lost may be had again, and won later opens it; winning sets it 1 and
+## losing -1, however the end was reached, as when the strategy sends a
+## sneak that slips by to won); reward, the
 ## experience winning brings ("xp 5"); ends, what is said at each end;
 ## nodes and answers, each a table (node-fields: says, answers;
 ## answer-fields: says, reply, next, gold, needs, learn, way, tags,
@@ -88,6 +94,27 @@ h:w_hole := { text ->
   n_ot 1 = t_ally n ? 0 = 1
   ((f_irst n) = f_loat f_loor f_irst n) & 0.0 <= f_irst n
 }
+## An amount a line shows or an answer costs, by its name among the
+## measures: (the measure's number, and how much less), as "toll" (the
+## toll) or "toll-2" (two less than the toll); a number past the
+## measures if it is neither.
+h:a_mount := { names text ->
+  k := names i_ndexOf e_nclose text
+  k <= t_ally names ? k c_at 0
+  cut := w_here text = f_irst "-"
+  0 = t_ally cut ? (1 + t_ally names) c_at 0
+  at := (t_ally cut) s_elect cut
+  less := at d_rop text
+  j := names i_ndexOf e_nclose (at - 1) t_ake text
+  (j > t_ally names) | n_ot (0 < t_ally less) & h:w_hole less ? (1 + t_ally names) c_at 0
+  j c_at f_irst f_loor n_umbers less
+}
+## The value of an amount in the measures: the measure, less what is
+## written, and never below 0.
+h:v_alue := { (names, mind) text ->
+  a := names h:a_mount text
+  0 m_ax ((f_irst a) s_elect mind) - 2 s_elect a
+}
 ## The measures a text shows, as written between { and }: their names.
 h:s_hows := { text ->
   pieces := 1 d_rop "{" st:s_plit text
@@ -95,7 +122,8 @@ h:s_hows := { text ->
 }
 ## A text the character or you say, checked: not empty, each line (a |
 ## between) at most so long, none of the characters < > &, and every
-## measure it shows ({toll}, or {Toll}) one of the character's.
+## measure it shows ({toll}, or {Toll}; {toll-2}, two less) one of the
+## character's.
 h:s_aid := { (file, field, names) (text, most) ->
   0 = t_ally text ? (file, field) h:f_ail "nothing is said"
   lines := "|" st:s_plit text
@@ -103,7 +131,7 @@ h:s_aid := { (file, field, names) (text, most) ->
   0 < '+ r_/ 0 c_at long ? (file, field) h:f_ail "a line of more than " c_at (f_ormat most) c_at " characters: " c_at d_isclose f_irst long r_eplicate lines
   0 < '+ r_/ 0 c_at text m_ember? "<>&" ? (file, field) h:f_ail "the characters < > & cannot be said"
   shown := h:s_hows text
-  unknown := '{ w -> n_ot (e_nclose st:l_ower d_isclose w) m_ember? names } e_ach shown
+  unknown := '{ w -> (t_ally names) < f_irst names h:a_mount st:l_ower d_isclose w } e_ach shown
   0 < '+ r_/ 0 c_at unknown ? (file, field) h:f_ail "\"{" c_at (d_isclose f_irst unknown r_eplicate shown) c_at "}\" is no measure of the character (the measures: " c_at (", " st:j_oin names) c_at ")"
   0
 }
@@ -114,22 +142,26 @@ h:n_ame := { (file, field) text ->
   1 < t_ally st:w_ords text ? (file, field) h:f_ail "\"" c_at text c_at "\" is not a name of the world (one word, as fact.troll-name)"
   0
 }
-## The answers of a node, by their numbers among the answers.
+## The answers of a node, slot by slot: each slot the numbers among
+## the answers of its alternatives (written with a | between, as
+## greet-pay|greet-near: the first of them shown takes the slot).
 h:o_f := { (tree, k) ->
   (_, nodes, aids, _, _, _, _, _, _, _, _, _, _) := tree
-  aids i_ndexOf st:w_ords d_isclose 2 s_elect k s_elect nodes
+  '{ w -> e_nclose aids i_ndexOf "|" st:s_plit d_isclose w } e_ach st:w_ords d_isclose 2 s_elect k s_elect nodes
 }
-## A node checked: what is said; 2 to 4 answers, each one there is; at
-## least one with no needs, no gold and no condition.
+## A node checked: what is said; 2 to 4 answers (slots: alternatives
+## with a | between take one), each one there is; at least one with no
+## needs, no gold and no condition.
 h:n_ode := { (file, tree) k ->
   (ids, nodes, aids, answers, _, _, _, _, strategy, _, _, _, _) := tree
   n_amed := { f -> "node." c_at (d_isclose k s_elect ids) c_at "." c_at f }
   _ := (file, n_amed "says", sg:n_ames strategy) h:s_aid (d_isclose 1 s_elect k s_elect nodes, h:wide)
   words := st:w_ords d_isclose 2 s_elect k s_elect nodes
   ((t_ally words) < 2) | (t_ally words) > 4 ? (file, n_amed "answers") h:f_ail "2 to 4 answers, there are " c_at f_ormat t_ally words
-  at := aids i_ndexOf words
+  every := st:w_ords " " st:j_oin "|" st:s_plit d_isclose 2 s_elect k s_elect nodes
+  at := aids i_ndexOf every
   missing := at > t_ally aids
-  0 < '+ r_/ missing ? (file, n_amed "answers") h:f_ail "no answer \"" c_at (d_isclose f_irst missing r_eplicate words) c_at "\""
+  0 < '+ r_/ missing ? (file, n_amed "answers") h:f_ail "no answer \"" c_at (d_isclose f_irst missing r_eplicate every) c_at "\""
   free := '{ a -> 0 = '+ r_/ '{ f -> t_ally d_isclose f s_elect a s_elect answers } e_ach 4 5 9 } e_ach at
   0 = '+ r_/ 0 c_at free ? (file, n_amed "answers") h:f_ail "every answer needs something (needs, gold or when): there may be none to give"
   0
@@ -148,7 +180,7 @@ h:a_nswer := { (file, tree) j ->
   next := d_isclose 3 s_elect row
   n_ot (e_nclose next) m_ember? ids c_at h:ends ? (file, n_amed "next") h:f_ail "no node \"" c_at next c_at "\" (a node, or won, lost or left)"
   gold := d_isclose 4 s_elect row
-  n_ot (h:w_hole gold) | (e_nclose gold) m_ember? names ? (file, n_amed "gold") h:f_ail "\"" c_at gold c_at "\" is not a whole number of gold, nor a measure"
+  n_ot (h:w_hole gold) | (t_ally names) >= f_irst names h:a_mount gold ? (file, n_amed "gold") h:f_ail "\"" c_at gold c_at "\" is not a whole number of gold, nor a measure (as toll, or toll-2)"
   _ := (file, n_amed "needs") h:n_ame d_isclose 5 s_elect row
   _ := (file, n_amed "learn") h:n_ame d_isclose 6 s_elect row
   way := d_isclose 7 s_elect row
@@ -214,7 +246,7 @@ h:n_ow := { (_, _, start, changes, _, _, _) -> start md:m_erge changes }
 ## A number in words (its figures past twenty).
 h:n_umeral := { n -> (n < 0) | n >= t_ally h:numerals ? f_ormat n; d_isclose (1 + n) s_elect h:numerals }
 ## A text with the measures it shows written in: {toll} as the toll in
-## words, {Toll} the same capitalized.
+## words, {Toll} the same capitalized, {toll-2} two less.
 h:f_ill := { (names, mind) text ->
   pieces := "{" st:s_plit text
   1 = t_ally pieces ? text
@@ -225,29 +257,31 @@ h:f_ill := { (names, mind) text ->
 h:p_iece := { (names, mind) piece ->
   end := f_irst w_here piece = f_irst "}"
   name := (end - 1) t_ake piece
-  said := h:n_umeral (names i_ndexOf e_nclose st:l_ower name) s_elect mind
+  said := h:n_umeral (names, mind) h:v_alue st:l_ower name
   big := (st:u_pper 1 t_ake said) c_at 1 d_rop said
   (d_isclose (1 + n_ot name m_atch st:l_ower name) s_elect (e_nclose said) c_at e_nclose big) c_at end d_rop piece
 }
 ## The gold an answer costs, by the world and the measures: its text as
-## a number, or the measure it names; 0 for none.
+## a number, or the amount it names (toll, toll-2); 0 for none.
 h:g_old := { (names, mind) text ->
   0 = t_ally text ? 0
-  (e_nclose text) m_ember? names ? (names i_ndexOf e_nclose text) s_elect mind
+  (t_ally names) >= f_irst names h:a_mount text ? (names, mind) h:v_alue text
   f_irst f_loor n_umbers text
 }
 ## The answers shown at the node, by their numbers among the answers:
-## those whose gold the world has, whose needs it has set, and whose
-## condition the character's measures meet.
+## in each slot the first whose gold the world has, whose needs it has
+## set, and whose condition the character's measures meet (none, if
+## none of its alternatives is).
 h:s_hown := { s ->
   (_, tree, _, _, at, _, mind) := s
   (_, _, _, answers, _, _, _, _, strategy, _, conds, _, _) := tree
   world := h:n_ow s
-  all := h:o_f (tree, f_irst at)
-  ok := '{ a -> ((0 = t_ally d_isclose 5 s_elect a s_elect answers) | 0 < world md:g_et d_isclose 5 s_elect a s_elect answers) & ((sg:n_ames strategy, mind) h:g_old d_isclose 4 s_elect a s_elect answers) <= world md:g_et "resource.gold" } e_ach all
-  met := '{ a -> mind sg:h_olds a s_elect conds } e_ach all
-  (ok & met) r_eplicate all
+  g_iven := { a -> ((0 = t_ally d_isclose 5 s_elect a s_elect answers) | 0 < world md:g_et d_isclose 5 s_elect a s_elect answers) & (((sg:n_ames strategy, mind) h:g_old d_isclose 4 s_elect a s_elect answers) <= world md:g_et "resource.gold") & mind sg:h_olds a s_elect conds }
+  firsts := '{ slot -> h:f_irst (d_isclose slot, '{ a -> g_iven a } e_ach d_isclose slot) } e_ach h:o_f (tree, f_irst at)
+  (firsts > 0) r_eplicate firsts
 }
+## The first of a slot's alternatives that may be given, or 0.
+h:f_irst := { (slot, ok) -> 0 = '+ r_/ 0 c_at ok ? 0; f_irst ok r_eplicate slot }
 ## What an answer does to the changes: the gold paid, the fact
 ## learned, the way opened or barred.
 h:d_oes := { (changes, world, row, way, gold) ->
@@ -283,8 +317,16 @@ h:s_ay := { s i ->
   done := h:d_oes (changes, h:n_ow s, row, way, (names, mind) h:g_old d_isclose 4 s_elect row)
   said := ((names, mind) h:f_ill d_isclose 1 s_elect row, (names, moved) h:f_ill reply)
   end := h:ends i_ndexOf e_nclose next
-  end <= 3 ? (stage, tree, start, done, (f_irst at) c_at 1 c_at end c_at 0, said, moved)
+  end <= 3 ? (stage, tree, start, h:w_ay (done, way, end), (f_irst at) c_at 1 c_at end c_at 0, said, moved)
   (stage, tree, start, done, (ids i_ndexOf e_nclose next) c_at 1 0 0, said, moved)
+}
+## The changes as a talk ends: won, the way open (1); lost, barred
+## (-1); left, as they were. So a talk its strategy sends to an end
+## (a sneak that slips by) opens or bars the way as an answer would.
+h:w_ay := { (changes, way, end) ->
+  end = 1 ? changes md:s_et (way, 1)
+  end = 2 ? changes md:s_et (way, -1)
+  changes
 }
 ## The answer chosen moved to another.
 h:m_ove := { (stage, tree, start, changes, at, words, mind) k -> (stage, tree, start, changes, (f_irst at) c_at k c_at 2 d_rop at, words, mind) }

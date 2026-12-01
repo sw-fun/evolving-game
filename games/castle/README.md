@@ -150,7 +150,13 @@ the next. This is the game the others are parts of.
   and Down and Enter, or by a click; he replies, and the talk goes on.
   The ways past him: pay his toll, answer his riddle, haggle (once a
   wrong answer to the riddle has made him willing), or ask his name and
-  make a poem of it. Insult him past his patience and he is angry;
+  make a poem of it. Carrying a little less than his toll, you may offer
+  two under it, and he takes it with a remark; a few coins, far under,
+  he will not take. Or praise his bridge and sneak past while he admires
+  it: a chance, dealt by the game's seed and the gold you carry, that
+  he never looks up; else he catches you, adds three to the toll as a
+  fine and sends you back to his greeting (caught once, he watches you:
+  the same chance fails again). Insult him past his patience and he is angry;
   insult him again, or run for it, and you end up in the river; or
   walk away. Losing is not for good: he is there to be
   talked to again, and winning later opens the way.
@@ -172,8 +178,9 @@ the next. This is the game the others are parts of.
   lets you over, -1 when he throws you off. Won, the place is done and
   brings experience.
 
-  A talk is TOML: nodes (the character's lines and 2 to 4 answers),
-  answers (your words, the reply, the next node or an end, what they
+  A talk is TOML: nodes (the character's lines and 2 to 4 answers, an
+  answer perhaps a slot of alternatives, the first that may be given
+  shown), answers (your words, the reply, the next node or an end, what they
   do, their tags and when they are shown), and the strategy (measures
   with their start, floor and ceiling; how each tag moves them; rules
   that, when a measure crosses a line, send the talk elsewhere or say

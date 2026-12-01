@@ -12,6 +12,8 @@
 ## a wrong answer to the riddle that makes him willing to haggle, the
 ## toll shown in his words; a full purse that raises his toll and gets
 ## a hard riddle; his riddles dealt by the seed and the gold carried;
+## his toll in tiers (paid, two under taken with a remark, a few coins
+## refused); a sneak past him that slips by, and one caught and fined;
 ## a talk lost had again and won; and talk files that are wrong, each a
 ## message naming the file and the field.
 "md:" u_se< "Mode"
@@ -22,9 +24,9 @@
 
 file := "troll.toml"
 u:l_ast := { (_, s) -> s }
-## The game's seed: 97 deals his first riddle to the worlds below with
-## no gold, eight and twenty (his riddles are dealt by the seed and the
-## gold carried).
+## The game's seed: 97 deals his first riddle to the world below with
+## no gold, and the fourth to eight gold (his riddles, and his luck,
+## are dealt by the seed and the gold carried).
 seed := 97
 ## The talk after a script of events, in a world.
 u:t_alk := { (lines, world) -> u:l_ast 'tk:l_egal 'tk:s_tatus 'tk:s_tep md:r_esult (lines, tk:n_ew (file, world, seed)) }
@@ -78,14 +80,15 @@ _ := u:s_ays (1 r_eshape e_nclose "key 1", poor)
 _ := u:e_nd ("key 1" "key 2" "key enter", poor)
 
 # A wrong answer makes him willing to haggle: the haggle is an answer
-# after it, and at the riddle again (not before).
-_ := u:s_ays ("key 1" "key 1", eight)
-_ := u:s_ays ("key 1" "key 1" "key 1", eight)
-_ := u:m_ind ("key 1" "key 1", eight)
+# after it, and at the riddle again (not before). (With eight gold the
+# riddle is the second answer: the first is an offer, below.)
+_ := u:s_ays ("key 2" "key 1", eight)
+_ := u:s_ays ("key 2" "key 1" "key 1", eight)
+_ := u:m_ind ("key 2" "key 1", eight)
 # Through, by haggling: the toll down by two, paid with the eight gold
 # there is.
-_ := u:s_ays ("key 1" "key 1" "key 2", eight)
-_ := u:e_nd ("key 1" "key 1" "key 2" "key 1" "key space", eight)
+_ := u:s_ays ("key 2" "key 1" "key 2", eight)
+_ := u:e_nd ("key 2" "key 1" "key 2" "key 1" "key space", eight)
 
 # Flattery lowers the toll, a gold a time, and his words say it:
 # praising his bridge, then calling it damp (an insult he lets go),
@@ -140,31 +143,65 @@ _ := u:m_ind (none, md:nothing md:s_et ("resource.gold", 400))
 # purse is not full).
 _ := u:m_ind (none, md:nothing md:s_et ("resource.gold", 59))
 # ...and asked for his riddle, a full purse gets a hard one (here the
-# fourth), said with his reply for the rich; answered right, through.
+# third), said with his reply for the rich; answered right, through.
 _ := u:s_ays (1 r_eshape e_nclose "key 2", wealthy)
 _ := u:e_nd ("key 2" "key 3" "key space", wealthy)
 # A wrong answer to a hard riddle: another go asks the same one.
 _ := u:s_ays ("key 2" "key 1" "key 1", wealthy)
-# Sixty gold deals another hard riddle (the first), sixty-two another
-# (the second), sixty-one the third.
+# Sixty gold deals the same hard riddle (the third), sixty-two another
+# (the first), sixty-one another (the second).
 _ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 60))
 _ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 62))
 _ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 61))
 
-# His four riddles, dealt by the gold carried: one gold the second,
-# three the third, two the fourth; each answered right is through.
+# His four riddles, dealt by the gold carried: three gold the second,
+# four the third, one the fourth; each answered right is through. (With
+# a few coins the riddle is the second answer: the first offers them.)
 one := md:nothing md:s_et ("resource.gold", 1)
-two := md:nothing md:s_et ("resource.gold", 2)
 three := md:nothing md:s_et ("resource.gold", 3)
-_ := u:s_ays (1 r_eshape e_nclose "key 1", one)
-_ := u:e_nd ("key 1" "key 2" "key space", one)
-_ := u:s_ays (1 r_eshape e_nclose "key 1", three)
-_ := u:e_nd ("key 1" "key 1" "key space", three)
-_ := u:s_ays (1 r_eshape e_nclose "key 1", two)
-_ := u:e_nd ("key 1" "key 3" "key space", two)
+four := md:nothing md:s_et ("resource.gold", 4)
+_ := u:s_ays (1 r_eshape e_nclose "key 2", three)
+_ := u:e_nd ("key 2" "key 2" "key space", three)
+_ := u:s_ays (1 r_eshape e_nclose "key 2", four)
+_ := u:e_nd ("key 2" "key 1" "key space", four)
+_ := u:s_ays (1 r_eshape e_nclose "key 2", one)
+_ := u:e_nd ("key 2" "key 3" "key space", one)
 # A wrong answer to one is wrong, and he is willing to haggle.
-_ := u:s_ays ("key 1" "key 2", three)
-_ := u:m_ind ("key 1" "key 2", three)
+_ := u:s_ays ("key 2" "key 2", four)
+_ := u:m_ind ("key 2" "key 2", four)
+
+# His toll in tiers: carrying his toll or more, paying it is the first
+# answer (above); carrying a little less, two under his toll, an offer
+# of that takes its place, and he lets you by with a remark...
+nine := md:nothing md:s_et ("resource.gold", 9)
+_ := u:s_ays (none, nine)
+_ := u:e_nd ("key 1" "key space", nine)
+# ...flattered down to nine, two under is seven, paid from eight...
+_ := u:s_ays ("key 3" "key 3", eight)
+_ := u:e_nd ("key 3" "key 3" "key 1" "key space", eight)
+# ...and far under, a few coins, he will not: back to his greeting.
+# With none, there is no offer at all (his greeting above).
+_ := u:s_ays (none, three)
+_ := u:s_ays (1 r_eshape e_nclose "key 1", three)
+_ := u:e_nd (1 r_eshape e_nclose "key 1", three)
+
+# A sneak past him while he admires his bridge (praise it, then tiptoe
+# by): by his luck, dealt one to three by the seed and the gold carried
+# as his riddle is, at three you slip by, the way open and no gold
+# paid (five gold deals three)...
+five := md:nothing md:s_et ("resource.gold", 5)
+_ := u:m_ind (none, five)
+_ := u:s_ays ("key 3" "key 4", five)
+_ := u:e_nd ("key 3" "key 4" "key space", five)
+# ...else he catches you: a fine of three on the toll (here nine, after
+# the praise, so twelve) and back to his greeting, never thrown in (no
+# gold deals one). Caught once, the same luck catches you again (the
+# toll fourteen); you may still answer his riddle, and win.
+_ := u:m_ind (none, poor)
+_ := u:s_ays ("key 2" "key 4", poor)
+_ := u:m_ind ("key 2" "key 4", poor)
+_ := u:s_ays ("key 2" "key 4" "key 2" "key 4", poor)
+_ := u:e_nd ("key 2" "key 4" "key 2" "key 4" "key 1" "key 2" "key space", poor)
 
 # Lost is not for good: with the way barred (-1), the talk is had
 # again, and won, it opens the way.
@@ -194,3 +231,7 @@ tk:p_roblem "fixtures/bad-talk-shows.toml"
 # A condition joined by anything but and, and a deal below 0.
 tk:p_roblem "fixtures/bad-talk-when.toml"
 tk:p_roblem "fixtures/bad-talk-deal.toml"
+# An answer costing an amount that is neither a number nor a measure
+# less a number, and a slot of answers naming one there is not.
+tk:p_roblem "fixtures/bad-talk-amount.toml"
+tk:p_roblem "fixtures/bad-talk-slot.toml"
