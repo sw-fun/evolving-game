@@ -2,6 +2,7 @@ tick S key 1 key 2 key 3 key space click X Y
 0 9 0 9 0 3
 Gold 0, through 0 of 5, sent 9, towers 3. Sending: runner (10 gold). The siege has failed: the gold is spent.
 outcome: lost
+fact.siege-failed 1
 tick S key 1 key 2 key 3 key space click X Y
 0 9 0 7 2 4
 Gold 0, through 2 of 5, sent 9, towers 4. Sending: runner (10 gold). Gear: armor 2, health kits 0 (h heals the road), revives 0. The siege has failed: the gold is spent.
@@ -9,6 +10,8 @@ outcome: lost
 gear.healthkit 0
 gear.revive 0
 gear.armor 0
+fact.creep-through 1
+fact.siege-failed 1
 tick S key 1 key 2 key 3 key space click X Y key h
 0 9 0 9 0 3
 Gold 0, through 0 of 5, sent 9, towers 3. Sending: runner (10 gold). Gear: armor 0, health kits 1 (h heals the road), revives 0. The siege has failed: the gold is spent.
@@ -16,6 +19,7 @@ outcome: lost
 gear.armor 0
 gear.revive 0
 gear.healthkit 1
+fact.siege-failed 1
 tick S key 1 key 2 key 3 key space click X Y
 0 9 0 9 0 3
 Gold 0, through 0 of 5, sent 9, towers 3. Sending: runner (10 gold). Gear: armor 0, health kits 0 (h heals the road), revives 0. The siege has failed: the gold is spent.
@@ -23,6 +27,7 @@ outcome: lost
 gear.armor 0
 gear.healthkit 0
 gear.revive 0
+fact.siege-failed 1
 tick S key 1 key 2 key 3 key space click X Y key h
 0 9 3 1 5 3
 Gold 0, through 5 of 5, sent 9, towers 3. Sending: runner (10 gold). Gear: armor 2, health kits 1 (h heals the road), revives 0. The gate is yours: enough of them got through.
@@ -30,6 +35,8 @@ outcome: won
 gear.armor 0
 gear.healthkit 1
 gear.revive 0
+fact.creep-through 1
+fact.storm-geared 1
 fact.bridge-stormed 1
 resource.gold 0
 resource.xp 35

@@ -121,6 +121,10 @@ the defender's towers do.
   to fall up again, whole, where it fell. Played to its end, won or
   lost, the world keeps the kits and revives not used; the armor is
   worn out. [`gear.xtl`](gear.xtl) proves each.
+- Played to its end, a siege leaves marks in the world for the
+  castle's hall of deeds: `fact.creep-through` once a creep reached
+  the gate, `fact.siege-failed` when it was lost, `fact.storm-geared`
+  when it was won with gear brought.
 
 Its levels: [`attack-1.toml`](attack-1.toml) (summer) and
 [`attack-2.toml`](attack-2.toml) (snow). Each is the defender's level

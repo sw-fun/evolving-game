@@ -32,10 +32,12 @@ venue-fields = ["title", "kind", "scenario", "row", "column", "from", "needs", "
 # Deeds: quests (known from the start, so you know what to try) and
 # achievements (hidden until earned). Each is achieved when every name
 # it needs (names of the world state, a space between) is at least its
-# least; achieving it brings its experience (xp). They are shown in the
-# hall of deeds.
-deeds = ["season-summer", "every-season", "way-in", "cross", "first-win", "inside", "purse", "veteran", "wanderer", "cartographer", "breached"]
-deed-fields = ["title", "kind", "needs", "least", "xp", "about"]
+# least; achieving it brings its experience (xp). Its side says whose
+# it is: common (any play), defend (holding the castle) or attack
+# (besieging it). They are shown in the hall of deeds, a section a
+# side.
+deeds = ["season-summer", "every-season", "way-in", "cross", "first-win", "inside", "purse", "veteran", "wanderer", "cartographer", "breached", "storm-summer", "storm-every", "camp-walked", "first-through", "siege-failed", "storm-geared", "scout"]
+deed-fields = ["title", "kind", "side", "needs", "least", "xp", "about"]
 
 # A venue: its title; its kind (the mode that plays it: defense, attack
 # (Castle Defense as the besieger), roam, idle for the treasury, chest
@@ -326,6 +328,7 @@ about = "Grubb keeps the long bridge and wants a toll, or the answer to his ridd
 [deed.season-summer]
 title = "Hold the bridge in summer"
 kind = "quest"
+side = "defend"
 needs = "venue.bridge-1.done"
 least = "1"
 xp = "10"
@@ -334,6 +337,7 @@ about = "Win the first level of Defend the Bridge."
 [deed.every-season]
 title = "Hold the bridge in every season"
 kind = "quest"
+side = "defend"
 needs = "venue.bridge-1.done venue.bridge-2.done venue.bridge-3.done"
 least = "1"
 xp = "60"
@@ -342,6 +346,7 @@ about = "Win all three levels: summer, snow and the storm."
 [deed.way-in]
 title = "Find the way in"
 kind = "quest"
+side = "common"
 needs = "fact.walked-in"
 least = "1"
 xp = "15"
@@ -350,6 +355,7 @@ about = "Walk the battlefield on foot to the castle gate."
 [deed.cross]
 title = "Cross the long bridge"
 kind = "quest"
+side = "defend"
 needs = "venue.crossing.done"
 least = "1"
 xp = "20"
@@ -358,6 +364,7 @@ about = "Hold the bridge, get past its troll, then cross to the castle."
 [deed.inside]
 title = "Stand in the treasury"
 kind = "achievement"
+side = "defend"
 needs = "venue.treasury.done"
 least = "1"
 xp = "10"
@@ -366,6 +373,7 @@ about = "Stood in the castle's treasury, the reward for holding the summer bridg
 [deed.first-win]
 title = "First blood"
 kind = "achievement"
+side = "defend"
 needs = "fact.defense-won"
 least = "1"
 xp = "10"
@@ -374,6 +382,7 @@ about = "Won a level of Castle Defense."
 [deed.purse]
 title = "A full purse"
 kind = "achievement"
+side = "common"
 needs = "resource.gold"
 least = "150"
 xp = "15"
@@ -382,6 +391,7 @@ about = "Held 150 gold at once."
 [deed.veteran]
 title = "Veteran"
 kind = "achievement"
+side = "common"
 needs = "resource.xp"
 least = "100"
 xp = "0"
@@ -390,6 +400,7 @@ about = "Earned 100 experience."
 [deed.wanderer]
 title = "Wanderer"
 kind = "achievement"
+side = "common"
 needs = "stat.won"
 least = "5"
 xp = "20"
@@ -398,6 +409,7 @@ about = "Won five places."
 [deed.cartographer]
 title = "Cartographer"
 kind = "achievement"
+side = "common"
 needs = "stat.won"
 least = "12"
 xp = "50"
@@ -406,7 +418,75 @@ about = "Won twelve places."
 [deed.breached]
 title = "The gate fell"
 kind = "achievement"
+side = "defend"
 needs = "fact.gate-breached"
 least = "1"
 xp = "5"
 about = "Lost a level: the enemy reached the gate."
+
+# The attacker's deeds: the sieges of the bridge won, and what a siege
+# played to its end leaves in the world (Attacking.xtl: a creep through,
+# the siege failed, won with the dungeon's gear), and the walks an
+# attacker makes before the siege.
+[deed.storm-summer]
+title = "Storm the bridge in summer"
+kind = "quest"
+side = "attack"
+needs = "venue.bridge-attack-1.done"
+least = "1"
+xp = "10"
+about = "Win the first siege of Storm the Bridge."
+
+[deed.storm-every]
+title = "Storm the bridge in every season"
+kind = "quest"
+side = "attack"
+needs = "venue.bridge-attack-1.done venue.bridge-attack-2.done"
+least = "1"
+xp = "40"
+about = "Win both sieges of the bridge: summer and snow."
+
+[deed.camp-walked]
+title = "Walk the besiegers' camp"
+kind = "quest"
+side = "attack"
+needs = "venue.camp.done"
+least = "1"
+xp = "15"
+about = "Walk the winter camp to its gate."
+
+[deed.first-through]
+title = "First through"
+kind = "achievement"
+side = "attack"
+needs = "fact.creep-through"
+least = "1"
+xp = "10"
+about = "A creep of yours reached the castle gate."
+
+[deed.siege-failed]
+title = "The siege failed"
+kind = "achievement"
+side = "attack"
+needs = "fact.siege-failed"
+least = "1"
+xp = "5"
+about = "Lost a siege: the cart or the purse ran empty."
+
+[deed.storm-geared]
+title = "Armed from the depths"
+kind = "achievement"
+side = "attack"
+needs = "fact.storm-geared"
+least = "1"
+xp = "20"
+about = "Won a siege with gear brought out of the dungeon."
+
+[deed.scout]
+title = "Scout"
+kind = "achievement"
+side = "attack"
+needs = "venue.camp.done fact.walked-in"
+least = "1"
+xp = "15"
+about = "Walked both the winter camp and the battlefield on foot."

@@ -838,6 +838,36 @@ defaults drawn from the repositories above.
     draws only the lines in view, with a scroll bar it draws itself);
     it no longer squeezes the list into one view. Any other key, or
     Esc, goes back as before.
+  - As built (the sides and the attacker's deeds): `deed-fields`
+    gained `side`, after `kind`; a kind not quest or achievement, or a
+    side not common, defend or attack (or none), is a message naming
+    the file and the field (`deed.ID.side`). Common: the way in walked
+    (a quest), a full purse, Veteran, Wanderer, Cartographer. The
+    defender's: the bridge held in summer and in every season, the long
+    bridge crossed (it needs the bridge held), the treasury stood in
+    (the reward for holding it), First blood, the gate fell. The
+    attacker's quests: storm the bridge in summer, in every season
+    (the attack has two, summer and snow), walk the besiegers' camp;
+    its achievements: First through, the siege failed, Armed from the
+    depths (a siege won with the dungeon's gear), Scout (the camp and
+    the battlefield on foot both walked). Three of them needed a mark
+    no game set: see the D-NEW-deeds entry below. Saved deeds keep
+    their ids, so a profile keeps what it had; a new deed it already
+    meets is awarded after its next game. Proven by
+    `games/castle/deeds-check.xtl`.
+
+- D-NEW-deeds. A siege leaves marks for the hall of deeds (D41: first
+  creep through, the siege failed, a siege won with gear). Nothing in
+  the world told a lost siege from one never played (a loss changes
+  only the gear), nor a siege won with gear from one without (the
+  armor is set to 0 either way). So the attack's outcome
+  (`Attacking.xtl`), played to its end, sets as changes (kept win or
+  lose, as D37's gear is): `fact.creep-through` once a creep reached
+  the gate, `fact.siege-failed` when it was lost, `fact.storm-geared`
+  when it was won with any gear brought; a mark that does not hold is
+  not named. Left before the end, nothing changes, as before. Proven
+  by `games/defense/attack.xtl` and `gear.xtl`, and the deeds they earn
+  by `games/castle/deeds-check.xtl`.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

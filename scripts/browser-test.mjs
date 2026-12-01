@@ -344,7 +344,7 @@ await space();
 check((await caption()).includes("1 won"), "called done, it is counted on the map");
 check(/Gold 1, experience 2\./.test(await caption()), "and it brought a coin and some experience");
 await page("window.game.feed('choose 1 17'), 1");
-check((await caption()).startsWith("The hall of deeds. Experience 2, gold 1. Quests 0 of 4; achievements 0 of 7."), "the hall of deeds shows experience, gold, quests and achievements");
+check((await caption()).startsWith("The hall of deeds. Experience 2, gold 1. Quests 0 of 7; achievements 0 of 11."), "the hall of deeds shows experience, gold, quests and achievements");
 check((await caption()).includes("[ ] Hold the bridge in summer") && (await caption()).includes("? ? ?"), "quests to do are named, achievements not earned are hidden");
 check(await page("document.querySelector('#flat svg').getBoundingClientRect().height > 0 && [...document.querySelectorAll('#flat svg text:not([text-anchor])')].every((x) => x.getBoundingClientRect().top > document.getElementById('stage').getBoundingClientRect().top)"), "all of it fits the picture");
 if (capture) {

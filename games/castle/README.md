@@ -29,7 +29,15 @@ the next. This is the game the others are parts of.
   the deeds: quests, known from the start, and achievements, hidden
   until earned; each is achieved when the names of the world it needs
   reach its least, and brings experience of its own
-  ([`Deeds.xtl`](Deeds.xtl)). The program awards them after every game,
+  ([`Deeds.xtl`](Deeds.xtl)). Each has a side: common (experience,
+  gold, places won, the battlefield walked), the defender's (the
+  bridges held, the gate fallen) or the attacker's (the bridge
+  stormed in each season, a creep through, a siege failed, a siege won
+  with the dungeon's gear, the winter camp walked, and the camp and
+  the battlefield on foot both walked);
+  a kind or a side not known is a message naming the file and the
+  field. [`deeds-check.xtl`](deeds-check.xtl) proves the attacker's
+  deeds earned by sieges and walks played. The program awards them after every game,
   the map says when there are new ones, and the hall of deeds
   ([`Ledger.xtl`](Ledger.xtl), `board`) shows them all.
 
