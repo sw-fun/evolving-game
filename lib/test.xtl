@@ -394,6 +394,17 @@ washed := vw:p_icture atnight
 # A scenario's light: the hour it says (noon when none), as its stage is lit.
 (md:l_ight "../games/walk/evening.toml") m_atch sk:a_t "../games/walk/evening.toml" md:n_umber "time"
 (md:l_ight lights) m_atch sk:a_t 12.0
+# A light lifted (lib/Sky): dusk lifted 0.6, its sun and sky stronger,
+# the sky overhead paler, the haze thinner; lifted 0 it is as it was.
+sk:c_alls sk:a_t 17.75
+sk:c_alls sk:l_ift (sk:a_t 17.75, 0.6)
+(sk:l_ift (sk:a_t 17.75, 0.0)) m_atch sk:a_t 17.75
+# A scenario's light may be lifted (light = ["lift 0.5"]), its hour's
+# light lifted that much; a lift that is not a number from 0 to 1 is a
+# message naming the file and the field.
+(md:l_ight "fixtures/lifted.toml") m_atch sk:l_ift (sk:a_t 17.5, 0.5)
+u:l_ifted := { name -> '{ @ -> f_ormat md:l_ight "fixtures/" c_at name c_at ".toml" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+_ := t:l_ines '{ n -> e_nclose u:l_ifted d_isclose n } e_ach "bad-light-lift" "bad-light-number"
 
 # Lightning (lib/Sky's storm): a storm at dusk, seed 5, a strike 4 to 10
 # seconds after the last, 0.8 bright. Its numbers before the first

@@ -352,12 +352,26 @@ l:s_tage := { file ->
 }
 # :: Char -> Float
 ## A scenario's light (lib/Sky): the hour it says (time = ["18.25"];
-## noon when it says none), under the snow its weather says.
+## noon when it says none), under the snow its weather says, lifted as
+## much as it says (light = ["lift 0.5"]: from 0, as it is, to 1; for a
+## dark place whose way must still be seen). A lift that is not a
+## number from 0 to 1 is the scenario's error.
 l:l_ight := { file ->
+  sk:l_ift (h:s_nowed file, h:l_ift file)
+}
+## A scenario's hour's light under its snow.
+h:s_nowed := { file ->
   snow := 0.0 m_ax 1.0 m_in h:w_eather file
   light := sk:a_t h:h_our file
   snow > 0.0 ? sk:s_now (light, snow)
   light
+}
+## A scenario's lift, 0 when it says none.
+h:l_ift := { file ->
+  n_ot file l:h_as "light" ? 0.0
+  lift := file l:r_ule ("light", "lift")
+  (lift < 0.0) | lift > 1.0 ? (file, "light") h:f_ail "lift is " c_at (f_ormat lift) c_at ": a number from 0 to 1 is wanted (\"lift 0.5\")"
+  lift
 }
 h:h_our := { file -> n_ot file l:h_as "time" ? 12.0; file l:n_umber "time" }
 # :: Char -> Float

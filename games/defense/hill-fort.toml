@@ -17,6 +17,10 @@ facing = ["out"]
 # The hour of the day, 0 to 24 (lib/Sky).
 time = ["17.75"]
 
+# Lifted, so the way can be seen at this dark hour (lib/Sky: the sun
+# and the sky's light stronger, the haze thinner; 0 to 1).
+light = ["lift 1.0"]
+
 # What you start with.
 start = ["gold 100", "lives 10"]
 

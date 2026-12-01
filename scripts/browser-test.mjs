@@ -874,6 +874,56 @@ if (capture) {
   mkdirSync(join(root, "images/look"), { recursive: true });
   writeFileSync(join(root, "images/look/defense.png"), Buffer.from(shot.data, "base64"));
 }
+// The dark places' light (F27, F9): the path in the storm (the sixth
+// place) and at the hill fort (the twenty-third) reads as well as in
+// the snow (the third). Measured on the 3D view as shown: the mean
+// brightness (0 to 255) of the window's pixels at the middle of every
+// road tile, found where the flat picture (hidden, but drawn where the
+// 3D board is) draws road tops.
+const pathLuma = async (place) => {
+  await open("?hold&debug&fresh");
+  await page(`window.game.feed('choose 1 ${place}'), 1`);
+  await ticks(2);
+  await sleep(1200);
+  const at = await page(`(() => {
+    const svg = document.querySelector('#flat svg'), r = document.getElementById('stage').getBoundingClientRect();
+    const [w, h] = svg.getAttribute('viewBox').split(' ').slice(2).map(Number);
+    const fit = Math.min(r.width / w, r.height / h);
+    return [...svg.querySelectorAll('.flat polygon[fill="#b9a37a"]')].map((p) => {
+      const n = p.getAttribute('points').split(/[ ,]+/).map(Number);
+      const x = (n[0] + n[2] + n[4] + n[6]) / 4, y = (n[1] + n[3] + n[5] + n[7]) / 4;
+      return [r.left + r.width / 2 + (x - w / 2) * fit, r.top + r.height / 2 + (y - h / 2) * fit];
+    });
+  })()`);
+  const shot = await send("Page.captureScreenshot", { format: "png" });
+  return page(`new Promise((ok) => {
+    const i = new Image();
+    i.onload = () => {
+      const d = document.createElement('canvas');
+      d.width = i.width; d.height = i.height;
+      const g = d.getContext('2d');
+      g.drawImage(i, 0, 0);
+      const k = i.width / window.innerWidth;
+      let s = 0, n = 0;
+      for (const [x, y] of ${JSON.stringify(at)}) {
+        const p = g.getImageData(Math.round(x * k) - 2, Math.round(y * k) - 2, 5, 5).data;
+        for (let j = 0; j < p.length; j += 4) { s += (p[j] + p[j + 1] + p[j + 2]) / 3; n += 1; }
+      }
+      ok([n ? s / n : 0, ${at.length}]);
+    };
+    i.src = 'data:image/png;base64,${shot.data}';
+  })`);
+};
+{
+  const [snow, n3] = await pathLuma(3), [storm, n6] = await pathLuma(6), [hill, n23] = await pathLuma(23);
+  console.log(`info: the path's brightness: snow ${snow.toFixed(1)} (${n3} tiles), storm ${storm.toFixed(1)} (${n6}), hill fort ${hill.toFixed(1)} (${n23})`);
+  check(n3 > 10 && n6 > 10 && n23 > 10, "the path's tiles are found in each");
+  // the snow's path is lit by a sun twice as high and set in white; two
+  // thirds of it reads plainly on grass and keeps the dusk a dusk (they
+  // were a quarter and an eighth before their light was lifted)
+  check(storm >= 0.65 * snow, `the storm's path reads, near the snow's (${storm.toFixed(1)} against ${snow.toFixed(1)})`);
+  check(hill >= 0.65 * snow, `and the hill fort's (${hill.toFixed(1)} against ${snow.toFixed(1)})`);
+}
 // A road that branches (the storm, the castle's sixth place): each
 // enemy takes the road or a track cutting the corner of the road's
 // loop, as the seed chooses, and one is seen on the track (rows 6 and

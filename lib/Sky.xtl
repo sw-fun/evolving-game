@@ -90,6 +90,31 @@ l:s_now := { (light, amount) ->
   (3 t_ake light) c_at sun c_at ((7 s_elect light) * 1.0 - 0.65 * a) c_at top c_at low c_at ((14 s_elect light) + 0.1 * a) c_at haze c_at (18 s_elect light) + 0.008 * a
 }
 
+### A dark light lifted
+
+## The color a lifted sky's light from overhead goes toward: a pale
+## evening blue, so the dusk stays a dusk.
+h:pale := 0.62 0.68 0.82
+# :: (Float, Float) -> Float
+## A light lifted, for a dark place to be seen in: (light, amount),
+## amount from 0 (the light as it was) to 1. A sun just over the
+## horizon lights nothing but walls, so it is raised to shine down at
+## least 0.45 times the amount (about 27 degrees up, lifted fully;
+## shadows shorten), from where it was, and made stronger toward 2; the
+## sky's light, the fill that reaches what the sun does not, is made
+## stronger toward 3.5 and paler overhead; the haze is thinner. The
+## sun's color, and the sky's at the horizon, stay, so a dusk is still
+## a dusk. A sun as strong and as high as that already is not dimmed
+## or lowered.
+l:l_ift := { (light, amount) ->
+  a := h:u_nit amount
+  sun := 7 s_elect light
+  sky := 14 s_elect light
+  to := (f_irst light) c_at ((2 s_elect light) m_ax 0.45 * a) c_at 3 s_elect light
+  top := (3 t_ake 7 d_rop light, h:pale) h:m_ix a
+  to c_at (3 t_ake 3 d_rop light) c_at (sun + a * 0.0 m_ax 2.0 - sun) c_at top c_at (3 t_ake 10 d_rop light) c_at (sky + a * 0.0 m_ax 3.5 - sky) c_at (3 t_ake 14 d_rop light) c_at (18 s_elect light) * 1.0 - 0.6 * a
+}
+
 ### Lightning
 
 ## A storm: lightning that now and then lights a dark scene, each strike

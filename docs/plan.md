@@ -792,6 +792,25 @@ defaults drawn from the repositories above.
   pointer lock, so the browser test stands in for the browser's lock
   and checks the page keeps it through the walk's ticks and lets it go
   on the map.
+- D-NEW-light. A dark place's light may be lifted, as scenario data
+  (feedback F27, F9 again: the hill fort too dark, its path barely
+  seen; the storm bridge darker than the snow one). A scenario says
+  `light = ["lift 1.0"]` (0 to 1; any other is a message naming the
+  file and the field) and `md:l_ight` gives its hour's light, under its
+  snow, through `sk:l_ift`: the sun raised to shine down at least 0.45
+  times the lift (about 27 degrees up at 1) and made stronger toward 2;
+  the sky's light, the fill, stronger toward 3.5 and paler overhead;
+  the haze thinner; the sun's evening color kept. A sun just over the
+  horizon lit almost nothing but walls, so strength alone was not
+  enough (sun 2 and sky 3, measured, only doubled the path). The storm
+  (`level-3.toml`) and the hill fort (`hill-fort.toml`) say lift 1.0.
+  Measured by the browser test on the 3D view, the mean brightness of
+  the window at the middle of every road tile: before, snow 81, storm
+  20, hill fort 9.5; after, storm 58, hill fort 58: two thirds of the
+  snow's, whose path is lit by a sun twice as high and set in white;
+  the check asks for two thirds. The storm's showers and lightning stay
+  with the year's saga (D26); this is light only. The flat picture's
+  wash follows the sky's strength (`sk:t_int`), so it lightens too.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
