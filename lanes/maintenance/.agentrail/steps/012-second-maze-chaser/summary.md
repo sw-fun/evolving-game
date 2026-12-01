@@ -1,0 +1,1 @@
+F16: a hooded chaser in the second maze at half your pace, data in raycaster.toml; gray stone walls (D38); chase-check.xtl.

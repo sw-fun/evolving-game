@@ -1,0 +1,1 @@
+F17: armor, health kits and revives in the dungeon, carried out into gear.* and spent in the next siege (D37); gear-check.xtl and gear.xtl goldens.
