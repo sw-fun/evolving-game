@@ -11,8 +11,9 @@
 ## played to its end, won or lost, the world keeps what was not used
 ## (armor is worn out by one siege). The same events in each world:
 ## six runners and three brutes sent (the purse spent), and a minute
-## of the march, a kit used at the twelfth second. The rules are
-## Attacking.xtl's.
+## of the march, a kit used at the twelfth second; then a runner sent
+## each second the gold pays for one (what the creeps picked up on the
+## road), till the siege ends. The rules are Attacking.xtl's.
 "ak:" u_se< "Attacking"
 "md:" u_se< "Mode"
 "st:" u_se< "Strings"
@@ -20,9 +21,10 @@
 "vw:" u_se< "View"
 
 ## The events: five runners, three brutes, a runner, then the march,
-## a kit used twelve seconds in.
+## a kit used twelve seconds in, then a runner a second as the loot
+## pays, for two minutes.
 sends := ("key 1" "key space" "key space" "key space" "key space" "key space" "key 2" "key space" "key space" "key space" "key 1" "key space")
-march := sends c_at (120 r_eshape e_nclose "tick 0.1") c_at (e_nclose "key h") c_at 480 r_eshape e_nclose "tick 0.1"
+march := sends c_at (120 r_eshape e_nclose "tick 0.1") c_at (e_nclose "key h") c_at (480 r_eshape e_nclose "tick 0.1") c_at 1320 r_eshape (e_nclose "key space") c_at 10 r_eshape e_nclose "tick 0.1"
 ## A world with so much of each gear: armor, kits, revives.
 u:g_eared := { (a, k, r) -> ((md:nothing md:s_et ("gear.armor", a)) md:s_et ("gear.healthkit", k)) md:s_et ("gear.revive", r) }
 ## The siege played in a world: the events it takes at the start, how

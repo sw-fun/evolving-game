@@ -60,10 +60,10 @@ ak:c_ount start
 ak:c_ount ak:n_ew ("attack-1.toml", md:nothing md:s_et ("resource.gold", 400), 1)
 ak:c_ount ak:n_ew ("attack-1.toml", md:nothing md:s_et ("resource.gold", 20), 1)
 # However full the purse, the siege cart holds sixty creeps (the
-# level's start = ["cart 60"]): room is kept for each creep the purse
-# could pay for up to that, so a purse of 262236 gold (as a player's
-# was, which made every tick weigh each tower against 26000 creeps)
-# plays as fast as one of 600. Room for fifteen, for sixty, for sixty.
+# level's start = ["cart 60"]): room is kept for sixty, whatever the
+# purse (it grows as creeps pick up loot), so a purse of 262236 gold
+# (as a player's was, which made every tick weigh each tower against
+# 26000 creeps) plays as fast as one of 150. Room for sixty each time.
 u:r_oom := { s ->
   (_, _, _, _, foes, _) := s
   t_ally f_irst_2 foes
@@ -85,6 +85,35 @@ md:s_tatusName ak:s_tatus ended
 # A scenario whose start says no cart is wrong: a message naming the
 # file and the field.
 '{ @ -> _ := ak:n_ew ("fixtures/bad-attack-cart.toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
+# The loot (loot = ["gold 0.5", "every 30", "waves 5"]): the wave is 1
+# at the start and rises by one every 30 seconds, to 5; a creep on the
+# road picks up 0.5 gold a tile it walks, times the wave. Nothing sent:
+# the wave at 0, 31 and 200 seconds, the gold the same.
+u:a_t := { (events, s) ->
+  (_, after) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (events, s)
+  after
+}
+vw:c_aption ak:v_iew start
+vw:c_aption ak:v_iew u:a_t (31 r_eshape e_nclose "tick 1", start)
+vw:c_aption ak:v_iew u:a_t (200 r_eshape e_nclose "tick 1", start)
+# A shield bearer sent (25 gold) walks 1.1 tiles a second: after five
+# seconds it has picked up some 2.7 gold; after five more, 5.5.
+shield := u:a_t ("key 3" "key space", start)
+ak:c_ount u:a_t (50 r_eshape e_nclose "tick 0.1", shield)
+ak:c_ount u:a_t (100 r_eshape e_nclose "tick 0.1", shield)
+# Sent in the third wave (after 60 seconds), the same walk picks up
+# three times the gold.
+late := u:a_t ((60 r_eshape e_nclose "tick 1") c_at "key 3" "key space", start)
+ak:c_ount u:a_t (50 r_eshape e_nclose "tick 0.1", late)
+# But a creep never picks up more than it cost: in the last wave (2.5
+# gold a tile) a shield bearer is paid back its 25 gold in ten tiles,
+# and walks on, picking up nothing more, till it falls or is through.
+last := u:a_t ((150 r_eshape e_nclose "tick 1") c_at "key 3" "key space", start)
+ak:c_ount u:a_t (40 r_eshape e_nclose "tick 0.1", last)
+ak:c_ount u:a_t (200 r_eshape e_nclose "tick 0.1", last)
+# A scenario whose loot is wrong (here a wave that lasts no time) is a
+# message naming the file and the field.
+'{ @ -> _ := ak:n_ew ("fixtures/bad-attack-loot.toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
 # The second level's road branches (attack-2.toml, branches = ["16 4,
 # 13 4, 13 7"]): a track cuts the corner of the road's loop before the
 # bridge. Each creep the cart holds takes the road (37 steps from the

@@ -782,6 +782,45 @@ defaults drawn from the repositories above.
     after the first bridge held (D27); it is shown on the map as well
     as the home, and its coins pay for an attack (they are the
     world's gold already).
+- D-NEW-attack. The attack's loot and waves (feedback F39, F41; D39's
+  order). Measured first (`games/defense/attack-check.xtl` and its
+  golden), each kind of creep alone: sent at once, sixty runners never
+  get a creep through either level; brutes win the summer with 14 (420
+  gold) and the snow with 10 (300); shield bearers win each with 7
+  (175). A new profile's purse is the level's start (150 summer, 200
+  snow). Sent as that purse pays, space once a second: in summer the
+  runner and the brute lost, the shield bearer won with 6 sent and 0
+  left; in snow the runner lost, the brute stood stuck at 20 gold with
+  3 through, the shield bearer won with 8 sent and 0 left. Why the
+  wave "stays 0" (F41): the attack had no wave at all; the only "wave
+  N of M" in the game is the defense's, which counts the waves the
+  space bar has sent and never rises with time. The rule, as data, a
+  level's `loot = ["gold 0.5", "every 30", "waves 5"]` (checked: a
+  level without it, or with a wave of no time, is a message naming the
+  file and the field): the wave is 1 at the start and rises by one
+  every 30 seconds, to 5, and the line under the picture says it ("wave
+  2 of 5 (1.0 gold a tile)"); a creep on the road picks up 0.5 gold a
+  tile it walks, times the wave, and never more in all than it cost to
+  send. The cap was found by measuring: without it, runners sent in the
+  last wave each picked up more than they cost before falling, and a
+  siege of them ended with 2015 gold from 150, which a win would keep;
+  with it, loot pays creeps back and the purse never grows past what
+  it was. After, as the purse pays: in summer the shield bearer wins
+  with 21 gold left (13 sent), in snow with 14 (12 sent); the runner
+  still loses both; the brute is stuck in summer (10 gold, none
+  through) and loses the snow with 4 through. Sent at once, nothing
+  changes: loot pays a creep back, it does not keep it alive. The
+  cheap weak creep was not added: both sieges are won from a new
+  profile's purse with gold to spare, and tried as a decoy (4 hit
+  points, 1 gold) it left the brute with none through and only turned
+  a mixed siege of shield bearers from 3 through to a win; what stops
+  the runner and the brute is how they stand up to the towers, not
+  their price. Room in the cart is kept for its sixty creeps whatever
+  the purse (it grows during a siege now), so every tick weighs the
+  towers against sixty, as D29's full purse did: 1000 ticks with
+  262236 gold in 1.6 s. Proven by `games/defense/attack.xtl` (the
+  waves, the loot, the cap, each level won and lost) and
+  `games/defense/gear.xtl`.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

@@ -1,0 +1,14 @@
+level attack-1.toml: a new profile's purse 150
+  runner (10 gold), sent at once: sixty do not win it (0 through)
+  brute (30 gold), sent at once: 14 win it, 420 gold
+  shield bearer (25 gold), sent at once: 7 win it, 175 gold
+  runner, as the gold pays: lost at 34 s, 0 through, 27 sent, 6 gold left
+  brute, as the gold pays: playing at 299 s, 0 through, 8 sent, 10 gold left
+  shield bearer, as the gold pays: won at 39 s, 5 through, 13 sent, 21 gold left
+level attack-2.toml: a new profile's purse 200
+  runner (10 gold), sent at once: sixty do not win it (0 through)
+  brute (30 gold), sent at once: 10 win it, 300 gold
+  shield bearer (25 gold), sent at once: 7 win it, 175 gold
+  runner, as the gold pays: lost at 64 s, 0 through, 60 sent, 38 gold left
+  brute, as the gold pays: lost at 53 s, 4 through, 10 sent, 9 gold left
+  shield bearer, as the gold pays: won at 27 s, 5 through, 12 sent, 14 gold left

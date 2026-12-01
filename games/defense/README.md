@@ -109,7 +109,15 @@ the defender's towers do.
 - Your purse is the gold you hold in the castle's world, and never
   less than the level's `start` (`start = ["gold N", "cart M"]`). The
   siege cart holds M creeps at most (sixty), however full the purse.
-  Won when the level's number of creeps (`win = ["through N"]`) reach
+- A creep on the road picks up loot as it walks: so much gold a tile,
+  times the wave, and never more in all than it cost to send. The wave
+  is 1 at the start and rises by one every so many seconds, to the
+  last (`loot = ["gold 0.5", "every 30", "waves 5"]`); the line under
+  the picture says the wave and its gold a tile. So creeps sent later
+  pay themselves back sooner, but the defender's towers stand by then.
+  [`attack-check.xtl`](attack-check.xtl) measures what each level costs
+  to win from a new profile's purse.
+- Won when the level's number of creeps (`win = ["through N"]`) reach
   the gate: the bridge is stormed and the gold left is yours. Lost
   when your gold cannot pay for another creep, or the cart is empty,
   and none is left on the road.
@@ -125,7 +133,8 @@ the defender's towers do.
 Its levels: [`attack-1.toml`](attack-1.toml) (summer) and
 [`attack-2.toml`](attack-2.toml) (snow). Each is the defender's level
 format with a `cost` for each creep, the defender's plan (`defender`:
-a tower, its row and column, the second it stands) and the win. The
+a tower, its row and column, the second it stands), the loot and the
+win. The
 snow level's road branches as the storm's does (`branches`), and each
 creep takes the road or the track, as the seed chooses. In the
 castle they are the attack road's second and third places.

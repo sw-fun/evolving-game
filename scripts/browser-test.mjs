@@ -867,6 +867,15 @@ for (let k = 0; k < 60 && !onTrack; k++) {
 }
 check(onTrack, "an enemy walks the track beside the road's loop: the road branches");
 
+// The attack: Storm the Bridge in summer (the castle's twentieth
+// place), Castle Defense as the besieger. The wave counts up with the
+// time and its loot a tile grows (feedback F41).
+check(await open("?hold&debug&fresh"), "the castle's map of every place, for the attack");
+await page("window.game.feed('choose 1 20'), 1");
+check((await caption()).startsWith("Gold 150, through 0 of 5, sent 0, towers 2, wave 1 of 5 (0.5 gold a tile)."), `its twentieth place is the summer siege, in its first wave (${(await caption()).slice(0, 90)})`);
+await ticks(620);
+check((await caption()).includes("wave 2 of 5 (1.0 gold a tile)"), "thirty seconds on, the second wave, whose loot is more");
+
 // The flat picture alone.
 check(await open("?flat&hold&game=walk&fresh"), "the flat page starts");
 check(!(await page("!!document.querySelector('#view canvas')")), "no 3D is drawn there");
