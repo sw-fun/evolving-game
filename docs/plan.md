@@ -782,6 +782,16 @@ defaults drawn from the repositories above.
     after the first bridge held (D27); it is shown on the map as well
     as the home, and its coins pay for an attack (they are the
     world's gold already).
+- D-NEW-pointer. The pointer is held only in a view seen through your
+  eyes (feedback F26: back on a menu after such a walk, the mouse did
+  nothing until Esc). The page keeps the pointer lock D33 takes only
+  while the picture it shows carries an eye (`eye(` in its scene);
+  any other picture (the map, a menu, a card, a talk) lets it go as it
+  is drawn, so a click there acts at once. The page decides nothing
+  new: what is shown is still the program's. Headless Chrome refuses a
+  pointer lock, so the browser test stands in for the browser's lock
+  and checks the page keeps it through the walk's ticks and lets it go
+  on the map.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

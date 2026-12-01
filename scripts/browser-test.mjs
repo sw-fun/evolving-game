@@ -597,14 +597,37 @@ check(/^Row (1\d|2\d), column 11/.test(await caption()), "W held walks you onto 
   const told = (await page("window.game.said().filter((l) => l.startsWith('down ')).join('|')")) || "nothing";
   check(/^down -?0\.00\d 0\.0(49|50|51)$/.test(told), `a click on the view seen through your eyes is told as where on it, from its middle (${told})`);
   check(await until(`${rowOf} > 0 && ${rowOf} <= ${before - 4}`, 15000), `and the walker walks by itself along the bridge toward it (row ${before} to ${await page(rowOf)})`);
-  await page("document.exitPointerLock?.(), 1");
 }
+// The pointer held (F26). Headless Chrome refuses a pointer lock (a
+// pointerlockerror), so the browser's lock is stood in for: the stage
+// holds it, and letting it go is counted. In the walk, seen through
+// your eyes, the ticks keep it.
+await page(`(() => {
+  window.held = { by: document.getElementById('stage'), gone: 0 };
+  Object.defineProperty(document, 'pointerLockElement', { configurable: true, get: () => window.held.by });
+  document.exitPointerLock = () => { window.held.by = null; window.held.gone += 1; };
+  return 1;
+})()`);
+await sleep(300);
+check(await page("window.held.by === document.getElementById('stage') && window.held.gone === 0"), "the walk seen through your eyes keeps the pointer as it ticks");
 if (capture) {
   await sleep(600);
   const img = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(root, "images/look/bridge-walk.png"), Buffer.from(img.data, "base64"));
 }
-await page("document.getElementById('leave').click(), 1");
+// Back on the map (the loop's leave, as the Map button and Esc give
+// it), the pointer is free: the map is not a view through your eyes, so
+// a real click on it acts with no Esc first (F26). Here the speaker on
+// the sound strip, clicked twice: muted, then playing again.
+await page("window.game.feed('choose 0 0'), 1");
+check((await caption()).startsWith("The castle and its country") && await until("document.pointerLockElement === null && window.held.gone === 1", 4000), "leaving the walk for the map lets the pointer go");
+{
+  const tune = "(document.querySelector('#flat svg metadata#music') || {}).textContent || ''";
+  const speaker = await page("(() => { const r = document.querySelector('#flat svg .sound [data-control=mute] rect').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
+  for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
+  check(/volume\(0\.0\)$/.test(await page(tune)), "and a click on the map acts at once, with no Esc first (its speaker mutes the music)");
+  for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
+}
 
 // The bridge troll: a talk, drawn as its own picture; answered by a
 // real key, by a click on an answer, and by the arrows and Enter, until

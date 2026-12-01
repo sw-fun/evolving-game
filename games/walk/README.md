@@ -44,8 +44,9 @@ your eyes, it is `down U V`, where on the view from its middle (U
 right, V down, in the view's heights), and you walk to where that line
 of sight meets the ground. The first click there also takes the
 pointer, so the mouse looks round (Esc lets it go); a click then is
-`down 0 0`, the way you look. `pointer.xtl` shows it on the long
-bridge.
+`down 0 0`, the way you look. Whatever is shown next that is not seen
+through your eyes (a map, a menu, a card) lets the pointer go, so the
+mouse works there at once. `pointer.xtl` shows it on the long bridge.
 
 A scenario may keep you to the road: `road = ["margin 1"]` lets you
 walk on the road and a tile either side of it (the diagonal counted
