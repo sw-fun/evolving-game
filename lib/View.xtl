@@ -383,10 +383,27 @@ h:t_une := { models ->
   0 = t_ally line ? ""
   "<metadata id=\"music\">" c_at line c_at "</metadata>"
 }
+# :: Char -> Char -> Int
+## Where a text is in a picture: p vw:f_ind svg, the starts of every
+## place p is found (as Strings' st:f_ind gives them), found fast in a
+## long picture. Only the places where p's first character is are
+## looked at, so it costs a look along the picture and a small table,
+## not a table as big as the picture times p (the dungeon's picture,
+## 24000 characters, took st:f_ind 16 ms for a text of 50 and the
+## page answered a key a second late, F33; docs/xetal-libraries-asks.md).
+l:f_ind := { p t ->
+  m := t_ally p
+  n := t_ally t
+  (m = 0) | m > n ? 0 r_eshape 0
+  at := w_here (f_irst p) = (1 + n - m) t_ake t
+  0 = t_ally at ? at
+  cells := (at '+ t_able (r_ange m) - 1) s_elect t
+  ('& r_/_2 cells = (s_hape cells) r_eshape p) r_eplicate at
+}
 ## How wide and high a picture a game drew itself is: its viewBox's
 ## (800 by 600 if it has none).
 h:s_ize := { svg ->
-  at := "viewBox=\"" st:f_ind svg
+  at := "viewBox=\"" l:f_ind svg
   0 = t_ally at ? 800.0 600.0
   rest := (8 + f_irst at) d_rop svg
   box := f_loat n_umbers ((f_irst w_here rest = f_irst "\"") - 1) t_ake rest

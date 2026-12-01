@@ -203,7 +203,7 @@ h:m_arks := { (m, finds, data) ->
 ## A picture with an overlay put over the view, under the mini map and
 ## the top line: before the end of the view's group (its first </g>).
 h:o_ver := { (svg, more) ->
-  i := (f_irst "</g>" st:f_ind svg) - 1
+  i := (f_irst "</g>" vw:f_ind svg) - 1
   (i t_ake svg) c_at more c_at i d_rop svg
 }
 ## A picture with more drawn over all of it, at its end.

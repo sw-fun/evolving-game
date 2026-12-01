@@ -792,6 +792,25 @@ defaults drawn from the repositories above.
   gate or door teal, you red. Proven by `lib/test.xtl` (the small
   map's mini map) and the browser test (the city's).
 
+- D-NEW-maps. A key is answered within 400 ms in every maze (feedback
+  F33: the dungeon answered a key about a second late). Measured in
+  the page with its clock running, a key down to the caption it
+  changes: the gate maze 196 ms, the dungeon 1057 ms. The cause was
+  neither the tick nor the page's key queue but the cost of every
+  event's picture: the loop draws the view after each event (a tick
+  20 times a second, a key twice: `key D` and `choose 2 CODE`), and
+  the dungeon's picture (24000 characters) was searched with
+  `Strings`' `st:f_ind`, whose table is the picture's length times the
+  text's (the gear band's 50-character frame 16 ms, the picture's
+  size twice more): 220 ms an event at the command line against the
+  gate maze's 7, so ticks piled up and a key waited behind them.
+  `vw:f_ind` finds the same starts looking only where the text's
+  first character is (0.7 ms); `lib/View`, the dungeon and both other
+  mazes use it on pictures (an ask of X_eTaL-libraries for
+  `st:f_ind`). After it: 18 ms an event, the dungeon 61 ms and the
+  gate maze 105 ms from key to picture. The browser test keeps the
+  check (the slowest of five keys, at most 400 ms, in both).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

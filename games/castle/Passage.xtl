@@ -19,7 +19,6 @@
 "rc:" u_se< "Rays"
 "rg:" u_se< "Rng"
 "sm:" u_se< "Sim"
-"st:" u_se< "Strings"
 "t:" u_se< "Text"
 "vw:" u_se< "View"
 
@@ -200,7 +199,7 @@ h:d_ot := { chaser -> @ f_ormat< "<circle class=\"chaser-dot\" cx=\"{f_loor MAPX
 ## A text put into the picture before the first of something in it
 ## (left out when that is not there).
 h:b_efore := { svg (mark, extra) ->
-  at := mark st:f_ind svg
+  at := mark vw:f_ind svg
   0 = t_ally at ? svg
   (((f_irst at) - 1) t_ake svg) c_at extra c_at ((f_irst at) - 1) d_rop svg
 }
@@ -230,12 +229,12 @@ l:v_iew := { (stage, r, _, hidden, chaser) ->
 ## better seam: a drawing without it is an ask of X_eTaL-games.
 h:w_ithoutMap := { hide svg ->
   n_ot hide ? svg
-  tile := "width=\"8\" height=\"8\"" st:f_ind svg
-  you := "<g class=\"you\">" st:f_ind svg
+  tile := "width=\"8\" height=\"8\"" vw:f_ind svg
+  you := "<g class=\"you\">" vw:f_ind svg
   (0 = t_ally tile) | 0 = t_ally you ? svg
-  start := 'm_ax r_/ "<rect" st:f_ind (f_irst tile) t_ake svg
+  start := 'm_ax r_/ "<rect" vw:f_ind (f_irst tile) t_ake svg
   rest := (f_irst you) - 1
-  end := rest + 3 + f_irst "</g>" st:f_ind rest d_rop svg
+  end := rest + 3 + f_irst "</g>" vw:f_ind rest d_rop svg
   ((start - 1) t_ake svg) c_at end d_rop svg
 }
 # :: (Any a, Num b, Any c, Any d) => (a, (Float, Float, Float, Float, b), c, d, Float) -> (Int, (Box Char, Int), (Box Char, Int))

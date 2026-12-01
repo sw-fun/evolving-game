@@ -445,6 +445,34 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
   check(await page("getComputedStyle(document.getElementById('view')).visibility === 'visible'"), "and the map's 3D board is back");
 }
 
+// A key is answered at once in the dungeon, as in the gate maze (F33:
+// the dungeon answered a key about a second late; every event drew its
+// picture, and finding a text in it took the X_eTaL a long time): with
+// the clock running, the time from a real key going down to the
+// caption it changes, the slowest of five, under 400 ms in both.
+const answer = async (venue, card, k, code, n) => {
+  await open("?debug&fresh");
+  await page(`window.game.feed('choose 1 ${venue}'), 1`);
+  if (card) await page("window.game.feed('key space'), 1");
+  await sleep(1000);
+  let slowest = 0;
+  for (let i = 0; i < 5; i++) {
+    const before = await caption();
+    const t0 = Date.now();
+    await key("keyDown", k, code, n);
+    await until(`[...document.querySelectorAll('#flat svg text:not([text-anchor])')].map((x) => x.textContent).join(' ') !== ${JSON.stringify(before)}`, 4000);
+    slowest = Math.max(slowest, Date.now() - t0);
+    await key("keyUp", k, code, n);
+    await sleep(200);
+  }
+  await page("document.getElementById('leave').click(), 1");
+  return slowest;
+};
+const gateKey = await answer(10, false, "d", "KeyD", 68);
+const dungeonKey = await answer(13, true, "d", "KeyD", 68);
+check(gateKey < 400, `the gate maze answers a key in ${gateKey} ms (at most 400)`);
+check(dungeonKey < 400, `the dungeon answers a key in ${dungeonKey} ms (at most 400), as the gate maze does`);
+
 // The city inside the gate: the village walked on foot. W held walks
 // you up the way from the gate; a house stops you.
 check(await open("?debug&fresh"), "the map opens for the city");
