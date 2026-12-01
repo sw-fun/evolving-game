@@ -614,6 +614,7 @@ await page("window.game.feed('choose 1 24'), 1");
 check(await until("!!document.querySelector('#flat svg#talk')"), "the troll's talk is its own picture");
 check((await caption()).startsWith("The bridge troll Halt! This is Grubb's bridge"), "he greets you and asks his toll");
 check((await caption()).includes("1. I will take the riddle.") && !(await caption()).includes("Ten gold it is"), "the answers are numbered; with no gold, paying is not one of them");
+check(/^You carry (no|\d+) gold\.$/.test(await page("document.querySelector('#flat svg#talk text.purse')?.textContent")), "the gold you carry is in the talk's picture");
 check(await page("document.querySelector('#flat svg#talk image.portrait')?.getAttribute('href') === 'art/bridge-troll.webp'"), "his portrait is the painting art/bridge-troll.webp");
 check(await page("fetch('art/bridge-troll.webp').then((r) => r.status === 200)"), "which the page serves");
 check(await page("new Promise((ok) => { const i = new Image(); i.onload = () => ok(i.naturalWidth > 0); i.onerror = () => ok(false); i.src = 'art/bridge-troll.webp'; })"), "and which loads as a picture");
@@ -624,6 +625,7 @@ if (capture) {
 }
 for (const type of ["keyDown", "keyUp"]) await key(type, "2", "Digit2", 50);
 check(await until("document.querySelector('#flat svg').textContent.includes('Three hundred years')"), "the key 2 says the second answer, and he replies");
+check((await caption()).includes("4. (While he gazes at his bridge, tiptoe past him.)"), "praising his bridge, a sneak past him is an answer");
 await click(400, 560);
 check(await until("document.querySelector('#flat svg').textContent.includes('Grubb Stonebelly, of the under-bridge')"), "a click on the first answer says it: you learn his name");
 for (const k of [["ArrowDown", "ArrowDown", 40], ["Enter", "Enter", 13]]) for (const type of ["keyDown", "keyUp"]) await key(type, ...k);

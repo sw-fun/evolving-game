@@ -39,8 +39,8 @@ commit), won't fix (why), duplicate (of which).
 | F26 | 2026-11-29 | After a game, back on the menu, the mouse does nothing until Esc is pressed: the pointer stays locked from a walk seen through your eyes. | triaged | 026 |
 | F27 | 2026-11-29 | The hill front is too dark: the path can barely be seen, and the city behind the wall not at all. The storm bridge is darker than the snow bridge (F9 again). | triaged | 027 |
 | F28 | 2026-11-29 | No lightning was seen while defending a bridge. Lightning is only in the fields walk so far; the storm bridge's comes with the year (F9). | won't fix: as designed; the storm's lightning is F9 | 003 |
-| F29 | 2026-11-29 | The bridge troll's talk does not show the gold you carry, so his toll (up to 50, D28) cannot be weighed. | triaged | 028 |
-| F30 | 2026-11-29 | The troll: haggle to other amounts for other outcomes (a little less and he lets you by with a remark), or try to sneak past, with a chance of being caught. | triaged | 029 |
+| F29 | 2026-11-29 | The bridge troll's talk does not show the gold you carry, so his toll (up to 50, D28) cannot be weighed. | fixed (D42): every talk shows the gold you carry | 028 |
+| F30 | 2026-11-29 | The troll: haggle to other amounts for other outcomes (a little less and he lets you by with a remark), or try to sneak past, with a chance of being caught. | fixed (D43): two under his toll gets you by with a remark, a few coins are refused; a sneak after praising his bridge, seeded luck, caught means a fine of 3 on the toll | 029 |
 | F31 | 2026-11-29 | In the city, brushing along the buildings still looks like being inside their walls. | duplicate (F12, fixed in D35, not yet live when reported) |  |
 | F32 | 2026-11-29 | The mini map reads inside out: the ways should be dark and the walls light, so it reads as a maze. | triaged | 030 |
 | F33 | 2026-11-29 | The dungeon answers a key about a second late. | triaged | 031 |

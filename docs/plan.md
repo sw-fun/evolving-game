@@ -782,7 +782,6 @@ defaults drawn from the repositories above.
     after the first bridge held (D27); it is shown on the map as well
     as the home, and its coins pay for an attack (they are the
     world's gold already).
-
 - D40. The level maps are a graph that grows, not a winding road (the
   user, 2026-12-01: "some games have very large map selection screens
   that do not fit within a view ... instead of a curving path of a
@@ -838,6 +837,35 @@ defaults drawn from the repositories above.
     draws only the lines in view, with a scroll bar it draws itself);
     it no longer squeezes the list into one view. Any other key, or
     Esc, goes back as before.
+
+- D42. A talk shows the gold you carry (feedback F29: Grubb's
+  toll, up to fifty by D28, could not be weighed). Every talk's
+  picture has it at its top right, a coin and "You carry 20 gold."
+  ("no gold" for none), from the world as it stands in the talk, so
+  it drops as soon as gold is paid; its words say the same after the
+  title. Proven by `games/castle/talk-check.xtl` (none, 20, 150, and
+  10 left after paying ten).
+- D43. The troll's toll in tiers, and a sneak (feedback F30,
+  as D39 reconciled it: both, each data in his strategy). A node's
+  answer may be a slot of alternatives (`greet-pay|greet-near|greet-far`):
+  the first that may be given is shown in its place, so a node still
+  shows at most four. An amount may be a measure less a whole number,
+  as an answer's gold (`toll-2`) and in a line (`{toll-2}`). Grubb's
+  greeting offers, in its first slot, the toll to one who can pay it;
+  else two under it to one who can pay that, which he takes with a
+  remark ("Two short. Grubb will remember your face."); else, to one
+  with any gold, a few coins, which he refuses, back to his greeting.
+  Praising his bridge, you may sneak past while he admires it: a new
+  measure, luck, is dealt one to three as his riddle is (D28: by the
+  game's seed and the gold carried); at three a rule sends the talk to
+  won, else he catches you, puts three on the toll as a fine (the tag
+  sneak's move) and sends you back to his greeting, never a trap; with
+  the same luck in the same talk, a second try is caught again. Any
+  talk won now sets its way 1, and lost -1, however the end came (a
+  rule may send a talk to an end), so a sneak that slips by opens the
+  way. A sixth measure re-deals his riddles by gold (the test's worlds
+  were moved to match). Proven by `games/castle/talk-check.xtl`: every
+  tier, a sneak that slips by and one caught twice, then won.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

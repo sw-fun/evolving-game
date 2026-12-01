@@ -1,8 +1,10 @@
 # The bridge troll: a talk (Talk.xtl, the mode "talk"), a dialog tree
 # and the troll's strategy (Strategy.xtl). Grubb keeps the long bridge
 # and wants a toll, or the answer to his riddle, before you cross:
-# getting past him (paying, the riddle, haggling, or a poem of his own
-# name) sets fact.troll-way, which the long bridge needs. There is no
+# getting past him (paying, a little less than his toll, the riddle,
+# haggling, a poem of his own name, or sneaking by while he admires his
+# bridge, if luck allows) sets fact.troll-way, which the long bridge
+# needs. There is no
 # fighting him; a talk lost may be had again. Every value is a string,
 # or a list of strings; the talk is checked when it is read, and what
 # is wrong is a message naming this file and the field.
@@ -28,8 +30,12 @@ ends = ["Grubb waves you over his bridge. The way is open.", "You climb out of t
 # character says (a | between lines, each 60 characters at most), and
 # its answers (2 to 4 ids of answers below, a space between; at least
 # one with no needs, no gold and no condition, so there is always one
-# to give). A line may show a measure of his: {toll} is the toll in
-# words, {Toll} the same capitalized.
+# to give). An answer may be a slot of alternatives, a | between: the
+# first of them that may be given is shown in its place (greet's first:
+# the toll if you can pay it, else two less if you can pay that, else
+# a few coins if you have any). A line may show a measure of his:
+# {toll} is the toll in words, {Toll} the same capitalized, {toll-2}
+# two less.
 nodes = ["greet", "riddle", "riddle-2", "riddle-3", "riddle-4", "hard-1", "hard-2", "hard-3", "hard-4", "again", "haggle", "praise", "name", "poem", "angry"]
 # His portrait (art/NAME, served from docs/images: the user's own
 # painting docs/images/bridge-troll.webp), and the nodes where he is
@@ -41,12 +47,12 @@ node-fields = ["says", "answers"]
 # The answers. An answer: what you say (72 characters at most); the
 # character's reply (a | between lines); next, the node it leads to, or
 # an end: won, lost or left; and what it does to the world: gold, paid
-# (a number, or a measure: "toll", the toll as it stands; shown only to
-# one who has that much); needs, a name the world must have set for it
+# (a number, or a measure: "toll", the toll as it stands, or "toll-2",
+# two less; shown only to one who has that much); needs, a name the world must have set for it
 # to be shown; learn, a fact it sets; way, "open" or "barred"; tags,
 # the kinds of answer it is, as the strategy knows them (a space
 # between); when, a condition of his measures for it to be shown.
-answers = ["greet-pay", "greet-riddle", "greet-praise", "greet-insult", "riddle-cat", "riddle-bridge", "riddle-you", "riddle-haggle", "steps-coins", "steps-right", "steps-time", "river-right", "river-goat", "river-troll", "fire-cat", "fire-plant", "fire-right", "coffin-crown", "coffin-right", "coffin-toll", "mountain-right", "mountain-tower", "mountain-bean", "ton-gold", "ton-stone", "ton-right", "elbow-sword", "elbow-secret", "elbow-right", "again-retry", "again-haggle", "again-run", "haggle-pay", "haggle-none", "haggle-flatter", "haggle-plank", "praise-who", "praise-poem", "praise-damp", "name-grandpa", "name-poem", "name-toll", "poem-name", "poem-pay", "poem-roses", "poem-riddle", "angry-sorry", "angry-mushroom", "angry-run", "angry-leave"]
+answers = ["greet-pay", "greet-near", "greet-far", "greet-riddle", "greet-praise", "greet-insult", "riddle-cat", "riddle-bridge", "riddle-you", "riddle-haggle", "steps-coins", "steps-right", "steps-time", "river-right", "river-goat", "river-troll", "fire-cat", "fire-plant", "fire-right", "coffin-crown", "coffin-right", "coffin-toll", "mountain-right", "mountain-tower", "mountain-bean", "ton-gold", "ton-stone", "ton-right", "elbow-sword", "elbow-secret", "elbow-right", "again-retry", "again-haggle", "again-run", "haggle-pay", "haggle-none", "haggle-flatter", "haggle-plank", "praise-who", "praise-poem", "praise-damp", "praise-sneak", "name-grandpa", "name-poem", "name-toll", "poem-name", "poem-pay", "poem-roses", "poem-riddle", "angry-sorry", "angry-mushroom", "angry-run", "angry-leave"]
 answer-fields = ["says", "reply", "next", "gold", "needs", "learn", "way", "tags", "when"]
 
 # Grubb's strategy: greed and pride. His measures: patience (how many
@@ -55,20 +61,25 @@ answer-fields = ["says", "reply", "next", "gold", "needs", "learn", "way", "tags
 # and haggling, but never below six), haggle (1 once a wrong answer to
 # his riddle has made him willing to haggle), riddle (which of his four
 # riddles he asks, dealt: another may come when you come back with
-# other gold) and purse (1 when you carry sixty gold or more: then he
-# asks one of his four hard riddles instead). Each tag (a kind of
+# other gold), purse (1 when you carry sixty gold or more: then he
+# asks one of his four hard riddles instead) and luck (dealt one to
+# three, as the riddle is: at three, a sneak past him slips by, else he
+# catches you, adds three to the toll as a fine and sends you back to
+# his greeting; caught once, the same luck catches you again). An offer
+# two under his toll he takes, with a remark; a few coins, far under,
+# he does not. Each tag (a kind of
 # answer) moves them: a measure and a whole number, pairs. The rules,
 # in order, then send the talk elsewhere or say another reply, when
 # their condition holds of the measures as moved; the first that holds
 # is his reaction (an answer that ends the talk ends it).
-measures = ["patience", "toll", "haggle", "riddle", "purse"]
+measures = ["patience", "toll", "haggle", "riddle", "purse", "luck"]
 # A measure: where it starts, its floor and ceiling, deal (0, or how
 # many numbers from the start up it is dealt among) and purse (0, or
 # the gold you carry for each one it starts at, at least).
 measure-fields = ["start", "least", "most", "deal", "purse"]
-tags = ["pay", "ask", "riddle", "ask-name", "flatter", "insult", "apologize", "riddle-right", "riddle-wrong", "haggle", "poem", "run", "leave"]
+tags = ["pay", "ask", "riddle", "ask-name", "flatter", "insult", "apologize", "riddle-right", "riddle-wrong", "haggle", "poem", "run", "leave", "lowball", "sneak"]
 tag-fields = ["moves"]
-rules = ["angry", "floor", "hard-1", "hard-2", "hard-3", "hard-4", "riddle-2", "riddle-3", "riddle-4"]
+rules = ["angry", "floor", "hard-1", "hard-2", "hard-3", "hard-4", "riddle-2", "riddle-3", "riddle-4", "slip"]
 rule-fields = ["tag", "when", "next", "reply"]
 
 [measure.patience]
@@ -105,6 +116,13 @@ least = "0"
 most = "1"
 deal = "0"
 purse = "60"
+
+[measure.luck]
+start = "1"
+least = "1"
+most = "3"
+deal = "3"
+purse = "0"
 
 [tag.pay]
 moves = ""
@@ -144,6 +162,13 @@ moves = ""
 
 [tag.leave]
 moves = ""
+
+[tag.lowball]
+moves = ""
+
+# Caught sneaking, the toll is fined three.
+[tag.sneak]
+moves = "toll 3"
 
 # Out of patience, an insult makes him angry: apologize, or go.
 [rule.angry]
@@ -200,9 +225,17 @@ tag = "riddle"
 when = "riddle = 4"
 next = "riddle-4"
 
+# A sneak with luck: he never looks up, and the talk is won (winning
+# opens the way, as any win does).
+[rule.slip]
+tag = "sneak"
+when = "luck >= 3"
+next = "won"
+reply = "Grubb never looks up from his bridge.|You are over it before he is done admiring it."
+
 [node.greet]
 says = "Halt! This is Grubb's bridge, and Grubb wants his toll.|{Toll} gold, or the answer to Grubb's riddle.|Grubb is not fussy which."
-answers = "greet-pay greet-riddle greet-praise greet-insult"
+answers = "greet-pay|greet-near|greet-far greet-riddle greet-praise greet-insult"
 
 [node.riddle]
 says = "I have a back but no belly. I am crossed but never cross.|I sleep over water every night. What am I?"
@@ -246,7 +279,7 @@ answers = "haggle-pay haggle-none haggle-flatter haggle-plank"
 
 [node.praise]
 says = "Three hundred years Grubb has kept this bridge,|and nobody ever says one nice thing about it."
-answers = "praise-who praise-poem praise-damp"
+answers = "praise-who praise-poem praise-damp praise-sneak"
 
 [node.name]
 says = "The Stonebellies keep bridges. Grandpa kept a ford,|but nobody talks about Grandpa."
@@ -267,6 +300,21 @@ next = "won"
 gold = "toll"
 way = "open"
 tags = "pay"
+
+[answer.greet-near]
+says = "Would you take {toll-2} gold? It is all I can spare."
+reply = "Two short. Grubb will remember your face.|Fine. Cross, before Grubb counts it again."
+next = "won"
+gold = "toll-2"
+way = "open"
+tags = "pay"
+
+[answer.greet-far]
+says = "All I have is a few coins. Will they do?"
+reply = "A few coins? Grubb does not get out of bed for that.|{Toll} gold, or the riddle."
+next = "greet"
+needs = "resource.gold"
+tags = "lowball"
 
 [answer.greet-riddle]
 says = "I will take the riddle."
@@ -517,6 +565,12 @@ says = "It is a little damp, though."
 reply = "DAMP? It is a RIVER bridge!"
 next = "greet"
 tags = "insult"
+
+[answer.praise-sneak]
+says = "(While he gazes at his bridge, tiptoe past him.)"
+reply = "A hand like a shovel takes your collar. Sneaks pay|a fine: the toll is {toll} gold now."
+next = "greet"
+tags = "sneak"
 
 [answer.name-grandpa]
 says = "What happened to Grandpa?"
