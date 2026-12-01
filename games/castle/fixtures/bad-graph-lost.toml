@@ -1,0 +1,35 @@
+# A level map that is wrong (road-check.xtl): no join leads to the
+# storm bridge, so it could never be opened.
+mode = ["roads"]
+title = ["A bad mesh"]
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+castle = ["../castle.toml"]
+defend = ["bridge-1", "bridge-2", "bridge-3"]
+attack = ["camp"]
+entry-fields = ["label", "tier", "coming", "needs", "why", "column", "row", "joins"]
+
+[defend-level.bridge-1]
+label = "Summer bridge"
+tier = "tutorial"
+column = "0"
+row = "0"
+joins = "bridge-2"
+
+[defend-level.bridge-2]
+label = "Snow bridge"
+tier = "easy"
+column = "1"
+row = "0"
+
+[defend-level.bridge-3]
+label = "Storm bridge"
+tier = "normal"
+column = "2"
+row = "0"
+
+[attack-level.camp]
+label = "Winter camp"
+tier = "tutorial"
+column = "0"
+row = "0"

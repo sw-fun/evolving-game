@@ -813,6 +813,24 @@ defaults drawn from the repositories above.
   - Playing it: the arrows move to the joined level nearest that way;
     enter, space, a number or a click takes an open one, as the roads
     did. The realm's map (Atlas) is unchanged.
+  - As built, the data and the rule (maintenance step 038, pinned by
+    `games/castle/road-check.xtl`): each entry of levels.toml has
+    `column` and `row` (a digit each) and `joins` (ids, a space
+    between, written once on either level); the first id of a side
+    is its tutorial. The joins are a table (from, to), both ways, and
+    the opening rule is a selection over it: the ends of the joins
+    whose start is won. Defending, the summer bridge joins the snow
+    bridge and the hill fort; they both join the storm bridge and the
+    troll (the two paths cross); the storm bridge leads to the city,
+    the troll to the long bridge; both of those to the gate maze, and
+    round it to the dungeon and the second maze. Attacking, the same
+    shape a column longer: the winter camp, the summer siege and on
+    foot, the snow siege and the fields, the troll (the snow siege
+    also goes round him to the city). A profile won under the roads
+    keeps its wins, and the levels joined to them are open; a new
+    profile no longer has the second level open from the start. A
+    level's needs may name any other level of its side (there is no
+    "earlier" on a mesh).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

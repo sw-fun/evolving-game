@@ -1,16 +1,18 @@
 ## Roads: the level maps (the mode "roads"), one a side. The side is
 ## the world's session.side (1 defends, 2 attacks; none defends); its
-## road is a list of the castle's venues in the order they are played
-## (levels.toml), the tutorial first and the hard ones last, drawn as a
-## winding path of numbered circles over a painting. The first two are
-## open; every next one opens when the one before it is won, or the
-## one before that (the world's venue.ID.done), so two are always open
-## ahead; and a level whose entry needs more (needs: a name of the world
-## set above 0, as fact.troll-way, the way past the bridge troll, or an
-## earlier level won) opens only once that is so, and says why while it
-## is locked (why: "locked, pass the troll first"). An
-## attacker's place with no attack version yet says so, and plays the
-## defender's.
+## levels are a mesh of the castle's venues (levels.toml, plan D40):
+## each stands on a place of a small grid (a column and a row) and is
+## joined to others, both ways. The first, the tutorial, is open from
+## the start; a level opens when any level joined to it is won (the
+## world's venue.ID.done), so winning the tutorial opens two paths,
+## and paths cross and join again, so a level can be bypassed by
+## another way round. A level whose entry needs more (needs: a name of
+## the world set above 0, as fact.troll-way, the way past the bridge
+## troll, or another level of the side won) opens only once that is
+## so, and says why while it is locked (why: "locked, pass the troll
+## first"). A level won stays won, and what it opens is open, whatever
+## rule opened it. An attacker's place with no attack version yet says
+## so, and plays the defender's.
 ##
 ## The arrows choose along the road; enter, space, a level's number or
 ## a click on its circle takes it, if it is open (a locked one is only
@@ -20,13 +22,15 @@
 ## (menu.go in the outcome: 2 the hall of deeds, 3 settings, 4 the
 ## profiles; home, as B, says nothing), or shows the help over the road.
 ##
-## The state is (stage, numbers, road): the numbers are the level
+## The state is (stage, numbers, road, mesh): the numbers are the level
 ## chosen, the level taken (0 for none), how it was left (0 not, 1
 ## home, 2 the hall, 3 settings, 4 the profiles), the side, and 1 while
 ## the help is shown; the
 ## road is the venues' ids, labels and tiers, and for each 1 or 0: its
 ## attack version is coming, it is done, it is open; and its venue's
-## number in castle.toml.
+## number in castle.toml; the mesh is each level's place (a row each:
+## column, row), the joins (a row each: from, to; both ways), and how
+## each level is shown (2 named, 1 a dim outline, 0 not at all).
 ## Import: "rd:" u_se< "Roads"
 
 "md:" u_se< "Mode"
@@ -42,9 +46,11 @@
 l:mode := "roads"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The road of levels for your side, in order: the first two are open,\nand each next one opens when one of the two before it is won;\na locked one says what else it needs (the long bridge: the bridge troll).\nArrows: choose. Enter, space, its number or a click on it: go there.\nB, Backspace or Esc: back.\n" c_at mn:help
+l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won;\na locked one says what else it needs (the long bridge: the bridge troll).\nArrows: choose. Enter, space, its number or a click on it: go there.\nB, Backspace or Esc: back.\n" c_at mn:help
 
 h:tiers := "tutorial" "easy" "normal" "hard"
+## The places of the grid, as written: a column or a row is a digit.
+h:digits := "0" "1" "2" "3" "4" "5" "6" "7" "8" "9"
 h:f_ail := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
 ## The directory part of a path, with its last slash.
 h:d_ir := { file -> ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file }
@@ -56,7 +62,8 @@ h:f_irstBad := { (name, ids, what) bad ->
   name c_at "." c_at (d_isclose (f_irst at) s_elect ids) c_at "." c_at what
 }
 ## A road's entries, read and checked: (ids, labels, tiers, coming,
-## index), index the venues' numbers in the castle's file.
+## index, needs, why, places, joins), index the venues' numbers in the
+## castle's file.
 h:e_ntries := { (file, name) ->
   ids := file md:l_ist name
   0 = t_ally ids ? (file, name) h:f_ail "a road with no places"
@@ -80,21 +87,56 @@ h:e_ntries := { (file, name) ->
   why := 5 s_elect_2 t
   mute := (name, ids, "why") h:f_irstBad '{ k -> (0 < t_ally d_isclose k s_elect needs) & 0 = t_ally d_isclose k s_elect why } e_ach r_ange t_ally ids
   0 < t_ally mute ? (file, mute) h:f_ail "a level that needs something says why it is locked (as \"pass the troll\")"
-  (ids, labels, tiers, 0 + coming, index, needs, why)
+  places := (file, name, ids) h:p_laces (6 s_elect_2 t, 7 s_elect_2 t)
+  joins := (file, name, ids, places) h:j_oins 8 s_elect_2 t
+  (ids, labels, tiers, 0 + coming, index, needs, why, places, joins)
 }
 ## A level's needs, checked, as names of the world (a space between): a
-## word with a dot is one already (fact.troll-way); a bare word is an
-## earlier level of the road, won (venue.ID.done).
+## word with a dot is one already (fact.troll-way); a bare word is
+## another level of the side, won (venue.ID.done).
 h:n_eeds := { (file, name, ids, needs) k ->
   words := st:w_ords d_isclose k s_elect needs
   0 = t_ally words ? e_nclose ""
   at := ids i_ndexOf words
   bare := '{ w -> 0 = '+ r_/ 0 c_at (f_irst ".") = d_isclose w } e_ach words
-  late := bare & at >= k
+  late := bare & (at > t_ally ids) | at = k
   field := name c_at "." c_at (d_isclose k s_elect ids) c_at ".needs"
-  0 < '+ r_/ 0 c_at late ? (file, field) h:f_ail "\"" c_at (d_isclose f_irst late r_eplicate words) c_at "\" is neither an earlier level of the road nor a name of the world (as fact.troll-way)"
+  0 < '+ r_/ 0 c_at late ? (file, field) h:f_ail "\"" c_at (d_isclose f_irst late r_eplicate words) c_at "\" is neither another level of this side nor a name of the world (as fact.troll-way)"
   named := '{ j -> e_nclose (j s_elect bare) h:w_on d_isclose j s_elect words } e_ach r_ange t_ally words
   e_nclose " " st:j_oin named
+}
+## The levels' places, checked, a row each (column, row): each a digit,
+## and no two levels on one place.
+h:p_laces := { (file, name, ids) (columns, rows) ->
+  column := (h:digits i_ndexOf columns) - 1
+  row := (h:digits i_ndexOf rows) - 1
+  across := (name, ids, "column") h:f_irstBad column > 9
+  0 < t_ally across ? (file, across) h:f_ail "the column is a digit, 0 to 9"
+  down := (name, ids, "row") h:f_irstBad row > 9
+  0 < t_ally down ? (file, down) h:f_ail "the row is a digit, 0 to 9"
+  key := (10 * column) + row
+  first := key i_ndexOf key
+  twice := (name, ids, "column") h:f_irstBad first < r_ange t_ally ids
+  0 < t_ally twice ? (file, twice) h:f_ail "on the place of " c_at d_isclose (f_irst (first < r_ange t_ally ids) r_eplicate first) s_elect ids
+  o_\ (2 c_at t_ally ids) r_eshape column c_at row
+}
+## The joins, checked, a row each (from, to), both ways: each word of a
+## level's joins names another level of the side, and every level is
+## reached from the first, the tutorial, along them.
+h:j_oins := { (file, name, ids, places) joins ->
+  counts := '{ x -> t_ally st:w_ords d_isclose x } e_ach joins
+  from := counts r_eplicate r_ange t_ally ids
+  words := st:w_ords " " st:j_oin joins
+  to := ids i_ndexOf words
+  bad := (to > t_ally ids) | to = from
+  wrong := (name, ids, "joins") h:f_irstBad (r_ange t_ally ids) m_ember? bad r_eplicate from
+  0 < t_ally wrong ? (file, wrong) h:f_ail "\"" c_at (d_isclose f_irst bad r_eplicate words) c_at "\" is no other level of this side"
+  one := o_\ (2 c_at t_ally from) r_eshape from c_at to
+  both := one c_at 2 1 s_elect_2 one
+  reached := (t_ally ids) '{ r -> r | (r_ange t_ally ids) m_ember? (from s_elect r) r_eplicate to } p_ower (r_ange t_ally ids) = 1
+  lost := (name, ids, "joins") h:f_irstBad n_ot reached
+  0 < t_ally lost ? (file, lost) h:f_ail "no joins lead to it from " c_at d_isclose f_irst ids
+  both
 }
 ## A word of a level's needs as a name of the world: a level's id (when
 ## bare) is its venue won.
@@ -107,20 +149,34 @@ h:a_ll := { (world, names) ->
   0 = t_ally names ? 0 = 0
   0 = '+ r_/ 0 c_at '{ w -> 0 >= world md:g_et d_isclose w } e_ach names
 }
-# :: (Num a, Any b, Num c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Int, (Box Char, Box Char, Box Char, d, e, f, Int, Box Char, g))
-## The road of a world, from the file: (stage, numbers, road), the
-## next level to play chosen (the first open one not done).
+## The levels some joins lead to from the levels a mask marks, 1 or 0
+## each: the joins as a table, the ends of those whose start is marked.
+h:n_ear := { joins marked ->
+  ends := ((1 s_elect_2 joins) s_elect marked) r_eplicate 2 s_elect_2 joins
+  (r_ange t_ally marked) m_ember? ends
+}
+## How each level is shown: 2 named (won or open), 1 a dim outline (a
+## level joined to a named one), 0 not at all.
+h:s_hown := { (joins, open) ->
+  named := 0 < open
+  (2 * 0 + named) + 0 + (n_ot named) & joins h:n_ear named
+}
+# :: (Num a, Any b, Num c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g, Num h, Truthy h) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Int, (Box Char, Box Char, Box Char, d, e, f, Int, Box Char, g), (Int, Int, h))
+## The road of a world, from the file: (stage, numbers, road, mesh),
+## the next level to play chosen (the first open one not done). The
+## first level is open; a level joined to one won opens if what it
+## needs is met; a level won stays open.
 l:n_ew := { (file, world, seed) ->
   side := 1 + 0 + 2 = world md:g_et "session.side"
   name := d_isclose side s_elect "defend" "attack"
-  (ids, labels, tiers, coming, index, needs, why) := h:e_ntries (file, name)
+  (ids, labels, tiers, coming, index, needs, why, places, joins) := h:e_ntries (file, name)
   done := 0 + '{ id -> 0 < world md:g_et "venue." c_at (d_isclose id) c_at ".done" } e_ach ids
   k := r_ange t_ally ids
   met := 0 + h:m_et (world, needs)
-  near := (k <= 2) | (0 < 0 c_at -1 d_rop done) | 0 < 0 0 c_at -2 d_rop done
+  near := (k = 1) | joins h:n_ear 0 < done
   open := 0 + (0 < done) | near & 0 < met
   next := w_here (0 < open) & 0 = done
-  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index, why, met))
+  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index, why, met), (places, joins, h:s_hown (joins, open)))
 }
 # :: Char -> Char
 ## What is wrong with a road file, as a message naming the file and the
@@ -134,27 +190,33 @@ l:p_roblem := { file ->
   }
 }
 ## The road's open levels, 1 or 0 each.
-h:o_pen := { (_, _, (_, _, _, _, _, open, _, _, _)) -> open }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any i, Any j, Any k) => (a, b, (c, d, e, f, g, h, i, j, k)) -> Int
+h:o_pen := { (_, _, (_, _, _, _, _, open, _, _, _), _) -> open }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any i, Any j, Any k, Any l) => (a, b, (c, d, e, f, g, h, i, j, k), l) -> Int
 ## How many levels the road has.
 l:c_ount := { s -> t_ally h:o_pen s }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, (d, e, f)) -> f
+## How each level is shown, 2 named, 1 a dim outline, 0 not at all.
+l:s_hown := { (_, _, _, (_, _, shown)) -> shown }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, (d, e, f)) -> e
+## The joins, a row each (from, to), both ways.
+l:j_oins := { (_, _, _, (_, joins, _)) -> joins }
 ## The state with the k-th level chosen.
-h:c_hoose := { (stage, n, road) k -> (stage, k c_at 1 d_rop n, road) }
+h:c_hoose := { (stage, n, road, mesh) k -> (stage, k c_at 1 d_rop n, road, mesh) }
 ## The state with the k-th level chosen, and taken if it is open; a
 ## number that is no level changes nothing.
 h:t_ake := { s k ->
-  (stage, n, road) := s
+  (stage, n, road, mesh) := s
   k < 1 ? s
   k > l:c_ount s ? s
   0 = k s_elect h:o_pen s ? s h:c_hoose k
-  (stage, k c_at k c_at 2 d_rop n, road)
+  (stage, k c_at k c_at 2 d_rop n, road, mesh)
 }
 ## The state with the choice moved d along the road, not off its ends.
 h:m_ove := { s d ->
-  (_, n, _) := s
+  (_, n, _, _) := s
   s h:c_hoose 1 m_ax (l:c_ount s) m_in d + f_irst n
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any i, Any j, Any k) => (a, b, (c, d, e, f, g, h, i, j, k)) -> Int
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any i, Any j, Any k, Any l) => (a, b, (c, d, e, f, g, h, i, j, k), l) -> Int
 ## Where each level's circle stands in the picture, a row each (x, y):
 ## six to a row, 188 apart, each next row going back the other way, so
 ## the road winds down the picture in order.
@@ -178,9 +240,9 @@ h:c_lick := { s xy ->
 }
 ## The state left, saying how (1 home, 2 the hall, 3 settings, 4 the
 ## profiles).
-h:l_eave := { (stage, n, road) how -> (stage, (2 t_ake n) c_at how c_at 3 d_rop n, road) }
+h:l_eave := { (stage, n, road, mesh) how -> (stage, (2 t_ake n) c_at how c_at 3 d_rop n, road, mesh) }
 ## The state with the help shown (1) or not (0).
-h:h_elp := { (stage, n, road) on -> (stage, (4 t_ake n) c_at on, road) }
+h:h_elp := { (stage, n, road, mesh) on -> (stage, (4 t_ake n) c_at on, road, mesh) }
 ## The menu bar's k-th item: home, the hall and settings leave saying
 ## so; help is shown; leave goes to the profiles.
 h:m_enu := { s k ->
@@ -192,13 +254,13 @@ h:c_licked := { s xy ->
   0 < mn:c_lick xy ? s h:m_enu mn:c_lick xy
   s h:c_lick xy
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any h, Any i, Any j) => (a, Int, (b, c, d, e, f, g, h, i, j)) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j))
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any h, Any i, Any j, Any k) => (a, Int, (b, c, d, e, f, g, h, i, j), k) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j), k)
 ## The state after an event: with the help shown, a key or a click
 ## closes it; the menu bar's items, by a click or a key; the arrows
 ## choose, enter or space takes the chosen level, a number or a click
 ## takes that one, B or backspace leaves.
 l:s_tep := { s e ->
-  (stage, n, road) := s
+  (stage, n, road, mesh) := s
   felt := (e sm:i_s "click") | e sm:i_s "key"
   (0 < 5 s_elect n) & felt ? s h:h_elp 0
   e sm:i_s "click" ? s h:c_licked 2 t_ake sm:n_umbers e
@@ -217,34 +279,34 @@ l:s_tep := { s e ->
 ## the host names a key in small letters, a script's line in capitals;
 ## H D S ? Q are the menu bar's).
 l:l_egal := { s -> "click X Y" "key NAME" }
-# :: (Any a, Num b, Any c) => (a, b, c) -> Int
+# :: (Any a, Num b, Any c, Any d) => (a, b, c, d) -> Int
 ## Won when a level is taken (it is then played); left when left.
-l:s_tatus := { (_, n, _) -> 0 < 2 s_elect n ? md:won; 0 < 3 s_elect n ? md:left; md:playing }
+l:s_tatus := { (_, n, _, _) -> 0 < 2 s_elect n ? md:won; 0 < 3 s_elect n ? md:left; md:playing }
 ## How the k-th level stands, said: done, open (and its tier), or
 ## locked and what opens it.
 h:s_tanding := { s k ->
-  (_, _, (_, _, tiers, _, done, open, _, why, met)) := s
+  (_, _, (_, _, tiers, _, done, open, _, why, met), _) := s
   0 < k s_elect done ? "done"
   0 < k s_elect open ? "open, " c_at d_isclose k s_elect tiers
   0 = k s_elect met ? "locked, " c_at (d_isclose k s_elect why) c_at " first"
-  @ f_ormat< "locked, win {k - 2} or {k - 1} first"
+  "locked, win a level joined to it first"
 }
 ## Whether the k-th level's attack version is coming, said (or nothing).
 h:c_oming := { s k ->
-  (_, _, (_, _, _, coming, _, _, _, _, _)) := s
+  (_, _, (_, _, _, coming, _, _, _, _, _), _) := s
   0 < k s_elect coming ? ", attack version coming"
   ""
 }
 ## The k-th level's label.
 h:l_abel := { s k ->
-  (_, _, (_, labels, _, _, _, _, _, _, _)) := s
+  (_, _, (_, labels, _, _, _, _, _, _, _), _) := s
   d_isclose k s_elect labels
 }
-# :: (Any a, Any b, Any c, Num d, Num e, Num f, Any g, Num h) => (a, b, (c, Box Char, Box Char, d, e, f, g, Box Char, h)) -> Int -> Char
+# :: (Any a, Any b, Any c, Num d, Num e, Num f, Any g, Num h, Any i) => (a, b, (c, Box Char, Box Char, d, e, f, g, Box Char, h), i) -> Int -> Char
 ## The k-th level's line: its number, label, and how it stands.
 l:l_ine := { s k -> (f_ormat k) c_at " " c_at (s h:l_abel k) c_at ": " c_at (s h:s_tanding k) c_at s h:c_oming k }
 ## The title of the side's road.
-h:t_itle := { (_, n, _) -> d_isclose (4 s_elect n) s_elect "Defend the castle" "Attack the castle" }
+h:t_itle := { (_, n, _, _) -> d_isclose (4 s_elect n) s_elect "Defend the castle" "Attack the castle" }
 h:how := "Arrows: choose. Enter, space, a number or a click: go. B or Esc: back. ?: help."
 ## A text drawn at a point: x, y, size, color, anchored in the middle
 ## or (anchor "") from its left.
@@ -258,7 +320,7 @@ h:t_ext := { (x, y, size, color, middle) words ->
 ## done with a check), its number, its label under it, and how it
 ## stands under that.
 h:l_evel := { s k ->
-  (_, n, (_, _, _, coming, done, open, _, _, _)) := s
+  (_, n, (_, _, _, coming, done, open, _, _, _), _) := s
   (x, y) := (1 s_elect k s_elect l:c_enters s, 2 s_elect k s_elect l:c_enters s)
   kind := 1 + (k s_elect open) + k s_elect done
   fill := d_isclose kind s_elect "#55524c" "#c9a66b" "#4f7a3a"
@@ -290,7 +352,7 @@ h:s_egment := { at k ->
 ## title, the road winding through the circles in order, the chosen
 ## level and what to do at the foot, and the help over it when shown.
 h:p_icture := { s ->
-  (_, n, _) := s
+  (_, n, _, _) := s
   painting := d_isclose (4 s_elect n) s_elect "art/block-castle-keep.jpg" "art/block-castle-bazaar.jpg"
   head := "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><image href=\"" c_at painting c_at "\" x=\"0\" y=\"0\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.72\"/>"
   title := (60, 110, 54, "#f2ead8", 0) h:t_ext h:t_itle s
@@ -303,23 +365,23 @@ h:p_icture := { s ->
   help := (5 s_elect n) h:i_f mn:o_verlay l:help
   head c_at mn:bar c_at title c_at road c_at levels c_at said c_at how c_at help c_at "</svg>"
 }
-# :: (Any a, Any b, Num c, Any d, Num e) => (a, Int, (b, Box Char, Box Char, c, Int, Int, d, Box Char, e)) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num c, Any d, Num e, Any f) => (a, Int, (b, Box Char, Box Char, c, Int, Int, d, Box Char, e), f) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the road's picture, and in words its title, every
 ## level's line, the chosen one and what to do (or the help, when it is
 ## shown).
 l:v_iew := { s ->
-  (stage, n, _) := s
+  (stage, n, _, _) := s
   0 < 5 s_elect n ? vw:d_rawn (stage, h:p_icture s, mn:s_aid l:help)
   lines := t:j_oin '{ k -> e_nclose (s l:l_ine k) c_at ". " } e_ach r_ange l:c_ount s
   vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at lines c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:how)
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, Int, (b, c, d, e, f, g, Int, h, i)) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j) => (a, Int, (b, c, d, e, f, g, Int, h, i), j) -> (Int, (Box Char, Int), (Box Char, Int))
 ## A level taken: the campaign goes to its venue (campaign.go, its
 ## number in castle.toml); left, nothing changes, but where the menu
 ## bar sent it (menu.go: 2 the hall of deeds, 3 settings, 4 the
 ## profiles).
 l:o_utcome := { s ->
-  (_, n, (_, _, _, _, _, _, index, _, _)) := s
+  (_, n, (_, _, _, _, _, _, index, _, _), _) := s
   1 < 3 s_elect n ? (md:left, md:nothing md:s_et ("menu.go", 3 s_elect n), md:nothing)
   n_ot md:won = l:s_tatus s ? (md:left, md:nothing, md:nothing)
   (md:won, md:nothing md:s_et ("campaign.go", (2 s_elect n) s_elect index), md:nothing)

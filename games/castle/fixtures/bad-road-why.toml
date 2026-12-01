@@ -7,11 +7,13 @@ zone = ["realm"]
 castle = ["../castle.toml"]
 defend = ["bridge-1"]
 attack = ["bridge-attack-1", "camp"]
-entry-fields = ["label", "tier", "coming", "needs", "why"]
+entry-fields = ["label", "tier", "coming", "needs", "why", "column", "row", "joins"]
 
 [defend-level.bridge-1]
 label = "Summer bridge"
 tier = "tutorial"
+column = "0"
+row = "0"
 
 [attack-level.bridge-attack-1]
 label = "Summer siege"

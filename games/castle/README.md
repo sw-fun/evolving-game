@@ -225,24 +225,31 @@ the next. This is the game the others are parts of.
   gold every other game spends (Castle Defense starts a level with
   it).
 
-- **The level maps.** Each side has a road of levels
+- **The level maps.** Each side's levels are a mesh
   ([`Roads.xtl`](Roads.xtl), `roads`, [`levels.toml`](levels.toml)):
-  the castle's places in the order they are played, from a tutorial to
-  the hard ones, drawn as a winding path of numbered circles over a
-  painting (the keep for the defender, the bazaar for the attacker).
-  The world's `session.side` says which (1 defends, 2 attacks). The
-  first two are open; each next one opens when one of the two before it
-  is won, so two are always open ahead; a level whose entry needs more
-  (the long bridge: `needs = "fact.troll-way"`) opens only once that is
-  so, and says why while it is locked ("locked, pass the troll
-  first"). A done one has a check, an open
-  one is gold, a locked one is gray and says what opens it, and an
-  attacker's place with no attack version yet says so (the defender's
-  is played). The arrows choose; enter, space, a level's number or a
-  click on its circle goes there, if it is open, by setting
-  `campaign.go`; B, backspace or Esc goes back.
-  [`road-check.xtl`](road-check.xtl) plays both roads on scripts of
-  events.
+  the castle's places, each on a place of a small grid (a column and a
+  row) and joined to others, both ways, from a tutorial to the hard
+  ones, drawn as a winding path of numbered circles over a painting
+  (the keep for the defender, the bazaar for the attacker). The
+  world's `session.side` says which (1 defends, 2 attacks). The
+  tutorial is open from the start; a level opens when any level joined
+  to it is won, so the tutorial won opens two paths, and paths cross
+  and join again, so a level can be bypassed by another way round. A
+  level whose entry needs more (the long bridge: `needs =
+  "fact.troll-way"`) opens only once that is so, and says why while it
+  is locked ("locked, pass the troll first"). A level won stays won,
+  and the levels joined to it are open. A done one has a check, an
+  open one is gold, a locked one is gray and says what opens it, and
+  an attacker's place with no attack version yet says so (the
+  defender's is played). The arrows choose; enter, space, a level's
+  number or a click on its circle goes there, if it is open, by
+  setting `campaign.go`; B, backspace or Esc goes back. The file is
+  checked when read: a join to no level of the side, a level no join
+  reaches from the tutorial, two levels on one place, a column or row
+  that is no digit, each is a message naming the file and the field.
+  [`road-check.xtl`](road-check.xtl) plays both meshes on scripts of
+  events: the opening as levels are won, a bypass, every level
+  reached, and the files that are wrong.
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
   `front`, [`front.toml`](front.toml)): who is playing (a profile, or
   a new one with a typed name), the character (a calling, a build,
@@ -305,7 +312,7 @@ bar's (or a click on it). Each game's own events are its own.
 ## Data
 
 [`castle.toml`](castle.toml): the venues. [`levels.toml`](levels.toml):
-each side's road of levels, by the venues' ids. The games' scenarios are
+each side's mesh of levels, by the venues' ids, with their places and joins. The games' scenarios are
 their own (`../defense/level-1.toml`, `../walk/roam.toml` ...).
 
 ## Workarounds
