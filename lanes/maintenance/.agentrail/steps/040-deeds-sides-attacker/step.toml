@@ -1,0 +1,9 @@
+number = 40
+slug = "deeds-sides-attacker"
+status = "pending"
+description = "D41, first: deeds gain a side (common, defend, attack) in castle.toml's deed-..."
+role = "production"
+context_files = []
+created_at = "2026-12-01T08:54:00"
+commits = []
+reserved_for = "agent: hall of deeds"

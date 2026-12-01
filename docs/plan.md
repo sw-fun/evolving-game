@@ -814,6 +814,31 @@ defaults drawn from the repositories above.
     enter, space, a number or a click takes an open one, as the roads
     did. The realm's map (Atlas) is unchanged.
 
+- D41. The hall of deeds has sections, and deeds for the attacker (the
+  user, 2026-12-01: "the hall of deeds reads in a way that makes sense
+  for a defender, but not for an attacker. accomplishments seem to be
+  defender focused. Maybe the fix is to add accomplishments for
+  attackers. Also the list is squeezed into a view vs being a long
+  scrollable list with sections. Common, Defender, and Attacker
+  sections"):
+  - A deed gains a side (castle.toml's deed-fields: common, defend or
+    attack; a bad one is a message naming the file and the field).
+    The deeds that are about holding (the bridges held, the gate
+    fell) are the defender's; those about any play (experience, gold
+    held, places won, the walks) are common.
+  - The attacker gets deeds of its own, as quests and achievements:
+    storm the summer bridge, storm it in every season, first creep
+    through, the siege failed (the cart empty), a full siege won with
+    dungeon gear, and the walks an attacker makes (the camp, the
+    battlefield on foot). Each is proven earned by a golden.
+  - The hall is one long list in three sections, Common, Defender and
+    Attacker, each with its quests then its achievements and a count
+    (done of all). It scrolls: the arrows, page up and down, home and
+    end, and the mouse wheel move it (X_eTaL keeps the offset and
+    draws only the lines in view, with a scroll bar it draws itself);
+    it no longer squeezes the list into one view. Any other key, or
+    Esc, goes back as before.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
