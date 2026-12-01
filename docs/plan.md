@@ -783,6 +783,37 @@ defaults drawn from the repositories above.
     as the home, and its coins pay for an attack (they are the
     world's gold already).
 
+- D40. The level maps are a graph that grows, not a winding road (the
+  user, 2026-12-01: "some games have very large map selection screens
+  that do not fit within a view ... instead of a curving path of a
+  dozen games ... let's create a graph. You start with one
+  (tutorial-level) game, and when you complete that, two more paths
+  unlock. As the game progresses, more and more of the graph appears.
+  This is not a tree ... it is a mesh, so you can cross paths and
+  bypass games if you want."). Replaces the roads' rule (the first two
+  open, each next opened by one of the two before it won):
+  - Data: each side's levels (levels.toml) are nodes, each with a
+    place on a small grid (its column and row) and the levels it
+    joins (edges, both ways). Checked when read: an edge naming no
+    level, a node no edge reaches from the tutorial, two nodes on one
+    place: a message naming the file and the field.
+  - The rule: the tutorial is open from the start; a level opens when
+    any level joined to it is won (and its needs are met, as before:
+    the troll's way). The tutorial joins two levels, so winning it
+    opens two paths; paths cross and join again, so a level can be
+    bypassed by another way round. Every level stays reachable
+    (proven by a golden for each side).
+  - What is shown: the levels won, the levels open, and the edges
+    between them; one step beyond an open level, a locked level is a
+    dim outline with no name, so you see where a path leads. The rest
+    is hidden, and appears as you win.
+  - It fits the view: the picture is scaled to the levels shown, so it
+    never scrolls; it grows as the graph does, and a full graph (the
+    key D, every level) still fits.
+  - Playing it: the arrows move to the joined level nearest that way;
+    enter, space, a number or a click takes an open one, as the roads
+    did. The realm's map (Atlas) is unchanged.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

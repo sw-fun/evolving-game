@@ -1,0 +1,9 @@
+number = 38
+slug = "level-graph-rule"
+status = "pending"
+description = "D40, first: the level maps' data and rule. levels.toml gives each side's leve..."
+role = "production"
+context_files = []
+created_at = "2026-12-01T08:43:12"
+commits = []
+reserved_for = "agent: level graph"

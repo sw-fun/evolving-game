@@ -1,0 +1,9 @@
+number = 39
+slug = "level-graph-view"
+status = "pending"
+description = "D40: the level maps drawn as the graph: the levels won and open with their ed..."
+role = "production"
+context_files = []
+created_at = "2026-12-01T08:43:12"
+commits = []
+reserved_for = "agent: level graph"
