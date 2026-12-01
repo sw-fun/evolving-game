@@ -759,6 +759,30 @@ defaults drawn from the repositories above.
   `games/castle/chase-check.xtl` (its start by seed, its steps, being
   caught, the maze walked to the door with the clock running).
 
+- D39. Conflicting and either-or feedback, reconciled (the user,
+  2026-11-30: "make your best guess at how to reconcile conflicting
+  feedback; some was intended as either or advice"). The best guesses:
+  - The winter camp (F38 against F20): the battlefield on foot keeps
+    its road (D34); the winter camp becomes the free roam the player
+    asked for: no road margin, and towers rise from the ground as you
+    near the wall (seeded, so a replay is the same), so you choose
+    your own way to the gate among them. One attack keeps to a path,
+    the other is open ground.
+  - The attack's economy (F39, F41: lower prices, or free creeps, or
+    gold picked up on the way, or more gold as the waves rise): the
+    one asked for three times comes first, creeps pick up a little
+    gold as they advance; then the wave count rises over time and pays
+    more as it does. A cheap weak creep follows only if the measures
+    say the sieges are still too dear from a new profile's gold.
+  - The troll (F30: haggle to other amounts, or sneak past): both,
+    since each is data in his strategy: a toll a little under his
+    price lets you by with a remark, and a sneak answer is a seeded
+    chance of slipping by or being fined.
+  - The treasury after a defense win (F36, F39): it already unlocks
+    after the first bridge held (D27); it is shown on the map as well
+    as the home, and its coins pay for an attack (they are the
+    world's gold already).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
@@ -1870,9 +1894,5 @@ Settled since: the repository exists and is public, and GitHub Pages
 is enabled on it, deploying from GitHub Actions (the user,
 2026-11-15).
 
-Open (feedback F38, 2026-11-29): the winter camp attacked on foot as
-a free roam, towers rising as you near the wall and you making your
-own way to the gate among them. It reverses D34 (the attack keeps to
-its road, F20). Either the camp becomes the free roam with rising
-towers and the battlefield on foot keeps its road, or both keep the
-road; not scheduled until the user chooses.
+Answered (feedback F38): the user, 2026-11-30, asked for a best guess
+where feedback conflicts: D39.
