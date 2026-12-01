@@ -1,0 +1,1 @@
+F13: houses and halls have doors and windows on every side; house-ochre, house-rose and hall-blue chosen by the seed (D35).

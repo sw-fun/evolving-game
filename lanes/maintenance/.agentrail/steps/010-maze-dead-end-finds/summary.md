@@ -1,0 +1,1 @@
+F14: a deck of seven finds dealt to dead ends, kept by leaving by the way out (D36).

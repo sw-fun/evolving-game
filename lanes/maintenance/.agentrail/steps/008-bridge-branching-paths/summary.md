@@ -1,0 +1,1 @@
+F8: a road may branch (D32): the storm and the snow attack have a track cutting the road's loop, each walker's way dealt from the seed; md:r_oads, branches checked by md:p_roblem.

@@ -1,0 +1,1 @@
+F21: a click on the ground walks you there on foot, on the flat picture and through your eyes (D33); pointer.xtl golden, browser check on the long bridge.

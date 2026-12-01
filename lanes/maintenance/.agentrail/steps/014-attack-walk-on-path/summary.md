@@ -1,0 +1,1 @@
+F20: a scenario may keep a walk on foot to its road (road = margin N, D34); the camp and the battlefield on foot keep within a tile; road.xtl golden.

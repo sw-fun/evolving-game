@@ -1,0 +1,1 @@
+F12: on foot you stop 0.3 of a tile short of a building and slide along it (D35).

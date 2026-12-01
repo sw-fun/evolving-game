@@ -1,0 +1,1 @@
+F15: a steady warm glow, no flashing, over the last 20 steps to the way out (D36).

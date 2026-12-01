@@ -1,0 +1,1 @@
+F10: the gate maze's way out is an open block at least half the longest walk from the start, dealt by the seed (D36); maze-check.xtl proves it reachable.
