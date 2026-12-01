@@ -687,10 +687,18 @@ if (capture) {
 }
 await page("document.getElementById('leave').click(), 1");
 
-// In the second maze a real arrow key, held, turns you; Escape leaves
+// In the second maze a real click walks you and a real arrow key,
+// held, turns you; Escape leaves
 // any game for the map.
 check(await open("?debug&fresh"), "the map opens, its clock running");
 await page("window.game.feed('choose 1 14'), 1");
+// A real click on the floor ahead walks you there (F35): your dot on
+// the mini map moves.
+const dotAt = "(() => { const c = document.querySelector('#flat svg g.you circle'); return c ? c.getAttribute('cx') + ' ' + c.getAttribute('cy') : ''; })()";
+const dotBefore = await page(dotAt);
+await click(400, 420);
+check(await until(`${dotAt} !== ${JSON.stringify(dotBefore)}`, 4000), `a click on the second maze's floor walks you toward it (your dot from ${dotBefore} to ${await page(dotAt)})`);
+await sleep(1500);
 const turnBefore = await page("document.querySelector('#flat svg').innerHTML.length + ':' + document.querySelector('#flat svg').innerHTML.slice(2000, 2600)");
 await send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39, nativeVirtualKeyCode: 39 });
 // held until the view changes, or four times the usual 700 ms: the

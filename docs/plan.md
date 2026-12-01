@@ -811,6 +811,24 @@ defaults drawn from the repositories above.
   gate maze 105 ms from key to picture. The browser test keeps the
   check (the slowest of five keys, at most 400 ms, in both).
 
+- D-NEW-maps. The second maze is walked as on foot (feedback F35:
+  mouse support, and sliding along a wall instead of stopping). Its
+  moves are `Passage.xtl`'s own (Rays.xtl, used as it is at the pin,
+  moves you only where the whole step fits): the same step, the same
+  0.2-tile square and the door, but a step that does not fit is
+  tried along each axis alone, so a wall met at a slant slides you
+  along it (as D35 on foot). A click on the view (`click X Y`; the
+  view is a picture the game draws, so the page sends the picture's
+  point, not D33's `down U V`) turns you to face its column (as far
+  round as the column is drawn, the view's width either side) and
+  walks you, at a key held's pace, to the floor clicked (as far as a
+  wall whose foot is drawn there) or, on a wall or above the horizon,
+  up to that wall less 0.3 tiles, at most 12; a wall, the place
+  reached or a key going down stops it. A click off the view or on
+  the mini map does nothing. The state has a sixth field, how far the
+  click still walks you. Proven by `games/castle/glide-check.xtl` and
+  the browser test (a real click moves your dot on the mini map).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
