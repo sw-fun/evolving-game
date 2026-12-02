@@ -457,22 +457,29 @@ l:v_iew := { s ->
 # :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left while playing, and nothing changes; lost, and
 ## nothing changes in the world but the gear brought from the dungeon
-## (the gold was never spent there); won, and the bridge is stormed and
-## the world's gold is what was left at the end (it was spent here, so
-## it is set, not added to), and it brings experience: 5 a creep
-## through, and 10 more. The gear went into the siege, so played to
-## its end it is what is left of it, set: the armor worn out, the kits
-## and revives not used (a gear none of which was brought is not
-## named).
+## (the gold was never spent there) and the siege's marks; won, and the
+## bridge is stormed and the world's gold is what was left at the end
+## (it was spent here, so it is set, not added to), and it brings
+## experience: 5 a creep through, and 10 more. The gear went into the
+## siege, so played to its end it is what is left of it, set: the armor
+## worn out, the kits and revives not used (a gear none of which was
+## brought is not named). The marks are what the hall of deeds reads
+## (Deeds.xtl, docs/plan.md D41), each set to 1 when it holds and not
+## named when it does not: fact.creep-through, a creep reached the
+## gate; fact.siege-failed, the siege was lost; fact.storm-geared, it
+## was won with gear brought.
 l:o_utcome := { s ->
   (_, road, _, _, foes, n) := s
   status := l:s_tatus s
   status = md:playing ? (md:left, md:nothing, md:nothing)
   had := (9 s_elect n) c_at 12 13 s_elect n
   some := w_here had > 0.0
-  gear := (some s_elect "gear.armor" "gear.healthkit" "gear.revive", f_loor some s_elect 0.0 c_at 10 11 s_elect n) md:m_erge md:nothing
+  through := '+ r_/ h:t_hrough (road, foes)
+  says := (0 < through) c_at (status = md:lost) c_at (status = md:won) & 0 < t_ally some
+  marks := says r_eplicate "fact.creep-through" "fact.siege-failed" "fact.storm-geared"
+  gear := (some s_elect "gear.armor" "gear.healthkit" "gear.revive", f_loor some s_elect 0.0 c_at 10 11 s_elect n) md:m_erge (marks, (t_ally marks) r_eshape 1)
   status = md:lost ? (md:lost, gear, md:nothing)
-  xp := 10 + 5 * '+ r_/ h:t_hrough (road, foes)
+  xp := 10 + 5 * through
   (md:won, (gear md:s_et ("fact.bridge-stormed", 1)) md:s_et ("resource.gold", f_loor f_irst n), md:nothing md:s_et ("resource.xp", xp))
 }
 ## A text, or another in its place when the flag is set.

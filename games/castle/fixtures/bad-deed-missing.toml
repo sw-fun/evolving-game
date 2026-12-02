@@ -1,0 +1,12 @@
+# A castle file whose deeds are wrong (deeds-check.xtl): a deed has no
+# side.
+deeds = ["held"]
+deed-fields = ["title", "kind", "side", "needs", "least", "xp", "about"]
+
+[deed.held]
+title = "Held"
+kind = "quest"
+needs = "fact.bridge-held"
+least = "1"
+xp = "10"
+about = "Hold the bridge."

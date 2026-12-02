@@ -1,0 +1,22 @@
+# A castle file whose deeds are wrong (deeds-check.xtl): a deed's kind
+# is neither quest nor achievement.
+deeds = ["held", "stormed"]
+deed-fields = ["title", "kind", "side", "needs", "least", "xp", "about"]
+
+[deed.held]
+title = "Held"
+kind = "medal"
+side = "defend"
+needs = "fact.bridge-held"
+least = "1"
+xp = "10"
+about = "Hold the bridge."
+
+[deed.stormed]
+title = "Stormed"
+kind = "quest"
+side = "attack"
+needs = "fact.bridge-stormed"
+least = "1"
+xp = "10"
+about = "Storm the bridge."

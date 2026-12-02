@@ -124,6 +124,19 @@ dd:t_ally (file, earned)
 # shown and the others hidden; a key leaves it, and it changes nothing.
 u:h_all := { lines -> u:l_ast 'lg:v_iew 'lg:l_egal 'lg:s_tatus 'lg:s_tep md:r_eplay (lines, lg:n_ew (file, earned, 1)) }
 _ := u:s_ay lg:o_utcome u:h_all "tick 1" "key b"
+# The list (23 lines, in three sections) is longer than the view (18):
+# End shows its last lines, the attacker's deeds; Page Up goes back a
+# page, to the top (the page gives Page Up as "choose 7 -1"); Down a
+# line; a notch of the wheel up ("choose 6 -1"), three lines,
+# stops at the top; Home and Up there change nothing, and so does
+# another command; B leaves.
+_ := u:s_ay lg:o_utcome u:h_all "key end" "choose 7 -1" "key down" "choose 6 -1" "key home" "key up" "choose 4 5" "key b"
+# The page drawn: its scroll bar's thumb at the top of the track, and
+# at its foot (267 + 438 = 705) once scrolled to the end.
+hall := lg:n_ew (file, earned, 1)
+"<g id=\"scroll\"><rect x=\"1128\" y=\"145\" width=\"10\" height=\"560\" rx=\"5\" fill=\"#2a2418\"/><rect x=\"1128\" y=\"145\"" st:i_nfix? vw:p_icture lg:v_iew hall
+(_, ended) := 'lg:l_egal 'lg:s_tatus 'lg:s_tep md:r_esult (1 r_eshape e_nclose "key end", hall)
+"<rect x=\"1128\" y=\"267\" width=\"10\" height=\"438\"" st:i_nfix? vw:p_icture lg:v_iew ended
 # The map then says the gold, the experience, and that there are new
 # deeds.
 vw:c_aption at:v_iew at:n_ew (file, earned, 1)

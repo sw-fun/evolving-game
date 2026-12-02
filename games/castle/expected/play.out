@@ -403,31 +403,26 @@ How hard?. Your settings say Normal. Normal: as the game is meant
 Defend the castle. 1 Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: 1 Summer bridge: open, tutorial. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
 Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space, its number or a click on it: go there. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
 Defend the castle. 1 Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: 1 Summer bridge: open, tutorial. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
-........................
-........................
-........................
-........................
-###########G############
-...........:............
-...........:............
-~~~~~~~~~~~=~~~~~~~~~~~~
-...........:............
-...........:............
-...........:............
-...........S............
-The hall of deeds. Experience 0, gold 0. Quests 0 of 4; achievements 0 of 7.
+The hall of deeds. Experience 0, gold 0. Quests 0 of 7; achievements 0 of 11.
+Common. Quests 0 of 1; achievements 0 of 4.
+[ ] Find the way in: Walk the battlefield on foot to the castle gate.
+ ?  ? ? ?
+ ?  ? ? ?
+ ?  ? ? ?
+ ?  ? ? ?
+
+Defender. Quests 0 of 3; achievements 0 of 3.
 [ ] Hold the bridge in summer: Win the first level of Defend the Bridge.
 [ ] Hold the bridge in every season: Win all three levels: summer, snow and the storm.
-[ ] Find the way in: Walk the battlefield on foot to the castle gate.
 [ ] Cross the long bridge: Hold the bridge, get past its troll, then cross to the castle.
  ?  ? ? ?
  ?  ? ? ?
  ?  ? ? ?
- ?  ? ? ?
- ?  ? ? ?
- ?  ? ? ?
- ?  ? ? ?
-B or Space: back to the map.
+
+Attacker. Quests 0 of 3; achievements 0 of 4.
+[ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
+[ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
+Lines 1 to 18 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
 Ann the Soldier (he). Level 1. Experience 0, gold 0. Play
 Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
 How hard?. Your settings say Novice. Novice: you cannot lose, and hints are shown

@@ -7,7 +7,10 @@
 //     up, "choose 2 CODE" and "choose 3 CODE" (the key's number), and
 //     how far a locked pointer went since the last tick, "move DX DY";
 //     a click on a view seen through an eye, "down U V" (from its
-//     middle, in its heights). Every game is given all of these; each takes what it knows
+//     middle, in its heights); to a picture marked data-scrolls only,
+//     a notch of the mouse wheel "choose 6 -1" or "choose 6 1", Page
+//     Up or Page Down "choose 7 -1" or "choose 7 1".
+//     Every game is given all of these; each takes what it knows
 //   - which of the page's programs to play: the header's two buttons
 //     (the castle first; ?game=walk, ?game=foot or ?game=defense
 //     starts with one of its games alone); the Map button gives the
@@ -297,7 +300,21 @@ el('open-debug').addEventListener('click', (e) => { e.currentTarget.blur(); debu
 try { if (localStorage.getItem(DEBUG)) debugPanel(true); } catch { /* no store */ }
 
 // Keys the game may be given; none is a browser's or a system's.
-const NAMES = { ' ': 'space', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'enter', Backspace: 'backspace', '[': '[', ']': ']', ',': ',', '\\': '\\' };
+const NAMES = { ' ': 'space', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Home: 'home', End: 'end', Enter: 'enter', Backspace: 'backspace', '[': '[', ']': ']', ',': ',', '\\': '\\' };
+// X_eTaL's host names neither the page keys nor the mouse wheel, so a
+// picture that says it scrolls (its svg's data-scrolls, as the hall of
+// deeds) is given them as commands: Page Up and Page Down "choose 7 -1"
+// and "choose 7 1", a notch of the wheel up or down "choose 6 -1" and
+// "choose 6 1". Elsewhere they are not the game's.
+const scrolls = () => !!flat.querySelector('svg[data-scrolls]');
+let wheeled = 0;
+el('stage').addEventListener('wheel', (e) => {
+  if (!scrolls()) return;
+  e.preventDefault();
+  wheeled += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+  for (let n = 0; Math.abs(wheeled) >= 40 && n < 10; n++) { feed(`choose 6 ${Math.sign(wheeled)}`); wheeled -= Math.sign(wheeled) * 40; }
+  if (Math.abs(wheeled) >= 40) wheeled = 0;
+}, { passive: false });
 window.addEventListener('keydown', (e) => {
   // ~ always starts the game again from its save: the page's own key,
   // answered however stuck the game is
@@ -310,6 +327,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === '`') { e.preventDefault(); debugPanel(!debugOn); return; }
   // Escape leaves any game for the map (the loop's own command)
   if (e.key === 'Escape') { e.preventDefault(); feed('choose 0 0'); return; }
+  if ((e.key === 'PageUp' || e.key === 'PageDown') && scrolls()) { e.preventDefault(); feed(`choose 7 ${e.key === 'PageUp' ? -1 : 1}`); return; }
   const name = NAMES[e.key] || (/^[a-z0-9?]$/i.test(e.key) ? e.key.toLowerCase() : '');
   if (!name && e.key !== 'Shift') return;
   e.preventDefault();

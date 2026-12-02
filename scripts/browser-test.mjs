@@ -344,9 +344,28 @@ await space();
 check((await caption()).includes("1 won"), "called done, it is counted on the map");
 check(/Gold 1, experience 2\./.test(await caption()), "and it brought a coin and some experience");
 await page("window.game.feed('choose 1 17'), 1");
-check((await caption()).startsWith("The hall of deeds. Experience 2, gold 1. Quests 0 of 4; achievements 0 of 7."), "the hall of deeds shows experience, gold, quests and achievements");
+check((await caption()).startsWith("The hall of deeds. Experience 2, gold 1. Quests 0 of 7; achievements 0 of 11."), "the hall of deeds shows experience, gold, quests and achievements");
 check((await caption()).includes("[ ] Hold the bridge in summer") && (await caption()).includes("? ? ?"), "quests to do are named, achievements not earned are hidden");
-check(await page("document.querySelector('#flat svg').getBoundingClientRect().height > 0 && [...document.querySelectorAll('#flat svg text:not([text-anchor])')].every((x) => x.getBoundingClientRect().top > document.getElementById('stage').getBoundingClientRect().top)"), "all of it fits the picture");
+// The hall is a page X_eTaL draws (D41): one long list in sections,
+// so many lines in view, its own scroll bar; real keys and the wheel
+// scroll it.
+const hallText = "[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).join('|')";
+check(/\|Common\. Quests 0 of 1; achievements 0 of 4\.\|/.test(await page(hallText)) && /\|Defender\. /.test(await page(hallText)) && /\|Attacker\. /.test(await page(hallText)), "in sections: Common, Defender, Attacker, each with its count");
+check(await page("!!document.querySelector('#flat svg[data-scrolls] #scroll') && document.querySelectorAll('#flat svg > text').length === 21"), "only the lines in view are drawn (18), with a scroll bar");
+check(await page("(() => { const s = document.querySelector('#flat svg').getBoundingClientRect(); const st = document.getElementById('stage').getBoundingClientRect(); const bar = document.querySelector('#scroll rect').getBoundingClientRect(); return s.top >= st.top - 1 && s.bottom <= st.bottom + 1 && [...document.querySelectorAll('#flat svg text')].every((x) => { const r = x.getBoundingClientRect(); return r.left >= s.left && r.right <= bar.left && r.bottom <= s.bottom; }); })()"), "the page fits the view, every line left of the scroll bar");
+check((await caption()).includes("Lines 1 to 18 of 23."), "the first 18 lines of 23 are in view");
+for (const type of ["keyDown", "keyUp"]) await key(type, "End", "End", 35);
+check((await caption()).includes("Lines 6 to 23 of 23.") && (await caption()).includes("[ ] Walk the besiegers' camp"), "End scrolls to the attacker's last deeds");
+const [mx, my] = await where(600, 400);
+await send("Input.dispatchMouseEvent", { type: "mouseWheel", x: mx, y: my, deltaX: 0, deltaY: -40 });
+check(await until("window.game.picture().includes('Lines 3 to 20 of 23.')", 3000), "a notch of the mouse wheel up scrolls three lines");
+for (const type of ["keyDown", "keyUp"]) await key(type, "Home", "Home", 36);
+check((await caption()).includes("Lines 1 to 18 of 23."), "Home goes back to the top");
+for (const type of ["keyDown", "keyUp"]) await key(type, "PageDown", "PageDown", 34);
+check((await caption()).includes("Lines 6 to 23 of 23."), "Page Down goes a page down (to the end: the list is little more than a page)");
+for (const type of ["keyDown", "keyUp"]) await key(type, "Home", "Home", 36);
+await send("Input.dispatchMouseEvent", { type: "mouseWheel", x: mx, y: my, deltaX: 0, deltaY: 40 });
+check(await until("window.game.picture().includes('Lines 4 to 21 of 23.')", 3000), "and a notch down three lines down");
 if (capture) {
   await sleep(500);
   const hall = await send("Page.captureScreenshot", { format: "png" });

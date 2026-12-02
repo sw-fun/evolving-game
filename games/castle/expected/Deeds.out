@@ -1,4 +1,6 @@
 l:c_ount : Char -> Int
+l:p_roblem : Char -> Char
+l:s_ides : Char -> Box Char
 l:n_ames : Char -> Box Char
 l:d_one : (Num a, Truthy b) => (Char, (Box Char, a)) -> b
 l:m_et : Truthy a => (Char, (Box Char, Int)) -> a

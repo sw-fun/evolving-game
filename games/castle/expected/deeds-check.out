@@ -1,0 +1,34 @@
+0
+deed.season-summer defend
+deed.every-season defend
+deed.way-in common
+deed.cross defend
+deed.first-win defend
+deed.inside defend
+deed.purse common
+deed.veteran common
+deed.wanderer common
+deed.cartographer common
+deed.breached defend
+deed.storm-summer attack
+deed.storm-every attack
+deed.camp-walked attack
+deed.first-through attack
+deed.siege-failed attack
+deed.storm-geared attack
+deed.scout attack
+5 6 7
+fixtures/bad-deed-side.toml: deed.stormed.side: "besiege" is not one of common, defend, attack
+fixtures/bad-deed-kind.toml: deed.held.kind: "medal" is not one of quest, achievement
+fixtures/bad-deed-missing.toml: deed.held.side: "" is not one of common, defend, attack
+siege ../defense/attack-1.toml: left
+
+siege ../defense/attack-1.toml: left
+
+siege ../defense/attack-1.toml: won
+deed.storm-summer deed.first-through deed.storm-geared
+siege ../defense/attack-2.toml: won
+deed.veteran deed.storm-summer deed.storm-every deed.first-through deed.storm-geared
+deed.way-in deed.veteran deed.storm-summer deed.storm-every deed.first-through deed.storm-geared
+deed.way-in deed.veteran deed.storm-summer deed.storm-every deed.camp-walked deed.first-through deed.storm-geared deed.scout
+2 0 6

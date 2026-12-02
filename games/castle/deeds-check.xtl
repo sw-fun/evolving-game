@@ -1,0 +1,101 @@
+#!/usr/bin/env xetal
+## The deeds' sides, and the attacker's deeds earned, proved. Every deed
+## of the castle's file has a side (common, defend or attack); a file
+## whose kind or side is wrong is a message naming the file and the
+## field. The attacker's deeds are earned from what the games played
+## leave in the world, as the castle's program does it after every game
+## (play.xtl's u:a_fter): the outcome made, the place marked done when
+## won, the places won counted, and every deed met awarded. The sieges
+## are Attacking.xtl's, played on the events of their own goldens
+## (games/defense/gear.xtl, games/defense/attack.xtl); the battlefield
+## on foot is Roaming.xtl's, walked on the way of games/walk/roam.xtl.
+"ak:" u_se< "Attacking"
+"dd:" u_se< "Deeds"
+"md:" u_se< "Mode"
+"rm:" u_se< "Roaming"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vn:" u_se< "Venues"
+
+file := "castle.toml"
+
+# The file's deeds are right; each one's side.
+t_ally dd:p_roblem file
+_ := t:l_ines '{ k -> e_nclose (d_isclose k s_elect dd:n_ames file) c_at " " c_at d_isclose k s_elect dd:s_ides file } e_ach r_ange dd:c_ount file
+# How many deeds each side has: common, defend, attack.
+'{ side -> '+ r_/ '{ x -> (d_isclose side) m_atch d_isclose x } e_ach dd:s_ides file } e_ach "common" "defend" "attack"
+# Wrong files: a side that is none of the three, a kind neither quest
+# nor achievement, a deed with no side.
+dd:p_roblem "fixtures/bad-deed-side.toml"
+dd:p_roblem "fixtures/bad-deed-kind.toml"
+dd:p_roblem "fixtures/bad-deed-missing.toml"
+
+## The world after a game at a place (its number in the castle's file),
+## as the castle's program makes it: the outcome's changes, and when it
+## was won its rewards, the place marked done and counted; then every
+## deed met awarded.
+u:a_fter := { (world, k) outcome ->
+  (status, _, _) := outcome
+  next := world md:a_fter outcome
+  n_ot status = md:won ? dd:a_ward (file, next)
+  dd:a_ward (file, (next md:s_et (vn:d_one (file, k), 1)) md:a_dd ("stat.won", 1))
+}
+## The place's number in the castle's file, by its name.
+u:a_t := { id -> f_irst (vn:n_ames file) i_ndexOf e_nclose id }
+## The deeds a world has achieved, by name, on one line.
+u:d_eeds := { world -> " " st:j_oin (dd:d_one (file, world)) r_eplicate dd:n_ames file }
+## A siege played: its level, the world it starts from, its events; how
+## it ended, and its outcome.
+u:s_iege := { (level, world) events ->
+  (_, s) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (events, ak:n_ew (level, world, 1))
+  outcome := ak:o_utcome s
+  (status, _, _) := outcome
+  _ := p_rint! "siege " c_at level c_at ": " c_at md:s_tatusName status
+  outcome
+}
+## A world with so much of each gear: armor, kits, revives.
+u:g_eared := { (a, k, r) -> ((md:nothing md:s_et ("gear.armor", a)) md:s_et ("gear.healthkit", k)) md:s_et ("gear.revive", r) }
+
+## The summer siege's events (games/defense/gear.xtl): five runners,
+## three brutes, a runner, then the march, a kit used twelve seconds in.
+sends := ("key 1" "key space" "key space" "key space" "key space" "key space" "key 2" "key space" "key space" "key space" "key 1" "key space")
+march := sends c_at (120 r_eshape e_nclose "tick 0.1") c_at (e_nclose "key h") c_at 480 r_eshape e_nclose "tick 0.1"
+## The snow siege won (games/defense/expected/attack.in): shield
+## bearers and runners, then forty-five seconds of the march.
+snow := ("key 3" "key space" "key space" "key space" "key 1" "key space" "key 3" "key space" "key space" "key space" "key 1" "key space" "key 3" "key space") c_at 900 r_eshape e_nclose "tick 0.05"
+summer := u:a_t "bridge-attack-1"
+
+# A new attacker's first siege, without gear: none of the nine creeps
+# gets through and the gold is spent. The siege failed.
+one := (md:nothing, summer) u:a_fter ("../defense/attack-1.toml", md:nothing) u:s_iege march
+u:d_eeds one
+# Again with two pieces of armor: two creeps reach the gate, but too few
+# and the siege fails again. First through.
+two := (one, summer) u:a_fter ("../defense/attack-1.toml", u:g_eared (2, 0, 0)) u:s_iege march
+u:d_eeds two
+# With all the dungeon's gear: five reach the gate and the summer bridge
+# is stormed. Storm the bridge in summer, and Armed from the depths.
+three := (two, summer) u:a_fter ("../defense/attack-1.toml", u:g_eared (2, 2, 3)) u:s_iege march
+u:d_eeds three
+# The snow siege won as well: Storm the bridge in every season (and,
+# with the experience the sieges brought, Veteran, a common deed).
+four := (three, u:a_t "bridge-attack-2") u:a_fter ("../defense/attack-2.toml", md:nothing) u:s_iege snow
+u:d_eeds four
+
+# The battlefield on foot walked to the gate (games/walk/roam.xtl's
+# way): Find the way in, a common deed. With the winter camp walked
+# too (the castle marks it done when its walk is won, as Roaming's
+# outcome says: won, and the way in walked): Walk the besiegers' camp,
+# and Scout.
+u:t_icks := { n -> n r_eshape e_nclose "tick 0.05" }
+u:t_urn := { code -> (e_nclose "choose 2 " c_at code) c_at (u:t_icks 18) c_at e_nclose "choose 3 " c_at code }
+u:g_o := { n -> (e_nclose "choose 2 87") c_at (u:t_icks n) c_at e_nclose "choose 3 87" }
+way := (u:g_o 32) c_at (u:t_urn "39") c_at (u:g_o 80) c_at (u:t_urn "37") c_at (u:g_o 24) c_at (u:t_urn "37") c_at (u:g_o 56) c_at (u:t_urn "39") c_at (u:g_o 48) c_at (u:t_urn "39") c_at (u:g_o 32) c_at (u:t_urn "37") c_at u:g_o 80
+(_, walked) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (way, rm:n_ew ("../walk/roam.toml", md:nothing, 1))
+afoot := (four, u:a_t "on-foot") u:a_fter rm:o_utcome walked
+u:d_eeds afoot
+camped := (afoot, u:a_t "camp") u:a_fter (md:won, md:nothing md:s_et ("fact.walked-in", 1), md:nothing)
+u:d_eeds camped
+# By side: two common deeds, none of the defender's, all seven of the
+# attacker's.
+'{ side -> '+ r_/ (dd:d_one (file, camped)) & '{ x -> (d_isclose side) m_atch d_isclose x } e_ach dd:s_ides file } e_ach "common" "defend" "attack"
