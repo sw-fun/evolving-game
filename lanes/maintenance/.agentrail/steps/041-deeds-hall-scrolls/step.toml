@@ -1,9 +1,9 @@
 number = 41
 slug = "deeds-hall-scrolls"
-status = "pending"
+status = "completed"
 description = "D41: the hall of deeds (Ledger.xtl) is one long list in three sections, Commo..."
 role = "production"
 context_files = []
 created_at = "2026-12-01T08:54:00"
-commits = []
-reserved_for = "agent: hall of deeds"
+completed_at = "2026-12-01T18:41:44"
+commits = ["d21edba9dc06c9a7639e7df03e90751a3bf0a1bb"]

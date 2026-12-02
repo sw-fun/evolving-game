@@ -1,0 +1,1 @@
+D41: deeds have sides; seven attacker deeds proven earned (D55).
