@@ -1375,6 +1375,38 @@ defaults drawn from the repositories above.
   wrong `towers-hard`), `games/castle/castle.xtl` (the straight walk
   won at Normal, standing in reach lost on Hard after B) and the browser test's camp.
 
+- D61. Callings give advantages that grow with experience; a market
+  sells gear and spells (the user, 2026-12-01: "we need different
+  player profiles to have advantages, spy can sneak by towers (hard to
+  see, hard to hit). Strong players should have more health. Wizards
+  should be able to cast a smoke screen, etc. Idle game variations
+  might give strength, agility, speed, spells, stealth. Or we could
+  have a marketplace to exchange coins for armor, shields, spells of
+  (strength, healing, agility, stealth, etc.)"; and "we also need xp,
+  for the different character types. strong characters grow stronger,
+  stealth characters get stealthier, etc. as they complete more
+  accomplishments"):
+  - Each calling's advantage is data (front.toml or a callings file),
+    read by the modes through the world (the profile's calling), never
+    a side channel: Soldier, more health; Spy, stealth (towers see
+    you from closer and miss more); Witch/Warlock, a smoke screen (a
+    key: towers blind for a few seconds, then a recharge); Thief, a
+    faster run; Merchant, things cost less; Engineer, stronger towers
+    built; Herald, bigger rewards. The calling screen's promises are
+    made true.
+  - An advantage grows with the profile's level (experience from
+    places won and deeds, both sides), by a step a level to a cap,
+    and the profile's home says what it is now ("Level 4 Spy: towers
+    see you at 3 tiles, not 4").
+  - The market (with the city's merchant, step 024): coins buy armor,
+    shields, and potions or scrolls (strength: more health; healing;
+    agility: speed; stealth; smoke), kept in the world as gear (D37)
+    and spent on foot and in sieges. The idle games earn coins; the
+    market spends them.
+  - Balance: an advantage helps and never wins a level by itself;
+    every level stays winnable at level 1 for every calling and is not
+    trivial at the cap (D58's invariants check both).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

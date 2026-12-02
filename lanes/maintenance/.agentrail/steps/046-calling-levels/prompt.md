@@ -1,0 +1,1 @@
+D61: an advantage grows with the profile's level (experience from places won and deeds, both sides), a step a level to a cap, as data; the profile's home says what it is now. Goldens: level 1 and the cap for each calling; every level still winnable at level 1 and not trivial at the cap (D58's invariants).

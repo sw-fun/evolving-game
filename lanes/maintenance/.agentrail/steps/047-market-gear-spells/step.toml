@@ -1,0 +1,9 @@
+number = 47
+slug = "market-gear-spells"
+status = "pending"
+description = "D61 and step 024: the market in the city, at the merchant's stall: coins buy ..."
+role = "production"
+context_files = []
+created_at = "2026-12-02T00:41:54"
+commits = []
+reserved_for = "agent: callings and market"
