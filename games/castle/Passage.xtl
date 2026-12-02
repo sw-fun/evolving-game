@@ -9,17 +9,21 @@
 ##
 ## The state is (stage, the raycaster's own state, the keys held: a 1
 ## for each of up, down, left, right, W, S, A, D that is down, 1 when
-## the mini map is hidden, the chaser). A key held moves you every
-## tick, so turning and walking are smooth; a key event alone (a
-## script's) is one step. M shows and hides the mini map. Only time
-## (a tick) moves the chaser.
+## the mini map is hidden, the chaser, how far a click still walks
+## you). A key held moves you every tick, so turning and walking are
+## smooth; a key event alone (a script's) is one step. Walking into a
+## wall at a slant slides along it: each axis is moved on its own, as
+## on foot (Roaming, D35). A click on the view turns you to face the
+## place clicked and walks you there, at a key's pace, as a click on
+## the ground does on foot (D33); a wall, the place reached or a key
+## going down stops it. M shows and hides the mini map. Only time (a
+## tick) moves the chaser.
 ## Import: "ps:" u_se< "Passage"
 
 "md:" u_se< "Mode"
 "rc:" u_se< "Rays"
 "rg:" u_se< "Rng"
 "sm:" u_se< "Sim"
-"st:" u_se< "Strings"
 "t:" u_se< "Text"
 "vw:" u_se< "View"
 
@@ -44,11 +48,92 @@ FAR := f_loor 4 s_elect chase
 ## The picture as Rays.xtl draws it: its width, the view's top and
 ## height, the view's width (raycaster.toml's moves), and the mini map's
 ## corner.
-WIDE := 3 s_elect '{ x -> f_loat f_irst n_umbers d_isclose x } e_ach "raycaster.toml" []L_IST "moves"
+moves := '{ x -> f_loat f_irst n_umbers d_isclose x } e_ach "raycaster.toml" []L_IST "moves"
+WIDE := 3 s_elect moves
+## How far a step goes (a key, or a key held a tick), and so how fast
+## a click walks you: a step every twentieth of a second, the page's
+## tick, and never more than half a tile at once.
+STEP := f_irst moves
+SPEED := STEP / 0.05
 TOP := 60.0
 HIGH := 500.0
 MAPX := 788.0 - 8.0 * f_loat C
 MAPY := 72.0
+
+### Walking
+
+## What is on the tiles at x, y (any number of them), as Rays.xtl reads
+## the map: 0 floor, 1 a wall, 5 the door; beyond the map, a wall.
+KIND := (".@E" i_ndexOf cells) s_elect 0 0 5 1
+h:k_ind := { (x, y) ->
+  c := f_loor x
+  r := f_loor y
+  out := (c < 0) | (r < 0) | (c >= C) | r >= R
+  k := 1 + (C * 0 m_ax r m_in R - 1) + 0 m_ax c m_in C - 1
+  (k s_elect KIND) m_ax 0 + out
+}
+## What the four corners of your square (0.2 tiles round x, y) are on.
+h:c_orners := { (x, y) -> h:k_ind (x + 0.2 -0.2 0.2 -0.2, y + 0.2 0.2 -0.2 -0.2) }
+## You moved by (dx, dy) as Rays.xtl moves you (out if the door is
+## there; there if you fit), but a move that does not fit is tried
+## again along each axis alone, so a wall met at a slant slides you
+## along it; stopped only when neither fits.
+h:s_lide := { r (dx, dy) ->
+  (x, y, a, t, st) := r
+  st > 0 ? r
+  xs := (x + dx) c_at (x + dx) c_at x
+  ys := (y + dy) c_at y c_at y + dy
+  ks := '{ i -> e_nclose h:c_orners (i s_elect xs, i s_elect ys) } e_ach r_ange 3
+  door := '{ k -> '| r_/ 5 = d_isclose k } e_ach ks
+  fits := '{ k -> '& r_/ 0 = d_isclose k } e_ach ks
+  go := f_irst (w_here door | fits) c_at 4
+  go > 3 ? r
+  go s_elect door ? (x, y, a, t, 1)
+  (go s_elect xs, go s_elect ys, a, t, st)
+}
+## A key: up (or w) steps ahead, down (or s) back, a and d sideways, all
+## sliding along walls; left and right turn (Rays.xtl's own); other
+## keys do nothing.
+h:k_ey := { r name ->
+  k := h:names i_ndexOf e_nclose name
+  (k = 3) | (k = 4) | k > 8 ? r rc:k_ey name
+  (_, _, a, _, _) := r
+  f := (1 2 5 6 7 8 i_ndexOf k) s_elect 1.0 -1.0 1.0 -1.0 0.0 0.0
+  g := (1 2 5 6 7 8 i_ndexOf k) s_elect 0.0 0.0 0.0 0.0 -1.0 1.0
+  r h:s_lide (STEP * (f * c_os a) - g * s_in a, STEP * (f * s_in a) + g * c_os a)
+}
+## A click on the picture at px, py: you turned to face it, and how far
+## to walk (-1 for a click off the view or on the mini map shown). The
+## view's columns run from WIDE to the left to WIDE to the right of
+## where you face; a click on the floor is as far as a wall whose foot
+## is drawn there, one on a wall (or above the horizon) as far as that
+## wall, less 0.3 tiles, and never farther than 12 tiles.
+h:c_lick := { (r, hidden) p ->
+  (x, y, a, t, st) := r
+  (px, py) := (f_irst p, 2 s_elect p)
+  map := (hidden = 0) & (px >= MAPX) & (px <= MAPX + 8.0 * f_loat C) & (py >= MAPY) & py <= MAPY + 8.0 * f_loat R
+  map | (py < TOP) | (py > TOP + HIGH) | (px < 0.0) | px > 800.0 ? (r, -1.0)
+  cam := (px / 400.0) - 1.0
+  sees := rc:s_ees r
+  rays := t_ally sees
+  col := 1 + 0 m_ax (rays - 1) m_in f_loor 0.5 * (f_loat rays) * cam + 1.0
+  wall := col s_elect 3 s_elect_2 sees
+  below := py - TOP + 0.5 * HIGH
+  ground := (0.45 * HIGH) / 0.01 m_ax below
+  far := 0.0 m_ax 12.0 m_in (wall - 0.3) m_in ground
+  ((x, y, a + a_tan WIDE * cam, t, st), far * (1.0 + (WIDE * cam) ^ 2.0) ^ 0.5)
+}
+## A click's walk, dt seconds of it: on the way you face, sliding along
+## walls; stopped when there or when nothing moves you.
+h:o_n := { (r, walk) dt ->
+  walk <= 0.0 ? (r, 0.0)
+  (x, y, a, _, _) := r
+  go := walk m_in 0.5 m_in SPEED * dt
+  moved := r h:s_lide (go * c_os a, go * s_in a)
+  (mx, my, _, _, _) := moved
+  (mx = x) & my = y ? (moved, 0.0)
+  (moved, walk - go)
+}
 
 ## The tile (1 to R * C, row by row) at x, y.
 h:t_ile := { (x, y) -> 1 + (C * f_loor y) + f_loor x }
@@ -114,14 +199,14 @@ h:c_aught := { (r, chaser) -> 0.16 > '+ r_/ ((2 t_ake chaser) - 2 t_ake rc:y_ou 
 l:mode := "raycaster"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The second maze: find the door. Something comes after you: outrun it.\nW S or Up Down: walk. Left Right: turn. A D: step sideways. Hold a key to keep going. M: the mini map.\nEsc or the Map button leaves it."
+l:help := "The second maze: find the door. Something comes after you: outrun it.\nW S or Up Down: walk. Left Right: turn. A D: step sideways. Hold a key to keep going. Click the view to walk where you clicked. M: the mini map.\nEsc or the Map button leaves it."
 
-# :: (Any a, Num b, Num c, Num d, Num e) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Float, Float, Float, Float, c), d, e, Float)
+# :: (Any a, Num b, Num c, Num d, Num e) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Float, Float, Float, Float, c), d, e, Float, Float)
 ## A new game: you at the start, no key held, the chaser waiting
-## behind you.
+## behind you, no click walking you.
 l:n_ew := { (file, world, seed) ->
   r := rc:n_ew seed
-  (md:s_tage file, r, 8 r_eshape 0, 0, h:n_ew (r, seed))
+  (md:s_tage file, r, 8 r_eshape 0, 0, h:n_ew (r, seed), 0.0)
 }
 ## The keys that can be held, by the page's code for each, and the
 ## names the raycaster knows them by.
@@ -134,46 +219,62 @@ h:h_old := { held (code, to) -> (held * n_ot h:codes = code) + to * h:codes = co
 h:a_ct := { (r, held) k ->
   k > 8 ? r
   0 = k s_elect held ? (r, held) h:a_ct k + 1
-  ((r rc:k_ey d_isclose k s_elect h:names), held) h:a_ct k + 1
+  ((r h:k_ey d_isclose k s_elect h:names), held) h:a_ct k + 1
 }
-## A tick: the clock and you moved, by every key held; then the chaser.
-h:t_ick := { (stage, r, held, hidden, chaser) dt ->
-  moved := ((r, held) h:a_ct 1) rc:t_ick dt
-  y := rc:y_ou moved
-  0 < rc:s_tatus moved ? (stage, moved, held, hidden, chaser)
-  (stage, moved, held, hidden, chaser h:w_alk (f_irst y, 2 s_elect y, dt))
+## A tick: the clock and you moved, by every key held and by a click's
+## walk; then the chaser.
+h:t_ick := { (stage, r, held, hidden, chaser, walk) dt ->
+  (walked, left) := (((r, held) h:a_ct 1) rc:t_ick dt, walk) h:o_n dt
+  y := rc:y_ou walked
+  0 < rc:s_tatus walked ? (stage, walked, held, hidden, chaser, 0.0)
+  (stage, walked, held, hidden, chaser h:w_alk (f_irst y, 2 s_elect y, dt), left)
 }
-# :: (Any a, Num b, Num c, Truthy c, Num d) => (a, (Float, Float, Float, Float, b), c, d, Float) -> (Char, Float, Char) -> (a, (Float, Float, Float, Float, b), c, d, Float)
+# :: (Any a, Num b, Num c, Truthy c, Num d) => (a, (Float, Float, Float, Float, b), c, d, Float, Float) -> (Char, Float, Char) -> (a, (Float, Float, Float, Float, b), c, d, Float, Float)
 ## The state after an event: a tick moves the clock, you by every key
 ## held, and the chaser; a key going down or coming up (choose 2 CODE,
-## choose 3 CODE) is held or let go; a key event is one step; M shows
-## or hides the mini map. Out of the door or caught, nothing moves.
-l:s_tep := { (stage, r, held, hidden, chaser) e ->
-  s := (stage, r, held, hidden, chaser)
+## choose 3 CODE) is held or let go; a key event is one step; a key
+## going down or a key event ends a click's walk; a click on the view
+## turns you and starts one; M shows or hides the mini map. Out of the
+## door or caught, nothing moves.
+l:s_tep := { (stage, r, held, hidden, chaser, walk) e ->
+  s := (stage, r, held, hidden, chaser, walk)
   (0 < rc:s_tatus r) | h:c_aught (r, chaser) ? s
   e sm:i_s "tick" ? s h:t_ick f_irst sm:n_umbers e
-  "key m" m_atch sm:l_ine e ? (stage, r, held, 1 - hidden, chaser)
-  (e sm:i_s "key") & 0 = '+ r_/ held ? (stage, r rc:k_ey sm:o_ld e, held, hidden, chaser)
+  "key m" m_atch sm:l_ine e ? (stage, r, held, 1 - hidden, chaser, walk)
+  (e sm:i_s "key") & 0 = '+ r_/ held ? (stage, r h:k_ey sm:o_ld e, held, hidden, chaser, 0.0)
+  e sm:i_s "key" ? (stage, r, held, hidden, chaser, 0.0)
+  e sm:i_s "click" ? (stage, (r, hidden) h:c_lick 2 t_ake sm:n_umbers e, held, hidden, chaser) h:s_tarted walk
   n_ot e sm:i_s "choose" ? s
   n := f_loor sm:n_umbers e
-  2 = f_irst n ? (stage, r, held h:h_old (2 s_elect n, 1), hidden, chaser)
-  3 = f_irst n ? (stage, r, held h:h_old (2 s_elect n, 0), hidden, chaser)
+  2 = f_irst n ? (stage, r, held h:h_old (2 s_elect n, 1), hidden, chaser, walk * f_loat n_ot (2 s_elect n) m_ember? h:codes)
+  3 = f_irst n ? (stage, r, held h:h_old (2 s_elect n, 0), hidden, chaser, walk)
   s
+}
+## The state once a click has turned you: the walk it began, or the one
+## going on when the click was off the view.
+h:s_tarted := { (stage, turned, held, hidden, chaser) walk ->
+  (r, far) := turned
+  far >= 0.0 ? (stage, r, held, hidden, chaser, far)
+  (stage, r, held, hidden, chaser, walk)
 }
 # :: Any a => a -> Box Char
 ## The events it takes.
-l:l_egal := { s -> "tick DT" "choose 2 CODE" "choose 3 CODE" "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key m" }
-# :: (Any a, Num b, Any c, Any d) => (a, (Float, Float, Float, Float, b), c, d, Float) -> Int
+l:l_egal := { s -> "tick DT" "choose 2 CODE" "choose 3 CODE" "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key m" "click X Y" }
+# :: (Any a, Num b, Any c, Any d, Any e) => (a, (Float, Float, Float, Float, b), c, d, Float, e) -> Int
 ## Won out of the door; lost when caught; playing until then.
-l:s_tatus := { (_, r, _, _, chaser) ->
+l:s_tatus := { (_, r, _, _, chaser, _) ->
   0 < rc:s_tatus r ? md:won
   h:c_aught (r, chaser) ? md:lost
   md:playing
 }
-# :: (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, e) -> e
+# :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, d, e, f) -> e
 ## The chaser: where it is (x, y), where it walks to (x, y), the
 ## seconds it still waits.
-l:c_haser := { (_, _, _, _, chaser) -> chaser }
+l:c_haser := { (_, _, _, _, chaser, _) -> chaser }
+# :: (Any a, Any c, Any d, Any e, Any f, Any g) => (a, (b, b, b, b, c), d, e, f, g) -> b
+## Where you are (x, y), which way you face (radians, 0 east, turning
+## right as it grows), and the seconds played.
+l:y_ou := { (_, r, _, _, _, _) -> rc:y_ou r }
 
 ### What it shows
 
@@ -200,7 +301,7 @@ h:d_ot := { chaser -> @ f_ormat< "<circle class=\"chaser-dot\" cx=\"{f_loor MAPX
 ## A text put into the picture before the first of something in it
 ## (left out when that is not there).
 h:b_efore := { svg (mark, extra) ->
-  at := mark st:f_ind svg
+  at := mark vw:f_ind svg
   0 = t_ally at ? svg
   (((f_irst at) - 1) t_ake svg) c_at extra c_at ((f_irst at) - 1) d_rop svg
 }
@@ -214,10 +315,10 @@ h:c_oming := { (r, chaser) ->
   steps := (h:t_ile (f_irst chaser, 2 s_elect chaser)) s_elect h:s_teps h:t_ile (f_irst y, 2 s_elect y)
   @ f_ormat< " Something is coming, {steps} steps behind: outrun it."
 }
-# :: (Any a, Num b, Any c, Num d) => (a, (Float, Float, Float, Float, b), c, d, Float) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Num b, Any c, Num d, Any e) => (a, (Float, Float, Float, Float, b), c, d, Float, e) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: what the rays see, the chaser among the walls (and a
 ## dot on the mini map), with the mini map or without it.
-l:v_iew := { (stage, r, _, hidden, chaser) ->
+l:v_iew := { (stage, r, _, hidden, chaser, _) ->
   drawn := rc:d_raw r
   you := 4 t_ake rc:y_ou r
   dotted := drawn h:b_efore ("<g class=\"you\">", h:d_ot chaser)
@@ -230,15 +331,15 @@ l:v_iew := { (stage, r, _, hidden, chaser) ->
 ## better seam: a drawing without it is an ask of X_eTaL-games.
 h:w_ithoutMap := { hide svg ->
   n_ot hide ? svg
-  tile := "width=\"8\" height=\"8\"" st:f_ind svg
-  you := "<g class=\"you\">" st:f_ind svg
+  tile := "width=\"8\" height=\"8\"" vw:f_ind svg
+  you := "<g class=\"you\">" vw:f_ind svg
   (0 = t_ally tile) | 0 = t_ally you ? svg
-  start := 'm_ax r_/ "<rect" st:f_ind (f_irst tile) t_ake svg
+  start := 'm_ax r_/ "<rect" vw:f_ind (f_irst tile) t_ake svg
   rest := (f_irst you) - 1
-  end := rest + 3 + f_irst "</g>" st:f_ind rest d_rop svg
+  end := rest + 3 + f_irst "</g>" vw:f_ind rest d_rop svg
   ((start - 1) t_ake svg) c_at end d_rop svg
 }
-# :: (Any a, Num b, Any c, Any d) => (a, (Float, Float, Float, Float, b), c, d, Float) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num b, Any c, Any d, Any e) => (a, (Float, Float, Float, Float, b), c, d, Float, e) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: it is known walked, and it brings experience; caught,
 ## nothing changes (the place stays open).
 l:o_utcome := { s ->

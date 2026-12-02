@@ -99,7 +99,8 @@ there is no thunder. `storm.xtl` shows the strikes of a minute and the
 view at a strike and between strikes.
 
 M shows a mini map and M again hides it: at the picture's top left,
-the tiles you may walk on (the streets, in the city), the gate or
+the tiles you may walk on (the streets, in the city), dark on a light
+ground where you may not walk, so it reads as a maze, the gate or
 door you are looking for, and you on them, a dot with a line the way
 you face. It is drawn by `lib/View` (`vw:m_ini`), over the 3D view
 too; `roam.xtl` shows it in the city. The caption under every walk

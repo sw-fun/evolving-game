@@ -1,0 +1,56 @@
+#!/usr/bin/env xetal
+## The second maze (Passage.xtl) walked as on foot (feedback F35): a
+## walk into a wall at a slant slides along it, each axis moved on its
+## own, as Roaming does (D35); and a click on the view walks you toward
+## where you clicked, as a click does on foot (D33): you turn to face
+## it and walk at the pace of a key held until you are there, a wall
+## stops you, or a key goes down.
+"md:" u_se< "Mode"
+"ps:" u_se< "Passage"
+"rc:" u_se< "Rays"
+
+file := "castle.toml"
+## The state after events, from a new maze (seed 1).
+u:p_lay := { lines ->
+  (_, s) := 'ps:l_egal 'ps:s_tatus 'ps:s_tep md:r_esult (lines, ps:n_ew (file, md:nothing, 1))
+  s
+}
+## Where you are and which way you face (x, y, radians), rounded to a
+## hundredth.
+u:y_ou := { s -> (f_loat f_loor 0.5 + 100.0 * 3 t_ake ps:y_ou s) / 100.0 }
+## So many events of one kind.
+u:t_imes := { (n, e) -> n r_eshape e_nclose e }
+
+# You start at 1.5 1.5 facing east, along the first corridor (row 1,
+# the wall above at y 1.0). Turned a little left (north of east), W
+# eight times walks into the wall above at a slant: the first steps go
+# up and on; at the wall you slide on east along it (y stays 0.2 off
+# the wall, at 1.2), where you used to stop.
+u:y_ou u:p_lay ("key left" "key left" "key left") c_at u:t_imes (8, "key w")
+u:y_ou u:p_lay ("key left" "key left" "key left") c_at u:t_imes (20, "key w")
+# The same held (W down, ticks, W up) slides the same.
+u:y_ou u:p_lay ("key left" "key left" "key left" "choose 2 87") c_at (u:t_imes (20, "tick 0.05")) c_at e_nclose "choose 3 87"
+# Square into the wall (facing north) there is nothing to slide along:
+# you stop where the slant stopped short of it before (y 1.25).
+u:y_ou u:p_lay (u:t_imes (12, "key left")) c_at u:t_imes (8, "key w")
+
+# A click on the floor straight ahead (the view's middle column, 90
+# below the horizon at 310: 2.5 tiles ahead) walks you there, at a
+# key's pace (an eighth of a tile a twentieth of a second): a step
+# after a tick, half way after half a second, there after a second,
+# and no farther.
+u:y_ou u:p_lay ("click 400 400" "tick 0.05")
+u:y_ou u:p_lay (e_nclose "click 400 400") c_at u:t_imes (10, "tick 0.05")
+u:y_ou u:p_lay (e_nclose "click 400 400") c_at u:t_imes (30, "tick 0.05")
+# A click to the left or right turns you that way: the column clicked
+# is as far round as it is drawn (left north of east, right south).
+u:y_ou u:p_lay (e_nclose "click 100 300")
+u:y_ou u:p_lay (e_nclose "click 790 500")
+# Facing south (twelve turns right), a click on the wall at the end of
+# the corridor (above the horizon) walks you to it: the wall at y 6.0,
+# you 0.3 short of it.
+u:y_ou u:p_lay (u:t_imes (12, "key right")) c_at (e_nclose "click 400 200") c_at u:t_imes (50, "tick 0.05")
+# A key going down ends the walk a click began.
+u:y_ou u:p_lay ("click 400 400" "tick 0.05" "tick 0.05" "choose 2 37" "choose 3 37") c_at u:t_imes (10, "tick 0.05")
+# A click off the view (the top line) does nothing.
+u:y_ou u:p_lay (e_nclose "click 400 20") c_at u:t_imes (10, "tick 0.05")

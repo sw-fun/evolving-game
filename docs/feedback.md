@@ -42,10 +42,10 @@ commit), won't fix (why), duplicate (of which).
 | F29 | 2026-11-29 | The bridge troll's talk does not show the gold you carry, so his toll (up to 50, D28) cannot be weighed. | fixed (D42): every talk shows the gold you carry | 028 |
 | F30 | 2026-11-29 | The troll: haggle to other amounts for other outcomes (a little less and he lets you by with a remark), or try to sneak past, with a chance of being caught. | fixed (D43): two under his toll gets you by with a remark, a few coins are refused; a sneak after praising his bridge, seeded luck, caught means a fine of 3 on the toll | 029 |
 | F31 | 2026-11-29 | In the city, brushing along the buildings still looks like being inside their walls. | duplicate (F12, fixed in D35, not yet live when reported) |  |
-| F32 | 2026-11-29 | The mini map reads inside out: the ways should be dark and the walls light, so it reads as a maze. | triaged | 030 |
-| F33 | 2026-11-29 | The dungeon answers a key about a second late. | triaged | 031 |
+| F32 | 2026-11-29 | The mini map reads inside out: the ways should be dark and the walls light, so it reads as a maze. | fixed (D52): the mini map draws the ways dark on light stone | 030 |
+| F33 | 2026-11-29 | The dungeon answers a key about a second late. | fixed (D53): a key waited behind slow picture searches (1057 ms); now 68 ms, a browser check keeps it under 400 | 031 |
 | F34 | 2026-11-29 | The dungeon and the gate maze: more finds, some giving free creeps or towers for the battles. | triaged | 035 |
-| F35 | 2026-11-29 | The second maze: mouse support, and sliding along a wall instead of stopping at it. | triaged | 032 |
+| F35 | 2026-11-29 | The second maze: mouse support, and sliding along a wall instead of stopping at it. | fixed (D54): the second maze slides you along walls, and a click walks you there | 032 |
 | F36 | 2026-11-29 | The treasury, unlocked by the first bridge held (D27), shows on the profile's home but not on the map, and was missed; show it on the map too. | triaged | 033 |
 | F37 | 2026-11-29 | Attacking on foot you can walk off the path into the camp. | duplicate (F20, fixed in D34, not yet live when reported) |  |
 | F38 | 2026-11-29 | The winter camp: towers that rise as you near the wall, and you make your own way to the gate among them. | fixed (D44): the camp is open ground where six hidden towers rise within 4 tiles and shoot; the battlefield on foot keeps its road | 037 |

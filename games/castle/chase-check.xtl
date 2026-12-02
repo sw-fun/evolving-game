@@ -23,7 +23,7 @@ u:p_lay := { (lines, seed) ->
 ## Where you are and the chaser (where it is, where it walks to, the
 ## seconds it still waits), rounded to a hundredth.
 u:w_here := { s ->
-  (_, r, _, _, _) := s
+  (_, r, _, _, _, _) := s
   (0.01 * f_loat f_loor 0.5 + 100.0 * 2 t_ake rc:y_ou r) c_at 0.01 * f_loat f_loor 0.5 + 100.0 * ps:c_haser s
 }
 ## So many seconds of ticks (a quarter second each), standing still.

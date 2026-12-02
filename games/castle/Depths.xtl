@@ -18,7 +18,6 @@
 "ec:" u_se< "Ecs"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
-"st:" u_se< "Strings"
 "t:" u_se< "Text"
 "vw:" u_se< "View"
 
@@ -74,7 +73,7 @@ h:p_ickUp := { c ->
 ## picture not drawn as Crawl.xtl draws it at the pin is left as it is.
 h:b_and := { svg (a, kits, r) ->
   frame := "viewBox=\"0 0 2500 1000 \" width=\"1000\" height=\"400\""
-  at := frame st:f_ind svg
+  at := frame vw:f_ind svg
   0 = t_ally at ? svg
   taller := "viewBox=\"0 0 2500 1080 \" width=\"1000\" height=\"432\""
   band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"44\" fill=\"#e9ecef\">Gear for the next siege: armor {a} (A), health kits {kits} (H), revives {r} (R)</text>"

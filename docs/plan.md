@@ -1049,6 +1049,52 @@ defaults drawn from the repositories above.
   it ("locked, pass the troll first"), so the troll's gate still says
   why, without naming the place.
 
+- D52. The mini map reads as a maze (feedback F32: it read
+  inside out). Every map drawn small has its ways dark and its walls
+  light: the walks' (`vw:m_ini`: the ways you may walk `#2b2d42`, the
+  gate maze's own dark, over a light stone ground `#c8c2b0` that is
+  the walls, the houses, the water), as the gate maze's (X_eTaL-games'
+  Walls.xtl) and the second maze's (Rays.xtl) were already drawn; the
+  gate or door teal, you red. Proven by `lib/test.xtl` (the small
+  map's mini map) and the browser test (the city's).
+
+- D53. A key is answered within 400 ms in every maze (feedback
+  F33: the dungeon answered a key about a second late). Measured in
+  the page with its clock running, a key down to the caption it
+  changes: the gate maze 196 ms, the dungeon 1057 ms. The cause was
+  neither the tick nor the page's key queue but the cost of every
+  event's picture: the loop draws the view after each event (a tick
+  20 times a second, a key twice: `key D` and `choose 2 CODE`), and
+  the dungeon's picture (24000 characters) was searched with
+  `Strings`' `st:f_ind`, whose table is the picture's length times the
+  text's (the gear band's 50-character frame 16 ms, the picture's
+  size twice more): 220 ms an event at the command line against the
+  gate maze's 7, so ticks piled up and a key waited behind them.
+  `vw:f_ind` finds the same starts looking only where the text's
+  first character is (0.7 ms); `lib/View`, the dungeon and both other
+  mazes use it on pictures (an ask of X_eTaL-libraries for
+  `st:f_ind`). After it: 18 ms an event, the dungeon 61 ms and the
+  gate maze 105 ms from key to picture. The browser test keeps the
+  check (the slowest of five keys, at most 400 ms, in both).
+
+- D54. The second maze is walked as on foot (feedback F35:
+  mouse support, and sliding along a wall instead of stopping). Its
+  moves are `Passage.xtl`'s own (Rays.xtl, used as it is at the pin,
+  moves you only where the whole step fits): the same step, the same
+  0.2-tile square and the door, but a step that does not fit is
+  tried along each axis alone, so a wall met at a slant slides you
+  along it (as D35 on foot). A click on the view (`click X Y`; the
+  view is a picture the game draws, so the page sends the picture's
+  point, not D33's `down U V`) turns you to face its column (as far
+  round as the column is drawn, the view's width either side) and
+  walks you, at a key held's pace, to the floor clicked (as far as a
+  wall whose foot is drawn there) or, on a wall or above the horizon,
+  up to that wall less 0.3 tiles, at most 12; a wall, the place
+  reached or a key going down stops it. A click off the view or on
+  the mini map does nothing. The state has a sixth field, how far the
+  click still walks you. Proven by `games/castle/glide-check.xtl` and
+  the browser test (a real click moves your dot on the mini map).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

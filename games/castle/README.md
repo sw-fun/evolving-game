@@ -105,7 +105,11 @@ the next. This is the game the others are parts of.
   if it reaches you, the maze is lost and stays open to try again.
   It is drawn among the walls and on the mini map.
   [`chase-check.xtl`](chase-check.xtl) proves it, and that the maze
-  can be walked to the door ahead of it.
+  can be walked to the door ahead of it. The second maze is walked as
+  on foot: walking into a wall at a slant slides you along it, and a
+  click on the view turns you toward the place clicked and walks you
+  there (to the floor clicked, or up to the wall), until a wall stops
+  you or a key goes down ([`glide-check.xtl`](glide-check.xtl)).
 
 - **The city.** Inside the gate, the village seen behind the wall is
   walked on foot (the walk's `Roaming`, the scenario
