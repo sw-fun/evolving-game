@@ -98,11 +98,12 @@ creeps out of the siege cart, up the road and over the bridge, to the
 gate; the defender builds towers by a written plan, and they shoot as
 the defender's towers do.
 
-- `key 1`, `key 2`, `key 3` choose the runner (quick, frail), the brute
-  (slow, strong) or the shield bearer (armored); `key space` sends one
-  of the kind chosen, if your gold pays for it. The creeps' names and a
-  Send button are drawn on the board's near edge, and a click on one
-  does the same.
+- The creeps' buttons are drawn on the board's near edge: the runner
+  (quick, frail), the brute (slow, strong) and the shield bearer
+  (armored), each with its cost. A click on one sends one of it at
+  once, if your gold pays for it. The keys do the same in two steps:
+  `key 1`, `key 2`, `key 3` choose a creep, `key space` sends one of
+  the kind chosen.
 - Creeps come out of the cart a gap apart, in the order sent. A tower
   takes the creep furthest along within its reach; armor is taken off
   every hit, never below 1, so shield bearers shrug off arrows.
