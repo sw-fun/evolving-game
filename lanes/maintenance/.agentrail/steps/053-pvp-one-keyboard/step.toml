@@ -1,0 +1,8 @@
+number = 53
+slug = "pvp-one-keyboard"
+status = "pending"
+description = "D62 step 6: PvP at one keyboard: two players on opposite kingdoms taking turn..."
+role = "production"
+context_files = []
+created_at = "2026-12-02T07:53:03"
+commits = []

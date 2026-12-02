@@ -1,0 +1,1 @@
+D62 step 5: PvAI: a match against the AI on the other kingdom over the same places; the AI plays the other side's moves through the same rules (sends or builds), deterministic from a seed; the scoreboard records it; goldens of a won and a lost match.

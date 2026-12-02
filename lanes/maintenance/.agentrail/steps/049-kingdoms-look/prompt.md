@@ -1,0 +1,1 @@
+D62 step 2: the two castles look different: pieces through the blender extension (pale castle of spires in blue and silver; dark jagged fortress in crimson and black), banners (white lion on blue; black dragon on red) in the flat picture and the scene; each siege shows the castle of the kingdom besieged.

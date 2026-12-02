@@ -1,0 +1,1 @@
+D62 step 3: the two level graphs as the kingdoms' lands; each place shows its holder's banner; a place stormed takes the attacker's banner, a place held keeps it; kings, troll and NPCs speak for a side; the hall of deeds names the kingdom.

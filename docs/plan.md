@@ -1407,6 +1407,38 @@ defaults drawn from the repositories above.
     every level stays winnable at level 1 for every calling and is not
     trivial at the cap (D58's invariants check both).
 
+- D62. Two kingdoms at war (the user, 2026-12-02: "two castles, two
+  kingdoms at war; your character can defend your castle or attack the
+  other castle. They need to look different. have different
+  kings/names/colors/banners. Good vs. Evil. Blue-blood the Pure vs
+  Crimson the Cruel."; and "this will lead into PvP or PvAI modes where
+  there are two players, and a scoreboard"):
+  - Two kingdoms as data (a kingdoms file): Blue-blood the Pure (good:
+    blue and silver, a white lion on blue, a pale castle of spires) and
+    Crimson the Cruel (evil: crimson and black, a black dragon on red, a
+    dark jagged fortress); each a king, a name, colors, a banner, a
+    castle (pieces made through the blender extension, D5, D13) and
+    lands.
+  - A profile chooses its kingdom when it is made (Blue-blood first;
+    both playable) and the world keeps it; defending is holding your
+    own castle and lands, attacking is besieging the other kingdom's.
+  - The two level graphs (D40) become the two kingdoms' lands: the
+    defend graph your kingdom's places, the attack graph the enemy's;
+    a place shows its holder's banner, and a place stormed takes yours.
+  - Kings, the troll and the NPCs (D31) speak for a side; the hall of
+    deeds names the kingdom served.
+  - Toward PvP and PvAI: the war is one state, the places each kingdom
+    holds, in the world (rule 6). A match sets two players, or a player
+    and the AI, on opposite kingdoms over the same places; the AI plays
+    the other side's moves through the same rules (the attacker's
+    sends, the defender's builds), deterministic from a seed (D6); a
+    scoreboard keeps places held, sieges won and lost and deeds by
+    kingdom. Two players at one keyboard first; over the network later
+    (an ask of X_eTaL-extensions when it comes).
+  - Order (Saga: two kingdoms): kingdoms as data and the choice; the
+    two castles' looks and banners; the maps as lands with holders; the
+    war state and the scoreboard; PvAI; PvP at one keyboard.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

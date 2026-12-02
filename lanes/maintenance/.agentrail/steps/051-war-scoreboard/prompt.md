@@ -1,0 +1,1 @@
+D62 step 4: the war as one state in the world (places each kingdom holds); a scoreboard (places held, sieges won and lost, deeds by kingdom) as a screen from the home; goldens.

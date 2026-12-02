@@ -1,0 +1,1 @@
+D62 step 6: PvP at one keyboard: two players on opposite kingdoms taking turns over the same places; the scoreboard by player; the network an ask of X_eTaL-extensions.
