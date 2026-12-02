@@ -6,3 +6,4 @@ role = "production"
 context_files = []
 created_at = "2026-12-01T17:05:59"
 commits = []
+reserved_for = "agent: runner balance"
