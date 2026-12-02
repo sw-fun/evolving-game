@@ -1075,12 +1075,33 @@ defaults drawn from the repositories above.
   a key takes the level whose circle shows it. A level's number can
   move up by one when an earlier level of the list appears; the side's
   list is written by column, so new levels mostly appear after the
-  known ones.
+  known ones. Superseded by D51.
 
 - D50. A dim outline can be chosen (by an arrow or a click)
   but not taken; chosen, the foot says "Not yet known" and what opens
   it ("locked, pass the troll first"), so the troll's gate still says
   why, without naming the place.
+
+- D51. The level map shows no numbers; a level is named by its label
+  and has a tooltip (the user, 2026-12-01: "we do not need explicit
+  level numbers, maybe short descriptive names or tooltips").
+  Supersedes D49, and D40's "a number" among the ways to take a level:
+  - No number on or under a circle: a named level is its short label
+    (levels.toml, kept short so it reads where roads cross) under its
+    circle, and the foot and the caption say the label alone ("Summer
+    bridge: open, tutorial").
+  - Every circle shown has a tooltip, an SVG `<title>` child X_eTaL
+    draws in the picture (the browser shows it on hover; no host
+    code): a named level's venue title (castle.toml), its tier, and
+    whether it is won ("Defend the Bridge: summer (tutorial), won"); a
+    dim outline, still unnamed (D40, D50), its tier and what opens it
+    ("Not yet known (normal): locked, pass the troll first"). Words
+    drawn are escaped for SVG (& < > ").
+  - The digit keys no longer take a level; the arrows, enter, space
+    and a click do, and the help and the caption say so. Proven by
+    `games/castle/road-check.xtl` (no bare digit drawn, the tooltips
+    at the start, midway and attacking, a fixture's marks escaped, a
+    digit taking nothing) and the browser test's level map section.
 
 - D52. The mini map reads as a maze (feedback F32: it read
   inside out). Every map drawn small has its ways dark and its walls

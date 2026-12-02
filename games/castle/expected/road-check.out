@@ -1,6 +1,6 @@
 0
 0
-1 Summer bridge: open, tutorial
+Summer bridge: open, tutorial
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
@@ -10,8 +10,8 @@ Not yet known: locked, pass the troll first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
-Defend the castle. 1 Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: 1 Summer bridge: open, tutorial. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
-1 Winter camp: open, tutorial
+Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Winter camp: open, tutorial
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
@@ -22,9 +22,9 @@ Not yet known: locked, pass the troll first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
-1 Summer bridge: done
-2 Snow bridge: open, easy
-3 Hill fort: open, normal
+Summer bridge: done
+Snow bridge: open, easy
+Hill fort: open, normal
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
@@ -35,15 +35,15 @@ Not yet known: locked, win a level joined to it first
 1 2 3 4 5
 1 2 3 4 5 6
 1 2 3 4 5 6 8 9
-1 Summer bridge: done
-2 Snow bridge: done
-3 Hill fort: open, normal
-4 Storm bridge: done
-5 Bridge troll: open, normal
-6 The city: done
+Summer bridge: done
+Snow bridge: done
+Hill fort: open, normal
+Storm bridge: done
+Bridge troll: open, normal
+The city: done
 Not yet known: locked, pass the troll first
-7 Gate maze: open, hard
-8 The dungeon: open, hard
+Gate maze: open, hard
+The dungeon: open, hard
 Not yet known: locked, win a level joined to it first
 1 2 3 4 5
 1 2 3 4 5 7
@@ -71,12 +71,12 @@ crossing: open
 gate-maze: open
 dungeon: open
 ray-maze: open
-1 Summer bridge: open, tutorial
-2 Snow bridge: open, easy
-3 Hill fort: open, normal
-4 Storm bridge: done
+Summer bridge: open, tutorial
+Snow bridge: open, easy
+Hill fort: open, normal
+Storm bridge: done
 Not yet known: locked, win a level joined to it first
-5 The city: open, normal
+The city: open, normal
 Not yet known: locked, pass the troll first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
@@ -88,7 +88,7 @@ joins: 1-? 1-?
 522 678 678
 405 249 561
 fits
-Defend the castle. 1 Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: 1 Summer bridge: open, tutorial. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
+Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
   .  [ 2] ( 4) (  ) 
 [ 1]   .    .    .  
   .  ( 3)*[ 5] (  ) 
@@ -96,7 +96,7 @@ joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
 366 522 522 678 678 834 834
 405 249 561 249 561 249 561
 fits
-Defend the castle. 1 Summer bridge: done. 2 Snow bridge: done. 3 Hill fort: open, normal. 4 Storm bridge: open, normal. 5 Bridge troll: done. 2 places ahead, not yet known. Chosen: 3 Hill fort: open, normal. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
+Defend the castle. Summer bridge: done. Snow bridge: done. Hill fort: open, normal. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. Chosen: Hill fort: open, normal. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
   .  ( 2) ( 4) ( 6)   .  ( 9) 
 ( 1)*  .    .    .  ( 8)   .  
   .  ( 3) ( 5) ( 7)   .  (10) 
@@ -119,11 +119,33 @@ joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-6 4-? 5-6 6-?
 405 249 561 249 561 405 249 561
 fits
 4 2 4 1 0
+0 0 0 0 0 0 0 0 0
+Defend the Bridge: summer (tutorial)
+Not yet known (easy): locked, win a level joined to it first
+Not yet known (normal): locked, win a level joined to it first
+Defend the Bridge: summer (tutorial), won
+Defend the Bridge: snow (easy), won
+The hill fort (normal)
+Defend the Bridge: the storm (normal)
+The bridge troll (normal), won
+Not yet known (normal): locked, win a level joined to it first
+Not yet known (normal): locked, pass the troll first
+The winter camp (tutorial), won
+Storm the Bridge: summer (easy)
+The battlefield on foot (easy), won
+Storm the Bridge: snow (easy)
+The road through the fields (easy), won
+The bridge troll (normal), won
+Not yet known (normal): locked, win a level joined to it first
+Not yet known (normal): locked, pass the troll first
+Defend the Bridge: summer (tutorial)
+Not yet known (easy): locked, say &quot;yes&quot; &amp; pay &lt;5&gt; first
+1 0 0
   .  (  )*
 ( 1)   .  
   .  (  ) 
 joins: 1-? 1-?
-Defend the castle. 1 Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
+Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 playing
   .  (  ) 
 ( 1)*  .  
@@ -145,8 +167,7 @@ outcome: won
   changes campaign.go 1
 outcome: won
   changes campaign.go 3
-outcome: won
-  changes campaign.go 3
+playing
 playing
 outcome: won
   changes campaign.go 23
@@ -161,7 +182,7 @@ outcome: left
 left
 outcome: won
   changes campaign.go 1
-Defend the castle. 1 Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
+Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
   .  (  ) 
 ( 1)*  .  
   .  (  ) 
@@ -179,14 +200,14 @@ outcome: left
   changes menu.go 4
 outcome: left
   changes menu.go 2
-Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space, its number or a click on it: go there. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
-Defend the castle. 1 Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: 1 Summer bridge: open, tutorial. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
-Defend the castle. 1 Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: 1 Summer bridge: open, tutorial. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
-1 Summer bridge: done
-2 Snow bridge: open, easy
-3 Hill fort: done
-4 Storm bridge: open, normal
-5 Bridge troll: done
+Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space or a click on it: go there; rest the pointer on a level to read what it is. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
+Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Summer bridge: done
+Snow bridge: open, easy
+Hill fort: done
+Storm bridge: open, normal
+Bridge troll: done
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, pass the troll first
 Not yet known: locked, win a level joined to it first
@@ -196,13 +217,13 @@ Not yet known: locked, win a level joined to it first
 [ 1]   .    .    .  
   .  [ 3] [ 5] (  )*
 joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
-Defend the castle. 1 Summer bridge: done. 2 Snow bridge: open, easy. 3 Hill fort: done. 4 Storm bridge: open, normal. 5 Bridge troll: done. 2 places ahead, not yet known. Chosen: Not yet known: locked, pass the troll first. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
+Defend the castle. Summer bridge: done. Snow bridge: open, easy. Hill fort: done. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. Chosen: Not yet known: locked, pass the troll first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 playing
 outcome: won
   changes campaign.go 9
 outcome: won
   changes campaign.go 9
-Attack the castle. 1 Winter camp: done. 2 Summer siege: open, easy. 3 On foot: done. 4 Snow siege: open, easy. 5 The fields: done. 6 Bridge troll: done. 2 places ahead, not yet known. Chosen: 2 Summer siege: open, easy. Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help.
+Attack the castle. Winter camp: done. Summer siege: open, easy. On foot: done. Snow siege: open, easy. The fields: done. Bridge troll: done. 2 places ahead, not yet known. Chosen: Summer siege: open, easy. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 fixtures/bad-road-needs.toml: defend.bridge-2.needs: "bridge-9" is neither another level of this side nor a name of the world (as fact.troll-way)
 fixtures/bad-road-why.toml: attack.camp.why: a level that needs something says why it is locked (as "pass the troll")
 fixtures/bad-graph-join.toml: defend.bridge-1.joins: "moat" is no other level of this side

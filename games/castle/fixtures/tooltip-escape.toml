@@ -1,0 +1,32 @@
+# A level map whose words need escaping in the picture (road-check.xtl):
+# a label and a why with & < > and ", drawn as text and in a circle's
+# tooltip (its <title>), escaped for SVG.
+mode = ["roads"]
+title = ["A mesh with marks"]
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+castle = ["../castle.toml"]
+defend = ["bridge-1", "bridge-2"]
+attack = ["camp"]
+entry-fields = ["label", "tier", "coming", "needs", "why", "column", "row", "joins"]
+
+[defend-level.bridge-1]
+label = "Moat & <keep>"
+tier = "tutorial"
+column = "0"
+row = "0"
+joins = "bridge-2"
+
+[defend-level.bridge-2]
+label = "Snow bridge"
+tier = "easy"
+needs = "fact.troll-way"
+why = "say \"yes\" & pay <5>"
+column = "1"
+row = "0"
+
+[attack-level.camp]
+label = "Winter camp"
+tier = "tutorial"
+column = "0"
+row = "0"
