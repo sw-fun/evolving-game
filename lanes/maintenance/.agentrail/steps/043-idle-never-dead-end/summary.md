@@ -1,0 +1,1 @@
+F42: the idle games fill each second to a visit's cap, gold is their coins, every key answers, no false hang warning (D57).
