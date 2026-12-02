@@ -167,12 +167,18 @@ here := rm:p_lace u:c_ity 1 r_eshape e_nclose "tick 0.0"
 # The winter camp can be won: running (Shift), a step east of the road
 # (D a second), north to the palisade (W four seconds), west along it
 # (A a second) and into the gate, round the reach of the towers that
-# rise as you near the wall (../walk/camp.xtl). Walked straight up the
-# road, they shoot you down: lost, and nothing changes.
-u:c_amp := { lines -> u:l_ast 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, rm:n_ew ("../walk/camp.toml", md:nothing, 1)) }
+# rise as you near the wall (../walk/camp.xtl). It is the attacker's
+# tutorial: walked straight up the road (no tower stands on it, and
+# they rise and shoot slowly) you take a hit and still come to the
+# gate. On Hard, walking into their reach and standing there is shot
+# down; the walk holds there, and B gives up: lost, and nothing
+# changes.
+u:c_ampAt := { (level, lines) -> u:l_ast 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, rm:n_ew ("../walk/camp.toml", md:nothing md:s_et ("session.level", level), 1)) }
+u:c_amp := { lines -> u:c_ampAt (0, lines) }
 u:k_ept := { (code, n) -> (e_nclose "choose 2 " c_at code) c_at (n r_eshape e_nclose "tick 0.05") c_at e_nclose "choose 3 " c_at code }
 _ := u:s_ay rm:o_utcome u:c_amp (e_nclose "choose 2 16") c_at (u:k_ept ("68", 20)) c_at (u:k_ept ("87", 84)) c_at (u:k_ept ("65", 20)) c_at u:k_ept ("87", 20)
 _ := u:s_ay rm:o_utcome u:c_amp u:k_ept ("87", 400)
+_ := u:s_ay rm:o_utcome u:c_ampAt (4, (u:k_ept ("87", 120)) c_at (600 r_eshape e_nclose "tick 0.05") c_at e_nclose "key b")
 
 # The long bridge opens with a card (the bridge painting): space goes
 # on, B goes back; it brings nothing itself.

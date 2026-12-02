@@ -2,41 +2,75 @@
 22 28
  4.5 1.5 -1.0 -1.0
  8.5 3.5 -1.0 -1.0
-13.5 4.5 -1.0 -1.0
+12.5 6.5 -1.0 -1.0
 16.5 8.5 -1.0 -1.0
 22.5 4.5 -1.0 -1.0
 27.5 5.5 -1.0 -1.0
-Row 22, column 14, facing north. Health 5 of 5. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
  4.5 1.5   -1.0   -1.0
  8.5 3.5   -1.0   -1.0
-13.5 4.5 5200.0 7800.0
-16.5 8.5 4150.0 5950.0
+12.5 6.5 4500.0 7500.0
+16.5 8.5 4150.0   -1.0
 22.5 4.5   -1.0   -1.0
 27.5 5.5   -1.0   -1.0
-4.0 3.9863046797754937
-13.5 5.375
+3.881043674065006 3.9863046797754937
+13.5 0.875
+won
+Row 1, column 14, facing north. Health 7 of 8. You are there.
+7 8 won
+11 12 won
+7 8 won
+4 6 won
+2 4 won
+Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate. Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate.
+1.0 8.0
+playing
+Row 7, column 14, facing north. Health 1 of 8. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate. Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate.
+playing
+Row 7, column 14, facing north. Shot down: the attack is lost. Enter or click: try again; B or Esc: back to the map.
+1
+1
 lost
-Row 6, column 14, facing north. Shot down: the attack is lost. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 7, column 14, facing north. Shot down: the attack is lost.
 lost
+13.5 21.5
+6.0 6.0
+ 4.5 1.5 -1.0 -1.0
+ 8.5 3.5 -1.0 -1.0
+12.5 6.5 -1.0 -1.0
+16.5 8.5 -1.0 -1.0
+22.5 4.5 -1.0 -1.0
+27.5 5.5 -1.0 -1.0
+playing
+Row 22, column 14, facing north. Health 6 of 6. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+1
 0 0 6
 1 1 6
-2 1 7
-Row 9, column 14, facing north. Hit! Health 4 of 5. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+2 2 6
+2 0 7
+Row 12, column 14, facing north. Health 8 of 8. A tower is rising: it shoots when it is up. Keep moving, out of its reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 3, column 14, facing north. Hit! Health 7 of 8. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
 8
- 4.5 1.5   -1.0   -1.0
- 8.5 3.5   -1.0   -1.0
-13.5 4.5 5850.0   -1.0
-16.5 8.5 2950.0 3950.0
-22.5 4.5 4400.0   -1.0
-27.5 5.5   -1.0   -1.0
+ 4.5 1.5   -1.0 -1.0
+ 8.5 3.5   -1.0 -1.0
+12.5 6.5   -1.0 -1.0
+16.5 8.5 2950.0 -1.0
+22.5 4.5 4400.0 -1.0
+27.5 5.5   -1.0 -1.0
 13.5 0.75
 won
-Row 1, column 14, facing north. Health 4 of 5. You are there.
+Row 1, column 14, facing north. Health 8 of 8. You are there.
 fact.walked-in 1
 resource.gold 1
 resource.xp 15
+8 8 won
+12 12 won
+8 8 won
+6 6 won
+4 4 won
 45
 fixtures/bad-towers-missing.toml: towers: it says sites, seed, rows, reach, rise, every, hurt, health, none below 0 ("sites 6", "seed 5", "rows 9", "reach 4", "rise 1", "every 0.8", "hurt 1", "health 5")
 fixtures/bad-towers-whole.toml: towers: sites, seed, rows, hurt and health are whole numbers
 fixtures/bad-towers-reach.toml: towers: sites, rows, reach, every, hurt and health are more than 0
 fixtures/bad-towers-room.toml: towers: no room for 40 sites in the 1 rows nearest the gate
+fixtures/bad-towers-level.toml: towers-hard: least is less than health

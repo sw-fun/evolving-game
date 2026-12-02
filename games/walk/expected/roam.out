@@ -5,6 +5,8 @@ move X Y
 key m
 click X Y
 down X Y
+key enter
+key b
 You are on the battlefield, on foot. Find your way over the bridge to the castle gate.
 W A S D: walk forward, left, back, right. Shift: run.
 The arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.

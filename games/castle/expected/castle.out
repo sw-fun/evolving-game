@@ -522,6 +522,10 @@ outcome: won
   changes fact.walked-in 1
   brings resource.gold 1
   brings resource.xp 15
+outcome: won
+  changes fact.walked-in 1
+  brings resource.gold 1
+  brings resource.xp 15
 outcome: lost
 The long bridge. The crossing to the castle, over the chasm, under the storm: the way from the country to the inside. Space: go on. B or Esc: back to the map.
 outcome: won

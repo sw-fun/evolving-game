@@ -82,22 +82,23 @@ const until = async (expression, ms = 20000) => {
   for (let t = 0; t < ms; t += 100) { if (await page(expression)) return true; await sleep(100); }
   return false;
 };
-const open = async (query) => {
+const open = async (query, level = "3") => {
   await send("Page.navigate", { url: base + query });
   const ready = await until("document.title.endsWith(': ready')");
   // the castle opens with its splash and then the front door: any key
   // goes on, and a profile "test" (made, or chosen if it is there) plays
   // as a defender (both checked once, below)
   if (ready && await page("!!document.querySelector('#flat svg#splash')")) await page("window.game.feed('key space'), 1");
-  if (ready && await page("!!document.querySelector('#flat svg#front')")) await enter();
+  if (ready && await page("!!document.querySelector('#flat svg#front')")) await enter(level);
   return ready;
 };
 // Through the front door as the profile "debug" (which plays on the
-// map of every venue), a Soldier, defending at Normal: made new, or
-// chosen when the save has it.
-const enter = async () => {
+// map of every venue), a Soldier, defending at Normal (or the
+// difficulty given, 1 Novice to 5 Impossible): made new, or chosen when
+// the save has it.
+const enter = async (level = "3") => {
   const fresh = !(await page("document.querySelector('#flat svg').textContent")).includes("Debug: ");
-  const keys = fresh ? ["enter", "d", "e", "b", "u", "g", "enter", "1", "5", "1", "1", "3"] : ["1", "1", "1", "3"];
+  const keys = fresh ? ["enter", "d", "e", "b", "u", "g", "enter", "1", "5", "1", "1", level] : ["1", "1", "1", level];
   for (const k of keys) await page(`window.game.feed('key ${k}'), 1`);
 };
 const key = async (type, k, code, n) => send("Input.dispatchKeyEvent", { type, key: k, code, windowsVirtualKeyCode: n, nativeVirtualKeyCode: n });
@@ -508,7 +509,7 @@ const heldFor = async (code, n) => {
 };
 check(await open("?hold&debug&fresh"), "the map opens for the camp");
 await page("window.game.feed('choose 1 4'), 1");
-check((await caption()).startsWith("Row 22, column 14, facing north. Health 5 of 5."), `the winter camp is entered from the south, in good health (${(await caption()).slice(0, 50)})`);
+check((await caption()).startsWith("Row 22, column 14, facing north. Health 8 of 8."), `the winter camp is entered from the south, in good health (${(await caption()).slice(0, 50)})`);
 check(/tiles\('tent'/.test(await campScene()) && /particles\('fire'/.test(await campScene()), "its scene has tents and fires");
 check(!/piece\('archer'/.test(await campScene()), "and no tower stands yet: they are hidden in the ground");
 // No road margin: D held two seconds steps five tiles east of the road,
@@ -528,21 +529,51 @@ if (capture) {
 }
 await feedTicks(36);
 await page("window.game.feed('choose 3 87'), 1");
-check(/Health 4 of 5\./.test(await caption()), `it shoots once before you are out of its reach (${(await caption()).slice(0, 60)})`);
+check(/Health 8 of 8\./.test(await caption()), `it rises slowly: you are out of its reach before it shoots (${(await caption()).slice(0, 60)})`);
 // West along the wall and into the gate: won, and counted on the map.
 await heldFor(65, 20);
 await heldFor(87, 20);
 check(await until("document.title.endsWith(': ready')", 4000) && (await caption()).includes("1 won"), `running round the towers' reach to the gate wins the camp (${(await caption()).slice(0, 60)})`);
-// The losing way: W held straight up the road. The tower on the road
-// stops you and it and its neighbor shoot you down: the attack is lost
-// and nothing is won.
+// The straight way: W held up the road, the attacker's tutorial. No
+// tower stands on it: a tower beside it rises, the caption warns of
+// it, and it shoots you once (towers rise in 3 s and shoot every 3 s);
+// at Normal you still come to the gate and win.
 check(await open("?hold&debug&fresh"), "the map opens for the camp again");
 await page("window.game.feed('choose 1 4'), 1");
 await page("window.game.feed('choose 2 87'), 1");
-await feedTicks(104);
-check(/Hit! Health 4 of 5\./.test(await caption()), `walking up the road, a tower's shot hits you (${(await caption()).slice(0, 60)})`);
-await feedTicks(60);
-check(!(await caption()).startsWith("Row ") && (await caption()).includes("0 won"), `shot down, the attack is lost and nothing is won (${(await caption()).slice(0, 60)})`);
+await feedTicks(84);
+check((await caption()).includes("A tower is rising"), `walking up the road, the caption warns of a tower rising (${(await caption()).slice(0, 90)})`);
+await feedTicks(67);
+check(/Hit! Health 7 of 8\./.test(await caption()), `then a tower's shot hits you (${(await caption()).slice(0, 60)})`);
+await feedTicks(40);
+check(await until("document.title.endsWith(': ready')", 4000) && (await caption()).includes("1 won"), `walking straight up the road takes hits but wins the camp at Normal (${(await caption()).slice(0, 60)})`);
+// Novice: you cannot lose. W held into the towers' reach, then standing
+// there thirty seconds while they shoot: still in the camp, with 1 of
+// 8 health, and the caption hints the way round. (?debug enters at
+// Normal; ?fresh goes through the front door at the difficulty given,
+// and D opens every place.)
+const oneLine = async () => (await caption()).replace(/\s+/g, " ");
+const manyTicks = (n) => page(`(() => { for (let i = 0; i < ${n}; i++) window.game.feed('tick 0.05'); return 1; })()`);
+check(await open("?hold&fresh", "1"), "the map opens for the camp at Novice");
+await page("window.game.feed('key d'), window.game.feed('choose 1 4'), 1");
+check((await oneLine()).includes("Hint:"), `at Novice the camp's caption hints the way round (${(await oneLine()).slice(-80)})`);
+await heldFor(87, 120);
+await manyTicks(600);
+check(/^Row \d+, column 14,/.test(await oneLine()) && /Health 1 of 8\./.test(await oneLine()) && !(await oneLine()).includes("Shot down"), `at Novice the towers cannot shoot you down (${(await oneLine()).slice(0, 80)})`);
+// Hard: the reckless way (into their reach, standing there) is shot down, and the walk holds there,
+// saying so and what to do; Enter tries again from the entrance, and B
+// gives up: back on the map, nothing won.
+check(await open("?hold&fresh", "4"), "the map opens for the camp at Hard");
+await page("window.game.feed('key d'), window.game.feed('choose 1 4'), 1");
+await heldFor(87, 120);
+await manyTicks(600);
+check(/^Row \d+, column 14,/.test(await oneLine()) && (await oneLine()).includes("Shot down: the attack is lost. Enter or click: try again; B or Esc: back to the map."), `at Hard, shot down, the walk holds and says what to do (${(await oneLine()).slice(0, 80)})`);
+await page("window.game.feed('key enter'), 1");
+check((await oneLine()).startsWith("Row 22, column 14, facing north. Health 6 of 6."), `Enter tries again from the entrance, health whole (${(await oneLine()).slice(0, 60)})`);
+await heldFor(87, 120);
+await manyTicks(600);
+await page("window.game.feed('key b'), 1");
+check(!(await oneLine()).startsWith("Row ") && (await oneLine()).includes("0 won"), `shot down again, B gives up: the attack is lost and nothing is won (${(await oneLine()).slice(0, 60)})`);
 
 // The road through the fields, at dusk: lightning now and then shows
 // the dark field. The clock held, ticks are fed one at a time until

@@ -24,10 +24,24 @@ weather = ["snow 0.8"]
 # No road to keep to: you make your own way to the gate. Towers rise
 # from the ground as you near the wall (Roaming.xtl): so many sites in
 # the rows nearest the gate, one in each strip of the map's columns,
-# placed by the seed; a site rises when you come within its reach (in
+# placed by the seed, and none on the road (off-road: this is the
+# attacker's tutorial, and walking straight up the road takes a hit
+# but is not stopped); a site rises when you come within its reach (in
 # tiles), shoots rise seconds later and every so many seconds while
-# you are within reach, and each shot costs hurt of your health.
-towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 1", "every 0.8", "hurt 1", "health 5"]
+# you are within reach, and each shot costs hurt of your health. A
+# tutorial's towers are slow: 3 seconds to rise, in their dust and
+# with the caption's warning, and 3 seconds between shots.
+towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 3", "every 3", "hurt 1", "health 8", "off-road"]
+
+# What the difficulty chosen does to the towers: your health, the hurt
+# of a shot and the least health they leave you. Normal is as towers
+# says. Novice: they cannot shoot you down, and the hint is shown with
+# the goal. Easy: more health. Hard and Impossible: a shot hurts more.
+towers-novice = ["health 8", "hurt 1", "least 1"]
+towers-easy = ["health 12", "hurt 1", "least 0"]
+towers-hard = ["health 6", "hurt 2", "least 0"]
+towers-impossible = ["health 4", "hurt 2", "least 0"]
+hint = ["Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate."]
 
 # How fast you walk, in tiles a second (Shift doubles it), and how fast
 # the arrow keys turn you, in degrees a second.

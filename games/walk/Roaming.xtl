@@ -47,12 +47,25 @@
 ## (in tiles, from its middle to you) and stands from then on, in
 ## your way as a building is; rise seconds later it shoots, and again
 ## every so many seconds while you are within its reach. A shot hits:
-## it costs hurt of your health, and out of health you are shot down,
-## the attack lost. The guard is (sites, numbers): a row a site (x, y,
-## when it rose and when it last shot, in milliseconds, -1 for not
-## yet), and reach, rise, every (milliseconds), hurt, your health, the
-## most you have, and when you were last hit. Every site against you
-## is one table a tick.
+## it costs hurt of your health, and out of health you are shot down.
+## The word "off-road" keeps the sites off the road's tiles (the
+## tutorial's straight walk up the road takes hits but is not
+## stopped). The difficulty chosen (the world's session.level, 1 Novice
+## to 5 Impossible; none chosen plays as Normal) sets your health, the
+## hurt of a shot and the least health the towers leave you, where the
+## scenario says it for that difficulty (towers-novice = ["health 8",
+## "hurt 1", "least 1"]: on Novice they cannot shoot you down); and on
+## Novice the scenario's hint (hint = ["..."]) is shown with the goal.
+## Shot down, you stand where you fell, and the caption says so and
+## what to do: Enter or a click tries again from the start (the towers
+## sunk, your health whole), B gives up, the attack lost (Esc, the
+## loop's own, leaves as it stands). The guard is (sites, numbers): a
+## row a site (x, y, when it rose and when it last shot, in
+## milliseconds, -1 for not yet), and reach, rise, every
+## (milliseconds), hurt, your health, the most you have, when you were
+## last hit, the least the towers leave you, where you started (x, y,
+## heading), and 1 when you gave up. Every site against you is one
+## table a tick.
 ## Import: "rm:" u_se< "Roaming"
 
 "md:" u_se< "Mode"
@@ -76,6 +89,8 @@ h:codes := 87 38 83 40 65 68 37 81 39 69 16
 h:holds := 1 1 2 2 3 4 5 5 6 6 7
 ## The kinds of tile that stop you: water, wall, cliff.
 h:stops := 2 5 6
+## The kind of a road's tile.
+h:road := 4
 ## How high your eyes are above the ground, in tiles (as lib/View's eye
 ## stands), the farthest a click sends you, and how near a place is
 ## reached.
@@ -139,7 +154,7 @@ h:s_tart := { (file, map, blocked) z ->
   way := f_irst g_rade steps + 999 * n_ot inside
   (f_loat r) c_at (f_loat c) c_at 0.5 * (p_i @) * f_loat way - 1
 }
-# :: (Any a, Num b, Num c, Truthy d) => (Char, a, b) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, c), Float, (d, Char, (Float, Float)))
+# :: (Num a, Num b, Truthy c) => (Char, (Box Char, Int), a) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, b), Float, (c, Char, (Float, Float)))
 ## You at a scenario's entrance (or deep in its maze), facing north, in a world, with a seed.
 ## A scenario that is wrong is the error bad-scenario.
 l:n_ew := { (file, world, seed) ->
@@ -149,7 +164,22 @@ l:n_ew := { (file, world, seed) ->
   start := (file, map, blocked) h:s_tart 0
   n := ((2 s_elect start) - 0.5) c_at ((f_irst start) - 0.5) c_at (3 s_elect start) c_at 0.0 c_at (7 r_eshape 0.0) c_at 0.0 c_at (file md:n_umber "speed") c_at (file md:n_umber "turn") c_at 0.0 0.0 0.0 0.0 c_at h:s_torm (file, seed)
   mini := vw:m_ini (stage, blocked | (w:t_iles map) m_ember? h:stops)
-  (h:g_oal file, stage, n, (blocked, mini, h:g_uard (file, map, blocked)))
+  level := h:l_evel world
+  goal := (h:g_oal file) c_at (file, level) h:h_int 0
+  (goal, stage, n, (blocked, mini, h:g_uard (file, map, blocked, level, 3 t_ake n)))
+}
+## The difficulty chosen in a world (session.level, 1 Novice to 5
+## Impossible): Normal (3) where none is.
+h:l_evel := { world ->
+  chosen := world md:g_et "session.level"
+  (chosen < 1) | chosen > t_ally h:levels ? 3
+  chosen
+}
+## The scenario's hint, after a space, shown on Novice; nothing on any
+## other difficulty or where it has none.
+h:h_int := { (file, level) z ->
+  (level != 1) | n_ot file md:h_as "hint" ? ""
+  " " c_at file md:f_ield "hint"
 }
 ## The numbers after a key goes down (1) or comes up (0). A key that
 ## walks or turns you, going down, ends a walk a click began.
@@ -233,20 +263,43 @@ h:r_ules := { file ->
   0 < '+ r_/ 0 c_at (1 3 4 6 7 8 s_elect v) <= 0.0 ? file h:f_ail "sites, rows, reach, every, hurt and health are more than 0"
   v
 }
-## The guard of a scenario: its tower sites and numbers (see above);
-## none, and no health, where it says no towers.
-h:g_uard := { (file, map, blocked) ->
-  n_ot file md:h_as "towers" ? (0 4 r_eshape 0.0, 0.0 0.0 0.0 0.0 0.0 0.0 -1.0)
+## The guard of a scenario, at a difficulty, from where you start (x,
+## y, heading): its tower sites and numbers (see above); none, and no
+## health, where it says no towers.
+h:g_uard := { (file, map, blocked, level, at) ->
+  n_ot file md:h_as "towers" ? (0 4 r_eshape 0.0, 0.0 0.0 0.0 0.0 0.0 0.0 -1.0 0.0 0.0 0.0 0.0 0.0)
   v := h:r_ules file
-  sites := (file, map, blocked) h:s_ites f_loor 3 t_ake v
-  health := 8 s_elect v
-  (sites, (4 s_elect v) c_at (1000.0 * 5 6 s_elect v) c_at (7 s_elect v) c_at health c_at health c_at -1.0)
+  off := f_loor f_loat 0.0 < file md:r_ule ("towers", "off-road")
+  sites := (file, map, blocked) h:s_ites (f_loor 3 t_ake v) c_at off
+  t := (file, level, v) h:t_uned 0
+  (sites, (4 s_elect v) c_at (1000.0 * 5 6 s_elect v) c_at (2 s_elect t) c_at (f_irst t) c_at (f_irst t) c_at -1.0 c_at (3 s_elect t) c_at at c_at 0.0)
 }
-## The sites (x, y, -1, -1 a row): (sites, seed, rows). The map's
-## columns cut in as many strips as sites, a site in each: of its tiles
-## in the rows nearest the gate's (but the gate's own) that are open
-## ground, not a building's and not within two tiles of the gate, the
-## one whose word (the seed's, stream 1) is least.
+## The difficulties, in session.level's order; a scenario may say the
+## towers' health, hurt and least for each (towers-novice = [...]).
+h:levels := "novice" "easy" "normal" "hard" "impossible"
+h:tuneWords := "health" "hurt" "least"
+## Your health, a shot's hurt and the least health the towers leave you
+## at a difficulty: the scenario's towers-LEVEL where it says it, else
+## the towers' health and hurt, and 0. One that does not say every
+## word, a number not whole, health or hurt not more than 0, or least
+## not less than health, is the scenario's error.
+h:t_uned := { (file, level, v) z ->
+  field := "towers-" c_at d_isclose level s_elect h:levels
+  n_ot file md:h_as field ? (8 7 s_elect v) c_at 0.0
+  t := '{ w -> file md:r_ule (field, d_isclose w) } e_ach h:tuneWords
+  f_ail := { what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+  0 < '+ r_/ 0 c_at t < 0.0 ? f_ail "it says health, hurt and least, none below 0 (\"health 5\", \"hurt 1\", \"least 1\")"
+  n_ot t m_atch f_loat f_loor t ? f_ail "health, hurt and least are whole numbers"
+  0 < '+ r_/ 0 c_at (2 t_ake t) <= 0.0 ? f_ail "health and hurt are more than 0"
+  (3 s_elect t) >= f_irst t ? f_ail "least is less than health"
+  t
+}
+## The sites (x, y, -1, -1 a row): (sites, seed, rows, off-road). The
+## map's columns cut in as many strips as sites, a site in each: of its
+## tiles in the rows nearest the gate's (but the gate's own) that are
+## open ground, not a building's, not within two tiles of the gate and,
+## off-road 1, not the road's, the one whose word (the seed's, stream
+## 1) is least.
 h:s_ites := { (file, map, blocked) v ->
   k := f_irst v
   seed := 2 s_elect v
@@ -260,7 +313,8 @@ h:s_ites := { (file, map, blocked) v ->
   dr := a_bs r - f_irst g
   dc := a_bs c - 2 s_elect g
   open := (n_ot (r_avel w:t_iles map) m_ember? h:stops) & n_ot r_avel blocked
-  can := open & (dr >= 1) & (dr <= rows) & 2 < dr m_ax dc
+  road := (1 = 4 s_elect v) & (r_avel w:t_iles map) = h:road
+  can := open & (n_ot road) & (dr >= 1) & (dr <= rows) & 2 < dr m_ax dc
   strip := (k * c - 1) d_iv cols
   key := (seed, 1) rg:w_ords 1 + i
   none := '{ j -> 0 = '+ r_/ 0 c_at can & strip = j } e_ach (r_ange k) - 1
@@ -281,7 +335,7 @@ h:r_isen := { (map, sites) ->
 ## every site against you at once. Those within reach rise (if they
 ## have not); those risen rise ago that are within reach shoot, if they
 ## have not shot yet or every has gone by since they did; each shot
-## takes hurt from your health.
+## takes hurt from your health, down to the least they leave you.
 h:w_atch := { (sites, g) (xy, ms) ->
   0 = t_ally sites ? (sites, g)
   dx := (f_irst_2 sites) - f_irst xy
@@ -296,7 +350,7 @@ h:w_atch := { (sites, g) (xy, ms) ->
   hit := f_loat hits > 0.0
   k := t_ally sites
   after := o_\ (4 c_at k) r_eshape (f_irst_2 sites) c_at (2 s_elect_2 sites) c_at raised c_at (due * ms) + (1.0 - due) * shot
-  (after, (4 t_ake g) c_at (0.0 m_ax (5 s_elect g) - hits * 4 s_elect g) c_at (6 s_elect g) c_at (hit * ms) + (1.0 - hit) * 7 s_elect g)
+  (after, (4 t_ake g) c_at ((8 s_elect g) m_ax (5 s_elect g) - hits * 4 s_elect g) c_at (6 s_elect g) c_at ((hit * ms) + (1.0 - hit) * 7 s_elect g) c_at 7 d_rop g)
 }
 ## The state's numbers and the rest after s seconds: you walk (the
 ## risen towers in your way as buildings are), then the towers see
@@ -309,6 +363,24 @@ h:t_ick := { (zone, stage, n, (blocked, mini, (sites, g))) s ->
 }
 ## Out of health? Only where there are towers.
 h:d_own := { (_, _, _, (_, _, (_, g))) -> (0.0 < 6 s_elect g) & 0.0 >= 5 s_elect g }
+## Shot down and given up (B)?
+h:g_one := { s ->
+  (_, _, _, (_, _, (_, g))) := s
+  (h:d_own s) & 0.0 < 12 s_elect g
+}
+## Shot down, the state after an event: B gives up; Enter or a click
+## tries again, from where you started, nothing held, the towers sunk
+## and your health whole (the time goes on); nothing else is done.
+h:f_allen := { (zone, stage, n, (blocked, mini, (sites, g))) e ->
+  key := st:l_ower sm:t_ext e
+  (e sm:i_s "key") & key m_atch "b" ? (zone, stage, n, (blocked, mini, (sites, (11 t_ake g) c_at 1.0)))
+  again := ((e sm:i_s "key") & key m_atch "enter") | (e sm:i_s "click") | e sm:i_s "down"
+  n_ot again ? (zone, stage, n, (blocked, mini, (sites, g)))
+  k := t_ally sites
+  sunk := o_\ (4 c_at k) r_eshape (f_irst_2 sites) c_at (2 s_elect_2 sites) c_at (2 * k) r_eshape -1.0
+  m := (3 t_ake 8 d_rop g) c_at 0.0 c_at (7 r_eshape 0.0) c_at (4 t_ake 11 d_rop n) c_at 0.0 c_at 16 d_rop n
+  (zone, stage, m, (blocked, mini, (sunk, (4 t_ake g) c_at (6 s_elect g) c_at (6 s_elect g) c_at -1.0 c_at (4 t_ake 7 d_rop g) c_at 0.0)))
+}
 ## The towers as pieces: each risen one an archer's tower facing you,
 ## playing its fire clip just after it shoots; dust about one while it
 ## rises; and a burst just ahead of you a moment after a hit.
@@ -337,17 +409,22 @@ h:t_owers := { (n, (sites, g)) ->
   clips := ((1 + firing) s_elect "idle" "fire") c_at (j + b) r_eshape e_nclose ""
   (models, clips, stand c_at dust c_at b t_ake hit)
 }
-## What the towers add to the caption: your health, a hit, or that you
-## were shot down; nothing where there are none.
+## What the towers add to the caption: your health, a hit, a warning
+## while one rises, or that you were shot down; nothing where there are
+## none.
 h:g_uardSays := { s ->
   (_, _, n, (_, _, (sites, g))) := s
   0 = t_ally sites ? ""
-  h:d_own s ? " Shot down: the attack is lost."
+  h:g_one s ? " Shot down: the attack is lost."
+  h:d_own s ? " Shot down: the attack is lost. Enter or click: try again; B or Esc: back to the map."
   last := 7 s_elect g
   hit := (last >= 0.0) & 600.0 > (12 s_elect n) - last
   health := @ f_ormat< " Health {f_loor 5 s_elect g} of {f_loor 6 s_elect g}."
   hit ? " Hit!" c_at health
   md:won = l:s_tatus s ? health
+  up := 3 s_elect_2 sites
+  rising := 0 < '+ r_/ 0 c_at (up >= 0.0) & (12 s_elect n) < up + 2 s_elect g
+  rising ? health c_at " A tower is rising: it shoots when it is up. Keep moving, out of its reach."
   health c_at " Towers rise as you near the wall: keep out of their reach."
 }
 
@@ -384,12 +461,14 @@ h:m_apped := { (n, mini, eye) seen ->
   0.0 = 15 s_elect n ? seen
   vw:w_ith (seen, mini, "", eye)
 }
-# :: (Any a, Any b, Num c, Any d, Any e, Any f, Num g, Truthy h, Any i) => (a, ((b, Int, c), Float, d, e, f, g), Float, (h, i, (Float, Float))) -> (Char, Float, Char) -> (a, ((b, Int, c), Float, d, e, f, g), Float, (h, i, (Float, Float)))
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> (Char, Float, Char) -> (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float)))
 ## The state after an event: a key down or up, the pointer moved, time
 ## passed, M (the mini map shown or hidden), or a click on the ground.
 l:s_tep := { (zone, stage, n, kept) e ->
+  h:d_own (zone, stage, n, kept) ? (zone, stage, n, kept) h:f_allen e
   at := sm:n_umbers e
   "key m" m_atch sm:l_ine e ? (zone, stage, (14 t_ake n) c_at (1.0 - 15 s_elect n) c_at 15 d_rop n, kept)
+  e sm:i_s "key" ? (zone, stage, n, kept)
   e sm:i_s "tick" ? (zone, stage, n, kept) h:t_ick 0.001 * f_loat sm:m_illis e
   e sm:i_s "move" ? (zone, stage, n h:l_ook at, kept)
   e sm:i_s "click" ? (zone, stage, n h:t_oward h:m_iddle stage vw:t_ile 2 t_ake at, kept)
@@ -400,16 +479,17 @@ l:s_tep := { (zone, stage, n, kept) e ->
 }
 # :: Any a => a -> Box Char
 ## The events it takes: time, keys down and up, the pointer, M for
-## the mini map, and clicks on the picture and on the eye's view.
-l:l_egal := { s -> "tick S" "choose A N" "move X Y" "key m" "click X Y" "down X Y" }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char, (Float, Float))) -> Int
+## the mini map, clicks on the picture and on the eye's view, and,
+## shot down, Enter and B.
+l:l_egal := { s -> "tick S" "choose A N" "move X Y" "key m" "click X Y" "down X Y" "key enter" "key b" }
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> Int
 ## Where you stand: a row and a column.
 l:p_lace := { s -> h:p_lace h:a_t s }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char, (Float, Float))) -> Int
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> Int
 ## Won when you stand in the gate; lost when the towers have shot you
-## down; playing until then.
+## down and you gave up (B); playing until then.
 l:s_tatus := { s ->
-  h:d_own s ? md:lost
+  h:g_one s ? md:lost
   (_, stage, _, _) := s
   (map, _, _, _, _, _) := stage
   (l:p_lace s) m_atch w:g_ate map ? md:won
@@ -420,7 +500,7 @@ h:f_acing := { h ->
   k := (f_loor 0.5 + h * 4.0 / p_i @) m_od 8
   d_isclose (1 + k) s_elect "north" "north-east" "east" "south-east" "south" "south-west" "west" "north-west"
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char, (Float, Float))) -> (((a, Int, b), c, d, e, f, g), Box Char, Box Char, Float, Char)
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> (((a, Int, b), Float, c, d, e, f), Box Char, Box Char, Float, Char)
 ## What to show (lib/View): the map seen through your eyes, and a line
 ## saying where you are, which way you face and what to do; with M,
 ## the mini map too.
@@ -437,11 +517,12 @@ l:v_iew := { s ->
 h:s_ays := { s ->
   (zone, _, _, _) := s
   md:won = l:s_tatus s ? " You are there."
+  h:d_own s ? ""
   " W A S D walk, or click the ground; the arrows or the mouse look; M: map. " c_at zone
 }
 ## What to find, as the scenario says it (goal = ["..."]), or the gate.
 h:g_oal := { file -> n_ot file md:h_as "goal" ? "Find the gate."; file md:f_ield "goal" }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (Char, ((a, Int, b), c, d, e, f, g), Float, (h, Char, (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left, or lost (shot down by the towers: nothing
 ## changes), unless you reached the gate, which the world remembers.
 l:o_utcome := { s ->
