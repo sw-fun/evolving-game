@@ -1406,6 +1406,60 @@ defaults drawn from the repositories above.
   - Balance: an advantage helps and never wins a level by itself;
     every level stays winnable at level 1 for every calling and is not
     trivial at the cap (D58's invariants check both).
+- D-NEW-market. The market, built (D61's market part; the user: "Or
+  we could have a marketplace to exchange coins for armor, shields,
+  spells of (strength, healing, agility, stealth, etc.)"). A mode of
+  its own (`games/castle/Market.xtl`, the mode `market`), a shop
+  screen like the treasury's (D57), its goods data
+  (`games/castle/market.toml`): a name, the world's name it is kept
+  under, a price, the most carried, and a line saying where it is
+  spent, every list checked (a message naming the file and the field).
+  - The goods: armor 50 gold (`gear.armor`, D37's: in the next siege
+    as the attacker every hit on every creep does 1 less a piece; worn
+    out by it), a shield 40 (`gear.shield`), a potion of strength 35
+    (`gear.strength`), a health kit 30 (`gear.healthkit`, D37's: the
+    attack's key H makes every creep on the road whole), a potion of
+    agility 35 (`gear.agility`), a scroll of stealth 45
+    (`gear.stealth`) and a scroll of smoke 40 (`gear.smoke`); at most
+    three of each carried (the dungeon's count too), so gear helps and
+    never wins a level by itself. Healing is the health kit: the
+    attack already spends it. Revives stay the dungeon's alone.
+  - The prices against a battle (`market-check.xtl`, with
+    `idle-check.xtl`'s measure: a won battle brings at most 281 to
+    484 gold): each good costs between a twentieth and a fifth of the
+    least (11 to 18 in a hundred of it), so a won battle buys a few;
+    every good carried at most costs 825, more than two battles, so
+    the market is not filled by one. The gold is the world's
+    (`resource.gold`, D57: what battles leave and the idle games'
+    coins), so the defender pays for gear with the gold the next level
+    would have started with. The attacker's siege starts with the
+    level's purse or the world's gold, whichever is more (D48), so gold
+    spent below it costs the attacker nothing there; left as it is,
+    since the purse is what makes the first sieges winnable.
+  - Spent: armor and health kits in the attack (`Attacking.xtl`,
+    proven again from a market's outcome); the goods for on foot
+    (`gear.shield`, `gear.strength`, `gear.agility`, `gear.stealth`,
+    `gear.smoke`) are set in the world here and are the walk's to
+    spend (the callings' step, D61): a shield takes the next hit that
+    would hurt you and is gone; a potion of strength, drunk as a walk
+    starts, gives more health for that walk; a potion of agility a
+    faster run for that walk; a scroll of stealth, read as a walk
+    starts, makes towers see you from closer and miss more for that
+    walk; a scroll of smoke is one smoke screen (a key), the towers
+    blind for a few seconds. Each is one used and the count set to
+    what is left in the walk's outcome, as the attack does with kits.
+  - Reached: known from the start (`castle.toml`'s venue `market`,
+    from ""), a coin with M at the top right of either side's level
+    map after the idle games known (D59's coin, in a group of class
+    `market`; the coins are now 220 apart, not 260, so three fit
+    beside the title). From the profile's home it is not yet: the home
+    is `Front.xtl`, the callings' file in this round; a line "Market"
+    there going to venue 25 is left for a step that may change it.
+  - Every key answers (D57): a buy too dear says the price and the
+    gold you have; one past the most says so; any other key or a click
+    off the goods says which keys buy. However it ends (space or B,
+    or Esc) the gold left and the goods are the world's; it is never
+    won, so a visit is no place won (the treasury counts places won).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

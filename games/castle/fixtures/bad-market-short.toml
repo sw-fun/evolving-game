@@ -1,0 +1,12 @@
+# A market with a good whose most is missing: the message names most.
+mode = ["market"]
+title = ["A bad market"]
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+picture = ["art/block-castle-bazaar.jpg"]
+how = ["1 2: buy."]
+names = ["Armor", "Shield"]
+gear = ["gear.armor", "gear.shield"]
+costs = ["50", "40"]
+most = ["3"]
+spent = ["In a siege.", "On foot."]

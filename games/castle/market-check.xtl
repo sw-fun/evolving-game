@@ -1,0 +1,135 @@
+#!/usr/bin/env xetal
+## The market, proved (docs/plan.md D61, D-NEW-market): your gold
+## (resource.gold) buys gear (market.toml), kept in the world under its
+## gear name. A buy with enough gold is made, one without says what it
+## costs and what you have, one more than the most says so, and every
+## other key says which keys buy (D57: no dead keys). However the visit
+## ends, the gold left and the gear are the world's. Armor and health
+## kits (gear.armor, gear.healthkit, D37's) are spent in the attack, as
+## the dungeon's are (games/defense/gear.xtl); the goods spent on foot
+## (gear.shield, gear.strength, gear.agility, gear.stealth, gear.smoke)
+## are only set here, for the walk to spend. The prices are weighed
+## against what a won battle of Castle Defense brings at most
+## (idle-check.xtl's measure). The rules are Market.xtl's.
+"ak:" u_se< "Attacking"
+"md:" u_se< "Mode"
+"mk:" u_se< "Market"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+file := "market.toml"
+## The market after some events, from a world.
+u:m_arket := { (lines, world) ->
+  (_, s) := 'mk:l_egal 'mk:s_tatus 'mk:s_tep md:r_esult (lines, mk:n_ew (file, world, 1))
+  s
+}
+## What the market says after some events, from a world: its whole
+## caption.
+u:w_hole := { lw -> vw:c_aption mk:v_iew u:m_arket lw }
+## The same, short: the gold, and from the chosen line on (what the
+## last key did).
+u:s_ays := { lw ->
+  c := u:w_hole lw
+  ((f_irst ". 1: " st:f_ind c) t_ake c) c_at " ... " c_at ((f_irst "Chosen: " st:f_ind c) - 1) d_rop c
+}
+## How a visit ended, and the world after it, a line a name.
+u:a_fter := { (world, outcome) ->
+  (status, _, _) := outcome
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  t_ally t:l_ines md:l_ines world md:a_fter outcome
+}
+## A world with so much gold.
+u:g_old := { n -> md:nothing md:s_et ("resource.gold", n) }
+
+# The file is right; its goods, a line each with where it is spent.
+t_ally mk:p_roblem file
+vw:c_aption mk:v_iew mk:n_ew (file, md:nothing, 1)
+# Files that are wrong say which file and which field: a price that is
+# no number, a list shorter than the names, a good kept under no gear
+# name.
+mk:p_roblem "fixtures/bad-market-cost.toml"
+mk:p_roblem "fixtures/bad-market-short.toml"
+mk:p_roblem "fixtures/bad-market-gear.toml"
+
+# Without enough gold: a new profile (no gold) presses 1, and is told
+# what armor costs and what it has; nothing is bought; done, the world
+# is as it was (no gold, no gear).
+u:w_hole (1 r_eshape e_nclose "key 1", md:nothing)
+_ := u:a_fter (md:nothing, mk:o_utcome u:m_arket ("key 1" "key space", md:nothing))
+# With enough: 120 gold buys armor (50) and a health kit (30), 40 left;
+# armor again is too dear (50) and says so; done (Space), the 40 gold
+# and the gear are the world's, and the market is left, never won.
+u:s_ays ("key 1" "key 4", u:g_old 120)
+u:s_ays ("key 1" "key 4" "key 1", u:g_old 120)
+_ := u:a_fter (u:g_old 120, mk:o_utcome u:m_arket ("key 1" "key 4" "key 1" "key space", u:g_old 120))
+md:s_tatusName mk:s_tatus u:m_arket ("key 1" "key 4" "key space", u:g_old 120)
+md:s_tatusName mk:s_tatus u:m_arket ("key 1" "key b", u:g_old 120)
+# Left without Space (Esc, or the events ended): what was bought is
+# kept all the same.
+md:s_tatusName mk:s_tatus u:m_arket (1 r_eshape e_nclose "key 7", u:g_old 120)
+_ := u:a_fter (u:g_old 120, mk:o_utcome u:m_arket (1 r_eshape e_nclose "key 7", u:g_old 120))
+# The most: carrying three armor (the dungeon's or bought), a fourth is
+# not sold, and it says so; the gold stays.
+u:s_ays (1 r_eshape e_nclose "key 1", (u:g_old 500) md:s_et ("gear.armor", 3))
+# Choosing: Down twice and Enter buys the third good (a potion of
+# strength); Up from the first goes round to the last (a scroll of
+# smoke); a click on the second good's line (226) buys a shield; a
+# click off the goods, and a key that buys nothing, say which keys buy.
+u:s_ays ("key down" "key down" "key enter", u:g_old 100)
+u:s_ays ("key up" "key enter", u:g_old 100)
+u:s_ays (1 r_eshape e_nclose "click 400 226", u:g_old 100)
+u:s_ays (1 r_eshape e_nclose "click 400 20", u:g_old 100)
+u:s_ays (1 r_eshape e_nclose "key x", u:g_old 100)
+u:s_ays (1 r_eshape e_nclose "key 9", u:g_old 100)
+# Every key and click is answered: each of these leaves a line under
+# the picture that is not the one it opened with.
+first := vw:c_aption mk:v_iew mk:n_ew (file, u:g_old 100, 1)
+'{ e -> n_ot first m_atch u:w_hole (1 r_eshape e, u:g_old 100) } e_ach "key 1" "key 3" "key up" "key down" "key enter" "key x" "key escape" "key ?" "click 10 10" "click 400 400"
+# The picture: every good's line and where it is spent, the gold, the
+# painting.
+pic := vw:p_icture mk:v_iew mk:n_ew (file, u:g_old 100, 1)
+'{ x -> (d_isclose x) st:i_nfix? pic } e_ach "The market" "100 gold" "Scroll of smoke" "art/block-castle-bazaar.jpg" "On foot: a smoke screen"
+
+# Every good bought once, as a world: what the market sets, a gear name
+# each.
+all := (u:g_old 1000) md:a_fter mk:o_utcome u:m_arket (("key 1" "key 2" "key 3" "key 4" "key 5" "key 6" "key 7" "key space"), u:g_old 1000)
+_ := t:l_ines md:l_ines all
+
+# Spent where it applies: the armor and the health kit bought go into
+# the next siege as the attacker (Attacking.xtl), as the dungeon's do:
+# h is taken while a kit is carried, and the siege played to its end
+# leaves the kit used and the armor worn out (0). The siege's events
+# are games/defense/gear.xtl's: creeps sent, a kit used twelve seconds
+# in, a runner a second as the loot pays.
+sends := ("key 1" "key space" "key space" "key space" "key space" "key space" "key 2" "key space" "key space" "key space" "key 1" "key space")
+march := sends c_at (120 r_eshape e_nclose "tick 0.1") c_at (e_nclose "key h") c_at (480 r_eshape e_nclose "tick 0.1") c_at 1320 r_eshape (e_nclose "key space") c_at 10 r_eshape e_nclose "tick 0.1"
+geared := (u:g_old 200) md:a_fter mk:o_utcome u:m_arket (("key 1" "key 4" "key space"), u:g_old 200)
+siege := ak:n_ew ("../defense/attack-1.toml", geared, 1)
+"key h" st:i_nfix? " " st:j_oin ak:l_egal siege
+(_, ended) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (march, siege)
+'{ x -> (geared md:a_fter ak:o_utcome ended) md:g_et d_isclose x } e_ach "gear.armor" "gear.healthkit"
+
+# The prices against what a battle pays: a won battle of Castle Defense
+# brings at most its starting gold and every enemy's bounty (281 to 484
+# gold, idle-check.xtl). Each good costs between a twentieth and a
+# fifth of the least of them, so one battle buys a few goods; and every
+# good carried at most costs more than two battles, so the market is
+# never filled by one.
+u:b_est := { path ->
+  texts := ((e_nclose path) c_at e_nclose "enemy") []T_ABLE ((e_nclose "enemies") c_at e_nclose "enemy-fields")
+  waves := t:j_oin path md:l_ist "waves"
+  pays := '{ x -> f_irst n_umbers d_isclose x } e_ach 5 s_elect_2 texts
+  counts := '{ x -> '+ r_/ waves = f_irst d_isclose x } e_ach 6 s_elect_2 texts
+  (path md:r_ule ("start", "gold")) + '+ r_/ (f_loat counts) * pays
+}
+battles := '{ p -> u:b_est d_isclose p } e_ach "../defense/level-1.toml" "../defense/defend.toml" "../defense/level-3.toml" "../defense/hill-fort.toml"
+least := 'm_in r_/ battles
+f_loor battles
+costs := f_loat '{ x -> f_irst n_umbers d_isclose x } e_ach file md:l_ist "costs"
+most := f_loat '{ x -> f_irst n_umbers d_isclose x } e_ach file md:l_ist "most"
+_ := t:l_ines '{ k -> e_nclose @ f_ormat< "{d_isclose k s_elect file md:l_ist \"names\"}: {f_loor k s_elect costs} gold, {f_loor 0.5 + 100.0 * (k s_elect costs) / least} in a hundred of the least battle" } e_ach r_ange t_ally costs
+f_loor '+ r_/ costs * most
+_ := "'& r_/ costs >= least / 20.0" a_ssert< "every good costs at least a twentieth of a battle"
+_ := "'& r_/ costs <= least / 5.0" a_ssert< "every good costs at most a fifth of a battle"
+_ := "('+ r_/ costs * most) > 2.0 * least" a_ssert< "every good carried at most costs more than two battles"
