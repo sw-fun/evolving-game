@@ -1,43 +1,47 @@
 tick S key 1 key 2 key 3 key space click X Y
-48 60 0 60 0 5
-Gold 48, through 0 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile). Sending: runner (10 gold). The siege has failed: the cart is empty.
+105 60 0 60 0 5
+Gold 105, through 0 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile). Sending: runner (10 gold). The siege has failed: the cart is empty.
 outcome: lost
 fact.siege-failed 1
 tick S key 1 key 2 key 3 key space click X Y
-113 60 0 58 2 5
-Gold 113, through 2 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile). Sending: runner (10 gold). Gear: armor 2, health kits 0 (h heals the road), revives 0. The siege has failed: the cart is empty.
-outcome: lost
-gear.healthkit 0
-gear.revive 0
-gear.armor 0
-fact.creep-through 1
-fact.siege-failed 1
-tick S key 1 key 2 key 3 key space click X Y key h
-53 60 0 60 0 5
-Gold 53, through 0 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile). Sending: runner (10 gold). Gear: armor 0, health kits 1 (h heals the road), revives 0. The siege has failed: the cart is empty.
-outcome: lost
-gear.armor 0
-gear.revive 0
-gear.healthkit 1
-fact.siege-failed 1
-tick S key 1 key 2 key 3 key space click X Y
-72 60 0 60 0 5
-Gold 72, through 0 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile). Sending: runner (10 gold). Gear: armor 0, health kits 0 (h heals the road), revives 0. The siege has failed: the cart is empty.
-outcome: lost
-gear.armor 0
-gear.healthkit 0
-gear.revive 0
-fact.siege-failed 1
-tick S key 1 key 2 key 3 key space click X Y key h
-85 9 3 1 5 3
-Gold 85, through 5 of 5, sent 9, towers 3, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). Gear: armor 2, health kits 1 (h heals the road), revives 0. The gate is yours: enough of them got through.
+145 9 2 2 5 4
+Gold 145, through 5 of 5, sent 9, towers 4, wave 2 of 5 (1.0 gold a tile). Sending: runner (10 gold). Gear: armor 2, health kits 0 (h heals the road), revives 0. The gate is yours: enough of them got through.
 outcome: won
-gear.armor 0
-gear.healthkit 1
+gear.healthkit 0
 gear.revive 0
+gear.armor 0
 fact.creep-through 1
 fact.storm-geared 1
 fact.bridge-stormed 1
-resource.gold 85
+resource.gold 145
 resource.xp 35
-Gold 0, through 0 of 5, sent 9, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). Sent.
+tick S key 1 key 2 key 3 key space click X Y key h
+120 60 0 60 0 5
+Gold 120, through 0 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile). Sending: runner (10 gold). Gear: armor 0, health kits 1 (h heals the road), revives 0. The siege has failed: the cart is empty.
+outcome: lost
+gear.armor 0
+gear.revive 0
+gear.healthkit 1
+fact.siege-failed 1
+tick S key 1 key 2 key 3 key space click X Y
+137 60 0 58 2 5
+Gold 137, through 2 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile). Sending: runner (10 gold). Gear: armor 0, health kits 0 (h heals the road), revives 0. The siege has failed: the cart is empty.
+outcome: lost
+gear.armor 0
+gear.healthkit 0
+gear.revive 0
+fact.creep-through 1
+fact.siege-failed 1
+tick S key 1 key 2 key 3 key space click X Y key h
+110 9 4 0 5 2
+Gold 110, through 5 of 5, sent 9, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). Gear: armor 2, health kits 1 (h heals the road), revives 2. The gate is yours: enough of them got through.
+outcome: won
+gear.armor 0
+gear.healthkit 1
+gear.revive 2
+fact.creep-through 1
+fact.storm-geared 1
+fact.bridge-stormed 1
+resource.gold 110
+resource.xp 35
+Gold 30, through 0 of 5, sent 9, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). Sent.

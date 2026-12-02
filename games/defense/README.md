@@ -124,7 +124,10 @@ the defender's towers do.
   the picture says the wave and its gold a tile. So creeps sent later
   pay themselves back sooner, but the defender's towers stand by then.
   [`attack-check.xtl`](attack-check.xtl) measures what each level costs
-  to win from a new profile's purse.
+  to win from a new profile's purse: any one kind alone wins either
+  level when sent as fast as the cart lets them out, and a careless
+  siege (a creep every four seconds, met by the towers one at a time)
+  is lost, but for shield bearers in the snow.
 - Won when the level's number of creeps (`win = ["through N"]`) reach
   the gate: the bridge is stormed and the gold left is yours. Lost
   when your gold cannot pay for another creep, or the cart is empty,

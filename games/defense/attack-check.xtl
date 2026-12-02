@@ -12,8 +12,12 @@
 ##   never helps one sent before it: the towers shoot the creep
 ##   furthest along);
 ## - as the gold pays: from a new profile's purse, space pressed once a
-##   second for five minutes (what a new player does): how it ended,
-##   the creeps through and sent, the gold left and the seconds.
+##   second for five minutes (played well: a creep as soon as the cart
+##   lets one out, so the towers meet a stream), and then every four
+##   seconds (careless: the towers meet them one at a time): how it
+##   ended, the creeps through and sent, the gold left and the seconds.
+##   A line that says won is a winning script: those events, from a new
+##   profile, win the siege with that kind alone.
 ##
 ## Before the loot (the rule of D48: a creep picks up gold a
 ## tile it walks, times the wave, up to its own cost), as the gold paid:
@@ -21,7 +25,16 @@
 ## shield bearer won with 6 sent and 0 gold left; in snow the runner
 ## lost (20 sent), the brute stood stuck at 20 gold with 3 through, the
 ## shield bearer won with 8 sent and 0 left. Sent at once, the same as
-## below: the loot pays creeps back, it does not keep them alive.
+## after it: the loot pays creeps back, it does not keep them alive.
+##
+## Before the runner and the brute were rebalanced (D48, as rebalanced:
+## the runner had 10 hit points and walked 1.6 tiles a second, the brute
+## walked 0.8 and cost 30), with the loot: sent at once, sixty runners
+## got none through either siege, brutes won the summer with 14 (420
+## gold) and the snow with 10 (300); as the gold paid, once a second,
+## the runner lost both (0 through, 27 and 60 sent), the brute stood
+## stuck in the summer at 10 gold with none through and lost the snow
+## with 4 through; only the shield bearer won.
 "ak:" u_se< "Attacking"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
@@ -62,21 +75,24 @@ u:a_tOnce := { (file, kind) ->
   md:won = ak:s_tatus s ? @ f_ormat< "  {name} ({cost} gold), sent at once: {'m_ax r_/ through} win it, {cost * 'm_ax r_/ through} gold"
   @ f_ormat< "  {name} ({cost} gold), sent at once: sixty do not win it ({t_ally through} through)"
 }
-## One kind alone, sent once a second as a new profile's gold pays.
-u:a_sPaid := { (file, kind) ->
-  events := (e_nclose "key " c_at f_ormat kind) c_at 3300 r_eshape (e_nclose "key space") c_at 10 r_eshape e_nclose "tick 0.1"
+## One kind alone, sent every so many seconds (a whole number) as a new
+## profile's gold pays, for five minutes: space pressed, then the
+## seconds in ticks of a tenth.
+u:a_sPaid := { (file, kind, every) ->
+  events := (e_nclose "key " c_at f_ormat kind) c_at (3000 + f_loor 300 / every) r_eshape (e_nclose "key space") c_at (10 * every) r_eshape e_nclose "tick 0.1"
   s := u:p_lay (events, u:s_tart (file, 0))
   c := ak:c_ount s
   name := d_isclose kind s_elect kinds
   how := md:s_tatusName ak:s_tatus s
-  @ f_ormat< "  {name}, as the gold pays: {how} at {u:t_ime s} s, {5 s_elect c} through, {2 s_elect c} sent, {f_irst c} gold left"
+  @ f_ormat< "  {name}, every {every} s as the gold pays: {how} at {u:t_ime s} s, {5 s_elect c} through, {2 s_elect c} sent, {f_irst c} gold left"
 }
 ## A level's lines: the purse of a new profile, then each kind alone,
-## both ways.
+## sent at once, played well (every second) and careless (every four).
 u:l_evel := { file ->
   _ := p_rint! @ f_ormat< "level {file}: a new profile's purse {f_irst ak:c_ount u:s_tart (file, 0)}"
   _ := '{ k -> _ := p_rint! u:a_tOnce (file, k); 0 } e_ach r_ange 3
-  t_ally '{ k -> _ := p_rint! u:a_sPaid (file, k); 0 } e_ach r_ange 3
+  _ := '{ k -> _ := p_rint! u:a_sPaid (file, k, 1); 0 } e_ach r_ange 3
+  t_ally '{ k -> _ := p_rint! u:a_sPaid (file, k, 4); 0 } e_ach r_ange 3
 }
 
 _ := u:l_evel "attack-1.toml"

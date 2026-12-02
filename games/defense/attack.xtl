@@ -141,6 +141,10 @@ u:w_ays := { s ->
 }
 u:w_ays ak:n_ew ("attack-2.toml", md:nothing, 1)
 
-# The levels, each won and lost by the scripts on standard input.
+# The levels, each won and lost by the scripts on standard input: won
+# by shield bearers (in the snow with two runners among them); lost by
+# a careless siege, a runner every four
+# seconds, which the towers meet one at a time (sent once a second,
+# as the cart lets them out, runners win: attack-check.xtl).
 (_, first) := u:g_ather 0 t_ake e_nclose ""
 u:p_rove first
