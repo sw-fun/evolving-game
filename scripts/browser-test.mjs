@@ -757,16 +757,29 @@ await space();
 check(await until("document.querySelector('#flat svg').textContent.includes('The castle and its country')"), "a key goes back to the map");
 check((await caption()).includes("1 won") && /experience 5\./.test(await caption()), "where the talk is counted won, and brought experience");
 
-// The treasury, from the same map: it multiplies the places won (the
-// talk just won left 15 coins waiting), the clock brings nothing, and
-// 1 buys a mint.
-await page("window.game.feed('choose 1 15'), window.game.feed('tick 6.0'), 1");
-check(/^The treasury15coins, 15\.0 a place won/.test(await page("document.querySelector('#flat svg').textContent")), "the place won left 15 coins waiting, and six seconds brought none");
-check(/15 coins came in while you were away; 10 strikes by hand left/.test(await page("document.querySelector('#flat svg').textContent")), "and it says so, with the strikes by hand the place won gives");
-await page("window.game.feed('tick 6.0'), window.game.feed('key 1'), 1");
+// The treasury, from the same map (D57): your gold is its coins, and
+// they come in while you watch, up to this visit's: the talk just won
+// left 15 coins and every visit brings a purse of 30, so 2 a second;
+// 1 buys a mint, and the count still rises after it.
+const coins = async () => Number((await page("document.querySelector('#flat svg').textContent")).match(/^The treasury(\d+)coins/)?.[1] ?? NaN);
+await page("window.game.feed('choose 1 15'), 1");
+const opened = await coins();
+check(/0 of 45 coins in this visit, 2\.0 a second; 10 strikes by hand left/.test(await page("document.querySelector('#flat svg').textContent")), `it opens with your gold as its coins (${opened}), and says what this visit brings: the place won's 15 and the purse's 30, 2 a second`);
+await page("window.game.feed('tick 6.0'), 1");
+check(await coins() === opened + 12, `six seconds watched bring 12 coins (${await coins()})`);
+await page("window.game.feed('key 1'), 1");
 check(/1: Mint x1/.test(await page("document.querySelector('#flat svg').textContent")), "1 buys a mint");
+const bought = await coins();
+await page("window.game.feed('tick 1.0'), window.game.feed('tick 1.0'), 1");
+check(await coins() === bought + 6, `and the count rises after it, faster: 3 a second (${bought} to ${await coins()})`);
 check(/2: Counting house: opens with 5 of Mint \(4 more\)/.test(await page("document.querySelector('#flat svg').textContent")), "and the counting house says what opens it");
 check(await page("document.querySelector('#flat svg image').getAttribute('href') === 'art/block-castle-treasury.jpg'"), "the treasury painting is behind it");
+// Ten real presses of a key that changes nothing (the counting house
+// is not open) each say why, and the page never takes the treasury
+// for a hung game: each was answered (F42).
+for (let i = 0; i < 10; i++) for (const type of ["keyDown", "keyUp"]) await key(type, "2", "Digit2", 50);
+check(/Counting house is not open yet: it opens with 5 of Mint/.test(await page("document.querySelector('#flat svg').textContent")), "a key that changes nothing says why");
+check((await page("window.game.stuck()")) === "", `ten such keys never raise the hang warning (${(await page("window.game.stuck()")).slice(0, 60)})`);
 const struck = Number((await page("document.querySelector('#flat svg').textContent")).match(/^The treasury(\d+)coins/)[1]);
 await page("window.game.feed('key c'), window.game.feed('key c'), 1");
 check(Number((await page("document.querySelector('#flat svg').textContent")).match(/^The treasury(\d+)coins/)[1]) === struck + 2, "C strikes a coin by hand");
@@ -976,6 +989,11 @@ await key("keyDown", "ArrowRight", "ArrowRight", 39);
 await ticks(18);
 await key("keyUp", "ArrowRight", "ArrowRight", 39);
 check((await caption()).includes("facing east"), "the right arrow turns you to the east");
+// Many keys in a walk seen through your eyes, the clock held, some
+// changing nothing: each is answered (the picture shown again), so the
+// page's hang warning never comes up (F42).
+for (let i = 0; i < 12; i++) for (const type of ["keyDown", "keyUp"]) await key(type, i % 2 ? "x" : "ArrowLeft", i % 2 ? "KeyX" : "ArrowLeft", i % 2 ? 88 : 37);
+check((await page("window.game.stuck()")) === "", `a walk with many keys never raises the hang warning (${(await page("window.game.stuck()")).slice(0, 60)})`);
 await page("document.getElementById('open-help').click(), 1");
 check((await page("document.querySelector('#help-text').textContent")).includes("W A S D"), "Help is this game's own");
 await page("document.getElementById('help').close(), 1");

@@ -2,23 +2,35 @@ battle ../defense/level-1.toml: at most 281 gold a win, 93 a minute
 battle ../defense/defend.toml: at most 371 gold a win, 123 a minute
 battle ../defense/level-3.toml: at most 484 gold a win, 161 a minute
 battle ../defense/hill-fort.toml: at most 418 gold a win, 139 a minute
-idle treasury.toml, sat at and buying:
-  by minute 1: 0 came in, 0 a minute
-  by minute 10: 0 came in, 0 a minute
-  by minute 20: 0 came in, 0 a minute
+idle treasury.toml:
+  sat at and buying, nothing won:
+  by minute 1: 30 came in, 0 a minute
+  by minute 10: 30 came in, 0 a minute
+  by minute 20: 30 came in, 0 a minute
+  sat at and buying, one place won:
+  by minute 1: 45 came in, 0 a minute
+  by minute 10: 45 came in, 0 a minute
+  by minute 20: 45 came in, 0 a minute
+  visited again and again with nothing won: 30 a visit in 30 seconds, at most 60 a minute
   by hand, two strikes a second for a minute: 10
   visited after every place won:
-  place 1: 5 carried out, 5 in all
-  place 5: 9 carried out, 66 in all
-  place 10: 90 carried out, 516 in all
-  place 20: 90 carried out, 1416 in all
-idle warchest.toml, sat at and buying:
-  by minute 1: 0 came in, 0 a minute
-  by minute 10: 0 came in, 0 a minute
-  by minute 20: 0 came in, 0 a minute
+  place 1: 45 came in over 30 seconds watched, 19 gold held, 45 in all
+  place 5: 135 came in over 30 seconds watched, 66 gold held, 480 in all
+  place 10: 525 came in over 30 seconds watched, 419 gold held, 2325 in all
+  place 20: 945 came in over 30 seconds watched, 1589 gold held, 10215 in all
+idle warchest.toml:
+  sat at and buying, nothing won:
+  by minute 1: 40 came in, 0 a minute
+  by minute 10: 40 came in, 0 a minute
+  by minute 20: 40 came in, 0 a minute
+  sat at and buying, one place won:
+  by minute 1: 60 came in, 0 a minute
+  by minute 10: 60 came in, 0 a minute
+  by minute 20: 60 came in, 0 a minute
+  visited again and again with nothing won: 40 a visit in 30 seconds, at most 80 a minute
   by hand, two strikes a second for a minute: 15
   visited after every place won:
-  place 1: 5 carried out, 5 in all
-  place 5: 24 carried out, 101 in all
-  place 10: 140 carried out, 667 in all
-  place 20: 140 carried out, 2067 in all
+  place 1: 60 came in over 30 seconds watched, 22 gold held, 60 in all
+  place 5: 180 came in over 30 seconds watched, 156 gold held, 640 in all
+  place 10: 480 came in over 30 seconds watched, 363 gold held, 2440 in all
+  place 20: 1020 came in over 30 seconds watched, 666 gold held, 10640 in all

@@ -39,12 +39,20 @@ pub fn kept() -> String {
     with(|g| g.session().kept(SAVE))
 }
 
-/// Give the program an event's line; true once the program has ended.
+/// Give the program an event's line: how many pictures it showed for it
+/// (0: it never answered; a picture the same as the last counts), or -1
+/// once the program has ended.
 #[wasm_bindgen]
-pub fn feed(line: &str) -> bool {
+pub fn feed(line: &str) -> i32 {
     with(|g| {
+        let before = g.session().pictures();
         g.feed(line);
-        g.over()
+        let shown = g.session().pictures().saturating_sub(before);
+        if g.over() {
+            -1
+        } else {
+            i32::try_from(shown).unwrap_or(i32::MAX)
+        }
     })
 }
 

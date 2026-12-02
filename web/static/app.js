@@ -85,7 +85,7 @@ function draw() {
   const svg = wasm.picture();
   // only when it changed: a picture swapped under a pressed button eats
   // the click (the press and the release land on different elements)
-  if (svg !== shown) { flat.innerHTML = svg; shown = svg; WATCH.unanswered = 0; if (!WATCH.fault) banner.hidden = true; }
+  if (svg !== shown) { flat.innerHTML = svg; shown = svg; if (!WATCH.fault) banner.hidden = true; }
   tunes.show(svg);
   const calls = sceneOf(svg);
   // a scene seen through an eye is one the pointer can look round in
@@ -112,9 +112,12 @@ function feed(line, quiet = false) {
   if (!ticked) said.push(line);
   logged(line);
   const before = performance.now();
-  let over;
-  try { over = wasm.feed(line); } catch (e) { stopped(`the WebAssembly stopped: ${safe(() => wasm.stopped()) || e.message || e}`, line); return; }
-  const took = performance.now() - before;
+  let pictured;
+  try { pictured = wasm.feed(line); } catch (e) { stopped(`the WebAssembly stopped: ${safe(() => wasm.stopped()) || e.message || e}`, line); return; }
+  const took = performance.now() - before, over = pictured < 0;
+  // answered: the program took the event and showed a picture, even
+  // the same picture (a key that changed nothing, a 3D walk's frame)
+  if (pictured > 0) WATCH.unanswered = 0;
   if (ticked) cost = cost ? cost * 0.9 + took * 0.1 : took;
   if (took > WATCH.slowest) { WATCH.slowest = took; WATCH.slowLine = line; }
   keep();
@@ -274,7 +277,7 @@ function debugText() {
     `volume   ${m.volume}`,
     `engine   ${WATCH.fault ? `stopped: ${WATCH.fault}` : 'running'}`,
     `events   ${WATCH.events} keys and clicks, ${WATCH.ticks} ticks${WATCH.last ? `; last "${WATCH.last}" ${((performance.now() - WATCH.lastAt) / 1000).toFixed(1)} s ago` : ''}`,
-    `unheard  ${WATCH.unanswered} keys or clicks in a row that changed nothing`,
+    `unheard  ${WATCH.unanswered} keys or clicks in a row never answered`,
     `tick     ${cost.toFixed(1)} ms; slowest event ${WATCH.slowest.toFixed(0)} ms ("${WATCH.slowLine}")`,
     `clock    ${timer ? 'running' : 'stopped'}${document.hidden ? ', page hidden' : ''}; up ${((performance.now() - WATCH.started) / 1000).toFixed(0)} s`,
     `memory   wasm ${wasmMemory ? (wasmMemory.buffer.byteLength / 1048576).toFixed(0) : '-'} MB${performance.memory ? `, js ${(performance.memory.usedJSHeapSize / 1048576).toFixed(0)} MB` : ''}`,
@@ -335,9 +338,11 @@ window.addEventListener('keydown', (e) => {
   held.add(e.keyCode);
   feed(`choose 2 ${e.keyCode}`);
 });
-// Keys the game does not answer: the picture unchanged after eight
-// keys or clicks in a row (a menu answers every key it knows) is told
-// on the stage. Counted before the key is given; draw() clears it.
+// Keys the game does not answer: eight keys or clicks in a row that
+// the program never answered (it took the event and showed nothing: no
+// picture, not even the same one again) are told on the stage; a key
+// that left the picture as it was is answered. Counted before the key
+// is given; feed() clears it when the program shows a picture.
 function answered(key) {
   if (key === 'Shift' || key === '`') return;
   WATCH.unanswered += 1;

@@ -232,14 +232,20 @@ the next. This is the game the others are parts of.
   letter or a click on the coin goes there, and the caption names it
   ([`road-check.xtl`](road-check.xtl)).
 - **The treasury.** An idle game ([`Hoard.xtl`](Hoard.xtl), `idle`,
-  [`treasury.toml`](treasury.toml)) that multiplies your winnings:
-  every place won elsewhere since your last visit leaves coins waiting
-  (15 a place, before anything is bought), and nothing comes in while
-  you sit there. 1 2 3 4 buy a mint, a counting house, a merchant fleet
-  and a royal bank, each making every place won bring more and each
-  opening when you own five of the one before; space or B carries the
-  coins out as gold. C, or a click, strikes a coin by hand, ten strikes
-  for each place won. Every deed in the hall of deeds is renown (each
+  [`treasury.toml`](treasury.toml)) that multiplies your winnings.
+  Your gold is its coins: it opens with the gold you carry, buying
+  spends it, and leaving keeps what is left (space or B carries the
+  coins out, Esc leaves with them too). The coins come in while you
+  watch, the count rising each second, but only up to this visit's:
+  what every place won elsewhere since your last visit left (15 a
+  place, before anything is bought, at a coin a second) and a purse of
+  30 every visit (a coin a second); then it says all is in and that
+  winning a place fills it again. 1 2 3 4 buy a mint, a counting house,
+  a merchant fleet and a royal bank, each making the coins come faster
+  and every place won bring more, each opening when you own five of
+  the one before. C, or a click, strikes a coin by hand, ten strikes
+  for each place won. Every key answers: one that changes nothing (a
+  strike with none left, a thing not open or too dear) says why. Every deed in the hall of deeds is renown (each
   place won brings more), and relics found in the dungeon, the mazes
   and at the bridge each make one thing better: what things cost, the
   rate, what waits for you, or a strike. Its picture lies over the
@@ -247,8 +253,10 @@ the next. This is the game the others are parts of.
   the treasury and the war chest pay against a won battle.
 - **The war chest.** The attacker's idle game, the camp's counterpart
   of the treasury ([`Warchest.xtl`](Warchest.xtl), `chest`,
-  [`warchest.toml`](warchest.toml)), multiplying your winnings the same way (20 crowns a place won
-  before anything is bought): 1 2 3 4 5 buy foragers, a raiding party,
+  [`warchest.toml`](warchest.toml)), multiplying your winnings the
+  same way (your gold is its crowns; 20 crowns a place won before
+  anything is bought, and a purse of 40 every visit, both coming in
+  while you watch): 1 2 3 4 5 buy foragers, a raiding party,
   a siege workshop, a mercenary company and a war council (which
   doubles everything), each opening when you own enough of the one
   before; space or B carries the chest out as gold. R, or a click,

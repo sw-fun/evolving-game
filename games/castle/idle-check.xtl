@@ -1,8 +1,9 @@
 #!/usr/bin/env xetal
-## What the idle games pay against what playing pays (feedback F18,
-## docs/plan.md D30): the treasury (treasury.toml) and the war chest
-## (warchest.toml), played by their own rules (Hoard.xtl), against the
-## gold a won battle of Castle Defense brings (games/defense).
+## What the idle games pay against what playing pays (feedback F18 and
+## F42, docs/plan.md D30 and D57): the treasury (treasury.toml) and the
+## war chest (warchest.toml), played by their own rules (Hoard.xtl),
+## against the gold a won battle of Castle Defense brings
+## (games/defense).
 ##
 ## A battle: what a win brings at most is the level's starting gold and
 ## every enemy's bounty (the purse at the end is the world's gold; the
@@ -10,16 +11,24 @@
 ## typical battle of three minutes (five waves sent one after another,
 ## each walking the road, with building between).
 ##
-## An idle game, three ways:
+## An idle game (whose coins come in while you watch, up to the visit's:
+## what the places won since the last visit left, and a purse), four
+## ways:
 ## - sat at, with every key that buys something pressed as soon as it
 ##   can be paid for (the best a player waiting can do), ten seconds a
-##   tick: the coins that came in by the first minute, the tenth and
+##   tick, with nothing won and with one place won since the last
+##   visit: the coins that came in by the first minute, the tenth and
 ##   the twentieth, and how many a minute were coming in then;
+## - visited again and again with nothing won, each visit watched until
+##   its purse is in: the coins a visit, the seconds it takes, and so
+##   the most a minute that brings (leaving and coming back take no
+##   time here, so a player gets less);
 ## - struck by hand, two strikes a second for a minute, in a world with
 ##   one place won since the last visit;
-## - visited after every place won, buying all it can and carrying the
-##   rest out, sitting there no time: the gold carried out at the first
-##   place won, the fifth, the tenth and the twentieth, and in all.
+## - visited after every place won, buying all it can as soon as it can
+##   and watched until all is in, then carried out: the coins that came
+##   in, the seconds watched, the gold then held, at the first place
+##   won, the fifth, the tenth and the twentieth, and the coins in all.
 "hd:" u_se< "Hoard"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
@@ -45,6 +54,11 @@ u:b_attle := { path ->
 
 ## The coins an idle game holds.
 u:c_oins := { (_, n, _, _) -> f_irst n }
+## The coins come in by time this visit (from the places won and the
+## purse: the state's 17th and 18th numbers, Hoard.xtl), and all the
+## visit can bring (its 3rd and 15th).
+u:c_ame := { (_, n, _, _) -> (17 s_elect n) + 18 s_elect n }
+u:a_ll := { (_, n, _, _) -> (3 s_elect n) + 15 s_elect n }
 ## A key pressed in an idle game.
 u:p_ress := { s key -> s hd:s_tep sm:k_ey key }
 ## Every thing that can be bought, bought, the dearest first.
@@ -54,42 +68,58 @@ u:b_uy := { s -> ((((s u:p_ress "5") u:p_ress "4") u:p_ress "3") u:p_ress "2") u
 u:t_en := { (s, got, last) ->
   bought := u:b_uy u:b_uy u:b_uy s
   later := bought hd:s_tep sm:t_ick 10.0
-  came := (u:c_oins later) - u:c_oins bought
+  came := (u:c_ame later) - u:c_ame bought
   (later, got + came, came)
 }
 ## A minute sat at.
 u:m_inute := { sgl -> 6 'u:t_en p_ower sgl }
 ## The line for the minute an idle game has been sat at.
 u:a_t := { (_, got, last) k -> @ f_ormat< "  by minute {k}: {f_loor got} came in, {f_loor 6.0 * last} a minute" }
-## A strike by hand (a click on the picture).
-u:s_trike := { s -> s hd:s_tep sm:c_lick 400 300 }
-## A visit after the k-th place won: everything bought that can be,
-## the rest carried out (the world keeps what was bought, and the
-## places won seen, as the castle's program keeps them).
-u:v_isit := { (file, keep, world, k, out, total) ->
-  s := hd:n_ew (file, (world md:s_et ("stat.won", k)) md:s_et (keep, k - 1), 1)
-  done := (u:b_uy u:b_uy u:b_uy s) hd:s_tep sm:k_ey " "
-  (_, changes, rewards) := hd:o_utcome done
-  gold := f_loat rewards md:g_et "resource.gold"
-  (file, keep, world md:m_erge changes, k + 1, gold, total + gold)
-}
-## The line for the k-th place won.
-u:p_lace := { (_, _, _, k, out, total) -> @ f_ormat< "  place {k - 1}: {f_loor out} carried out, {f_loor total} in all" }
-## An idle game's lines, from its file, in a new world.
-u:i_dle := { file ->
-  s := hd:n_ew (file, md:nothing, 1)
-  one := u:m_inute (s, 0.0, 0.0)
+## An idle game sat at in a world: its three lines.
+u:s_at := { (file, world, said) ->
+  one := u:m_inute (hd:n_ew (file, world, 1), 0.0, 0.0)
   ten := 9 'u:m_inute p_ower one
   twenty := 10 'u:m_inute p_ower ten
-  _ := p_rint! @ f_ormat< "idle {file}, sat at and buying:"
+  _ := p_rint! "  sat at and buying, " c_at said c_at ":"
   _ := p_rint! one u:a_t 1
   _ := p_rint! ten u:a_t 10
-  _ := p_rint! twenty u:a_t 20
+  p_rint! twenty u:a_t 20
+}
+## A second watched, after buying all that can be, until all is in:
+## (state, seconds).
+u:w_atch := { (s, secs) ->
+  (u:c_ame s) >= (u:a_ll s) - 0.001 ? (s, secs)
+  u:w_atch ((u:b_uy u:b_uy u:b_uy s) hd:s_tep sm:t_ick 1.0, secs + 1)
+}
+## A strike by hand (a click on the picture).
+u:s_trike := { s -> s hd:s_tep sm:c_lick 400 300 }
+## A visit after the k-th place won: watched until all is in, buying all
+## it can, then carried out (the world keeps the gold, what was bought,
+## and the places won seen, as the castle's program keeps them).
+u:v_isit := { (file, keep, world, k, came, secs, total) ->
+  (s, t) := u:w_atch (hd:n_ew (file, (world md:s_et ("stat.won", k)) md:s_et (keep, k - 1), 1), 0)
+  (_, changes, _) := hd:o_utcome s hd:s_tep sm:k_ey " "
+  (file, keep, world md:m_erge changes, k + 1, u:c_ame s, t, total + u:c_ame s)
+}
+## The line for the k-th place won.
+u:p_lace := { (_, _, world, k, came, secs, total) ->
+  gold := world md:g_et "resource.gold"
+  @ f_ormat< "  place {k - 1}: {f_loor came} came in over {secs} seconds watched, {gold} gold held, {f_loor total} in all"
+}
+## An idle game's lines, from its file.
+u:i_dle := { file ->
+  s := hd:n_ew (file, md:nothing, 1)
+  keep := (hd:k_eeps s) c_at ".seen"
+  _ := p_rint! @ f_ormat< "idle {file}:"
+  _ := u:s_at (file, md:nothing, "nothing won")
+  _ := u:s_at (file, md:nothing md:s_et ("stat.won", 1), "one place won")
+  (purse, secs) := u:w_atch (s, 0)
+  _ := p_rint! @ f_ormat< "  visited again and again with nothing won: {f_loor u:c_ame purse} a visit in {secs} seconds, at most {f_loor 60.0 * (u:c_ame purse) / f_loat secs} a minute"
   won := hd:n_ew (file, md:nothing md:s_et ("stat.won", 1), 1)
   struck := (u:c_oins 120 'u:s_trike p_ower won) - u:c_oins won
   _ := p_rint! @ f_ormat< "  by hand, two strikes a second for a minute: {f_loor struck}"
   _ := p_rint! "  visited after every place won:"
-  first := u:v_isit (file, (hd:k_eeps s) c_at ".seen", md:nothing, 1, 0.0, 0.0)
+  first := u:v_isit (file, keep, md:nothing, 1, 0.0, 0, 0.0)
   _ := p_rint! u:p_lace first
   fifth := 4 'u:v_isit p_ower first
   _ := p_rint! u:p_lace fifth

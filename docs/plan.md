@@ -1242,6 +1242,48 @@ defaults drawn from the repositories above.
     never stepped, not ones that left the picture as it was.
   - The war chest is the same game and gets the same.
 
+  As built (`games/castle/Hoard.xtl`, `treasury.toml`,
+  `warchest.toml`, `web/static/app.js`): the user's word was that the
+  count "did before" rise by itself, so the D30 fill by places won is
+  given back its clock. A place won is worth `away` seconds (15, the
+  number D30 folded into the rate), so coins come in at the rate a
+  place won over 15 a second (1 a second before anything is bought, as
+  before D30; a mint makes it 2). The visit's coins are two caps filled
+  side by side: the places won since the last visit (15 coins a place,
+  more with the ladder, the renown and the relics) at that rate, and a
+  purse every visit (`purse`: 30 coins, 40 crowns) at the rate before
+  anything is bought, so a mint visibly speeds the first and the
+  purse cannot be milked faster by buying. When both are in, the line
+  says "All 45 coins of this visit are in: win a place elsewhere to
+  fill the coffers again". The outcome sets `resource.gold` to the
+  coins however the visit ends (carried out or Esc), and keeps what
+  was bought; the experience comes only when carried out. A key that
+  changes nothing says why on the bottom line (no strikes left; a
+  thing not open yet; a thing too dear, with its cost and your coins).
+  The page: `feed` (web/src/main.rs) gives the number of pictures the
+  event showed (-1 once the program has ended), and the hang warning
+  counts only keys and clicks after which the program showed none;
+  every event a mode's loop takes shows its picture, even the same
+  one, so neither the treasury nor a 3D walk raises it any more, and a
+  program that waits without showing still does. Measured
+  (`idle-check.xtl`): sat at and buying, the treasury brings 30 coins
+  in all with nothing won and 45 with one place won, then 0 a minute
+  by the first minute, the tenth and the twentieth (war chest: 40 and
+  60, then 0); visited again and again with nothing won, a visit's
+  purse takes 30 seconds, at most 60 coins a minute (80 crowns) with no
+  time spent coming and going, below the 93 to 161 gold a minute of a
+  won battle; by hand, 10 coins or 15 crowns a place won, as D30.
+  Visited after every place won, watched until all is in and every
+  coin spent on the ladder as soon as it can be, the treasury brings
+  45 coins at the first place, 135 at the fifth, 525 at the tenth and
+  945 at the twentieth (10215 in all; D30: 1416), the war chest 60,
+  180, 480 and 1020 (10640; D30: 2067): more than before, since your
+  whole gold, not only the visit's coins, now buys the ladder, which
+  is the multiplier D30 chose; by the twentieth place won it brings
+  more a place than a battle wins (281 to 484). Sitting never adds to
+  it (that is bounded by the places won), but the ladder's growth may
+  want tuning if the late game feels too rich.
+
 - D58. Regression tests that judge, not only record (the user,
   2026-12-01: "we need better regression tests. Maybe a headless
   mode?"). Goldens record what the games do, so a regression that is
@@ -2051,8 +2093,8 @@ The framework (`games/castle`, Saga 3's castle-map step):
   that make them faster (each dearer), carried out as gold; the mints
   are kept in the world. "While you play elsewhere" is counted in
   places won since the last visit (time enters only as ticks, D6), not
-  in hours away. (Since D30 coins come only from the places won: no
-  longer by the second.)
+  in hours away. (Since D30 coins come only from the places won; since
+  D57 they come in by the second again, up to the visit's.)
 - **The treasury as an idle game** (the user, 2026-11-18, asking what
   else from Cookie Clicker could be had, then "y, go" to the order
   proposed): a ladder of things to buy (mint, counting house, merchant
@@ -2076,10 +2118,12 @@ The framework (`games/castle`, Saga 3's castle-map step):
   from the gate walked, the dungeon and the two mazes. Its outcome
   marks the places won so far seen (`chest.seen`) itself, so the
   castle's program needs only its dispatch line. Gold reaches the
-  other games the one way every mode's does: both idle games' outcomes
-  bring `resource.gold`, `md:a_fter` adds it to the world, and Castle
+  other games through the world: both idle games' outcomes
+  bring `resource.gold` (since D57 they set it, the coins being your
+  gold), `md:a_fter` puts it in the world, and Castle
   Defense starts a level with the world's gold (a golden: 7 + 10 + 10
-  = 27; since D30, a place won: 7 + 15 + 20 = 42). It is the attack road's last place (`levels.toml`), where the
+  = 27; since D30, a place won: 7 + 15 + 20 = 42; since D57, half a
+  minute watched in each: 7 + 45 + 60 = 112). It is the attack road's last place (`levels.toml`), where the
   treasury stood with its attack version coming.
 - **The look wanted, a second reference** (the user, 2026-11-17: "for
   example of the kind of improved graphics I want the game to have"):
