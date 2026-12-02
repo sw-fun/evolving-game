@@ -524,7 +524,7 @@ defaults drawn from the repositories above.
   after (as with 150 gold). Proven by `games/defense/attack.xtl`. The
   purse itself grew from the idle games (F18).
 
-- D30. The idle games multiply winnings; waiting pays nothing
+- D30. The idle games multiply winnings; waiting pays nothing (amended by D57)
   (feedback F18: "the treasury seems to give you more money than
   playing the games themselves. It could have multipliers."). Measured
   first (`games/castle/idle-check.xtl` and its golden): a won battle
@@ -1217,6 +1217,30 @@ defaults drawn from the repositories above.
   listener and a line in `web/static/app.js`. At the terminal the same
   commands are typed. A wheel event and the page keys in X_eTaL's host
   would be the cleaner form: asked in `docs/xetal-asks.md`.
+
+- D57. The idle games are never a dead end (the user, 2026-12-01:
+  "the treasury no longer auto advances. leaving resets the count to 0.
+  C does not do anything when you re-enter the treasury. since you
+  have 0, you cannot press 1. broken"). D30 made them earn only from
+  places won elsewhere, so a visit with nothing new won was empty. Kept
+  from D30: waiting can never out-earn playing. Changed:
+  - Your gold is the treasury's coins: it opens with the gold you carry
+    (resource.gold) and buying spends it; leaving keeps whatever is
+    left. What you buy still multiplies each place won.
+  - It fills while you watch, up to a limit: coins come in each second
+    at the treasury's rate, so the count visibly rises, until this
+    visit's waiting coins are all in (what the places won since your
+    last visit left, and at least a small purse on every visit); then
+    it says so and that more comes with the next place won.
+  - C always does something: a strike gives a coin while strikes are
+    left, and when none are, it says how to earn more (win a place).
+  - Every key answers: a key that changes nothing (a buy you cannot
+    pay for, a strike with none left) still redraws with a line saying
+    why, so the page never takes the treasury for a hung game (the user:
+    "also the hang detector kicks in so you are forced to leave the
+    treasury"); and the page's hang warning counts only events the game
+    never stepped, not ones that left the picture as it was.
+  - The war chest is the same game and gets the same.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

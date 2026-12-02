@@ -1,0 +1,9 @@
+number = 43
+slug = "idle-never-dead-end"
+status = "pending"
+description = "F42, D57: the treasury and the war chest are never a dead end: your gold is t..."
+role = "production"
+context_files = []
+created_at = "2026-12-01T20:07:51"
+commits = []
+reserved_for = "agent: idle games"
