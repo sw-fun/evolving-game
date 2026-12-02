@@ -1,0 +1,77 @@
+#!/usr/bin/env xetal
+## Invariant (docs/plan.md D7, D58): a tick stays within its budget. The
+## page gives twenty ticks a second, so a tick, with the view the loop
+## draws after it, must take at most 50 ms in the heaviest mode, or the
+## ticks pile up and a key waits behind them (D53). Each mode where time
+## runs is ticked as the loop does (a tick it does not take is not
+## given, but its view is still drawn), in three runs of ten ticks of
+## 0.05 s; its time is the best run's mean (the least disturbed by
+## whatever else the machine is doing). The check is the heaviest
+## mode's; every mode's time is said. Over budget beside the other
+## checks (a busy machine), scripts/invariants.sh measures it once more
+## when they are done, and that is the verdict.
+## Run by scripts/invariants.sh from games/castle; never blessed.
+"ak:" u_se< "Attacking"
+"df:" u_se< "Defending"
+"dp:" u_se< "Depths"
+"hd:" u_se< "Hoard"
+"md:" u_se< "Mode"
+"pb:" u_se< "Probe"
+"ps:" u_se< "Passage"
+"rd:" u_se< "Roads"
+"rm:" u_se< "Roaming"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"vw:" u_se< "View"
+"wr:" u_se< "Warren"
+
+file := "castle.toml"
+## The budget of a tick and its view, in milliseconds.
+budget := 50.0
+## An event given to a mode only if it takes it, as the loop gives it.
+u:g_ive := { legal_ step_ s e -> n_ot (legal_ s) md:a_llows e ? s; s step_ e }
+## One event as the loop gives it (to the mode only if it takes it), and
+## the view then drawn: the state, and the picture's length (so the
+## picture is made).
+u:o_ne := { step_ legal_ view_ (s, n) ->
+  e := sm:t_ick 0.05
+  next := s 'step_ 'legal_ u:g_ive e
+  (next, n + t_ally vw:p_icture view_ next)
+}
+## Ten ticks timed: the state after them and their mean in ms.
+u:t_en := { step_ legal_ view_ s ->
+  t0 := pb:n_ow @
+  (after, _) := 10 '{ x -> 'view_ 'legal_ 'step_ u:o_ne x } p_ower (s, 0)
+  (after, (f_loat (pb:n_ow @) - t0) / 10.0)
+}
+## A mode's time: the best of three runs of ten ticks, in ms.
+u:t_ime := { step_ legal_ view_ s ->
+  (s1, a) := 'view_ 'legal_ 'step_ u:t_en s
+  (s2, b) := 'view_ 'legal_ 'step_ u:t_en s1
+  (_, c) := 'view_ 'legal_ 'step_ u:t_en s2
+  a m_in b m_in c
+}
+## A step given a key first (a wave or a creep sent, so the field is
+## busy).
+u:b_usy := { step_ s -> s step_ sm:k_ey " " }
+
+names := "defense" "siege" "on-foot" "camp" "crossing" "city" "fields" "gate-maze" "dungeon" "second-maze" "roads" "treasury"
+a1 := 'df:v_iew 'df:l_egal 'df:s_tep u:t_ime 'df:s_tep u:b_usy df:n_ew ("../defense/level-3.toml", md:nothing, 6)
+a2 := 'ak:v_iew 'ak:l_egal 'ak:s_tep u:t_ime 'ak:s_tep u:b_usy ak:n_ew ("../defense/attack-2.toml", md:nothing, 21)
+a3 := 'rm:v_iew 'rm:l_egal 'rm:s_tep u:t_ime rm:n_ew ("../walk/roam.toml", md:nothing, 2)
+a4 := 'rm:v_iew 'rm:l_egal 'rm:s_tep u:t_ime rm:n_ew ("../walk/camp.toml", md:nothing, 4)
+a5 := 'rm:v_iew 'rm:l_egal 'rm:s_tep u:t_ime rm:n_ew ("../walk/crossing.toml", md:nothing, 9)
+a6 := 'rm:v_iew 'rm:l_egal 'rm:s_tep u:t_ime rm:n_ew ("../walk/city.toml", md:nothing, 18)
+a7 := 'rm:v_iew 'rm:l_egal 'rm:s_tep u:t_ime rm:n_ew ("../walk/fields.toml", md:nothing, 22)
+a8 := 'wr:v_iew 'wr:l_egal 'wr:s_tep u:t_ime wr:n_ew (file, md:nothing, 10)
+a9 := 'dp:v_iew 'dp:l_egal 'dp:s_tep u:t_ime dp:n_ew (file, md:nothing, 13)
+a10 := 'ps:v_iew 'ps:l_egal 'ps:s_tep u:t_ime ps:n_ew (file, md:nothing, 14)
+a11 := 'rd:v_iew 'rd:l_egal 'rd:s_tep u:t_ime rd:n_ew ("levels.toml", md:nothing, 1)
+a12 := 'hd:v_iew 'hd:l_egal 'hd:s_tep u:t_ime hd:n_ew ("treasury.toml", md:nothing md:s_et ("stat.won", 1), 15)
+ms := a1 c_at a2 c_at a3 c_at a4 c_at a5 c_at a6 c_at a7 c_at a8 c_at a9 c_at a10 c_at a11 c_at a12
+worst := f_irst (ms = 'm_ax r_/ ms) r_eplicate r_ange t_ally ms
+u:t_enths := { x -> (f_loat f_loor 0.5 + 10.0 * x) / 10.0 }
+each := ", " st:j_oin '{ k -> e_nclose (d_isclose k s_elect names) c_at " " c_at f_ormat u:t_enths k s_elect ms } e_ach r_ange t_ally ms
+said := (@ f_ormat< "the heaviest, {d_isclose worst s_elect names}, {u:t_enths worst s_elect ms} ms a tick and its view (budget {f_loor budget}); ") c_at each
+_ := pb:e_nd pb:v_erdict ("tick-budget", (worst s_elect ms) <= budget, said)
+

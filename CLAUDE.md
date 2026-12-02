@@ -496,6 +496,7 @@ just play SLUG            # play it at the terminal (play.xtl)
 just test-game SLUG       # check its output against expected/
 just bless SLUG           # rewrite its expected output (review the diff!)
 just test-lib             # the shared libraries: types, tests, examples
+just invariants           # the headless checks that judge (tests/): invariants, monkey, naive players
 just assets               # make the pieces with Blender into assets/pieces (needs just extensions)
 just web                  # build the page (web/dist); --dev for a quicker build
 just serve                # serve it on port 8480 until Ctrl-C (never in the background)
@@ -529,13 +530,25 @@ with `.venv/bin/python` (or `uv run`); never the system `python3`.
 5. `sw-markdown-checker` on `README.md` and `docs/*.md` (ASCII-only
    markdown; not `CLAUDE.md`, whose generated briefing is not ASCII:
    `docs/agentrail-asks.md`) and the American spelling check
-6. docs updated if behavior changed (README, the game's README,
+6. the headless checks that judge, never blessed (`just invariants`,
+   plan D58, about 30 s alongside the rest): the invariants in
+   `tests/invariants/` (Novice cannot be lost, a second level opens,
+   every level reachable, the idle count rises, waiting never
+   out-earns playing, every key answered, the tick budget), the seeded
+   monkey in every mode, and the naive players (`tests/bots/`) playing
+   `games/castle/play.xtl` from a new profile per side and difficulty.
+   `tests/invariants/known-red.txt` lists the checks known to fail
+   until their fix lands; the gate reports them by name as expected
+   failures. A fix removes its line (the check is then binding); an
+   agent never edits an invariant to make it pass, nor adds a line
+   without saying so to the user
+7. docs updated if behavior changed (README, the game's README,
    `docs/plan.md`, the asks files)
-7. a detailed commit message; commit `.agentrail/` changes too
-8. then `agentrail complete`, commit the `.agentrail/` change it
+8. a detailed commit message; commit `.agentrail/` changes too
+9. then `agentrail complete`, commit the `.agentrail/` change it
    makes, push (once a remote exists)
 
-`just gate` runs 1-5. The browser test and the pages build run before
+`just gate` runs 1-6. The browser test and the pages build run before
 `agentrail complete` of a step that touches the page, and before
 `just publish`.
 
@@ -559,6 +572,8 @@ assets/        X_eTaL describing the pieces and the castle; pieces/ (small
                .glb files and previews), manifest.toml
 web/           the page (as little as can be)
 scripts/       what the just recipes call
+tests/         the headless checks that judge (D58): invariants/ (and
+               known-red.txt), bots/ (naive players), lib/Probe.xtl
 work/ bin/ pages/   ignored: clones, builds, generated assets, the site
 ```
 

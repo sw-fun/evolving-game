@@ -1266,6 +1266,99 @@ defaults drawn from the repositories above.
     budget kept.
   An agent whose change breaks an invariant reports it and does not
   change the invariant; an invariant changes only with the user.
+  - As built (maintenance step 044): `just invariants`
+    (`scripts/invariants.sh`), run by the gate as one job. Every check
+    prints `ok: NAME: what was seen` or `FAIL: NAME: why`; the
+    programs are X_eTaL, run from `games/castle` with `tests/lib` on
+    the path (`tests/lib/Probe.xtl`: the verdict lines, the keys as
+    the page gives them, what a player sees, the clock, the obvious
+    play), and they play each mode through `lib/Mode`'s loop
+    (`md:r_esult`: an event a mode does not take never reaches it).
+    `tests/invariants/known-red.txt` names the checks known to fail
+    until their fix lands: the gate reports them by name as expected
+    failures; a name removed makes its check binding, a listed check
+    that passes is said, and a name no check prints fails the gate.
+    The parts, each with its time alone on this machine (all run at
+    once, about 30 s; beside the gate's other jobs, about 55 s, so the
+    gate, about two minutes, takes no longer: its slowest jobs, the
+    castle's and Castle Defense's goldens, take longer still):
+  - `levels.xtl` (25 s): reach-defend and reach-attack (from a new
+    profile, winning every open level, its venue done and the facts
+    its scenario's win sets, `won-facts` and `way`, opens every level
+    of the side); second-SIDE-novice and -normal (the tutorial played
+    the obvious way opens a second level); novice-SIDE-ID for every
+    level of both sides (at Novice, the obvious play and a careless
+    one, played to their end, are never lost). The obvious play by
+    kind: Castle Defense, the key 1 and an archer at the next two
+    spots of open ground beside the road, nearest the gate first, then
+    the wave sent and twelve seconds watched, five times; a siege,
+    space every second; on foot, W held a minute; a talk, the first
+    answer; a maze or the dungeon, ahead and right. The careless:
+    every wave at once with nothing built; nothing sent or standing
+    still; the last answer.
+  - `idle.xtl` (3 s): idle-rises-NAME (the count, the caption's first
+    number, rises second by second for three seconds after the key 1
+    has bought something) and idle-waiting-NAME (sat at twenty minutes,
+    buying all it can, ten seconds a tick: in all at most a won
+    battle's best, 281, and in the twentieth minute at most a battle's
+    minute, 93; D30's measure), for the treasury and the war chest,
+    from a profile with the first bridge held.
+  - `keys.xtl` (9 s): keys-MODE for every mode where a player meets it
+    (twenty: the splash, the front door, both level maps, the realm's
+    map, the reward card, a placeholder, a painting's card, the hall,
+    both idle games, the troll, Castle Defense, a siege, two walks,
+    both mazes, the dungeon, the walk game): every key it takes (its
+    legal `key NAME` lines; for one that takes any key, the menu keys
+    its help names) given as the page gives it (the key, its code down,
+    a tick, its code up), then again from there, must change the
+    caption or the picture, or end the mode, against a tick alone.
+  - `budget.xtl` (9 s): tick-budget, twelve modes ticked as the loop
+    does, a view drawn after each tick; a mode's time is the best of
+    three runs of ten ticks; the heaviest (the city, about 21 ms) must
+    be at most 50 ms. Beside the gate's other jobs it measured up to
+    52 ms, so when over budget it is measured again once the other
+    checks are done, and that is the verdict.
+  - `monkey.xtl` (20 s): monkey-MODE in nineteen modes, 80 events each
+    from `lib/Rng` (seed 2026, a stream a mode): half ticks, the rest
+    the mode's keys and clicks anywhere; restarted when the mode ends.
+    Each must have no fault (every step and view trapped) and never
+    nine keys or clicks in a row that leave the picture as it was (the
+    page's "Stuck?"). Each mode's time an event is said, not judged
+    (a mean over keys and clicks beside the gate's other jobs is the
+    machine's load; the budget is budget.xtl's).
+  - The naive players, `tests/bots/` (20 s each, the four at once):
+    bot-SIDE-novice and -normal. `naive.xtl` prints a first-timer's
+    events: past the splash, a new profile (Naive, a Soldier), Play,
+    the side, the difficulty, then twice the first open level taken
+    (Enter, and Enter again past a card) and played the obvious way
+    whatever it is (the key 1, the next spots of the level the map
+    offers, space, W held, a dozen seconds of ticks of 0.25, five
+    times; then half a minute). The castle's program plays them
+    (`play.xtl`, pictures to a temporary folder, about 110 MB a run,
+    removed); `judge.xtl` reads the level map's captions it printed:
+    at the last, a level won and one open and not won.
+  - Skipped, for speed or because the command line cannot: the monkey
+    gives 80 events a mode, not thousands; a key is pressed twice, not
+    in every state; Novice is tried with two plays a level, not every
+    script; the naive players play two levels, not a campaign; the
+    tick budget is the heaviest of twelve modes, not every scenario.
+    The naive players do not buy in the treasury: at the command line
+    nothing is kept between the profile's home and the map (play.xtl
+    keeps the world only in a browser), so a profile back at its home
+    has lost its winnings and the treasury is not known; the idle
+    games' buying is checked by idle.xtl on the mode instead.
+  - Red on their first run, against the main of 2026-12-02: the winter
+    camp (novice-attack-camp, second-attack-novice and -normal,
+    bot-attack-novice and -normal: walked straight at the gate, shot
+    down at Novice, and nothing else open) and the idle games
+    (idle-rises-treasury and -warchest; keys-treasury and -warchest,
+    a buy that cannot be paid saying nothing), as expected; and, not
+    known before: the second maze's chaser catches a Novice
+    (novice-defend-ray-maze, novice-attack-ray-maze); keys that change
+    nothing and say nothing in the front door, both level maps, the
+    hall, Castle Defense, a siege and both mazes; and the monkey in
+    the front door (arrows and clicks while a name is typed: eleven in
+    a row unanswered). All are in known-red.txt, each with why.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

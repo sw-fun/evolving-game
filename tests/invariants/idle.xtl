@@ -1,0 +1,86 @@
+#!/usr/bin/env xetal
+## Invariants of the idle games, the treasury and the war chest
+## (docs/plan.md D30, D57, D58), read from what a player sees (the
+## count is the first number of the caption):
+## - idle-rises-NAME: after the first thing is bought, the count rises
+##   second by second while you watch (D57; the user: "the treasury no
+##   longer auto advances").
+## - idle-waiting-NAME: waiting never out-earns playing (D30's measure):
+##   sat at for twenty minutes, buying everything as soon as it can be
+##   paid for, what comes in in all is no more than one won battle of
+##   Castle Defense brings at most, and what comes in in the twentieth
+##   minute no more than a battle brings a minute (the least of the
+##   levels: start gold and every bounty, over a three-minute battle,
+##   as games/castle/idle-check.xtl measures).
+## Both from a profile that has won its first place (the first bridge
+## held, which unlocks the treasury) and carries the gold that brought.
+## Run by scripts/invariants.sh from games/castle; never blessed.
+"hd:" u_se< "Hoard"
+"wc:" u_se< "Warchest"
+"md:" u_se< "Mode"
+"pb:" u_se< "Probe"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+## A first place won, and the gold a first battle leaves.
+world := ((md:nothing md:s_et ("stat.won", 1)) md:s_et ("venue.bridge-1.done", 1)) md:s_et ("resource.gold", 89)
+## The minutes of a typical battle (idle-check.xtl's).
+minutes := 3.0
+## A level's best: its starting gold and every enemy's bounty.
+u:b_est := { path ->
+  texts := ((e_nclose path) c_at e_nclose "enemy") []T_ABLE ((e_nclose "enemies") c_at e_nclose "enemy-fields")
+  waves := t:j_oin path md:l_ist "waves"
+  pays := '{ x -> f_irst n_umbers d_isclose x } e_ach 5 s_elect_2 texts
+  counts := '{ x -> '+ r_/ waves = f_irst d_isclose x } e_ach 6 s_elect_2 texts
+  (path md:r_ule ("start", "gold")) + '+ r_/ (f_loat counts) * pays
+}
+least := 'm_in r_/ '{ p -> u:b_est d_isclose p } e_ach "../defense/level-1.toml" "../defense/defend.toml" "../defense/level-3.toml" "../defense/hill-fort.toml"
+
+## A script played on a state, the loop's way: the last state.
+u:a_fter := { step_ status_ legal_ (lines, s) -> (_, last) := 'legal_ 'status_ 'step_ md:r_esult (lines, s); last }
+## The count a state shows.
+u:c_ount := { view_ s -> pb:c_ount vw:c_aption view_ s }
+## The buying keys of an idle game: the digits it takes.
+u:b_uys := { legal_ s -> '{ k -> e_nclose "key " c_at d_isclose k } e_ach ('{ k -> f_irst (d_isclose k) m_ember? "123456789" } e_ach "" pb:k_eys legal_ s) r_eplicate "" pb:k_eys legal_ s }
+
+## idle-rises: the first thing bought, then three seconds watched.
+u:r_ises := { step_ status_ legal_ view_ (name, s) ->
+  before := 'view_ u:c_ount s
+  bought := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "key 1", s)
+  c0 := 'view_ u:c_ount bought
+  s1 := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 1.0", bought)
+  s2 := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 1.0", s1)
+  s3 := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 1.0", s2)
+  counts := c0 c_at ('view_ u:c_ount s1) c_at ('view_ u:c_ount s2) c_at 'view_ u:c_ount s3
+  seen := @ f_ormat< "{f_loor before} at the start, {f_loor f_irst counts} after the key 1, then {f_loor 1 d_rop counts} a second apart"
+  n_ot c0 < before ? pb:v_erdict ("idle-rises-" c_at name, 0 = 1, "nothing could be bought: " c_at seen)
+  pb:v_erdict ("idle-rises-" c_at name, '& r_/ (1 d_rop counts) > -1 d_rop counts, seen)
+}
+## idle-waiting: twenty minutes sat at, buying all it can, ten seconds a
+## tick: (state, came in all, came in the last minute).
+u:t_en := { step_ status_ legal_ view_ (s, got, last) ->
+  dearest := r_ev 'legal_ u:b_uys s
+  bought := 'legal_ 'status_ 'step_ u:a_fter (dearest c_at dearest c_at dearest, s)
+  later := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 10.0", bought)
+  came := ('view_ u:c_ount later) - 'view_ u:c_ount bought
+  (later, got + came, last + came)
+}
+u:m_inute := { step_ status_ legal_ view_ (s, got, _) ->
+  m := 6 '{ x -> 'view_ 'legal_ 'status_ 'step_ u:t_en x } p_ower (s, got, 0.0)
+  m
+}
+u:w_aiting := { step_ status_ legal_ view_ (name, s) ->
+  nineteen := 19 '{ x -> 'view_ 'legal_ 'status_ 'step_ u:m_inute x } p_ower (s, 0.0, 0.0)
+  (_, got, last) := 'view_ 'legal_ 'status_ 'step_ u:m_inute nineteen
+  seen := @ f_ormat< "{f_loor got} came in over twenty minutes sat at (a battle brings at most {f_loor least}), {f_loor last} in the twentieth minute (a battle, {f_loor least / minutes} a minute)"
+  pb:v_erdict ("idle-waiting-" c_at name, (got <= least) & last <= least / minutes, seen)
+}
+
+treasury := hd:n_ew ("treasury.toml", world, 15)
+chest := wc:n_ew ("warchest.toml", world, 19)
+fails! := 0
+fails! := fails! + 'hd:v_iew 'hd:l_egal 'hd:s_tatus 'hd:s_tep u:r_ises ("treasury", treasury)
+fails! := fails! + 'wc:v_iew 'wc:l_egal 'wc:s_tatus 'wc:s_tep u:r_ises ("warchest", chest)
+fails! := fails! + 'hd:v_iew 'hd:l_egal 'hd:s_tatus 'hd:s_tep u:w_aiting ("treasury", treasury)
+fails! := fails! + 'wc:v_iew 'wc:l_egal 'wc:s_tatus 'wc:s_tep u:w_aiting ("warchest", chest)
+_ := pb:e_nd fails!
