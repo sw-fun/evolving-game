@@ -1,7 +1,7 @@
 number = 48
 slug = "kingdoms-data"
 status = "pending"
-description = "D62 step 1: the two kingdoms as data (Blue-blood the Pure, Crimson the Cruel:..."
+description = "D62 step 1: game slots and the kingdoms. The first screen is three game slots..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T07:53:03"

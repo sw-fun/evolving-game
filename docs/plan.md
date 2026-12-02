@@ -1460,6 +1460,13 @@ defaults drawn from the repositories above.
       the bridge is narrow and guarded, the sands wide and open, so an
       attacker chooses a way and a time, and the defender's creeps'
       paths change with it.
+  - The first screen is a few game slots (three), empty at first (the
+    user: "start a new game (and then as good or evil), resume a game,
+    free a slot. Only need a few slots."): an empty slot starts a new
+    game; a used one shows its kingdom, banner, calling, level and
+    places held, and resumes or is freed (freeing asks again in the
+    picture, never a dialog). The profiles of today become slots, so
+    no save is lost.
   - "Good or evil?" is one of a new player's first questions (the
     user: "early question when playing: good or evil?"), before the
     calling: good serves Blue-blood the Pure, evil Crimson the Cruel;
