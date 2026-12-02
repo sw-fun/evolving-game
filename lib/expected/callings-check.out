@@ -1,0 +1,32 @@
+fixtures/../../world/callings.toml
+1
+1 1 1 1 1 1 1
+health 1 2.0
+sight 3 0.5
+miss 3 0.2
+smoke 5 3.0
+recharge 5 20.0
+run 4 0.2
+price 2 0.1
+towers 6 0.1
+reward 7 0.2
+1 1 2 1 2 1 1
+0.0 2.0 0.0 0.0 0.0 0.0 0.0 0.0
+0.0 0.0 0.0 0.5 0.0 0.0 0.0 0.0
+0.0 0.0 0.0 0.2 0.0 0.0 0.0 0.0
+0.0 0.0 0.0 0.0 0.0 3.0 0.0 0.0
+0.0 0.0 0.0 0.0 0.0 20.0 0.0 0.0
+0.0 0.0 0.0 0.0 0.2 0.0 0.0 0.0
+0.0 0.0 0.1 0.0 0.0 0.0 0.0 0.0
+0.0 0.0 0.0 0.0 0.0 0.0 0.1 0.0
+0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.2
+0.0
+0.0
+resource.gold 1
+resource.xp 18
+resource.gold 1
+resource.xp 15
+resource.gold 1
+fixtures/bad-callings-stranger.toml: advantage.sight: calling: "spie" is not one of the callings (soldier, spy)
+fixtures/bad-callings-amount.toml: advantage.health: amount: "two" is not a number
+fixtures/bad-callings-missing.toml: advantage.sight: amount: it says none

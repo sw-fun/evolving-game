@@ -1,0 +1,14 @@
+# A callings file with an amount that is no number (lib/Calling).
+callings = ["soldier", "spy"]
+advantages = ["health", "sight"]
+advantage-fields = ["calling", "amount", "says"]
+
+[advantage.health]
+calling = "soldier"
+amount = "two"
+says = "{} more health"
+
+[advantage.sight]
+calling = "spy"
+amount = "0.5"
+says = "towers see you {} tiles closer"

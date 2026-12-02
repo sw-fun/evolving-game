@@ -1,0 +1,59 @@
+none:          0.0 0.0 0.0 0.0 0.0 0.0
+Soldier:       2.0 0.0 0.0 0.0 0.0 0.0
+Merchant:      0.0 0.0 0.0 0.0 0.0 0.0
+Spy:           0.0 0.5 0.2 0.0 0.0 0.0
+Thief:         0.0 0.0 0.0 0.0 0.0 0.2
+Witch/Warlock: 0.0 0.0 0.0 3.0 20.0 0.0
+Engineer:      0.0 0.0 0.0 0.0 0.0 0.0
+Herald:        0.0 0.0 0.0 0.0 0.0 0.0
+0.0
+none:          4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Soldier:       4.0 10.0 10.0 0.0 0.0 0.0 0.0
+Merchant:      4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Spy:           3.5 8.0 8.0 0.2 0.0 0.0 0.0
+Thief:         4.0 8.0 8.0 0.0 0.0 0.0 0.2
+Witch/Warlock: 4.0 8.0 8.0 0.0 3.0 20.0 0.0
+Engineer:      4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Herald:        4.0 8.0 8.0 0.0 0.0 0.0 0.0
+none: 7 8 won
+Soldier: 9 10 won
+Merchant: 7 8 won
+Spy: 8 8 won
+Thief: 7 8 won
+Witch/Warlock: 7 8 won
+Engineer: 7 8 won
+Herald: 7 8 won
+none: 8 8 won
+Soldier: 10 10 won
+Merchant: 8 8 won
+Spy: 8 8 won
+Thief: 8 8 won
+Witch/Warlock: 8 8 won
+Engineer: 8 8 won
+Herald: 8 8 won
+-1.0 -1.0 4500.0 4150.0 -1.0 -1.0
+-1.0 -1.0 4700.0 4500.0 -1.0 -1.0
+none: health 2, draws 0
+Spy: health 9, draws 5
+22700.0
+Row 7, column 14, facing north. Missed! Health 5 of 8. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+1
+Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. X: a smoke screen. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 16, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. Smoke: the towers cannot see you for 1 s. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+7
+20.0 3000.0 23000.0
+-1.0 -1.0 6500.0 -1.0 -1.0 -1.0
+Row 5, column 14, facing north. Health 8 of 8. A tower is rising: it shoots when it is up. Keep moving, out of its reach. Smoke ready in 20 s. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+1
+1
+0
+10 12
+5 5
+none: 0 6 playing
+Soldier: 0 8 playing
+Merchant: 0 6 playing
+Spy: 0 6 playing
+Thief: 0 6 playing
+Witch/Warlock: 0 6 playing
+Engineer: 0 6 playing
+Herald: 0 6 playing

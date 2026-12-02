@@ -83,6 +83,13 @@ const DATA: &[(&str, &str)] = &[
         "world/hill-fort.toml",
     ),
     ("../../world/hill-fort.toml", "world/hill-fort.toml"),
+    // the callings' advantages (lib/Calling), as every scenario names it
+    ("../../world/callings.toml", "world/callings.toml"),
+    ("../walk/../../world/callings.toml", "world/callings.toml"),
+    (
+        "../defense/../../world/callings.toml",
+        "world/callings.toml",
+    ),
 ];
 
 fn main() {

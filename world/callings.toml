@@ -1,0 +1,74 @@
+# What a character's calling gives (docs/plan.md D61): each calling's
+# advantage, read by lib/Calling.xtl. A scenario names this file
+# (callings = ["../../world/callings.toml"], a path from the scenario)
+# and its mode asks for the advantages it has a use for, for the
+# calling the world says (character.calling); a scenario that names no
+# callings file is played as written. Every value is a string.
+#
+# The callings, in the order of games/castle/front.toml's callings: the
+# world's character.calling is the number of one (none chosen, none).
+callings = ["soldier", "merchant", "spy", "thief", "witch", "engineer", "herald"]
+
+# The advantages, each a calling's: the calling (a name above), the
+# amount it gives, and how the profile's home says it ({} is the
+# amount, {%} the amount as a percentage).
+advantages = ["health", "sight", "miss", "smoke", "recharge", "run", "price", "towers", "reward"]
+advantage-fields = ["calling", "amount", "says"]
+
+# Soldier: more health on foot, added to what the towers allow you.
+[advantage.health]
+calling = "soldier"
+amount = "2"
+says = "{} more health on foot"
+
+# Spy: stealth. Towers see you this many tiles closer than their
+# reach ...
+[advantage.sight]
+calling = "spy"
+amount = "0.5"
+says = "towers see you {} tiles closer"
+
+# ... and miss this share of their shots (drawn by lib/Rng).
+[advantage.miss]
+calling = "spy"
+amount = "0.2"
+says = "miss {%}% of their shots"
+
+# Witch or Warlock: a smoke screen on foot (X): the towers are blind
+# for so many seconds ...
+[advantage.smoke]
+calling = "witch"
+amount = "3"
+says = "X on foot casts a smoke screen: the towers are blind for {} s"
+
+# ... and it is ready again so many seconds after it clears.
+[advantage.recharge]
+calling = "witch"
+amount = "20"
+says = "ready again {} s after"
+
+# Thief: a faster run on foot (Shift), this share faster.
+[advantage.run]
+calling = "thief"
+amount = "0.2"
+says = "you run {%}% faster on foot"
+
+# Merchant: things cost less where they are bought: the towers built
+# in Castle Defense and the creeps sent in the attack.
+[advantage.price]
+calling = "merchant"
+amount = "0.1"
+says = "towers and creeps cost {%}% less"
+
+# Engineer: stronger towers built in Castle Defense, this share more
+# damage.
+[advantage.towers]
+calling = "engineer"
+amount = "0.1"
+says = "the towers you build hit {%}% harder"
+
+# Herald: bigger rewards, this share more experience from a place won.
+[advantage.reward]
+calling = "herald"
+amount = "0.2"
+says = "{%}% more experience from a place won"

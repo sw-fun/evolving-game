@@ -30,6 +30,7 @@
 ##            a wave, then when each wave was sent (-1: not yet)
 ## Import: "df:" u_se< "Defending"
 
+"cl:" u_se< "Calling"
 "md:" u_se< "Mode"
 "sk:" u_se< "Sky"
 "sm:" u_se< "Sim"
@@ -108,7 +109,7 @@ h:o_ne := { (tiles, _, _) -> (tiles, 1 r_eshape 0, 1 r_eshape 1) }
 l:n_ew := { (file, world, seed) ->
   map := md:m_ap file
   stage := md:s_tage file
-  e := h:e_ffects (file, world)
+  e := (file, world) h:g_ifted h:e_ffects (file, world)
   read := file h:t_able ("tower", "towers", "tower-fields", 6)
   towers := o_\ (6 c_at f_irst s_hape read) r_eshape ((3 s_elect e) * f_irst_2 read) c_at (2 s_elect_2 read) c_at ((4 s_elect e) * 3 s_elect_2 read) c_at (4 s_elect_2 read) c_at (5 s_elect_2 read) c_at 6 s_elect_2 read
   foe := file h:t_able ("enemy", "enemies", "enemy-fields", 4)
@@ -139,6 +140,15 @@ h:e_ffects := { (file, world) ->
   bonus := h:b_onus (callings, c)
   both := (k s_elect levels) * bonus
   (f_irst both) c_at ((2 s_elect k s_elect levels) + 2 s_elect bonus) c_at 2 d_rop both
+}
+## The effects with the calling's advantages in Castle Defense (lib/Calling,
+## where the scenario names a callings file): a Merchant's price (the
+## towers cost that share less) and an Engineer's towers (they do that
+## share more damage).
+h:g_ifted := { (file, world) e ->
+  less := (file, world) cl:a_dvantage "price"
+  more := (file, world) cl:a_dvantage "towers"
+  (2 t_ake e) c_at ((3 s_elect e) * 1.0 - less) c_at ((4 s_elect e) * 1.0 + more) c_at 5 s_elect e
 }
 ## The row of the difficulty chosen: Normal (the third) if none is.
 h:l_evel := { (chosen, n) ->

@@ -1,0 +1,56 @@
+#!/usr/bin/env xetal
+## The callings' advantages (lib/Calling, docs/plan.md D61): what the
+## castle's callings file gives each calling, read through a scenario
+## that names it and a world's character.calling; the front door's
+## callings and the file's are the same, in the same order; a Herald's
+## reward on a place's rewards; and a callings file that is wrong is a
+## message naming the file and the field.
+"cl:" u_se< "Calling"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+
+scenario := "fixtures/callings-scenario.toml"
+file := cl:f_ile scenario
+file
+## A world of a calling (0 none, 1 Soldier ... 7 Herald).
+u:o_f := { c -> md:nothing md:s_et ("character.calling", c) }
+
+# The file's callings are the front door's, in its order (the world's
+# character.calling is a number into both; the Witch/Warlock by its
+# first word).
+front := "../games/castle/front.toml" []L_IST "callings"
+mine := file md:l_ist "callings"
+(t_ally front) = t_ally mine
+'{ k -> (st:l_ower (t_ally d_isclose k s_elect mine) t_ake d_isclose k s_elect front) m_atch d_isclose k s_elect mine } e_ach r_ange t_ally front
+
+# Its advantages: the name, the calling's number, the amount.
+(names, of, amounts, says) := cl:r_ead file
+_ := t:l_ines '{ k -> e_nclose (d_isclose k s_elect names) c_at " " c_at (f_ormat k s_elect of) c_at " " c_at f_ormat k s_elect amounts } e_ach r_ange t_ally names
+# Every calling has at least one.
+'{ c -> '+ r_/ of = c } e_ach r_ange t_ally mine
+
+# Asked for, each advantage is its calling's amount for that calling,
+# and 0 for every other (and for none chosen): a row an advantage, a
+# column a calling from none to the Herald.
+_ := t:l_ines '{ w -> e_nclose f_ormat '{ c -> (scenario, u:o_f c) cl:a_dvantage d_isclose w } e_ach (r_ange 8) - 1 } e_ach names
+# An advantage no file names is 0; so is any, where the scenario names
+# no callings file.
+(scenario, u:o_f 1) cl:a_dvantage "flight"
+("fixtures/bad-light-lift.toml", u:o_f 1) cl:a_dvantage "health"
+
+# A Herald's reward: a place's 15 experience is 18 (a fifth more, whole);
+# the gold is as it was; another calling's is as it was; a place that
+# brings no experience brings none.
+won := (md:nothing md:s_et ("resource.gold", 1)) md:s_et ("resource.xp", 15)
+_ := t:l_ines md:l_ines (scenario, u:o_f 7) cl:r_ewarded won
+_ := t:l_ines md:l_ines (scenario, u:o_f 1) cl:r_ewarded won
+_ := t:l_ines md:l_ines (scenario, u:o_f 7) cl:r_ewarded md:nothing md:s_et ("resource.gold", 1)
+
+# A callings file that is wrong is a message naming the file and the
+# field: an advantage of no calling, an amount that is no number, an
+# advantage that says no amount.
+u:w_rong := { name -> '{ @ -> _ := cl:r_ead "fixtures/bad-callings-" c_at name c_at ".toml"; "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+u:w_rong "stranger"
+u:w_rong "amount"
+u:w_rong "missing"

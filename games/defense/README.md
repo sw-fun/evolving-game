@@ -94,7 +94,13 @@ number from 0 to 1 is a message naming the file and the field.
 difficulty chosen (Novice to Impossible) and the character's calling
 do to the level: the starting gold, the lives, the towers' costs and
 damage, and the enemies' hit points. With no difficulty chosen a level
-plays at Normal; with no calling, without a bonus.
+plays at Normal; with no calling, without a bonus. Every level names
+the callings file too (`callings = ["../../world/callings.toml"]`,
+`lib/Calling`): a Merchant's towers cost less, an Engineer's hit
+harder, and in the attack a Merchant's creeps cost less.
+`callings.xtl` shows the towers' and the creeps' costs and damage for
+each calling, the first level of each side won by every calling, and
+Castle Defense with nothing built lost by every calling.
 
 ## The other side: Storm the Bridge
 

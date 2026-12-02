@@ -92,6 +92,20 @@ walk at every difficulty, Novice never shot down, the held picture
 when shot down, trying again and giving up, and the way round that
 wins.
 
+A character's calling helps on foot, where the scenario names the
+callings file (`callings = ["../../world/callings.toml"]`, read by
+`lib/Calling` through the world's `character.calling`): a Soldier has
+more health; a Spy is seen by the towers from closer and their shots
+sometimes miss (drawn from the towers' seed; the caption says
+"Missed!"); a Witch or Warlock casts a smoke screen with X, and for a
+few seconds the towers neither rise nor shoot (the caption counts the
+smoke down, then the seconds until it is ready again); a Thief runs
+faster. What each gives is the callings file's. `callings.xtl` shows
+each calling's numbers, the camp won by every one of them, a Spy's
+towers rising later and missing, the smoke and its recharge, a
+Thief's run, and standing in the towers' reach on Hard shot down
+whatever the calling.
+
 The same mode walks other places, each a scenario naming its zone:
 [`fields.toml`](fields.toml) is the road through the fields, out of
 the forest along a winding road whose field walls stop you, to a

@@ -1,0 +1,144 @@
+#!/usr/bin/env xetal
+## The callings on foot (docs/plan.md D61): the winter camp walked by
+## each calling. What a calling gives is data (world/callings.toml,
+## named by camp.toml) read through the world's character.calling
+## (lib/Calling): a Soldier more health, a Spy stealth (the towers see
+## you closer and miss some shots), a Witch or Warlock a smoke screen
+## (X: the towers blind a few seconds, then a recharge), a Thief a
+## faster run; the others (Merchant, Engineer, Herald) nothing on foot.
+## An advantage helps and never wins by itself: the camp is won by
+## every calling, and standing in the towers' reach on Hard is shot
+## down whatever the calling.
+"rm:" u_se< "Roaming"
+"cl:" u_se< "Calling"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+scenario := "camp.toml"
+names := "none" "Soldier" "Merchant" "Spy" "Thief" "Witch/Warlock" "Engineer" "Herald"
+u:t_icks := { n -> n r_eshape e_nclose "tick 0.05" }
+## A key (its CODE) held n ticks, then let go.
+u:h_old := { (code, n) -> (e_nclose "choose 2 " c_at code) c_at (u:t_icks n) c_at e_nclose "choose 3 " c_at code }
+## A world of a calling (0 none, 1 Soldier ... 7 Herald) at a
+## difficulty (1 Novice ... 5 Impossible).
+u:w_orld := { (calling, level) -> (md:nothing md:s_et ("session.level", level)) md:s_et ("character.calling", calling) }
+## The camp for a calling at a difficulty.
+u:c_amp := { (calling, level) -> rm:n_ew (scenario, u:w_orld (calling, level), 1) }
+## The state after some events, from a state.
+u:f_rom := { (lines, s0) ->
+  (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, s0)
+  s
+}
+u:g_uard := { (_, _, _, (_, _, (_, g))) -> g }
+u:s_ites := { (_, _, _, (_, _, (sites, _))) -> sites }
+u:a_t := { (_, _, n, _) -> 2 t_ake n }
+## The health left of the most, and how it ended.
+u:e_nded := { s -> (f_ormat f_loor 5 6 s_elect u:g_uard s) c_at " " c_at md:s_tatusName rm:s_tatus s }
+## A line a calling: its name, then what the events did from the camp at
+## a difficulty.
+u:e_very := { (lines, level) -> (lines, lines, level) u:e_veryOne 0 }
+u:p_ick := { (c, lines, thief) -> c = 4 ? thief; lines }
+## The same, with a Thief's own events (its run is faster, so a way
+## timed for a run goes farther).
+u:e_veryOne := { (lines, thief, level) z ->
+  _ := '{ c ->
+    _ := p_rint! (d_isclose (1 + c) s_elect names) c_at ": " c_at u:e_nded u:f_rom (u:p_ick (c, lines, thief), u:c_amp (c, level))
+    0
+  } e_ach (r_ange 8) - 1
+  0
+}
+
+# What each calling gives on foot, from the callings file the camp
+# names: more health, sight, miss, smoke, recharge, run. Only the
+# calling's own advantages are more than 0; a calling with none on
+# foot has all 0.
+gifts := "health" "sight" "miss" "smoke" "recharge" "run"
+## A line: a calling's name, then numbers.
+u:s_how := { (c, v) ->
+  _ := p_rint! (15 t_ake (d_isclose (1 + c) s_elect names) c_at ": ") c_at f_ormat v
+  0
+}
+_ := '{ c -> u:s_how (c, '{ w -> (scenario, u:w_orld (c, 3)) cl:a_dvantage d_isclose w } e_ach gifts) } e_ach (r_ange 8) - 1
+# A scenario that names no callings file gives nothing.
+("bridge.toml", u:w_orld (1, 3)) cl:a_dvantage "health"
+# The guard as each calling starts it, on Normal: the towers' reach
+# (a Spy's is half a tile shorter), your health and the most (a
+# Soldier's 2 more), the miss (a Spy's), the smoke and its recharge (a
+# Witch's or Warlock's) and the run's more (a Thief's).
+_ := '{ c -> u:s_how (c, 1 5 6 13 17 18 21 s_elect u:g_uard u:c_amp (c, 3)) } e_ach (r_ange 8) - 1
+
+# Every calling wins the camp at the start (level 1), on Normal: the
+# straight walk up the road (a Soldier ends with more health; a Spy's
+# towers rise later, and the one that shoots misses), and the way
+# round, running (a Thief, running faster, holds each key a sixth less).
+road := u:h_old ("87", 400)
+_ := u:e_very (road, 3)
+way := (e_nclose "choose 2 16") c_at (u:h_old ("68", 20)) c_at (u:h_old ("87", 84)) c_at (u:h_old ("65", 20)) c_at u:h_old ("87", 20)
+quick := (e_nclose "choose 2 16") c_at (u:h_old ("68", 17)) c_at (u:h_old ("87", 70)) c_at (u:h_old ("65", 17)) c_at u:h_old ("87", 17)
+_ := (way, quick, 3) u:e_veryOne 0
+
+# A Spy's stealth: the towers rise when you come within their reach
+# less the Spy's sight (3.5 tiles, not 4), so later on the road: when
+# each rose (ms), walking the road four seconds, for none and a Spy.
+u:r_ose := { c -> 3 s_elect_2 u:s_ites u:f_rom ((e_nclose "choose 2 87") c_at u:t_icks 100, u:c_amp (c, 3)) }
+u:r_ose 0
+u:r_ose 3
+# And their shots miss a share of the time (drawn by the towers' seed):
+# walking into reach and standing there 15 s on Easy, the health left
+# of 12 and how many draws were made (none for the others).
+stand := (u:h_old ("87", 120)) c_at u:t_icks 1200
+_ := '{ c ->
+  s := u:f_rom ((u:h_old ("87", 120)) c_at u:t_icks 300, u:c_amp (c, 2))
+  _ := p_rint! (d_isclose (1 + c) s_elect names) c_at ": health " c_at (f_ormat f_loor 5 s_elect u:g_uard s) c_at ", draws " c_at f_ormat f_loor 15 s_elect u:g_uard s
+  0
+} e_ach 0 3
+# A miss is said in the caption: the Spy standing in reach on Normal,
+# at the last shot that missed in the minute (ms), the tick it came.
+spy := u:c_amp (3, 3)
+missed := 16 s_elect u:g_uard u:f_rom (stand, spy)
+missed
+vw:c_aption rm:v_iew u:f_rom ((u:h_old ("87", 120)) c_at u:t_icks (f_loor missed / 50.0) - 120, spy)
+# The same events give the same misses.
+(u:g_uard u:f_rom (stand, spy)) m_atch u:g_uard u:f_rom (stand, spy)
+
+# A Witch's or Warlock's smoke screen: X, then walking the road. While
+# the smoke lasts (3 s) the towers neither rise nor shoot, a cloud of
+# smoke is about you (the scene's smoke: the camp's six fires and
+# yours), and the caption says how long; then it must
+# recharge (20 s), and X does nothing until it is ready.
+witch := u:c_amp (5, 3)
+vw:c_aption rm:v_iew witch
+smoked := u:f_rom ((e_nclose "key x") c_at (e_nclose "choose 2 87") c_at u:t_icks 50, witch)
+vw:c_aption rm:v_iew smoked
+"particles('smoke'" st:o_ccurrences vw:s_cene rm:v_iew smoked
+18 19 20 s_elect u:g_uard smoked
+# Walking up the road from the entrance, the smoke cast at 3.5 s (just
+# before the first tower would rise): the towers rise later than they
+# would (when each rose, ms) ...
+cast := (e_nclose "choose 2 87") c_at (u:t_icks 70) c_at (e_nclose "key x") c_at u:t_icks 70
+3 s_elect_2 u:s_ites u:f_rom (cast, witch)
+# ... and after it clears, the caption counts down to ready.
+after := u:f_rom (cast, witch)
+vw:c_aption rm:v_iew after
+# X again while it recharges does nothing.
+(u:g_uard after) m_atch u:g_uard u:f_rom (e_nclose "key x", after)
+# Another calling's X does nothing either, and its caption says nothing
+# of smoke.
+plain := u:c_amp (1, 3)
+(u:g_uard plain) m_atch u:g_uard u:f_rom (e_nclose "key x", plain)
+"smoke" st:o_ccurrences vw:c_aption rm:v_iew plain
+
+# A Thief's faster run: Shift and W held two seconds from the entrance,
+# how many tiles north you went (whole), for none and a Thief; walking,
+# the same.
+run := (e_nclose "choose 2 16") c_at u:h_old ("87", 40)
+'{ c -> f_loor 0.5 + 21.5 - 2 s_elect u:a_t u:f_rom (run, u:c_amp (c, 3)) } e_ach 0 4
+'{ c -> f_loor 0.5 + 21.5 - 2 s_elect u:a_t u:f_rom (u:h_old ("87", 40), u:c_amp (c, 3)) } e_ach 0 4
+
+# Never harmless: on Hard, walking into the towers' reach and standing
+# there (a Witch or Warlock casting the smoke whenever it is ready),
+# every calling is shot down.
+cast2 := (u:h_old ("87", 120)) c_at r_avel 600 2 r_eshape "key x" "tick 0.05"
+_ := u:e_very (cast2, 4)

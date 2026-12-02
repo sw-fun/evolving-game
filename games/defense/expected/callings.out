@@ -1,0 +1,40 @@
+none:          40.0 70.0 50.0 400.0 600.0 100.0
+Soldier:       40.0 70.0 50.0 480.0 720.0 120.0
+Merchant:      36.0 63.0 45.0 400.0 600.0 100.0
+Spy:           40.0 70.0 50.0 400.0 600.0 100.0
+Thief:         40.0 70.0 50.0 400.0 600.0 100.0
+Witch/Warlock: 40.0 70.0 50.0 460.0 690.0 115.0
+Engineer:      32.0 56.0 40.0 440.0 660.0 110.0
+Herald:        40.0 70.0 50.0 400.0 600.0 100.0
+none:          71 8 5 4 0 26 2 won
+Soldier:       91 12 5 4 0 28 0 won
+Merchant:      85 10 5 5 0 28 0 won
+Spy:           81 9 5 4 0 27 1 won
+Thief:         71 10 5 5 0 28 0 won
+Witch/Warlock: 91 10 5 4 0 28 0 won
+Engineer:      89 10 5 5 0 28 0 won
+Herald:        71 9 5 4 0 26 2 won
+none:          lost
+Soldier:       lost
+Merchant:      lost
+Spy:           lost
+Thief:         lost
+Witch/Warlock: lost
+Engineer:      lost
+Herald:        lost
+none:          10 20 25
+Soldier:       10 20 25
+Merchant:      9 18 23
+Spy:           10 20 25
+Thief:         10 20 25
+Witch/Warlock: 10 20 25
+Engineer:      10 20 25
+Herald:        10 20 25
+none:          21 13 6 2 5 3 won
+Soldier:       21 13 6 2 5 3 won
+Merchant:      12 16 9 2 5 3 won
+Spy:           21 13 6 2 5 3 won
+Thief:         21 13 6 2 5 3 won
+Witch/Warlock: 21 13 6 2 5 3 won
+Engineer:      21 13 6 2 5 3 won
+Herald:        21 13 6 2 5 3 won

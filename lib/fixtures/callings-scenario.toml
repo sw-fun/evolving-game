@@ -1,0 +1,3 @@
+# A scenario naming the castle's callings file (lib/Calling), and
+# nothing else: what lib/callings-check.xtl asks it for.
+callings = ["../../world/callings.toml"]

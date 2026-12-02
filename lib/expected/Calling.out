@@ -1,0 +1,4 @@
+l:f_ile : Char -> Char
+l:r_ead : Char -> (Box Char, Int, Float, Box Char)
+l:a_dvantage : (Char, (Box Char, Int)) -> Char -> Float
+l:r_ewarded : (Char, (Box Char, Int)) -> (Box Char, Int) -> (Box Char, Int)
