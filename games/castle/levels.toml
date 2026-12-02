@@ -22,7 +22,8 @@ castle = ["castle.toml"]
 # rest by column, as they are numbered when shown. The idle games (the
 # treasury, the war chest) are no level of a side: they are a reward,
 # unlocked by the first bridge held or stormed and reached from the
-# profile's home (castle.toml, plan D27).
+# profile's home or a coin of its own at the top right of either
+# side's map (castle.toml, plan D27; Roads.xtl).
 defend = ["bridge-1", "bridge-2", "hill-fort", "bridge-3", "troll", "city", "crossing", "gate-maze", "dungeon", "ray-maze"]
 attack = ["camp", "bridge-attack-1", "on-foot", "bridge-attack-2", "fields", "troll", "city", "crossing", "gate-maze", "dungeon", "ray-maze"]
 

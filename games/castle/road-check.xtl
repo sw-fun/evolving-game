@@ -163,6 +163,37 @@ _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key space", attacker)
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key enter", attacker u:w_on e_nclose "camp")
 vn:t_itle ("castle.toml", 20)
 vn:k_ind ("castle.toml", 20)
+# An idle game unlocked is on the map too (plan D27, feedback F36), not
+# only on the profile's home, and hidden while it is locked; it is no
+# level of the mesh. A new profile's map has neither the treasury nor
+# the war chest; with the first bridge held the treasury is a coin at
+# the top right (its letter, T, on it, its name beside it, a tooltip
+# saying what it is) and the caption names it; T or a click on its coin
+# (1140 100) takes it (venue 15), and W does nothing. The levels are as
+# they were: as many, the same open, the same sketch. The first bridge
+# stormed, the attacker's map has the war chest (W, venue 19); with
+# both, both, on either side, the war chest's coin second (880 100).
+u:i_dle := { world -> svg := vw:p_icture rd:v_iew rd:n_ew (file, world, 1); ("<g class=\"idle\"" st:o_ccurrences svg) c_at ("The treasury" st:i_nfix? svg) c_at "The war chest" st:i_nfix? svg }
+u:i_dle defender
+u:i_dle one
+vw:c_aption rd:v_iew rd:n_ew (file, one, 1)
+_ := u:t_ips vw:p_icture rd:v_iew rd:n_ew (file, one, 1)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key t", one)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 1140 100", one)
+md:s_tatusName rd:s_tatus u:r_oad (1 r_eshape e_nclose "key w", one)
+md:s_tatusName rd:s_tatus u:r_oad (1 r_eshape e_nclose "key t", defender)
+rd:c_ount rd:n_ew (file, one, 1)
+u:o_pen one
+_ := t:l_ines rd:s_ketch rd:n_ew (file, one, 1)
+stormed := attacker u:w_on e_nclose "bridge-attack-1"
+u:i_dle stormed
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key w", stormed)
+both := stormed u:w_on e_nclose "bridge-1"
+u:i_dle both
+u:i_dle both md:s_et ("session.side", 1)
+vw:c_aption rd:v_iew rd:n_ew (file, both, 1)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 880 100", both)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key t", both)
 # Backspace leaves, changing nothing; and B.
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key backspace", defender)
 md:s_tatusName rd:s_tatus u:r_oad (1 r_eshape e_nclose "key b", defender)
