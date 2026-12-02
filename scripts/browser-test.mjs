@@ -736,10 +736,28 @@ await page("window.game.feed('key 3'), 1");
 check((await caption()).startsWith("Defend the castle"), "and then the defender's road of levels");
 check(await page("document.querySelector('#flat svg image').getAttribute('href') === 'art/block-castle-keep.jpg'"), "over the keep painting");
 await front("road");
+// The level map is a graph that grows (plan D40): at the start the
+// tutorial, named, and the two levels joined to it as dim outlines; the
+// page needs no scrolling and every circle is inside the picture.
+const levelsFit = () => page(`(() => {
+  const s = document.querySelector('#flat svg').getBoundingClientRect();
+  const inside = [...document.querySelectorAll('#flat svg #levels circle')].every((c) => { const r = c.getBoundingClientRect(); return r.left >= s.left && r.right <= s.right && r.top >= s.top && r.bottom <= s.bottom; });
+  return inside && document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight;
+})()`);
+check(await page("document.querySelectorAll('#flat svg #levels circle[stroke-dasharray]').length === 2 && /Summer bridge/.test(document.querySelector('#flat svg #levels').textContent) && !/Snow bridge|Hill fort/.test(document.querySelector('#flat svg #levels').textContent)"), "the level map shows the tutorial and two dim outlines, unnamed");
+check(await levelsFit(), "and fits the window: nothing scrolls");
 await page("window.game.feed('key enter'), 1");
 check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), "Enter on the first level plays it: Castle Defense in summer");
 await page("document.getElementById('leave').click(), 1");
 check((await caption()).startsWith("Defend the castle"), "Map (Esc) leaves the level for the road");
+{
+  // a real click on the tutorial's circle takes it, as Enter did
+  const at = await page("(() => { const c = [...document.querySelectorAll('#flat svg #levels circle')].find((c) => c.getAttribute('fill') === '#c9a66b'); return [Number(c.getAttribute('cx')), Number(c.getAttribute('cy'))]; })()");
+  await click(at[0], at[1]);
+  check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), `a click on the summer bridge's circle (${at}) plays it`);
+  await page("document.getElementById('leave').click(), 1");
+  check((await caption()).startsWith("Defend the castle"), "and Map leaves it for the level map again");
+}
 await page("document.getElementById('leave').click(), 1");
 check((await caption()).startsWith("Aldra the Witch (he) Level 1."), "and again goes back home");
 
@@ -785,6 +803,20 @@ const stored = await page("localStorage.getItem('evolving-game/castle.save')");
 check(await open("?hold&debug"), "loaded with ?debug, profiles stored");
 check((await caption()).includes("24 of 24 places known"), `?debug opens the map of every place though profiles are stored (${(await caption()).slice(0, 60)})`);
 check(await page("localStorage.getItem('evolving-game/castle.save')") === stored, "and the stored save is untouched");
+// Every level shown (campaign.all, the key D of the realm's map, here
+// stored in a profile): the attacker's whole graph, eleven levels over
+// seven columns, still fits the window (plan D40).
+await page("localStorage.setItem('evolving-game/castle.save', 'p.all.profile 1\\np.all.campaign.all 1'), 1");
+await send("Page.navigate", { url: base + "?hold" });
+check(await until("document.title.endsWith(': ready')"), "loaded with a profile that shows every level");
+await page("window.game.feed('key space'), 1");
+{
+  const all = await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).find((t) => /^\\d+\\. All/.test(t)) || ''");
+  for (const k of [all.slice(0, 1), "1", "2", "3"]) await page(`window.game.feed('key ${k}'), 1`);
+  check((await caption()).startsWith("Attack the castle") && (await page("document.querySelectorAll('#flat svg #levels circle[fill=\"#c9a66b\"]').length")) === 11, `the attacker's level map with all eleven levels named (${(await caption()).slice(0, 40)})`);
+  check(await levelsFit(), "and every level fits the window: nothing scrolls");
+}
+await page(`localStorage.setItem('evolving-game/castle.save', ${JSON.stringify(stored)}), 1`);
 
 // On foot: the second game, seen through an eye, walked with held keys.
 const ticks = (n) => page(`(() => { for (let i = 0; i < ${n}; i++) window.game.feed('tick 0.05'); return 1; })()`);

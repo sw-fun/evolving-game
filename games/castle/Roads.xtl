@@ -14,9 +14,16 @@
 ## rule opened it. An attacker's place with no attack version yet says
 ## so, and plays the defender's.
 ##
-## The arrows choose along the road; enter, space, a level's number or
-## a click on its circle takes it, if it is open (a locked one is only
-## chosen); B or backspace leaves (and Esc, the loop's own). Taken, the campaign goes to it: the
+## Drawn, the mesh shows the levels won and open, named and numbered
+## in the side's order, with the joins between them as roads; a locked
+## level joined to one of them is a dim outline with no name, so you
+## see where a path leads; the rest is hidden. The grid is scaled to
+## the levels shown, so the picture never needs scrolling, even with
+## every level shown.
+##
+## The arrows move to the joined level nearest that way; enter, space,
+## a level's number or a click on its circle takes it, if it is open
+## (a locked one is only chosen); B or backspace leaves (and Esc, the loop's own). Taken, the campaign goes to it: the
 ## outcome sets campaign.go to the venue's number in castle.toml.
 ## The menu bar along the top (Menu.xtl) leaves too, saying where to
 ## (menu.go in the outcome: 2 the hall of deeds, 3 settings, 4 the
@@ -46,7 +53,7 @@
 l:mode := "roads"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won;\na locked one says what else it needs (the long bridge: the bridge troll).\nArrows: choose. Enter, space, its number or a click on it: go there.\nB, Backspace or Esc: back.\n" c_at mn:help
+l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won; a dim ring is a level\njoined to one you see, not yet known; a locked one says what it needs.\nArrows: move along a path to the level that way. Enter, space, its number\nor a click on it: go there. B, Backspace or Esc: back.\n" c_at mn:help
 
 h:tiers := "tutorial" "easy" "normal" "hard"
 ## The places of the grid, as written: a column or a row is a digit.
@@ -165,7 +172,8 @@ h:s_hown := { (joins, open) ->
 ## The road of a world, from the file: (stage, numbers, road, mesh),
 ## the next level to play chosen (the first open one not done). The
 ## first level is open; a level joined to one won opens if what it
-## needs is met; a level won stays open.
+## needs is met; a level won stays open. With the world's campaign.all
+## set (the key D on the realm's map), every level is open and shown.
 l:n_ew := { (file, world, seed) ->
   side := 1 + 0 + 2 = world md:g_et "session.side"
   name := d_isclose side s_elect "defend" "attack"
@@ -174,7 +182,8 @@ l:n_ew := { (file, world, seed) ->
   k := r_ange t_ally ids
   met := 0 + h:m_et (world, needs)
   near := (k = 1) | joins h:n_ear 0 < done
-  open := 0 + (0 < done) | near & 0 < met
+  all := 0 < world md:g_et "campaign.all"
+  open := 0 + all | (0 < done) | near & 0 < met
   next := w_here (0 < open) & 0 = done
   (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index, why, met), (places, joins, h:s_hown (joins, open)))
 }
@@ -200,6 +209,10 @@ l:s_hown := { (_, _, _, (_, _, shown)) -> shown }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, (d, e, f)) -> e
 ## The joins, a row each (from, to), both ways.
 l:j_oins := { (_, _, _, (_, joins, _)) -> joins }
+## The levels shown by name (won or open), 1 or 0 each.
+h:n_amed := { s -> 1 < l:s_hown s }
+## The levels shown at all (named, or a dim outline), 1 or 0 each.
+h:s_een := { s -> 0 < l:s_hown s }
 ## The state with the k-th level chosen.
 h:c_hoose := { (stage, n, road, mesh) k -> (stage, k c_at 1 d_rop n, road, mesh) }
 ## The state with the k-th level chosen, and taken if it is open; a
@@ -211,30 +224,102 @@ h:t_ake := { s k ->
   0 = k s_elect h:o_pen s ? s h:c_hoose k
   (stage, k c_at k c_at 2 d_rop n, road, mesh)
 }
-## The state with the choice moved d along the road, not off its ends.
-h:m_ove := { s d ->
-  (_, n, _, _) := s
-  s h:c_hoose 1 m_ax (l:c_ount s) m_in d + f_irst n
+## The level the j-th number shown stands for: the named levels are
+## numbered in the side's order (0 when there is no j-th).
+h:n_umbered := { s j -> f_irst ((j - 1) d_rop w_here h:n_amed s) c_at 0 }
+## A level's number as shown: its place among the named levels.
+h:r_ank := { s k -> '+ r_/ 0 c_at k t_ake h:n_amed s }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any h, Any i, Any j, Num k, Truthy k, Num l) => (a, Int, (b, c, d, e, f, g, h, i, j), (k, Int, l)) -> (k, k) -> (a, Int, (b, c, d, e, f, g, h, i, j), (k, Int, l))
+## The state with the choice moved by an arrow, a step (dx, dy) of the
+## grid: to the level joined to the chosen one that lies that way and
+## is nearest (along the way, and twice as dear across it); if no
+## joined level lies that way, the nearest shown one that does; if
+## none, it stays. All the levels are weighed at once, a row each.
+l:m_ove := { s (dx, dy) ->
+  (_, n, _, (places, joins, _)) := s
+  c := f_irst n
+  along := ((dx * 1 s_elect_2 places) + dy * 2 s_elect_2 places) - (dx * 1 s_elect c s_elect places) + dy * 2 s_elect c s_elect places
+  across := a_bs ((dy * 1 s_elect_2 places) - dx * 2 s_elect_2 places) - (dy * 1 s_elect c s_elect places) - dx * 2 s_elect c s_elect places
+  ahead := (h:s_een s) & along > 0
+  joined := (r_ange l:c_ount s) m_ember? ((c = 1 s_elect_2 joins) r_eplicate 2 s_elect_2 joins)
+  pick := ahead & joined
+  some := d_isclose (1 + 0 < '+ r_/ 0 c_at pick) s_elect (e_nclose ahead) c_at e_nclose pick
+  0 = '+ r_/ 0 c_at some ? s
+  cost := (along + 2 * across) + 1000 * n_ot some
+  s h:c_hoose f_irst w_here cost = 'm_in r_/ cost
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any i, Any j, Any k, Any l) => (a, b, (c, d, e, f, g, h, i, j, k), l) -> Int
+## The grid's span over the levels shown: (first column, first row,
+## columns, rows).
+h:s_pan := { s ->
+  (_, _, _, (places, _, _)) := s
+  shown := (h:s_een s) r_eplicate places
+  low := 'm_in r_/ shown
+  high := 'm_ax r_/ shown
+  (f_irst low, 2 s_elect low, 1 + (f_irst high) - f_irst low, 1 + (2 s_elect high) - 2 s_elect low)
+}
+## The picture's room for the mesh, between the title and the foot.
+h:room := 1080 470
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any i, Any j, Any k, Num l, Any m, Num n) => (a, b, (c, d, e, f, g, h, i, j, k), (l, m, n)) -> Int
 ## Where each level's circle stands in the picture, a row each (x, y):
-## six to a row, 188 apart, each next row going back the other way, so
-## the road winds down the picture in order.
+## the grid scaled to the levels shown and centered in the room for it
+## (1080 by 470, its middle at 600 405), at most 220 from place to
+## place, so the picture never needs scrolling, however much of the
+## mesh is shown.
 l:c_enters := { s ->
-  k := (r_ange l:c_ount s) - 1
-  row := f_loor (f_loat k) / 6.0
-  across := k - 6 * row
-  back := row - 2 * f_loor (f_loat row) / 2.0
-  column := across + back * 5 - 2 * across
-  o_\ (2 c_at l:c_ount s) r_eshape (100 + 188 * column) c_at 250 + 250 * row
+  (_, _, _, (places, _, _)) := s
+  (c0, r0, columns, rows) := h:s_pan s
+  pitch := 220 m_in f_loor 'm_in r_/ (f_loat h:room) / f_loat columns c_at rows
+  x := 600 + f_loor (f_loat pitch) * (f_loat (1 s_elect_2 places) - c0) - 0.5 * f_loat columns - 1
+  y := 405 + f_loor (f_loat pitch) * (f_loat (2 s_elect_2 places) - r0) - 0.5 * f_loat rows - 1
+  o_\ (2 c_at l:c_ount s) r_eshape x c_at y
 }
-## The state after a click at a picture point: the level whose circle is
-## within 45 of it taken (or chosen), else nothing.
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Num j) => (a, Int, (b, c, d, e, Int, f, g, h, i), (Int, Int, j)) -> Box Char
+## The mesh as text, a line a row of the grid over the columns shown,
+## a cell a place: [N] a level won (N its number as shown), (N) one
+## open, (  ) a dim outline, . nothing shown, a * after the one
+## chosen; then the joins drawn, a pair of numbers each (? for an
+## outline).
+l:s_ketch := { s ->
+  (_, _, _, (_, joins, _)) := s
+  (c0, r0, columns, rows) := h:s_pan s
+  line := '{ r -> e_nclose t:j_oin '{ c -> s h:c_ell s h:a_t (r, c) } e_ach c0 + o_ffsets columns } e_ach r0 + o_ffsets rows
+  drawn := (h:d_rawn s) r_eplicate joins
+  pairs := '{ j -> e_nclose (s h:n_ame f_irst j s_elect drawn) c_at "-" c_at s h:n_ame 2 s_elect j s_elect drawn } e_ach r_ange t_ally drawn
+  line c_at e_nclose "joins: " c_at " " st:j_oin pairs
+}
+## The level shown at a place of the grid (row, column), or 0.
+h:a_t := { s (r, c) ->
+  (_, _, _, (places, _, _)) := s
+  f_irst (w_here (h:s_een s) & (c = 1 s_elect_2 places) & r = 2 s_elect_2 places) c_at 0
+}
+## A place of the sketch, five wide: its level as [N] won, (N) open,
+## (  ) an outline, a * after the one chosen; or . for none.
+h:c_ell := { s k ->
+  (_, n, (_, _, _, _, done, _, _, _, _), (_, _, shown)) := s
+  0 = k ? e_nclose "  .  "
+  mark := d_isclose (1 + 0 + k = f_irst n) s_elect " " "*"
+  1 = k s_elect shown ? e_nclose "(  )" c_at mark
+  won := 1 + k s_elect done
+  e_nclose (d_isclose won s_elect "(" "[") c_at (2 st:p_adLeft f_ormat s h:r_ank k) c_at (d_isclose won s_elect ")" "]") c_at mark
+}
+## A level's name in the sketch's joins: its number, or ? for an
+## outline.
+h:n_ame := { s k -> 1 = k s_elect l:s_hown s ? "?"; f_ormat s h:r_ank k }
+## Which joins are drawn, 1 or 0 each: once (from the lower level),
+## between levels shown, at least one of them named.
+h:d_rawn := { s ->
+  (_, _, _, (_, joins, shown)) := s
+  (from, to) := (1 s_elect_2 joins, 2 s_elect_2 joins)
+  (from < to) & ((0 < from s_elect shown) & 0 < to s_elect shown) & (1 < from s_elect shown) | 1 < to s_elect shown
+}
+## The state after a click at a picture point: the level shown whose
+## circle is within 40 of it taken (or chosen, when it is not open),
+## else nothing.
 h:c_lick := { s xy ->
   at := f_loat l:c_enters s
   across := (f_irst xy) - 1 s_elect_2 at
   down := (2 s_elect xy) - 2 s_elect_2 at
-  near := w_here 2025.0 >= (across * across) + down * down
+  near := w_here (h:s_een s) & 1600.0 >= (across * across) + down * down
   0 = t_ally near ? s
   s h:t_ake f_irst near
 }
@@ -249,16 +334,20 @@ h:m_enu := { s k ->
   k = 4 ? s h:h_elp 1
   s h:l_eave k s_elect 1 2 3 0 4
 }
-## A click: on the menu bar, its item; else on the road.
+## A click: on the menu bar, its item; else on the mesh.
 h:c_licked := { s xy ->
   0 < mn:c_lick xy ? s h:m_enu mn:c_lick xy
   s h:c_lick xy
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any h, Any i, Any j, Any k) => (a, Int, (b, c, d, e, f, g, h, i, j), k) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j), k)
+## The arrows' steps on the grid, by key name.
+h:arrows := "left" "right" "up" "down"
+h:steps := 4 2 r_eshape -1 0 1 0 0 -1 0 1
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any h, Any i, Any j, Num k) => (a, Int, (b, c, d, e, f, g, h, i, j), (Int, Int, k)) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j), (Int, Int, k))
 ## The state after an event: with the help shown, a key or a click
 ## closes it; the menu bar's items, by a click or a key; the arrows
-## choose, enter or space takes the chosen level, a number or a click
-## takes that one, B or backspace leaves.
+## move to the joined level that way, enter or space takes the chosen
+## level, a number (as shown) or a click takes that one, B or
+## backspace leaves.
 l:s_tep := { s e ->
   (stage, n, road, mesh) := s
   felt := (e sm:i_s "click") | e sm:i_s "key"
@@ -267,11 +356,11 @@ l:s_tep := { s e ->
   n_ot e sm:i_s "key" ? s
   0 < mn:k_ey sm:t_ext e ? s h:m_enu mn:k_ey sm:t_ext e
   key := st:l_ower sm:t_ext e
-  (key m_atch "left") | key m_atch "up" ? s h:m_ove -1
-  (key m_atch "right") | key m_atch "down" ? s h:m_ove 1
+  arrow := h:arrows i_ndexOf e_nclose key
+  arrow <= 4 ? s l:m_ove (f_irst arrow s_elect h:steps, 2 s_elect arrow s_elect h:steps)
   (key m_atch "enter") | key m_atch " " ? s h:t_ake f_irst n
   (key m_atch "b") | key m_atch "backspace" ? s h:l_eave 1
-  s h:t_ake ("1" "2" "3" "4" "5" "6" "7" "8" "9") i_ndexOf e_nclose key
+  s h:t_ake s h:n_umbered ("1" "2" "3" "4" "5" "6" "7" "8" "9") i_ndexOf e_nclose key
 }
 # :: Any a => a -> Box Char
 ## The events it takes: a click, and a key (any: the arrows, enter,
@@ -302,78 +391,95 @@ h:l_abel := { s k ->
   (_, _, (_, labels, _, _, _, _, _, _, _), _) := s
   d_isclose k s_elect labels
 }
-# :: (Any a, Any b, Any c, Num d, Num e, Num f, Any g, Num h, Any i) => (a, b, (c, Box Char, Box Char, d, e, f, g, Box Char, h), i) -> Int -> Char
-## The k-th level's line: its number, label, and how it stands.
-l:l_ine := { s k -> (f_ormat k) c_at " " c_at (s h:l_abel k) c_at ": " c_at (s h:s_tanding k) c_at s h:c_oming k }
-## The title of the side's road.
+# :: (Any a, Any b, Any c, Num d, Num e, Num f, Any g, Num h, Any i, Any j, Num k) => (a, b, (c, Box Char, Box Char, d, e, f, g, Box Char, h), (i, j, k)) -> Int -> Char
+## The k-th level's line: its number as shown, label, and how it
+## stands; a level not named (a dim outline, or not shown) is "not yet
+## known", and says only what opens it.
+l:l_ine := { s k ->
+  0 = k s_elect h:n_amed s ? "Not yet known: " c_at s h:s_tanding k
+  (f_ormat s h:r_ank k) c_at " " c_at (s h:l_abel k) c_at ": " c_at (s h:s_tanding k) c_at s h:c_oming k
+}
+## The title of the side's mesh.
 h:t_itle := { (_, n, _, _) -> d_isclose (4 s_elect n) s_elect "Defend the castle" "Attack the castle" }
-h:how := "Arrows: choose. Enter, space, a number or a click: go. B or Esc: back. ?: help."
-## A text drawn at a point: x, y, size, color, anchored in the middle
-## or (anchor "") from its left.
+h:how := "Arrows: move along a path. Enter, space, a number or a click: go. B or Esc: back. ?: help."
 ## A drawing when a flag is 1, else nothing.
 h:i_f := { yes drawing -> 0 = yes ? ""; drawing }
+## A text drawn at a point: x, y, size, color, anchored in the middle
+## or (anchor "") from its left.
 h:t_ext := { (x, y, size, color, middle) words ->
   anchor := d_isclose (1 + 0 + middle) s_elect "" " text-anchor=\"middle\""
   "<text x=\"" c_at (f_ormat x) c_at "\" y=\"" c_at (f_ormat y) c_at "\" font-size=\"" c_at (f_ormat size) c_at "\" fill=\"" c_at color c_at "\"" c_at anchor c_at ">" c_at words c_at "</text>"
 }
-## The k-th level drawn: its circle (gold open, gray locked, green
-## done with a check), its number, its label under it, and how it
-## stands under that.
+## A circle: center, radius, fill, stroke, its width, and what more.
+h:c_ircle := { (x, y, r, fill, stroke, width) more ->
+  "<circle cx=\"" c_at (f_ormat x) c_at "\" cy=\"" c_at (f_ormat y) c_at "\" r=\"" c_at (f_ormat r) c_at "\" fill=\"" c_at fill c_at "\" stroke=\"" c_at stroke c_at "\" stroke-width=\"" c_at (f_ormat width) c_at "\"" c_at more c_at "/>"
+}
+## The k-th level drawn: a named one its circle (gold open, green done
+## with a check), its number, its label under it, and how it stands
+## under that (on a dark halo, so a road under them does not hide
+## them); an outline a dim dashed ring with nothing in it; the
+## chosen one ringed.
 h:l_evel := { s k ->
-  (_, n, (_, _, _, coming, done, open, _, _, _), _) := s
+  (_, n, (_, _, _, coming, done, open, _, _, _), (_, _, shown)) := s
   (x, y) := (1 s_elect k s_elect l:c_enters s, 2 s_elect k s_elect l:c_enters s)
-  kind := 1 + (k s_elect open) + k s_elect done
-  fill := d_isclose kind s_elect "#55524c" "#c9a66b" "#4f7a3a"
-  ink := d_isclose kind s_elect "#a19c92" "#1c160c" "#f2ead8"
-  words := d_isclose kind s_elect "#9a958b" "#f2ead8" "#cfe3bf"
-  ring := "<circle cx=\"" c_at (f_ormat x) c_at "\" cy=\"" c_at (f_ormat y) c_at "\" r=\"52\" fill=\"none\" stroke=\"#fff6d8\" stroke-width=\"6\"/>"
-  chosen := (0 + k = f_irst n) h:i_f ring
-  disc := "<circle cx=\"" c_at (f_ormat x) c_at "\" cy=\"" c_at (f_ormat y) c_at "\" r=\"40\" fill=\"" c_at fill c_at "\" stroke=\"#1c160c\" stroke-width=\"3\"/>"
-  number := (x, y + 12, 34, ink, 1) h:t_ext f_ormat k
-  tick := "<circle cx=\"" c_at (f_ormat x + 32) c_at "\" cy=\"" c_at (f_ormat y - 32) c_at "\" r=\"16\" fill=\"#2f5a22\" stroke=\"#f2ead8\" stroke-width=\"2\"/><path d=\"M " c_at (f_ormat x + 24) c_at " " c_at (f_ormat y - 32) c_at " l 6 7 l 11 -13\" fill=\"none\" stroke=\"#f2ead8\" stroke-width=\"4\"/>"
+  chosen := (0 + k = f_irst n) h:i_f (x, y, 48, "none", "#fff6d8", 5) h:c_ircle ""
+  1 = k s_elect shown ? chosen c_at (x, y, 36, "#1c1d24", "#9a958b", 3) h:c_ircle " stroke-dasharray=\"7 6\" opacity=\"0.6\""
+  kind := 1 + k s_elect done
+  fill := d_isclose kind s_elect "#c9a66b" "#4f7a3a"
+  ink := d_isclose kind s_elect "#1c160c" "#f2ead8"
+  words := d_isclose kind s_elect "#f2ead8" "#cfe3bf"
+  disc := (x, y, 36, fill, "#1c160c", 3) h:c_ircle ""
+  number := (x, y + 11, 30, ink, 1) h:t_ext f_ormat s h:r_ank k
+  tick := ((x + 28, y - 28, 14, "#2f5a22", "#f2ead8", 2) h:c_ircle "") c_at "<path d=\"M " c_at (f_ormat x + 21) c_at " " c_at (f_ormat y - 28) c_at " l 5 6 l 10 -12\" fill=\"none\" stroke=\"#f2ead8\" stroke-width=\"4\"/>"
   check := (k s_elect done) h:i_f tick
-  label := (x, y + 72, 20, words, 1) h:t_ext s h:l_abel k
-  stands := (x, y + 98, 15, words, 1) h:t_ext s h:s_tanding k
-  later := (x, y + 120, 14, "#9fc3e8", 1) h:t_ext "attack version coming"
+  label := (x, y + 60, 18, words, 1) h:t_ext s h:l_abel k
+  stands := (x, y + 80, 13, words, 1) h:t_ext s h:s_tanding k
+  later := (x, y + 98, 12, "#9fc3e8", 1) h:t_ext "attack version coming"
   note := (k s_elect coming) h:i_f later
-  chosen c_at disc c_at number c_at check c_at label c_at stands c_at note
+  halo := "<g stroke=\"#0e0f15\" stroke-width=\"5\" stroke-linejoin=\"round\" paint-order=\"stroke\">"
+  chosen c_at disc c_at number c_at check c_at halo c_at label c_at stands c_at note c_at "</g>"
 }
-## The road from the circle before the k-th to it: straight along a
-## row, and a bend out past the end of the row where the road turns
-## back, so it never runs through a label.
-h:s_egment := { at k ->
-  (x, y) := (1 s_elect k s_elect at, 2 s_elect k s_elect at)
-  (x0, y0) := (1 s_elect (k - 1) s_elect at, 2 s_elect (k - 1) s_elect at)
-  y = y0 ? " L " c_at (f_ormat x) c_at " " c_at f_ormat y
-  bend := x0 + 140 * (2 * 0 + x0 > 600) - 1
-  " C " c_at (f_ormat bend) c_at " " c_at (f_ormat y0) c_at " " c_at (f_ormat bend) c_at " " c_at (f_ormat y) c_at " " c_at (f_ormat x) c_at " " c_at f_ormat y
+## A join drawn, a row (from, to) of the joins: a road between the two
+## circles, dim where it leads to an outline.
+h:p_ath := { s j ->
+  (_, _, _, (_, joins, shown)) := s
+  (a, b) := (f_irst j s_elect joins, 2 s_elect j s_elect joins)
+  at := l:c_enters s
+  line := "M " c_at (f_ormat 1 s_elect a s_elect at) c_at " " c_at (f_ormat 2 s_elect a s_elect at) c_at " L " c_at (f_ormat 1 s_elect b s_elect at) c_at " " c_at f_ormat 2 s_elect b s_elect at
+  dim := d_isclose (1 + (1 = a s_elect shown) | 1 = b s_elect shown) s_elect "0.85" "0.3"
+  "<path d=\"" c_at line c_at "\" fill=\"none\" stroke=\"#6e5530\" stroke-width=\"18\" stroke-linecap=\"round\" opacity=\"" c_at dim c_at "\"/><path d=\"" c_at line c_at "\" fill=\"none\" stroke=\"#d8bf86\" stroke-width=\"3\" stroke-dasharray=\"12 10\" opacity=\"" c_at dim c_at "\"/>"
 }
-## The road's picture: the side's painting darkened, the menu bar, the
-## title, the road winding through the circles in order, the chosen
-## level and what to do at the foot, and the help over it when shown.
+## The mesh's picture: the side's painting darkened, the menu bar, the
+## title, the joins shown as roads, the levels shown, the chosen level
+## and what to do at the foot, and the help over it when shown.
 h:p_icture := { s ->
   (_, n, _, _) := s
   painting := d_isclose (4 s_elect n) s_elect "art/block-castle-keep.jpg" "art/block-castle-bazaar.jpg"
   head := "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><image href=\"" c_at painting c_at "\" x=\"0\" y=\"0\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.72\"/>"
   title := (60, 110, 54, "#f2ead8", 0) h:t_ext h:t_itle s
-  at := l:c_enters s
-  way := "M " c_at (f_ormat 1 s_elect 1 s_elect at) c_at " " c_at (f_ormat 2 s_elect 1 s_elect at) c_at t:j_oin '{ k -> e_nclose at h:s_egment k } e_ach 1 d_rop r_ange l:c_ount s
-  road := "<path d=\"" c_at way c_at "\" fill=\"none\" stroke=\"#6e5530\" stroke-width=\"22\" stroke-linecap=\"round\" opacity=\"0.85\"/><path d=\"" c_at way c_at "\" fill=\"none\" stroke=\"#d8bf86\" stroke-width=\"4\" stroke-dasharray=\"14 12\"/>"
-  levels := t:j_oin '{ k -> e_nclose s h:l_evel k } e_ach r_ange l:c_ount s
+  roads := "<g id=\"joins\">" c_at (t:j_oin '{ j -> e_nclose s h:p_ath j } e_ach w_here h:d_rawn s) c_at "</g>"
+  levels := "<g id=\"levels\">" c_at (t:j_oin '{ k -> e_nclose s h:l_evel k } e_ach w_here h:s_een s) c_at "</g>"
   said := (60, 712, 28, "#f2c14e", 0) h:t_ext s l:l_ine f_irst n
   how := (60, 756, 22, "#d8d2c4", 0) h:t_ext h:how
   help := (5 s_elect n) h:i_f mn:o_verlay l:help
-  head c_at mn:bar c_at title c_at road c_at levels c_at said c_at how c_at help c_at "</svg>"
+  head c_at mn:bar c_at title c_at roads c_at levels c_at said c_at how c_at help c_at "</svg>"
 }
-# :: (Any a, Any b, Num c, Any d, Num e, Any f) => (a, Int, (b, Box Char, Box Char, c, Int, Int, d, Box Char, e), f) -> (a, Box Char, Box Char, Float, Char)
-## What to show: the road's picture, and in words its title, every
-## level's line, the chosen one and what to do (or the help, when it is
-## shown).
+## How many levels are dim outlines, said (or nothing).
+h:a_head := { s ->
+  ahead := '+ r_/ 0 c_at 1 = l:s_hown s
+  0 = ahead ? ""
+  1 = ahead ? "1 place ahead, not yet known. "
+  (f_ormat ahead) c_at " places ahead, not yet known. "
+}
+# :: (Any a, Any b, Num c, Num d, Any e, Num f, Num g) => (a, Int, (b, Box Char, Box Char, c, Int, d, e, Box Char, f), (Int, Int, g)) -> (a, Box Char, Box Char, Float, Char)
+## What to show: the mesh's picture, and in words its title, the line
+## of every level named, how many are outlines ahead, the chosen one
+## and what to do (or the help, when it is shown).
 l:v_iew := { s ->
   (stage, n, _, _) := s
   0 < 5 s_elect n ? vw:d_rawn (stage, h:p_icture s, mn:s_aid l:help)
-  lines := t:j_oin '{ k -> e_nclose (s l:l_ine k) c_at ". " } e_ach r_ange l:c_ount s
-  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at lines c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:how)
+  lines := t:j_oin '{ k -> e_nclose (s l:l_ine k) c_at ". " } e_ach w_here h:n_amed s
+  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at lines c_at (h:a_head s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:how)
 }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j) => (a, Int, (b, c, d, e, f, g, Int, h, i), j) -> (Int, (Box Char, Int), (Box Char, Int))
 ## A level taken: the campaign goes to its venue (campaign.go, its

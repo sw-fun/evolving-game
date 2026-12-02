@@ -7,6 +7,7 @@
 ## sends the campaign; and the level files that are wrong.
 "md:" u_se< "Mode"
 "rd:" u_se< "Roads"
+"st:" u_se< "Strings"
 "t:" u_se< "Text"
 "vn:" u_se< "Venues"
 "vw:" u_se< "View"
@@ -80,21 +81,66 @@ _ := ((attacker md:s_et ("fact.troll-way", 1)), file md:l_ist "attack") u:e_very
 # joined to it are open (the snow bridge, the hill fort, the city).
 _ := u:l_ines rd:n_ew (file, defender u:w_on e_nclose "bridge-3", 1)
 
-# A locked level can be chosen (the arrows, its number) but not taken:
-# right twice reaches the hill fort, enter does nothing, and the key 4
-# chooses the storm bridge and does nothing more.
-vw:c_aption rd:v_iew u:r_oad ("key right" "key right" "key enter", defender)
-md:s_tatusName rd:s_tatus u:r_oad ("key right" "key right" "key enter" "key 4", defender)
-# Left from the first stays on the first; down goes on along the road.
-vw:c_aption rd:v_iew u:r_oad ("key left" "key down", defender)
+# The picture (plan D40): the levels won and open, named and numbered
+# in the side's order, the joins between them, a dim outline one step
+# past them, the rest hidden; drawn as text, then where the circles
+# shown stand and whether they all fit the picture's room for them
+# (60 to 1140 across, 170 to 640 down), so it never scrolls. At the
+# start, the tutorial and two outlines; midway, the summer and snow
+# bridges and the troll won; full (campaign.all, the key D of the
+# realm's map), every level, the attacker's eleven over seven columns.
+u:p_icture := { world ->
+  s := rd:n_ew (file, world, 1)
+  _ := t:l_ines rd:s_ketch s
+  at := (0 < rd:s_hown s) r_eplicate rd:c_enters s
+  _ := p_rint! f_ormat o_\ at
+  fits := (60 <= 'm_in r_/ 1 s_elect_2 at) & (1140 >= 'm_ax r_/ 1 s_elect_2 at) & (170 <= 'm_in r_/ 2 s_elect_2 at) & 640 >= 'm_ax r_/ 2 s_elect_2 at
+  p_rint! d_isclose (1 + 0 + fits) s_elect "does not fit" "fits"
+}
+_ := u:p_icture defender
+vw:c_aption rd:v_iew rd:n_ew (file, defender, 1)
+_ := u:p_icture defender u:w_on "bridge-1" "bridge-2" "troll"
+vw:c_aption rd:v_iew rd:n_ew (file, defender u:w_on "bridge-1" "bridge-2" "troll", 1)
+_ := u:p_icture defender md:s_et ("campaign.all", 1)
+_ := u:p_icture attacker md:s_et ("campaign.all", 1)
+_ := u:p_icture attacker u:w_on "camp" "on-foot" "fields" "troll"
+# The picture's parts: the joins drawn as roads (two at the start, dim
+# to the outlines), the levels (one named circle, two dashed rings).
+svg := vw:p_icture rd:v_iew rd:n_ew (file, defender, 1)
+'{ part -> (d_isclose part) st:o_ccurrences svg } e_ach "<path d=\"M " "stroke-dasharray=\"7 6\"" "opacity=\"0.3\"" ">Summer bridge<" ">Snow bridge<"
+
+# The arrows move to the joined level nearest that way, shown: right
+# from the summer bridge, the snow bridge's outline (chosen, not
+# taken: enter does nothing); left, nothing is that way.
+_ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "key right", defender)
+vw:c_aption rd:v_iew u:r_oad ("key right" "key enter", defender)
+md:s_tatusName rd:s_tatus u:r_oad ("key right" "key enter", defender)
+_ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "key left", defender)
+# Midway (the hill fort chosen, the next to play): up goes to the
+# summer bridge, the nearer that way of the two joined above it; right,
+# the troll, won; right again, the long bridge's outline.
+mid := defender u:w_on "bridge-1" "bridge-2" "troll"
+_ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "key up", mid)
+_ := t:l_ines rd:s_ketch u:r_oad ("key right" "key right", mid)
+# Every level shown, attacking: right twice, along the top; down, the
+# troll, not on foot (joined, but farther across); right, the long
+# bridge, joined to him (the city is not).
+full := attacker md:s_et ("campaign.all", 1)
+_ := t:l_ines rd:s_ketch u:r_oad ("key right" "key right" "key down" "key right", full)
+
 # An open one taken: the tutorial by enter sends the campaign to the
 # summer bridge (venue 1 in castle.toml); with it won, the snow bridge,
-# the next to play, is chosen, and enter takes it (venue 3); its
-# number, the same.
+# the next to play, is chosen, and enter takes it (venue 3); by its
+# number as shown (2), the same. A number no level shown has does
+# nothing.
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key enter", defender)
 one := defender u:w_on e_nclose "bridge-1"
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key enter", one)
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key 2", one)
+md:s_tatusName rd:s_tatus u:r_oad (1 r_eshape e_nclose "key 2", defender)
+# The hill fort, the third shown, taken by its number: venue 23.
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key 3", one)
+vn:t_itle ("castle.toml", 23)
 # Space takes the chosen one: the winter camp, for the attacker.
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key space", attacker)
 # The summer siege taken by its number once the camp is won: venue 20,
@@ -105,21 +151,20 @@ vn:k_ind ("castle.toml", 20)
 # Backspace leaves, changing nothing; and B.
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key backspace", defender)
 md:s_tatusName rd:s_tatus u:r_oad (1 r_eshape e_nclose "key b", defender)
-# The hill fort taken by its number, with the summer bridge won, is
-# venue 23.
-_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key 3", one)
-vn:t_itle ("castle.toml", 23)
 
-# Clicks, in picture units, on the circles; on open ground nothing.
-rd:c_enters rd:n_ew (file, defender, 1)
-_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 120 270", defender)
-vw:c_aption rd:v_iew u:r_oad (1 r_eshape e_nclose "click 476 250", defender)
-vw:c_aption rd:v_iew u:r_oad (1 r_eshape e_nclose "click 270 400", defender)
+# Clicks, in picture units, within 40 of a circle shown: on the summer
+# bridge (522 405) takes it; on the snow bridge's outline (678 249)
+# only chooses it; on open ground, or where a hidden level would be
+# (834 249, the storm bridge), nothing.
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 540 420", defender)
+vw:c_aption rd:v_iew u:r_oad (1 r_eshape e_nclose "click 678 249", defender)
+_ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "click 300 300", defender)
+_ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "click 834 249", defender)
 
 # The menu bar along the top: H (home) leaves as B does, saying
 # nothing; D (the hall of deeds), S (settings) and Q (leave, to the
 # profiles) leave saying where (menu.go 2, 3, 4); a click on Hall (555
-# 27) is D. ? shows the help over the road, its words the caption, and
+# 27) is D. ? shows the help over the mesh, its words the caption, and
 # a key or a click closes it, doing nothing else.
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key h", defender)
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key D", defender)
@@ -128,20 +173,23 @@ _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key q", defender)
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 555 27", defender)
 vw:c_aption rd:v_iew u:r_oad (1 r_eshape e_nclose "key ?", defender)
 vw:c_aption rd:v_iew u:r_oad ("key ?" "key right", defender)
-vw:c_aption rd:v_iew u:r_oad ("key ?" "click 288 250", defender)
+vw:c_aption rd:v_iew u:r_oad ("key ?" "click 522 405", defender)
 
 # The long bridge is kept by the bridge troll (its entry needs
 # fact.troll-way, the way he opens): with the troll won but the way
-# barred (-1), it is still locked and says why, and its number does not
-# take it; with the way open it is taken (venue 9); attacking, the
+# barred (-1), it is still locked, an outline (clicked at 834 561) that
+# says why, and enter on it does nothing; with the way open it is
+# named, the sixth, and taken (venue 9); attacking, the seventh, the
 # same, and locked again with the way barred.
 barred := (defender u:w_on "bridge-1" "hill-fort" "troll") md:s_et ("fact.troll-way", -1)
 _ := u:l_ines rd:n_ew (file, barred, 1)
-md:s_tatusName rd:s_tatus u:r_oad (1 r_eshape e_nclose "key 7", barred)
+_ := t:l_ines rd:s_ketch u:r_oad ("click 834 561" "key enter", barred)
+vw:c_aption rd:v_iew u:r_oad ("click 834 561" "key enter", barred)
+md:s_tatusName rd:s_tatus u:r_oad ("click 834 561" "key enter", barred)
 past := barred md:s_et ("fact.troll-way", 1)
-_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key 7", past)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key 6", past)
 fields := (attacker u:w_on "camp" "on-foot" "fields" "troll") md:s_et ("fact.troll-way", 1)
-_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key 8", fields)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key 7", fields)
 vw:c_aption rd:v_iew rd:n_ew (file, fields md:s_et ("fact.troll-way", -1), 1)
 
 # Level files that are wrong: a level needing what is neither a level

@@ -229,27 +229,35 @@ the next. This is the game the others are parts of.
   ([`Roads.xtl`](Roads.xtl), `roads`, [`levels.toml`](levels.toml)):
   the castle's places, each on a place of a small grid (a column and a
   row) and joined to others, both ways, from a tutorial to the hard
-  ones, drawn as a winding path of numbered circles over a painting
-  (the keep for the defender, the bazaar for the attacker). The
-  world's `session.side` says which (1 defends, 2 attacks). The
+  ones, drawn as a graph over a painting (the keep for the defender,
+  the bazaar for the attacker). The world's `session.side` says which
+  (1 defends, 2 attacks): one graph a side. The
   tutorial is open from the start; a level opens when any level joined
   to it is won, so the tutorial won opens two paths, and paths cross
   and join again, so a level can be bypassed by another way round. A
   level whose entry needs more (the long bridge: `needs =
   "fact.troll-way"`) opens only once that is so, and says why while it
   is locked ("locked, pass the troll first"). A level won stays won,
-  and the levels joined to it are open. A done one has a check, an
-  open one is gold, a locked one is gray and says what opens it, and
+  and the levels joined to it are open. Only the levels won and open
+  are shown by name, numbered in the side's order, with the roads
+  between them; a level joined to one of them is a dim ring with no
+  name, so you see where a path leads, and the rest is hidden until
+  it is near. The picture is scaled to the levels shown, so it never
+  scrolls, even with every level shown (`campaign.all`, the key D of
+  the realm's map). A done one has a check, an open one is gold, and
   an attacker's place with no attack version yet says so (the
-  defender's is played). The arrows choose; enter, space, a level's
-  number or a click on its circle goes there, if it is open, by
-  setting `campaign.go`; B, backspace or Esc goes back. The file is
+  defender's is played); chosen, a dim ring says what opens it. The
+  arrows move to the level joined to the chosen one that lies that
+  way; enter, space, a level's number or a click on its circle goes
+  there, if it is open, by setting `campaign.go`; B, backspace or Esc
+  goes back. The file is
   checked when read: a join to no level of the side, a level no join
   reaches from the tutorial, two levels on one place, a column or row
   that is no digit, each is a message naming the file and the field.
   [`road-check.xtl`](road-check.xtl) plays both meshes on scripts of
   events: the opening as levels are won, a bypass, every level
-  reached, and the files that are wrong.
+  reached, the picture at the start, midway and full (drawn as text:
+  `rd:s_ketch`), the arrows and clicks, and the files that are wrong.
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
   `front`, [`front.toml`](front.toml)): who is playing (a profile, or
   a new one with a typed name), the character (a calling, a build,
