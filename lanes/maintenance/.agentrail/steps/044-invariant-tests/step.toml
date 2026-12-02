@@ -1,9 +1,9 @@
 number = 44
 slug = "invariant-tests"
-status = "pending"
+status = "completed"
 description = "D58: invariants (tests/invariants, pass/fail, never blessed), naive-player bo..."
 role = "production"
 context_files = []
 created_at = "2026-12-01T20:11:44"
-commits = []
-reserved_for = "agent: regression tests"
+completed_at = "2026-12-02T11:46:34"
+commits = ["e378bf9ba855ae2388fc9c6c8f4d44b6ead829fb"]
