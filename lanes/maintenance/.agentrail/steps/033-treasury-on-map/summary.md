@@ -1,0 +1,1 @@
+F36: unlocked idle games as coins on both level maps (D59).
