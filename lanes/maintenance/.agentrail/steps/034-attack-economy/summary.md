@@ -1,0 +1,1 @@
+F39, F41: loot picked up on the road capped at cost, a wave rising every 30 s (D48); measured in attack-check.xtl.

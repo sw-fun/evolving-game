@@ -1,0 +1,1 @@
+F40: a click on a creep's button sends it; no Send button.
