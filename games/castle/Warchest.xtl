@@ -1,20 +1,22 @@
 ## Warchest: the camp's war chest (the mode "chest"), the attacker's
 ## idle game, the counterpart of the defender's treasury (Hoard.xtl).
-## It multiplies your winnings as the treasury does (docs/plan.md D30):
-## every place you have won elsewhere since your last visit has filled
-## the chest while you were away, and nothing comes in while you sit
-## there. There is a ladder of things to buy (warchest.toml), each
-## making every place won bring more: foragers, then a raiding party once
+## It multiplies your winnings as the treasury does (docs/plan.md D30,
+## D57): your gold is its crowns (it opens with the gold you carry,
+## buying spends it, leaving keeps what is left); they come in by the
+## second while you watch, up to what every place you have won
+## elsewhere since your last visit left and a small purse every visit,
+## and then it says winning a place fills it again. There is a ladder
+## of things to buy (warchest.toml), each making the crowns come faster
+## and every place won bring more: foragers, then a raiding party once
 ## you own five foragers, a siege workshop once you own five raiding
 ## parties, a mercenary company once you own five workshops, and a war
 ## council (which doubles everything) once you own three companies;
-## each next one of a thing costs more than the last. You carry the
-## crowns out as gold, the world's gold that every other game spends
-## (Castle Defense starts a level with it), the same gold the treasury
-## brings; what you bought stays, kept
-## in the world under the chest's own names (chest.1, chest.2 ... and
-## chest.seen, the places won at the last visit), never the
-## treasury's.
+## each next one of a thing costs more than the last. The crowns are
+## the world's gold that every other game spends (Castle Defense starts
+## a level with it), the same gold the treasury holds; what you bought
+## stays, kept in the world under the chest's own names (chest.1,
+## chest.2 ... and chest.seen, the places won at the last visit), never
+## the treasury's.
 ##
 ## Raid by hand (the key R, or a click on the picture), so many raids
 ## for each place won since the last visit. Every deed earned in the
@@ -27,7 +29,7 @@
 ## It is the treasury's game played on another file: the state, the
 ## ladder, the picture and the outcome are Hoard's. What is the chest's
 ## own is its name, its help, its keys, and that it marks the places
-## won so far seen when carried out (the treasury has the castle's
+## won so far seen however it ends (the treasury has the castle's
 ## program do that).
 ## Import: "wc:" u_se< "Warchest"
 
@@ -39,18 +41,19 @@
 l:mode := "chest"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The war chest multiplies your winnings: every place you win elsewhere fills the chest while you are away; nothing comes in while you wait here.\nR, or a click on the camp: raid by hand (so many raids for each place won).\n1 2 3 4 5: buy foragers, a raiding party, a siege workshop, a mercenary company, a war council: each makes every place won bring more. Each opens when you own enough of the one before; each costs more than the last.\nSpace or B: carry the chest out as gold. Esc: leave it."
+l:help := "The war chest multiplies your winnings: your gold is its crowns, and they come in by the second while you watch, up to what the places you won elsewhere since your last visit left, and a small purse every visit; win a place to fill it again.\nR, or a click on the camp: raid by hand (so many raids for each place won).\n1 2 3 4 5: buy foragers, a raiding party, a siege workshop, a mercenary company, a war council: each makes the crowns come faster and every place won bring more. Each opens when you own enough of the one before; each costs more than the last.\nSpace or B: carry the chest out as gold. Esc: leave, keeping it."
 
 # :: (Num a, Truthy b) => (Char, (Box Char, a)) -> b
 ## Which trophies a world holds (1 for each whose fact it has).
 l:h_eld := { fw -> hd:h_eld fw }
 # :: (Num a, Any b, Num c) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Float, Float, (Box Char, Float, Float, Float, Float, Box Char))
-## The war chest from its file and the world: what you own, and what
-## came in while you were away.
+## The war chest from its file and the world: the gold you carry as its
+## crowns, what you own, and what this visit can bring in.
 l:n_ew := { fws -> hd:n_ew fws }
-# :: (Any a, Any b, Any c, Any d) => (a, Float, Float, (b, Float, c, d, Float, Box Char)) -> (Char, Float, Char) -> (a, Float, Float, (b, Float, c, d, Float, Box Char))
-## The state after an event: a tick brings nothing; R or a click raids;
-## a number buys that thing; space or B carries the chest out.
+# :: Num a => (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char)) -> (Char, Float, Char) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char))
+## The state after an event: a tick brings crowns until the visit's are
+## all in; R or a click raids; a number buys that thing; space or B
+## carries the chest out.
 l:s_tep := { s e -> s hd:s_tep e }
 # :: Any a => a -> Box Char
 ## The events it takes.
@@ -62,13 +65,12 @@ l:s_tatus := { s -> hd:s_tatus s }
 ## What to show: the camp's picture, and the same in words.
 l:v_iew := { s -> hd:v_iew s }
 # :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, Float, b, (c, d, e, f, g, Box Char)) -> (Int, (Box Char, Int), (Box Char, Int))
-## Carried out: the crowns as gold (the world's gold, md:a_fter adds
-## it), a little experience, what you own kept for next time, and the
-## places won so far marked seen (chest.seen), so they fill the chest
-## only once; left, nothing.
+## However it ended, carried out or left (Esc): the crowns are your
+## gold (resource.gold), what you own is kept for next time, and the
+## places won so far are marked seen (chest.seen), so they fill the
+## chest only once; carried out, a little experience too.
 l:o_utcome := { s ->
   (status, changes, rewards) := hd:o_utcome s
-  n_ot md:won = status ? (status, changes, rewards)
   (_, n, _, _) := s
   (status, changes md:s_et ((hd:k_eeps s) c_at ".seen", f_loor 12 s_elect n), rewards)
 }

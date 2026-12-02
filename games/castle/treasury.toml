@@ -1,8 +1,9 @@
 # The treasury: the idle game. Read by Hoard.xtl through lib/Mode;
-# every value is a string. It multiplies your winnings: every place won
-# elsewhere since your last visit has filled the coffers while you were
-# away, and nothing comes in while you sit there (docs/plan.md D30);
-# what you buy makes each place won bring more.
+# every value is a string. It multiplies your winnings (docs/plan.md
+# D30, D57): your gold is its coins; they come in by the second while
+# you watch, but only up to what every place won elsewhere since your
+# last visit left and a small purse every visit; what you buy makes
+# them come faster and each place won bring more.
 mode = ["idle"]
 title = ["The treasury"]
 
@@ -26,12 +27,20 @@ relics-none = ["Relics: none yet. Win the dungeon, the mazes and the bridge to f
 renown-word = ["Renown:"]
 renown-count = ["deeds"]
 renown-none = ["Renown: none yet. Every deed in the hall of deeds makes each place won bring more coins."]
+full = ["win a place elsewhere to fill the coffers again"]
+no-hands = ["No strikes by hand left: win a place elsewhere for more."]
 hands = ["strikes by hand left"]
-away-none = ["Nothing came in while you were away: win places elsewhere to fill the coffers."]
 
 # Coins each place won since the last visit leaves waiting, before
-# anything is bought (the only way coins come in, but for a strike).
+# anything is bought; they come in while you watch, so many seconds'
+# worth (away: the rate a place won over this is the rate a second).
 rate = ["15.0"]
+away = ["15"]
+# The purse every visit brings, whatever was won: these coins come in
+# at the rate before anything is bought (a coin a second), so a visit
+# is never empty, and coming back again and again pays less than
+# playing.
+purse = ["30"]
 # How much dearer each next one of a thing is (this many times the last).
 growth = ["1.6"]
 # Coins a strike by hand (the key C, or a click on the treasury), and
@@ -46,8 +55,8 @@ renown = ["0.02"]
 # Relics, found in the other games: each is held once the world says
 # what it needs (a fact a game sets when won), and each multiplies one
 # thing: what things cost (cost), the coins a place won (rate), the
-# coins waiting from places won (away; the same as rate, since the
-# coins waiting are all there is), or the coins a strike (strike).
+# coins waiting from places won (away; the same as rate, but not the
+# speed they come in at), or the coins a strike (strike).
 relics = ["The dungeon's hoard", "The gate maze's map", "The bridge toll", "The second maze's key"]
 relic-needs = ["fact.dungeon-cleared", "fact.maze-walked", "fact.bridge-held", "fact.passage-walked"]
 relic-kinds = ["cost", "rate", "away", "strike"]
