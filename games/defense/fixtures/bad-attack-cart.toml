@@ -20,6 +20,8 @@ time = ["10.5"]
 # many creeps the siege cart holds, however full the purse.
 start = ["gold 150"]
 
+loot = ["gold 0.5", "every 30", "waves 5"]
+
 # Won when so many creeps reach the gate.
 win = ["through 5"]
 

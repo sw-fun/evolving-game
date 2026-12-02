@@ -1,0 +1,83 @@
+#!/usr/bin/env xetal
+## What a siege costs (feedback F39, F41, docs/plan.md D39): the gold
+## that wins Storm the Bridge in summer (attack-1.toml) and in snow
+## (attack-2.toml), against the purse a new profile brings (its world
+## has no gold, so the purse is the level's start).
+##
+## Two ways, for each kind of creep alone, a tenth of a second a tick:
+## - sent at once: sixty of the kind sent in the first moment (they
+##   come out of the cart a gap apart, a purse paying for all), played
+##   to the end: the last of those through when the gate was won, so
+##   how many of the kind, and the gold, win it (a creep sent later
+##   never helps one sent before it: the towers shoot the creep
+##   furthest along);
+## - as the gold pays: from a new profile's purse, space pressed once a
+##   second for five minutes (what a new player does): how it ended,
+##   the creeps through and sent, the gold left and the seconds.
+##
+## Before the loot (the rule of D48: a creep picks up gold a
+## tile it walks, times the wave, up to its own cost), as the gold paid:
+## in summer the runner lost (15 sent), the brute lost (5 sent), the
+## shield bearer won with 6 sent and 0 gold left; in snow the runner
+## lost (20 sent), the brute stood stuck at 20 gold with 3 through, the
+## shield bearer won with 8 sent and 0 left. Sent at once, the same as
+## below: the loot pays creeps back, it does not keep them alive.
+"ak:" u_se< "Attacking"
+"md:" u_se< "Mode"
+"sm:" u_se< "Sim"
+
+## The names of the kinds, in their order in the levels.
+kinds := "runner" "brute" "shield bearer"
+
+## A level started in a world with so much gold.
+u:s_tart := { (file, gold) -> ak:n_ew (file, md:nothing md:s_et ("resource.gold", gold), 1) }
+## A state played on events, to its end or theirs.
+u:p_lay := { (events, s) ->
+  (_, after) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (events, s)
+  after
+}
+## What a creep of a kind costs on a level.
+u:c_ost := { (file, kind) ->
+  (_, _, (_, et, _), _, _, _) := u:s_tart (file, 0)
+  f_loor kind s_elect 5 s_elect_2 et
+}
+## The creeps of a state through the gate, in the order sent.
+u:t_hrough := { s ->
+  (_, (_, _, ends), _, _, foes, _) := s
+  ((f_irst_2 foes) > 0.0) & (3 s_elect_2 foes) >= f_loat ends
+}
+## The time of a state, in seconds.
+u:t_ime := { s ->
+  (_, _, _, _, _, n) := s
+  f_loor 3 s_elect n
+}
+## One kind alone, sent at once: how many and the gold that win, or
+## that sixty do not.
+u:a_tOnce := { (file, kind) ->
+  cost := u:c_ost (file, kind)
+  events := (e_nclose "key " c_at f_ormat kind) c_at (60 r_eshape e_nclose "key space") c_at 3000 r_eshape e_nclose "tick 0.1"
+  s := u:p_lay (events, u:s_tart (file, 60 * cost))
+  through := w_here u:t_hrough s
+  name := d_isclose kind s_elect kinds
+  md:won = ak:s_tatus s ? @ f_ormat< "  {name} ({cost} gold), sent at once: {'m_ax r_/ through} win it, {cost * 'm_ax r_/ through} gold"
+  @ f_ormat< "  {name} ({cost} gold), sent at once: sixty do not win it ({t_ally through} through)"
+}
+## One kind alone, sent once a second as a new profile's gold pays.
+u:a_sPaid := { (file, kind) ->
+  events := (e_nclose "key " c_at f_ormat kind) c_at 3300 r_eshape (e_nclose "key space") c_at 10 r_eshape e_nclose "tick 0.1"
+  s := u:p_lay (events, u:s_tart (file, 0))
+  c := ak:c_ount s
+  name := d_isclose kind s_elect kinds
+  how := md:s_tatusName ak:s_tatus s
+  @ f_ormat< "  {name}, as the gold pays: {how} at {u:t_ime s} s, {5 s_elect c} through, {2 s_elect c} sent, {f_irst c} gold left"
+}
+## A level's lines: the purse of a new profile, then each kind alone,
+## both ways.
+u:l_evel := { file ->
+  _ := p_rint! @ f_ormat< "level {file}: a new profile's purse {f_irst ak:c_ount u:s_tart (file, 0)}"
+  _ := '{ k -> _ := p_rint! u:a_tOnce (file, k); 0 } e_ach r_ange 3
+  t_ally '{ k -> _ := p_rint! u:a_sPaid (file, k); 0 } e_ach r_ange 3
+}
+
+_ := u:l_evel "attack-1.toml"
+_ := u:l_evel "attack-2.toml"

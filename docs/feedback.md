@@ -49,6 +49,6 @@ commit), won't fix (why), duplicate (of which).
 | F36 | 2026-11-29 | The treasury, unlocked by the first bridge held (D27), shows on the profile's home but not on the map, and was missed; show it on the map too. | triaged | 033 |
 | F37 | 2026-11-29 | Attacking on foot you can walk off the path into the camp. | duplicate (F20, fixed in D34, not yet live when reported) |  |
 | F38 | 2026-11-29 | The winter camp: towers that rise as you near the wall, and you make your own way to the gate among them. | fixed (D44): the camp is open ground where six hidden towers rise within 4 tiles and shoot; the battlefield on foot keeps its road | 037 |
-| F39 | 2026-11-29 | Attacking is too dear and too hard (the summer siege can't be won without much gold): cheap weak creeps, creeps that pick up a little gold as they go, the treasury usable for attacks. | triaged | 034 |
-| F40 | 2026-11-30 | Attacking: click a creep to send it, without the Send button. | triaged | 036 |
-| F41 | 2026-11-30 | Attacking: the wave stays 0 and the reward does not grow; let it count up over time and pay more as it does. | triaged | 034 |
+| F39 | 2026-11-29 | Attacking is too dear and too hard (the summer siege can't be won without much gold): cheap weak creeps, creeps that pick up a little gold as they go, the treasury usable for attacks. | fixed (D48): creeps pick up gold on the road, capped at their cost; measured: both sieges won from a new profile with gold to spare | 034 |
+| F40 | 2026-11-30 | Attacking: click a creep to send it, without the Send button. | fixed: a click on a creep's button sends it; no Send button | 036 |
+| F41 | 2026-11-30 | Attacking: the wave stays 0 and the reward does not grow; let it count up over time and pay more as it does. | fixed (D48): the attack had no wave; now one rises every 30 s to 5 and pays more | 034 |

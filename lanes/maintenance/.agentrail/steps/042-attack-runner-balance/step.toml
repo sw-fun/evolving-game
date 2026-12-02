@@ -1,0 +1,8 @@
+number = 42
+slug = "attack-runner-balance"
+status = "pending"
+description = "From step 034's measures (D48, games/defense/attack-check.xtl): runners never..."
+role = "production"
+context_files = []
+created_at = "2026-12-01T17:05:59"
+commits = []

@@ -7,8 +7,9 @@ key 3
 key space
 click X Y
 You besiege the castle: send creeps out of the siege cart, up the road and over the bridge, to the gate. The defender builds towers as the fight goes on.
-1, 2, 3: choose a creep: runner (quick, frail), brute (slow, strong), shield bearer (armored). Or click its name.
-Space (or a click on Send): send one of the kind chosen, if your gold pays for it.
+A click on a creep's button sends one at once, if your gold pays for it: runner (quick, frail), brute (slow, strong), shield bearer (armored).
+Or the keys: 1, 2, 3 choose a creep; space sends one of the kind chosen.
+A creep on the road picks up a little gold as it walks, up to what it cost; the wave rises as time goes on, and each wave's loot is more.
 Get enough of them to the gate to win; when your gold is spent and none is left on the road, the siege has failed.
 ....................
 ....................
@@ -30,39 +31,55 @@ Get enough of them to the gate to win; when your gold is spent and none is left 
 ...:................
 ...:................
 ...S................
-Gold 150, through 0 of 5, sent 0, towers 2. Sending: runner (10 gold). 1 2 3 choose a creep, space sends it.
+Gold 150, through 0 of 5, sent 0, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). Click a creep to send it (or 1 2 3 and space).
 150 0 0 0 0 2
 400 0 0 0 0 2
 150 0 0 0 0 2
-15
 60
 60
-Gold 980, through 0 of 5, sent 2, towers 2. Sending: runner (10 gold). The cart is empty: every creep in it is sent.
-980 2 0 2 0 2
-Gold 980, through 0 of 5, sent 2, towers 2. Sending: runner (10 gold). The siege has failed: the cart is empty.
+60
+Gold 982, through 0 of 5, sent 2, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). The cart is empty: every creep in it is sent.
+987 2 0 2 0 2
+Gold 987, through 0 of 5, sent 2, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). The siege has failed: the cart is empty.
 lost
 fixtures/bad-attack-cart.toml: start: how many creeps the siege cart holds: "cart N", N at least 1
-23 23 23 37 23 37 23 37 37 23 23 37 37 23 23 23 23 23 37 23
-level attack-1.toml: 807 events
-0 6 0 1 5 3
-Gold 0, through 5 of 5, sent 6, towers 3. Sending: shield bearer (25 gold). The gate is yours: enough of them got through.
+Gold 150, through 0 of 5, sent 0, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). Click a creep to send it (or 1 2 3 and space).
+Gold 150, through 0 of 5, sent 0, towers 3, wave 2 of 5 (1.0 gold a tile). Sending: runner (10 gold). Click a creep to send it (or 1 2 3 and space).
+Gold 150, through 0 of 5, sent 0, towers 5, wave 5 of 5 (2.5 gold a tile). Sending: runner (10 gold). Click a creep to send it (or 1 2 3 and space).
+127 1 1 0 0 2
+130 1 1 0 0 2
+133 1 1 0 0 5
+136 1 1 0 0 5
+150 1 1 0 0 5
+Gold 95, through 0 of 5, sent 2, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: shield bearer (25 gold). Sent.
+95 2 0 0 0 2
+Gold 110, through 0 of 5, sent 2, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). Sent.
+110 2 0 0 0 2
+#> 1 runner (10 gold)
+#2 brute (30 gold)
+#3 shield bearer (25 gold)
+fixtures/bad-attack-loot.toml: loot: the gold a creep picks up a tile, the seconds a wave lasts and the last wave: "gold G", "every S", "waves W"
+23 23 23 37 23 37 23 37 37 23 23 37 37 23 23 23 23 23 37 23 37 37 37 23 23 23 23 37 37 23 23 37 37 37 23 23 23 23 37 23 37 23 37 37 23 37 23 23 23 23 23 23 37 37 23 37 37 37 37 23
+level attack-1.toml: 806 events
+127 6 0 1 5 3
+Gold 127, through 5 of 5, sent 6, towers 3, wave 2 of 5 (1.0 gold a tile). Sending: shield bearer (25 gold). The gate is yours: enough of them got through.
 outcome: won
 fact.bridge-stormed 1
-resource.gold 0
+resource.gold 127
 resource.xp 35
-level attack-1.toml: 517 events
-0 15 0 15 0 2
-Gold 0, through 0 of 5, sent 15, towers 2. Sending: runner (10 gold). The siege has failed: the gold is spent.
+level attack-1.toml: 1261 events
+2 24 0 24 0 3
+Gold 2, through 0 of 5, sent 24, towers 3, wave 2 of 5 (1.0 gold a tile). Sending: runner (10 gold). The siege has failed: the gold is spent.
 outcome: lost
 level attack-2.toml: 914 events
-5 9 1 3 5 3
-Gold 5, through 5 of 5, sent 9, towers 3. Sending: shield bearer (25 gold). The gate is yours: enough of them got through.
+94 9 1 3 5 3
+Gold 94, through 5 of 5, sent 9, towers 3, wave 1 of 5 (0.5 gold a tile). Sending: shield bearer (25 gold). The gate is yours: enough of them got through.
 outcome: won
 fact.bridge-stormed 1
-resource.gold 5
+resource.gold 94
 resource.xp 35
-level attack-2.toml: 571 events
-0 20 0 20 0 3
-Gold 0, through 0 of 5, sent 20, towers 3. Sending: runner (10 gold). The siege has failed: the gold is spent.
+level attack-2.toml: 1891 events
+15 60 0 60 0 5
+Gold 15, through 0 of 5, sent 60, towers 5, wave 3 of 5 (1.5 gold a tile). Sending: runner (10 gold). The siege has failed: the cart is empty.
 outcome: lost
 0

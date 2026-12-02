@@ -989,6 +989,28 @@ for (let k = 0; k < 60 && !onTrack; k++) {
 }
 check(onTrack, "an enemy walks the track beside the road's loop: the road branches");
 
+// The attack: Storm the Bridge in summer (the castle's twentieth
+// place), Castle Defense as the besieger. The wave counts up with the
+// time and its loot a tile grows (feedback F41).
+check(await open("?hold&debug&fresh"), "the castle's map of every place, for the attack");
+await page("window.game.feed('choose 1 20'), 1");
+check((await caption()).startsWith("Gold 150, through 0 of 5, sent 0, towers 2, wave 1 of 5 (0.5 gold a tile)."), `its twentieth place is the summer siege, in its first wave (${(await caption()).slice(0, 90)})`);
+await ticks(620);
+check((await caption()).includes("wave 2 of 5 (1.0 gold a tile)"), "thirty seconds on, the second wave, whose loot is more");
+// A real click on a creep's button sends one of it at once (feedback
+// F40); there is no Send button; the keys still choose and send.
+const labels = () => page("[...document.querySelectorAll('#flat svg text')].map((t) => t.textContent)");
+check(!(await labels()).some((t) => t.trim() === "Send"), "the siege has no Send button");
+const brute = await page("(() => { const t = [...document.querySelectorAll('#flat svg text')].find((x) => x.textContent.includes('brute (30 gold)')); if (!t) return null; const r = t.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
+check(brute !== null, "the brute's button is drawn");
+if (brute) await press(brute);
+check(/sent 1,/.test(await caption()) && (await caption()).includes("Sending: brute (30 gold). Sent."), `a click on the brute's button sends a brute at once (${(await caption()).slice(0, 120)})`);
+await key("keyDown", "3", "Digit3", 51);
+await key("keyUp", "3", "Digit3", 51);
+check((await caption()).includes("Sending: shield bearer (25 gold)") && /sent 1,/.test(await caption()), "the key 3 chooses the shield bearer, sending nothing");
+await space();
+check(/sent 2,/.test(await caption()) && (await caption()).endsWith("Sent."), "and the space bar sends one");
+
 // The flat picture alone.
 check(await open("?flat&hold&game=walk&fresh"), "the flat page starts");
 check(!(await page("!!document.querySelector('#view canvas')")), "no 3D is drawn there");
