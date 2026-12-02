@@ -1,0 +1,1 @@
+Runner 14 hp at 2.4, brute 1.0 at 20 gold on the attack levels: every kind wins both sieges played well (D48).

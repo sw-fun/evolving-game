@@ -1,9 +1,9 @@
 number = 42
 slug = "attack-runner-balance"
-status = "pending"
+status = "completed"
 description = "From step 034's measures (D48, games/defense/attack-check.xtl): runners never..."
 role = "production"
 context_files = []
 created_at = "2026-12-01T17:05:59"
-commits = []
-reserved_for = "agent: runner balance"
+completed_at = "2026-12-01T18:51:31"
+commits = ["d33d8934a5bed631110b7c4bdd0be5a82ade6777"]
