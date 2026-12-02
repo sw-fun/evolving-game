@@ -253,8 +253,10 @@ the next. This is the game the others are parts of.
   "fact.troll-way"`) opens only once that is so, and says why while it
   is locked ("locked, pass the troll first"). A level won stays won,
   and the levels joined to it are open. Only the levels won and open
-  are shown by name, numbered in the side's order, with the roads
-  between them; a level joined to one of them is a dim ring with no
+  are shown, each named by its short label under its circle (no
+  number), with the roads between them; resting the pointer on a
+  circle shows its tooltip (the venue's full title, its tier, and for
+  a dim ring what opens it); a level joined to one of them is a dim ring with no
   name, so you see where a path leads, and the rest is hidden until
   it is near. The picture is scaled to the levels shown, so it never
   scrolls, even with every level shown (`campaign.all`, the key D of
@@ -262,7 +264,7 @@ the next. This is the game the others are parts of.
   an attacker's place with no attack version yet says so (the
   defender's is played); chosen, a dim ring says what opens it. The
   arrows move to the level joined to the chosen one that lies that
-  way; enter, space, a level's number or a click on its circle goes
+  way; enter, space or a click on its circle goes
   there, if it is open, by setting `campaign.go`; B, backspace or Esc
   goes back. The file is
   checked when read: a join to no level of the side, a level no join
@@ -271,7 +273,8 @@ the next. This is the game the others are parts of.
   [`road-check.xtl`](road-check.xtl) plays both meshes on scripts of
   events: the opening as levels are won, a bypass, every level
   reached, the picture at the start, midway and full (drawn as text:
-  `rd:s_ketch`), the arrows and clicks, and the files that are wrong.
+  `rd:s_ketch`), the arrows and clicks, the tooltips (escaped for
+  SVG), and the files that are wrong.
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
   `front`, [`front.toml`](front.toml)): who is playing (a profile, or
   a new one with a typed name), the character (a calling, a build,

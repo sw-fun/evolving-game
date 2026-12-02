@@ -818,6 +818,10 @@ const levelsFit = () => page(`(() => {
 })()`);
 check(await page("document.querySelectorAll('#flat svg #levels circle[stroke-dasharray]').length === 2 && /Summer bridge/.test(document.querySelector('#flat svg #levels').textContent) && !/Snow bridge|Hill fort/.test(document.querySelector('#flat svg #levels').textContent)"), "the level map shows the tutorial and two dim outlines, unnamed");
 check(await levelsFit(), "and fits the window: nothing scrolls");
+// No numbers (plan D51): each circle has a tooltip X_eTaL draws (an SVG
+// <title>), and no text of the levels is a bare number.
+check(await page("(() => { const t = [...document.querySelectorAll('#flat svg #levels circle > title')].map((x) => x.textContent); return t.length === 3 && t.includes('Defend the Bridge: summer (tutorial)') && t.filter((x) => x.startsWith('Not yet known (')).length === 2; })()"), "each level's circle has a tooltip: the venue's title and tier, an outline's what opens it");
+check(await page("![...document.querySelectorAll('#flat svg #levels text')].some((x) => /^\\s*\\d+\\s*$/.test(x.textContent))"), "and no circle shows a bare number");
 await page("window.game.feed('key enter'), 1");
 check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), "Enter on the first level plays it: Castle Defense in summer");
 await page("document.getElementById('leave').click(), 1");
