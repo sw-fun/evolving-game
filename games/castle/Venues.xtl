@@ -90,9 +90,11 @@ l:n_eeds := { fk -> fk h:f_ield 7 }
 ## known in the world after and not before, so a reward is said once,
 ## as it happens (plan D27). None, for most wins.
 l:u_nlocked := { (file, before, after) ->
-  kinds := 2 s_elect_2 h:t_able file
-  idle := '{ x -> ("idle" m_atch d_isclose x) | "chest" m_atch d_isclose x } e_ach kinds
   was := 1 s_elect_2 l:s_tanding (file, before)
   now := 1 s_elect_2 l:s_tanding (file, after)
-  w_here idle & (0 < now) & 0 = was
+  w_here (l:i_dle file) & (0 < now) & 0 = was
 }
+# :: Truthy a => Char -> a
+## Which venues are idle games (of kind idle, the treasury, or chest,
+## the war chest), 1 or 0 each.
+l:i_dle := { file -> '{ x -> ("idle" m_atch d_isclose x) | "chest" m_atch d_isclose x } e_ach 2 s_elect_2 h:t_able file }

@@ -56,7 +56,8 @@ deed-fields = ["title", "kind", "side", "needs", "least", "xp", "about"]
 # treasury is made known by the first bridge held (bridge-1), the war
 # chest by the first bridge stormed (bridge-attack-1); the win that
 # makes one known says so once (Unlock.xtl), and it is then reached
-# from the profile's home (Front.xtl), not from a road.
+# from the profile's home (Front.xtl) or the coin for it on either
+# side's level map (Roads.xtl), not as a level of a side.
 
 [venue.bridge-1]
 title = "Defend the Bridge: summer"

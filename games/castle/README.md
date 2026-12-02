@@ -225,7 +225,12 @@ the next. This is the game the others are parts of.
   treasury", what it is and where to find it; any key or a click goes
   on). From then on the profile's home has its line, saying what it
   is, and the front door's help says it too. They are no level of a
-  road: an idle game is played from the home, between the places.
+  side's map: an idle game is played between the places, from the
+  home or from the level map, where each unlocked one is a gold coin
+  at the top right of either side's map, its letter on it (T the
+  treasury, W the war chest) and a tooltip saying what it is; its
+  letter or a click on the coin goes there, and the caption names it
+  ([`road-check.xtl`](road-check.xtl)).
 - **The treasury.** An idle game ([`Hoard.xtl`](Hoard.xtl), `idle`,
   [`treasury.toml`](treasury.toml)) that multiplies your winnings:
   every place won elsewhere since your last visit leaves coins waiting
@@ -279,7 +284,9 @@ the next. This is the game the others are parts of.
   scrolls, even with every level shown (`campaign.all`, the key D of
   the realm's map). A done one has a check, an open one is gold, and
   an attacker's place with no attack version yet says so (the
-  defender's is played); chosen, a dim ring says what opens it. The
+  defender's is played); chosen, a dim ring says what opens it. An
+  idle game unlocked (the treasury, the war chest) is a coin at the
+  top right, outside the mesh: it opens nothing. The
   arrows move to the level joined to the chosen one that lies that
   way; enter, space or a click on its circle goes
   there, if it is open, by setting `campaign.go`; B, backspace or Esc

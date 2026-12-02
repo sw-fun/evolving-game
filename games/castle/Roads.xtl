@@ -23,6 +23,14 @@
 ## the levels shown, so the picture never needs scrolling, even with
 ## every level shown.
 ##
+## An idle game known (plan D27: the treasury once the first bridge is
+## held, the war chest once the first is stormed) is on either side's
+## map too, a gold coin at the top right with its letter and its name
+## (and a tooltip saying what it is): no level of the mesh, it opens
+## nothing and is opened by nothing here; its letter (the first of its
+## title's second word: T the treasury, W the war chest) or a click on
+## its coin goes there. Locked, there is no coin and no word of it.
+##
 ## The arrows move to the joined level nearest that way; enter, space
 ## or a click on its circle takes it, if it is open
 ## (a locked one is only chosen); B or backspace leaves (and Esc, the loop's own). Taken, the campaign goes to it: the
@@ -38,7 +46,9 @@
 ## road is the venues' ids, labels and tiers, and for each 1 or 0: its
 ## attack version is coming, it is done, it is open; its venue's number
 ## in castle.toml, why it is locked, whether its needs are met, and its
-## venue's title; the mesh is each level's place (a row each:
+## venue's title (the idle games known follow the levels in the
+## venues' numbers, the why, there what each is, and the titles); the
+## mesh is each level's place (a row each:
 ## column, row), the joins (a row each: from, to; both ways), and how
 ## each level is shown (2 named, 1 a dim outline, 0 not at all).
 ## Import: "rd:" u_se< "Roads"
@@ -56,7 +66,7 @@
 l:mode := "roads"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won; a dim ring is a level\njoined to one you see, not yet known; a locked one says what it needs.\nArrows: move along a path to the level that way. Enter, space\nor a click on it: go there; rest the pointer on a level to read what it is.\nB, Backspace or Esc: back.\n" c_at mn:help
+l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won; a dim ring is a level\njoined to one you see, not yet known; a locked one says what it needs.\nArrows: move along a path to the level that way. Enter, space\nor a click on it: go there; rest the pointer on a level to read what it is.\nAn idle game unlocked (a coin at the top right): its letter or a click.\nB, Backspace or Esc: back.\n" c_at mn:help
 
 h:tiers := "tutorial" "easy" "normal" "hard"
 ## The places of the grid, as written: a column or a row is a digit.
@@ -178,6 +188,8 @@ h:s_hown := { (joins, open) ->
 ## first level is open; a level joined to one won opens if what it
 ## needs is met; a level won stays open. With the world's campaign.all
 ## set (the key D on the realm's map), every level is open and shown.
+## The idle games known in the world (castle.toml's) follow the levels
+## in the venues' numbers, the why (what each is) and the titles.
 l:n_ew := { (file, world, seed) ->
   side := 1 + 0 + 2 = world md:g_et "session.side"
   name := d_isclose side s_elect "defend" "attack"
@@ -189,7 +201,11 @@ l:n_ew := { (file, world, seed) ->
   all := 0 < world md:g_et "campaign.all"
   open := 0 + all | (0 < done) | near & 0 < met
   next := w_here (0 < open) & 0 = done
-  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index, why, met, titles), (places, joins, h:s_hown (joins, open)))
+  castle := (h:d_ir file) c_at file md:f_ield "castle"
+  idle := w_here (vn:i_dle castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
+  about := '{ i -> e_nclose vn:a_bout (castle, i) } e_ach idle
+  named := '{ i -> e_nclose vn:t_itle (castle, i) } e_ach idle
+  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named), (places, joins, h:s_hown (joins, open)))
 }
 # :: Char -> Char
 ## What is wrong with a road file, as a message naming the file and the
@@ -227,6 +243,52 @@ h:t_ake := { s k ->
   k > l:c_ount s ? s
   0 = k s_elect h:o_pen s ? s h:c_hoose k
   (stage, k c_at k c_at 2 d_rop n, road, mesh)
+}
+## How many idle games are known: they follow the levels in the venues'
+## numbers, so the j-th is number c_ount + j there.
+h:i_dles := { s ->
+  (_, _, (_, _, _, _, _, _, index, _, _, _), _) := s
+  (t_ally index) - l:c_ount s
+}
+## The j-th idle game's name (its venue's title).
+h:i_dleName := { s j ->
+  (_, _, (_, _, _, _, _, _, _, _, _, titles), _) := s
+  d_isclose ((l:c_ount s) + j) s_elect titles
+}
+## What the j-th idle game is (its venue's about).
+h:i_dleAbout := { s j ->
+  (_, _, (_, _, _, _, _, _, _, why, _, _), _) := s
+  d_isclose ((l:c_ount s) + j) s_elect why
+}
+## The j-th idle game's coin: its middle (x, y), from the top right
+## along the title's line, 260 apart, above the room for the mesh.
+h:c_oin := { j -> (1140 - 260 * j - 1) c_at 100 }
+## The j-th idle game's key: the first letter of its title's second
+## word (T the treasury, W the war chest), small; none ("") if there is
+## none, or it is a key the map or its menu bar already takes.
+h:l_etter := { s j ->
+  words := st:w_ords s h:i_dleName j
+  2 > t_ally words ? ""
+  key := st:l_ower 1 t_ake d_isclose 2 s_elect words
+  (0 < mn:k_ey key) | key m_atch "b" ? ""
+  key
+}
+## The state with the j-th idle game taken: the campaign goes to it (it
+## stands as the level taken), the level chosen kept.
+h:t_akeIdle := { s j ->
+  (stage, n, road, mesh) := s
+  (j < 1) | j > h:i_dles s ? s
+  (stage, (f_irst n) c_at ((l:c_ount s) + j) c_at 2 d_rop n, road, mesh)
+}
+## The idle game whose letter a key is (0 for none).
+h:i_dleKey := { s key ->
+  is := '{ j -> (0 < t_ally s h:l_etter j) & key m_atch s h:l_etter j } e_ach r_ange h:i_dles s
+  f_irst (w_here is) c_at 0
+}
+## The idle game whose coin a click is within 30 of (0 for none).
+h:i_dleAt := { s xy ->
+  near := '{ j -> d := (h:c_oin j) - f_loor xy; 900 >= '+ r_/ d * d } e_ach r_ange h:i_dles s
+  f_irst (w_here near) c_at 0
 }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any h, Any i, Any j, Any k, Num l, Truthy l, Num m) => (a, Int, (b, c, d, e, f, g, h, i, j, k), (l, Int, m)) -> (l, l) -> (a, Int, (b, c, d, e, f, g, h, i, j, k), (l, Int, m))
 ## The state with the choice moved by an arrow, a step (dx, dy) of the
@@ -333,20 +395,23 @@ h:m_enu := { s k ->
   k = 4 ? s h:h_elp 1
   s h:l_eave k s_elect 1 2 3 0 4
 }
-## A click: on the menu bar, its item; else on the mesh.
+## A click: on the menu bar, its item; on an idle game's coin, that
+## game; else on the mesh.
 h:c_licked := { s xy ->
   0 < mn:c_lick xy ? s h:m_enu mn:c_lick xy
+  0 < s h:i_dleAt xy ? s h:t_akeIdle s h:i_dleAt xy
   s h:c_lick xy
 }
 ## The arrows' steps on the grid, by key name.
 h:arrows := "left" "right" "up" "down"
 h:steps := 4 2 r_eshape -1 0 1 0 0 -1 0 1
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any h, Any i, Any j, Any k, Num l) => (a, Int, (b, c, d, e, f, g, h, i, j, k), (Int, Int, l)) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j, k), (Int, Int, l))
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any i, Any j, Num k) => (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k)) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k))
 ## The state after an event: with the help shown, a key or a click
 ## closes it; the menu bar's items, by a click or a key; the arrows
 ## move to the joined level that way, enter or space takes the chosen
-## level, a click takes that one, B or backspace leaves; a digit does
-## nothing (no number is shown, plan D51).
+## level, a click takes that one, an idle game's letter or a click on
+## its coin takes it, B or backspace leaves; a digit does nothing (no
+## number is shown, plan D51).
 l:s_tep := { s e ->
   (stage, n, road, mesh) := s
   felt := (e sm:i_s "click") | e sm:i_s "key"
@@ -359,11 +424,12 @@ l:s_tep := { s e ->
   arrow <= 4 ? s l:m_ove (f_irst arrow s_elect h:steps, 2 s_elect arrow s_elect h:steps)
   (key m_atch "enter") | key m_atch " " ? s h:t_ake f_irst n
   (key m_atch "b") | key m_atch "backspace" ? s h:l_eave 1
-  s
+  s h:t_akeIdle s h:i_dleKey key
 }
 # :: Any a => a -> Box Char
 ## The events it takes: a click, and a key (any: the arrows, enter,
-## space, B and backspace do something, the rest nothing;
+## space, B, backspace and an idle game's letter do something, the rest
+## nothing;
 ## the host names a key in small letters, a script's line in capitals;
 ## H D S ? Q are the menu bar's).
 l:l_egal := { s -> "click X Y" "key NAME" }
@@ -450,6 +516,26 @@ h:l_evel := { s k ->
   halo := "<g stroke=\"#0e0f15\" stroke-width=\"5\" stroke-linejoin=\"round\" paint-order=\"stroke\">"
   chosen c_at disc c_at check c_at halo c_at label c_at stands c_at note c_at "</g>"
 }
+## The j-th idle game drawn at the top right, off the mesh: a gold coin
+## with its letter on it and a tooltip (its name, and what it is), its
+## name to the left of it.
+h:i_dleSvg := { s j ->
+  (x, y) := (f_irst h:c_oin j, 2 s_elect h:c_oin j)
+  name := s h:i_dleName j
+  tip := name c_at " (an idle game, unlocked): " c_at s h:i_dleAbout j
+  coin := tip h:t_ipped (x, y, 26, "#e0b84a", "#1c160c", 3) h:c_ircle ""
+  letter := (x, y + 9, 26, "#1c160c", 1) h:t_ext st:u_pper s h:l_etter j
+  words := "<text x=\"" c_at (f_ormat x - 38) c_at "\" y=\"" c_at (f_ormat y + 7) c_at "\" font-size=\"20\" fill=\"#f2ead8\" text-anchor=\"end\">" c_at (h:e_scape name) c_at "</text>"
+  "<g class=\"idle\">" c_at coin c_at letter c_at words c_at "</g>"
+}
+## The j-th idle game in words: its name, and that its letter or a
+## click goes there.
+h:i_dleSaid := { s j ->
+  key := st:u_pper s h:l_etter j
+  name := s h:i_dleName j
+  0 = t_ally key ? name c_at ", unlocked: click it. "
+  name c_at ", unlocked: press " c_at key c_at " or click it. "
+}
 ## A join drawn, a row (from, to) of the joins: a road between the two
 ## circles, dim where it leads to an outline.
 h:p_ath := { s j ->
@@ -461,8 +547,9 @@ h:p_ath := { s j ->
   "<path d=\"" c_at line c_at "\" fill=\"none\" stroke=\"#6e5530\" stroke-width=\"18\" stroke-linecap=\"round\" opacity=\"" c_at dim c_at "\"/><path d=\"" c_at line c_at "\" fill=\"none\" stroke=\"#d8bf86\" stroke-width=\"3\" stroke-dasharray=\"12 10\" opacity=\"" c_at dim c_at "\"/>"
 }
 ## The mesh's picture: the side's painting darkened, the menu bar, the
-## title, the joins shown as roads, the levels shown, the chosen level
-## and what to do at the foot, and the help over it when shown.
+## title, the joins shown as roads, the levels shown, the idle games
+## known at the top right, the chosen level and what to do at the foot,
+## and the help over it when shown.
 h:p_icture := { s ->
   (_, n, _, _) := s
   painting := d_isclose (4 s_elect n) s_elect "art/block-castle-keep.jpg" "art/block-castle-bazaar.jpg"
@@ -473,7 +560,8 @@ h:p_icture := { s ->
   said := (60, 712, 28, "#f2c14e", 0) h:t_ext s l:l_ine f_irst n
   how := (60, 756, 22, "#d8d2c4", 0) h:t_ext h:how
   help := (5 s_elect n) h:i_f mn:o_verlay l:help
-  head c_at mn:bar c_at title c_at roads c_at levels c_at said c_at how c_at help c_at "</svg>"
+  idle := "<g id=\"idle\">" c_at (t:j_oin '{ j -> e_nclose s h:i_dleSvg j } e_ach r_ange h:i_dles s) c_at "</g>"
+  head c_at mn:bar c_at title c_at roads c_at levels c_at idle c_at said c_at how c_at help c_at "</svg>"
 }
 ## How many levels are dim outlines, said (or nothing).
 h:a_head := { s ->
@@ -482,15 +570,16 @@ h:a_head := { s ->
   1 = ahead ? "1 place ahead, not yet known. "
   (f_ormat ahead) c_at " places ahead, not yet known. "
 }
-# :: (Any a, Any b, Num c, Num d, Any e, Num f, Num g) => (a, Int, (b, Box Char, Box Char, c, Int, d, e, Box Char, f, Box Char), (Int, Int, g)) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num c, Num d, Num f, Num g) => (a, Int, (b, Box Char, Box Char, c, Int, d, e, Box Char, f, Box Char), (Int, Int, g)) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the mesh's picture, and in words its title, the line
-## of every level named, how many are outlines ahead, the chosen one
-## and what to do (or the help, when it is shown).
+## of every level named, how many are outlines ahead, each idle game
+## known and how to go there, the chosen one and what to do (or the
+## help, when it is shown).
 l:v_iew := { s ->
   (stage, n, _, _) := s
   0 < 5 s_elect n ? vw:d_rawn (stage, h:p_icture s, mn:s_aid l:help)
   lines := t:j_oin '{ k -> e_nclose (s l:l_ine k) c_at ". " } e_ach w_here h:n_amed s
-  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at lines c_at (h:a_head s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:how)
+  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at lines c_at (h:a_head s) c_at (t:j_oin '{ j -> e_nclose s h:i_dleSaid j } e_ach r_ange h:i_dles s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:how)
 }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, Int, (b, c, d, e, f, g, Int, h, i, j), k) -> (Int, (Box Char, Int), (Box Char, Int))
 ## A level taken: the campaign goes to its venue (campaign.go, its

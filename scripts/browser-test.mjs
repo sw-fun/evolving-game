@@ -930,6 +930,14 @@ await page(`window.game.feed('key ${zed.slice(0, 1)}'), 1`);
 check(/3\. Treasury: earns while you play elsewhere/.test(await page("document.querySelector('#flat svg').textContent")) && !/War chest/.test(await page("document.querySelector('#flat svg').textContent")), `its home offers the treasury, third, and not the war chest (${zed})`);
 await page("window.game.feed('key 3'), 1");
 check(/^The treasury/.test(await page("document.querySelector('#flat svg').textContent")), "taken, it is the treasury");
+// It is on the level map too (F36): left, home, Play, the side and how
+// hard show the defender's map, with the treasury's coin at the top
+// right and its tooltip; a real click on the coin plays the treasury.
+await page("window.game.feed('choose 0 0'), 1");
+for (const k of ["1", "1", "3"]) await page(`window.game.feed('key ${k}'), 1`);
+check((await caption()).startsWith("Defend the castle") && await page("[...document.querySelectorAll('#flat svg #idle g.idle text')].map((x) => x.textContent).join('|') === 'T|The treasury'") && await page("/^The treasury \\(an idle game, unlocked\\): /.test(document.querySelector('#flat svg #idle g.idle circle > title')?.textContent)"), `the level map shows the treasury unlocked: a coin, its letter T and its name at the top right, with a tooltip (${(await caption()).slice(0, 60)})`);
+await click(1140, 100);
+check(await until("/^The treasury/.test(document.querySelector('#flat svg').textContent)", 4000), "a click on its coin plays the treasury");
 // ?debug with profiles stored: the map of every place all the same (it
 // once typed its keys into the first stored profile's screens, where D
 // is the hall of deeds), and the save left as it was.

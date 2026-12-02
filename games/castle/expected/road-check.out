@@ -96,7 +96,7 @@ joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
 366 522 522 678 678 834 834
 405 249 561 249 561 249 561
 fits
-Defend the castle. Summer bridge: done. Snow bridge: done. Hill fort: open, normal. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. Chosen: Hill fort: open, normal. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend the castle. Summer bridge: done. Snow bridge: done. Hill fort: open, normal. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. Chosen: Hill fort: open, normal. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
   .  ( 2) ( 4) ( 6)   .  ( 9) 
 ( 1)*  .    .    .  ( 8)   .  
   .  ( 3) ( 5) ( 7)   .  (10) 
@@ -130,6 +130,7 @@ Defend the Bridge: the storm (normal)
 The bridge troll (normal), won
 Not yet known (normal): locked, win a level joined to it first
 Not yet known (normal): locked, pass the troll first
+The treasury (an idle game, unlocked): The castle's coffers fill while you play elsewhere: mints, counting houses, a bank.
 The winter camp (tutorial), won
 Storm the Bridge: summer (easy)
 The battlefield on foot (easy), won
@@ -178,6 +179,37 @@ outcome: won
   changes campaign.go 20
 Storm the Bridge: summer
 attack
+0 0 0
+1 1 0
+Defend the castle. Summer bridge: done. Snow bridge: open, easy. Hill fort: open, normal. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. Chosen: Snow bridge: open, easy. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend the Bridge: summer (tutorial), won
+Defend the Bridge: snow (easy)
+The hill fort (normal)
+Not yet known (normal): locked, win a level joined to it first
+Not yet known (normal): locked, win a level joined to it first
+The treasury (an idle game, unlocked): The castle's coffers fill while you play elsewhere: mints, counting houses, a bank.
+outcome: won
+  changes campaign.go 15
+outcome: won
+  changes campaign.go 15
+playing
+playing
+10
+1 2 3
+  .  ( 2)*(  ) 
+[ 1]   .    .  
+  .  ( 3) (  ) 
+joins: 1-2 1-3 2-? 2-? 3-? 3-?
+1 0 1
+outcome: won
+  changes campaign.go 19
+2 1 1
+2 1 1
+Attack the castle. Winter camp: open, tutorial. Summer siege: done. Snow siege: open, easy. The fields: open, easy. 3 places ahead, not yet known. The treasury, unlocked: press T or click it. The war chest, unlocked: press W or click it. Chosen: Winter camp: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+outcome: won
+  changes campaign.go 19
+outcome: won
+  changes campaign.go 15
 outcome: left
 left
 outcome: won
@@ -200,7 +232,7 @@ outcome: left
   changes menu.go 4
 outcome: left
   changes menu.go 2
-Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space or a click on it: go there; rest the pointer on a level to read what it is. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
+Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space or a click on it: go there; rest the pointer on a level to read what it is. An idle game unlocked (a coin at the top right): its letter or a click. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
 Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 Summer bridge: done
@@ -217,7 +249,7 @@ Not yet known: locked, win a level joined to it first
 [ 1]   .    .    .  
   .  [ 3] [ 5] (  )*
 joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
-Defend the castle. Summer bridge: done. Snow bridge: open, easy. Hill fort: done. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. Chosen: Not yet known: locked, pass the troll first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend the castle. Summer bridge: done. Snow bridge: open, easy. Hill fort: done. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. Chosen: Not yet known: locked, pass the troll first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 playing
 outcome: won
   changes campaign.go 9

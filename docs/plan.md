@@ -1267,6 +1267,31 @@ defaults drawn from the repositories above.
   An agent whose change breaks an invariant reports it and does not
   change the invariant; an invariant changes only with the user.
 
+- D59. An unlocked idle game is on the level map too
+  (feedback F36: a player won the first bridge, the treasury unlocked
+  on the profile's home as D27 has it, but never showed on the map
+  they use, so they missed it). The map players use is the side's
+  level graph (`Roads.xtl`, D40); the realm's map (`Atlas.xtl`, the
+  debug's, venues at castle.toml's rows and columns) already showed a
+  known idle game. Each idle game known (`vn:i_dle` names them by
+  kind; the treasury once the first bridge is held, the war chest once
+  the first is stormed) is a gold coin at the top right of either
+  side's map, along the title's line, 260 apart, above the room for
+  the mesh: its letter on it (the first of its title's second word, T
+  or W, unless the map or its menu bar takes that key), its name to
+  the left, and a tooltip as the levels' (D51): its title and what it
+  is (castle.toml's about). The caption names it ("The treasury,
+  unlocked: press T or click it."), and the help says so. Its letter
+  or a click within 30 of its coin sends the campaign there
+  (`campaign.go`, its number in castle.toml), as a level taken does.
+  It is no node of the mesh: not in the levels' list, shown or
+  numbered, never chosen by the arrows, and it opens nothing (the
+  levels open as they did). Locked, there is no coin and no word of
+  it. Proven by `games/castle/road-check.xtl` (the map before and
+  after the first bridge held and stormed, both on either side, the
+  letter and a click) and the browser test (a stored profile's map
+  shows the coin and its tooltip; a real click plays the treasury).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
