@@ -1001,10 +1001,10 @@ check((await caption()).includes("wave 2 of 5 (1.0 gold a tile)"), "thirty secon
 // F40); there is no Send button; the keys still choose and send.
 const labels = () => page("[...document.querySelectorAll('#flat svg text')].map((t) => t.textContent)");
 check(!(await labels()).some((t) => t.trim() === "Send"), "the siege has no Send button");
-const brute = await page("(() => { const t = [...document.querySelectorAll('#flat svg text')].find((x) => x.textContent.includes('brute (30 gold)')); if (!t) return null; const r = t.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
+const brute = await page("(() => { const t = [...document.querySelectorAll('#flat svg text')].find((x) => x.textContent.includes('brute (20 gold)')); if (!t) return null; const r = t.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
 check(brute !== null, "the brute's button is drawn");
 if (brute) await press(brute);
-check(/sent 1,/.test(await caption()) && (await caption()).includes("Sending: brute (30 gold). Sent."), `a click on the brute's button sends a brute at once (${(await caption()).slice(0, 120)})`);
+check(/sent 1,/.test(await caption()) && (await caption()).includes("Sending: brute (20 gold). Sent."), `a click on the brute's button sends a brute at once (${(await caption()).slice(0, 120)})`);
 await key("keyDown", "3", "Digit3", 51);
 await key("keyUp", "3", "Digit3", 51);
 check((await caption()).includes("Sending: shield bearer (25 gold)") && /sent 1,/.test(await caption()), "the key 3 chooses the shield bearer, sending nothing");

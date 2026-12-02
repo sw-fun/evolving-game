@@ -80,11 +80,13 @@ slow = "2.5"
 # A creep: hit points, speed (tiles a second), armor (taken off every
 # hit, which never does less than 1), the gold it pays the defender
 # when it falls, its letter in a defender's waves, and what it costs
-# you to send.
+# you to send. Each kind alone wins this siege from a new profile's
+# purse, sent as fast as the cart lets them out (docs/plan.md D48, as
+# rebalanced; attack-check.xtl proves it).
 [enemy.runner]
 name = "Runner"
-hp = "10"
-speed = "1.6"
+hp = "14"
+speed = "2.4"
 armor = "0"
 bounty = "5"
 letter = "r"
@@ -93,11 +95,11 @@ cost = "10"
 [enemy.brute]
 name = "Brute"
 hp = "40"
-speed = "0.8"
+speed = "1.0"
 armor = "1"
 bounty = "12"
 letter = "b"
-cost = "30"
+cost = "20"
 
 [enemy.shield]
 name = "Shield bearer"

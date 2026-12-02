@@ -1003,6 +1003,43 @@ defaults drawn from the repositories above.
   262236 gold in 1.6 s. Proven by `games/defense/attack.xtl` (the
   waves, the loot, the cap, each level won and lost) and
   `games/defense/gear.xtl`.
+  As rebalanced (maintenance step 042): only the shield bearer won,
+  and the runner is the kind a new player has chosen first. The towers
+  and the rules are as they were; two numbers each of the runner and
+  the brute changed, in both levels' data. The runner: 10 hit points
+  to 14, 1.6 tiles a second to 2.4 (an archer's arrow does 4, so it
+  now takes four arrows, not three, and it is in reach for two thirds
+  of the time); the brute: 0.8 tiles a second to 1.0, 30 gold to 20.
+  Tried and not enough alone (`attack-check.xtl`'s measures on
+  copies of the levels): the runner faster (2.4, 3.2) or tougher (14)
+  alone, 13 hit points at 1.6 to 2.4, 16 at 1.8; the brute faster (1.0,
+  1.2) or tougher (60) alone, or cheaper (20, which won the summer only
+  at 128 s with the cart nearly empty), or at 0.9 and 20 gold (the
+  summer at 107 s, the cart empty). A brute of 80 hit points alone won
+  both, but slowly (the summer at 125 s) and even when careless (a
+  brute every four seconds took the summer at 164 s), so it was not
+  chosen. The neighbors of the numbers
+  chosen also win (the runner at 14 and 2.2 or 2.6, at 15 and 2.2 or
+  2.4; the brute at 36 hit points), so the win is no knife edge. From
+  a new profile's purse, a creep sent each second (as fast as the cart
+  lets them out, so the towers meet a stream): in summer the runner
+  wins at 35 s (36 sent, 112 gold left), the brute at 43 s (20 sent, 6
+  left), the shield bearer as before at 39 s (13 sent, 21 left); in
+  snow the runner at 23 s (24 sent, 138 left), the brute at 32 s (17
+  sent, 22 left), the shield bearer at 27 s (12 sent, 14 left). Sent
+  at once: 20 runners win the summer (200 gold), 15 the snow (150); 7
+  brutes the summer (140), 10 the snow (200). A careless siege, a creep
+  every four seconds (the towers meet them one at a time), is lost:
+  runners and brutes lose both levels (the cart emptied, none or 2
+  through), shield bearers lose the summer and still win the snow at
+  83 s. The runner's 112 gold left in summer is the loot paying each
+  creep back; the cap holds, so it is less than the 150 it began with.
+  The defender's levels keep their own runner and brute: these are the
+  attack levels' numbers. Only data changed, so a tick costs what it
+  did (D29). Proven by `games/defense/attack-check.xtl` (a winning
+  script per kind per level, and the careless ones) and
+  `games/defense/attack.xtl` (its lost scripts are now the careless
+  runners).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
