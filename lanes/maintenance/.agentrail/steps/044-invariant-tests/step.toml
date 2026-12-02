@@ -1,0 +1,9 @@
+number = 44
+slug = "invariant-tests"
+status = "pending"
+description = "D58: invariants (tests/invariants, pass/fail, never blessed), naive-player bo..."
+role = "production"
+context_files = []
+created_at = "2026-12-01T20:11:44"
+commits = []
+reserved_for = "agent: regression tests"

@@ -1242,6 +1242,31 @@ defaults drawn from the repositories above.
     never stepped, not ones that left the picture as it was.
   - The war chest is the same game and gets the same.
 
+- D58. Regression tests that judge, not only record (the user,
+  2026-12-01: "we need better regression tests. Maybe a headless
+  mode?"). Goldens record what the games do, so a regression that is
+  re-blessed passes (the treasury that stopped rising, D30; the
+  attacker's tutorial that could not be won, D44): three kinds of
+  check are added, all headless (the command line, the same program
+  and data), run by the gate:
+  - Invariants: assertions that pass or fail and are never blessed,
+    in their own files (tests/invariants), each naming the player's
+    promise it keeps: Novice cannot be lost; a new player on either
+    side can always reach a second level; every level is reachable;
+    the idle games' count rises after the first thing is bought;
+    every key in every mode is answered; waiting never out-earns
+    playing; a tick stays within its budget.
+  - Naive players: scripted first-timers that play the campaign
+    program (play.xtl) from a new profile, each side and difficulty,
+    the obvious way (walk at the gate, send the default creep, build
+    the first tower, buy the first thing affordable) and assert
+    progress: new levels open, never a dead end.
+  - A seeded monkey: random keys and clicks in every mode, the same
+    for a seed, asserting no fault, every event answered, the tick
+    budget kept.
+  An agent whose change breaks an invariant reports it and does not
+  change the invariant; an invariant changes only with the user.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
