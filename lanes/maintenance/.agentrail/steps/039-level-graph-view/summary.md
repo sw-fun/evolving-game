@@ -1,0 +1,1 @@
+D40: the graph drawn, scaled to fit without scrolling, dim rings one step ahead, arrows and clicks (D49, D50).

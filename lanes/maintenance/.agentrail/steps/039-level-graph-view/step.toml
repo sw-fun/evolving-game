@@ -1,9 +1,9 @@
 number = 39
 slug = "level-graph-view"
-status = "pending"
+status = "completed"
 description = "D40: the level maps drawn as the graph: the levels won and open with their ed..."
 role = "production"
 context_files = []
 created_at = "2026-12-01T08:43:12"
-commits = []
-reserved_for = "agent: level graph"
+completed_at = "2026-12-01T17:27:36"
+commits = ["c3387aa7e70c0126a5989636c209da25997dea69"]
