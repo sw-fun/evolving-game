@@ -23,12 +23,12 @@ fixtures/bad-deed-kind.toml: deed.held.kind: "medal" is not one of quest, achiev
 fixtures/bad-deed-missing.toml: deed.held.side: "" is not one of common, defend, attack
 siege ../defense/attack-1.toml: left
 
-siege ../defense/attack-1.toml: left
-
 siege ../defense/attack-1.toml: won
 deed.storm-summer deed.first-through deed.storm-geared
+siege ../defense/attack-1.toml: won
+deed.veteran deed.storm-summer deed.first-through deed.storm-geared
 siege ../defense/attack-2.toml: won
 deed.veteran deed.storm-summer deed.storm-every deed.first-through deed.storm-geared
 deed.way-in deed.veteran deed.storm-summer deed.storm-every deed.first-through deed.storm-geared
-deed.way-in deed.veteran deed.storm-summer deed.storm-every deed.camp-walked deed.first-through deed.storm-geared deed.scout
-2 0 6
+deed.way-in deed.veteran deed.wanderer deed.storm-summer deed.storm-every deed.camp-walked deed.first-through deed.storm-geared deed.scout
+3 0 6
