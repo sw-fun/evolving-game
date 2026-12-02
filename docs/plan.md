@@ -1419,8 +1419,10 @@ defaults drawn from the repositories above.
     dark jagged fortress); each a king, a name, colors, a banner, a
     castle (pieces made through the blender extension, D5, D13) and
     lands.
-  - A profile chooses its kingdom when it is made (Blue-blood first;
-    both playable) and the world keeps it; defending is holding your
+  - "Good or evil?" is one of a new player's first questions (the
+    user: "early question when playing: good or evil?"), before the
+    calling: good serves Blue-blood the Pure, evil Crimson the Cruel;
+    both playable, and the world keeps the answer; defending is holding your
     own castle and lands, attacking is besieging the other kingdom's.
   - The two level graphs (D40) become the two kingdoms' lands: the
     defend graph your kingdom's places, the attack graph the enemy's;
