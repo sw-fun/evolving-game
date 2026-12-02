@@ -1,0 +1,1 @@
+F26: the page lets the pointer go whenever the view is not seen through your eyes (D45).

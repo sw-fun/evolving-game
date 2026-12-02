@@ -1,9 +1,9 @@
 number = 15
 slug = "dark-scenes-contrast"
-status = "pending"
+status = "completed"
 description = "Maintenance F22: a global setting that gives every dark scene higher contrast..."
 role = "production"
 context_files = []
 created_at = "2026-11-27T09:32:28"
-commits = []
-reserved_for = "agent: page and light"
+completed_at = "2026-12-01T16:41:32"
+commits = ["2efe0a3ed7b62a489212c223897467c96d26c970"]

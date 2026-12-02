@@ -1,0 +1,1 @@
+F22: a settings row for higher contrast in dark places, kept in the world, applied in lib/View (D47).
