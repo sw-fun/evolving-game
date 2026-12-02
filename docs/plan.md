@@ -812,6 +812,37 @@ defaults drawn from the repositories above.
   - Playing it: the arrows move to the joined level nearest that way;
     enter, space, a number or a click takes an open one, as the roads
     did. The realm's map (Atlas) is unchanged.
+  - As built, the data and the rule (maintenance step 038, pinned by
+    `games/castle/road-check.xtl`): each entry of levels.toml has
+    `column` and `row` (a digit each) and `joins` (ids, a space
+    between, written once on either level); the first id of a side
+    is its tutorial. The joins are a table (from, to), both ways, and
+    the opening rule is a selection over it: the ends of the joins
+    whose start is won. Defending, the summer bridge joins the snow
+    bridge and the hill fort; they both join the storm bridge and the
+    troll (the two paths cross); the storm bridge leads to the city,
+    the troll to the long bridge; both of those to the gate maze, and
+    round it to the dungeon and the second maze. Attacking, the same
+    shape a column longer: the winter camp, the summer siege and on
+    foot, the snow siege and the fields, the troll (the snow siege
+    also goes round him to the city). A profile won under the roads
+    keeps its wins, and the levels joined to them are open; a new
+    profile no longer has the second level open from the start. A
+    level's needs may name any other level of its side (there is no
+    "earlier" on a mesh).
+  - As built, the drawing (maintenance step 039, pinned by
+    `road-check.xtl`'s pictures at the start, midway and full, drawn
+    as text by `rd:s_ketch`, and by the browser test): the grid is
+    scaled to the columns and rows the levels shown span, at most 220
+    from place to place, centered in a room of 1080 by 470 between the
+    title and the foot, so a new profile sees three circles large and
+    the attacker's full graph (eleven over seven columns) fits at 154
+    apart. The joins are straight roads, drawn once, between levels
+    shown, dim to an outline; labels sit on a dark halo where a road
+    runs under them. Arrows weigh every shown level at once: the
+    nearest that way, along the way and twice as dear across it, of
+    those joined to the chosen one, else of all shown. With
+    `campaign.all` set every level is open and shown.
 
 - D41. The hall of deeds has sections, and deeds for the attacker (the
   user, 2026-12-01: "the hall of deeds reads in a way that makes sense
@@ -1003,6 +1034,20 @@ defaults drawn from the repositories above.
   262236 gold in 1.6 s. Proven by `games/defense/attack.xtl` (the
   waves, the loot, the cap, each level won and lost) and
   `games/defense/gear.xtl`.
+
+- D49. The level map's numbers are the shown levels' places
+  in the side's order (the user's "a number takes an open one"; our
+  call): the named levels are numbered 1, 2, 3 ... as they appear, so
+  the numbers on the circles have no gaps where a level is hidden, and
+  a key takes the level whose circle shows it. A level's number can
+  move up by one when an earlier level of the list appears; the side's
+  list is written by column, so new levels mostly appear after the
+  known ones.
+
+- D50. A dim outline can be chosen (by an arrow or a click)
+  but not taken; chosen, the foot says "Not yet known" and what opens
+  it ("locked, pass the troll first"), so the troll's gate still says
+  why, without naming the place.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

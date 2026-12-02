@@ -1,9 +1,11 @@
-# The level maps: the road of levels each side plays, in order. Read
-# by Roads.xtl through lib/Mode; every value is a string, or a list of
-# strings. The first two places of a road are open from the start;
-# every next one opens when one of the two before it is won (the
-# world's venue.ID.done), and what its entry needs is set. To add a level: add its venue in castle.toml, then
-# its id to a road here and its entry below.
+# The level maps: the levels each side plays, as a mesh (plan D40).
+# Read by Roads.xtl through lib/Mode; every value is a string, or a
+# list of strings. The first level of a side, the tutorial, is open
+# from the start; a level opens when any level joined to it is won (the
+# world's venue.ID.done), and what its entry needs is set. To add a
+# level: add its venue in castle.toml, then its id to a side here and
+# its entry below, with a free place and a join to a level already
+# there.
 mode = ["roads"]
 title = ["The roads"]
 
@@ -12,55 +14,90 @@ title = ["The roads"]
 zones = ["../../world/zones.toml"]
 zone = ["realm"]
 
-# The castle's venues (a path from this file): a road names its places
+# The castle's venues (a path from this file): a side names its levels
 # by their ids there.
 castle = ["castle.toml"]
 
-# The roads, a list of venue ids each, in the order they are played:
-# the tutorial first, the hard ones last. The idle games (the treasury,
-# the war chest) are no level of a road: they are a reward, unlocked by
-# the first bridge held or stormed and reached from the profile's home
-# (castle.toml, plan D27).
-defend = ["bridge-1", "bridge-2", "bridge-3", "hill-fort", "troll", "crossing", "city", "gate-maze", "dungeon", "ray-maze"]
-attack = ["camp", "bridge-attack-1", "bridge-attack-2", "on-foot", "fields", "troll", "crossing", "city", "gate-maze", "dungeon", "ray-maze"]
+# The sides, a list of venue ids each: the tutorial first, then the
+# rest by column, as they are numbered when shown. The idle games (the
+# treasury, the war chest) are no level of a side: they are a reward,
+# unlocked by the first bridge held or stormed and reached from the
+# profile's home (castle.toml, plan D27).
+defend = ["bridge-1", "bridge-2", "hill-fort", "bridge-3", "troll", "city", "crossing", "gate-maze", "dungeon", "ray-maze"]
+attack = ["camp", "bridge-attack-1", "on-foot", "bridge-attack-2", "fields", "troll", "city", "crossing", "gate-maze", "dungeon", "ray-maze"]
 
-# An entry of a road (a table defend-level.ID or attack-level.ID, ID
+# An entry of a side (a table defend-level.ID or attack-level.ID, ID
 # the venue's id): its label (short: it is written under its circle),
 # its tier (tutorial, easy, normal or hard), and coming: "yes" where the
 # attacker's version is not built yet (the defender's is played then),
 # "no" (or nothing) where it is; needs (may be left out): what else
 # must be so for it to open, a space between: a name of the world set
 # above 0 (fact.troll-way, the way past the bridge troll), or the id of
-# an earlier level of the road, won; and why, what a level locked by
-# its needs says opens it ("pass the troll": "locked, pass the troll
-# first"; short, for it is written under its circle), wanted with
-# needs.
-entry-fields = ["label", "tier", "coming", "needs", "why"]
+# another level of the side, won; and why, what a level locked by its
+# needs says opens it ("pass the troll": "locked, pass the troll
+# first"; short), wanted with needs. Its place on the grid: column (0
+# at the left) and row (0 at the top), a digit each, one level a
+# place. joins: the ids of the levels it is joined to, a space between
+# (a join goes both ways, so it is written once, on either level);
+# every level must be reached from the tutorial along the joins.
+entry-fields = ["label", "tier", "coming", "needs", "why", "column", "row", "joins"]
+
+# Defending (columns across, rows down):
+#
+#          Snow ------ Storm ----- City ----------- Dungeon
+#         /     \     /              \           /
+#   Summer        \ /                 Gate maze
+#         \       / \                /           \
+#          Hill ------ Troll ----- Long ----------- Second
+#          fort                    bridge           maze
 
 [defend-level.bridge-1]
 label = "Summer bridge"
 tier = "tutorial"
 coming = "no"
+column = "0"
+row = "1"
+joins = "bridge-2 hill-fort"
 
 [defend-level.bridge-2]
 label = "Snow bridge"
 tier = "easy"
 coming = "no"
-
-[defend-level.bridge-3]
-label = "Storm bridge"
-tier = "normal"
-coming = "no"
+column = "1"
+row = "0"
+joins = "bridge-3 troll"
 
 [defend-level.hill-fort]
 label = "Hill fort"
 tier = "normal"
 coming = "no"
+column = "1"
+row = "2"
+joins = "bridge-3 troll"
+
+[defend-level.bridge-3]
+label = "Storm bridge"
+tier = "normal"
+coming = "no"
+column = "2"
+row = "0"
+joins = "city"
 
 [defend-level.troll]
 label = "Bridge troll"
 tier = "normal"
 coming = "no"
+column = "2"
+row = "2"
+joins = "crossing"
+
+[defend-level.city]
+label = "The city"
+tier = "normal"
+coming = "no"
+column = "3"
+row = "0"
+joins = "gate-maze dungeon"
 
 [defend-level.crossing]
 label = "Long bridge"
@@ -68,56 +105,97 @@ tier = "normal"
 coming = "no"
 needs = "fact.troll-way"
 why = "pass the troll"
-
-[defend-level.city]
-label = "The city"
-tier = "normal"
-coming = "no"
+column = "3"
+row = "2"
+joins = "gate-maze ray-maze"
 
 [defend-level.gate-maze]
 label = "Gate maze"
 tier = "hard"
 coming = "no"
+column = "4"
+row = "1"
+joins = "dungeon ray-maze"
 
 [defend-level.dungeon]
 label = "The dungeon"
 tier = "hard"
 coming = "no"
+column = "5"
+row = "0"
 
 [defend-level.ray-maze]
 label = "Second maze"
 tier = "hard"
 coming = "no"
+column = "5"
+row = "2"
+
+# Attacking, a column longer (the snow siege's way to the city goes
+# round the troll):
+#
+#          Summer ---- Snow ------------- City ------------ Dungeon
+#         /siege \    /siege \           /    \           /
+#   Winter         \ /        Troll          Gate maze
+#   camp  \       / \       /      \       /          \
+#          On foot --- The fields   Long ------------ Second
+#                                   bridge            maze
 
 [attack-level.camp]
 label = "Winter camp"
 tier = "tutorial"
 coming = "no"
+column = "0"
+row = "1"
+joins = "bridge-attack-1 on-foot"
 
 [attack-level.bridge-attack-1]
 label = "Summer siege"
 tier = "easy"
 coming = "no"
-
-[attack-level.bridge-attack-2]
-label = "Snow siege"
-tier = "easy"
-coming = "no"
+column = "1"
+row = "0"
+joins = "bridge-attack-2 fields"
 
 [attack-level.on-foot]
 label = "On foot"
 tier = "easy"
 coming = "no"
+column = "1"
+row = "2"
+joins = "bridge-attack-2 fields"
+
+[attack-level.bridge-attack-2]
+label = "Snow siege"
+tier = "easy"
+coming = "no"
+column = "2"
+row = "0"
+joins = "troll city"
 
 [attack-level.fields]
 label = "The fields"
 tier = "easy"
 coming = "no"
+column = "2"
+row = "2"
+joins = "troll"
 
 [attack-level.troll]
 label = "Bridge troll"
 tier = "normal"
 coming = "no"
+column = "3"
+row = "1"
+joins = "crossing"
+
+[attack-level.city]
+label = "The city"
+tier = "normal"
+coming = "yes"
+column = "4"
+row = "0"
+joins = "gate-maze dungeon"
 
 [attack-level.crossing]
 label = "Long bridge"
@@ -125,23 +203,28 @@ tier = "normal"
 coming = "yes"
 needs = "fact.troll-way"
 why = "pass the troll"
-
-[attack-level.city]
-label = "The city"
-tier = "normal"
-coming = "yes"
+column = "4"
+row = "2"
+joins = "gate-maze ray-maze"
 
 [attack-level.gate-maze]
 label = "Gate maze"
 tier = "hard"
 coming = "yes"
+column = "5"
+row = "1"
+joins = "dungeon ray-maze"
 
 [attack-level.dungeon]
 label = "The dungeon"
 tier = "hard"
 coming = "yes"
+column = "6"
+row = "0"
 
 [attack-level.ray-maze]
 label = "Second maze"
 tier = "hard"
 coming = "yes"
+column = "6"
+row = "2"
