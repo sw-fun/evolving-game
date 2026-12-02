@@ -15,6 +15,8 @@
 ## The kinds and the sides a deed may have.
 h:kinds := "quest" "achievement"
 h:sides := "common" "defend" "attack"
+## The hall's heading for each side.
+h:headings := "Common" "Defender" "Attacker"
 h:f_ail := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
 ## A column of the table (its number, its field's name) checked against
 ## the words it may hold: the first deed whose value is none of them is
@@ -83,13 +85,18 @@ h:r_ound := { file world ->
 ## three times. The world's campaign.new is how many were new.
 l:a_ward := { (file, world) -> file h:r_ound file h:r_ound file h:r_ound world md:s_et ("campaign.new", 0) }
 # :: Num a => (Char, (Box Char, a)) -> Box Char
-## The deeds as lines for the hall, quests first: a quest with [x] or
-## [ ], its title and what to do; an achievement earned with its title
-## and what it was for, one not earned as a line of question marks.
+## The deeds as lines for the hall, a section a side (Common, Defender,
+## Attacker, a blank line between): a heading with how many of its
+## quests and of its achievements are done, then its quests, a quest
+## with [x] or [ ], its title and what to do, then its achievements,
+## one earned with its title and what it was for, one not earned as a
+## line of question marks. A heading is the only line that begins with
+## a letter.
 l:l_ines := { (file, world) ->
   t := h:t_able file
   done := l:d_one (file, world)
   quest := '{ x -> "quest" m_atch d_isclose x } e_ach 2 s_elect_2 t
+  side := 3 s_elect_2 t
   l_ine := { k ->
     title := d_isclose f_irst k s_elect t
     about := d_isclose 7 s_elect k s_elect t
@@ -97,7 +104,14 @@ l:l_ines := { (file, world) ->
     k s_elect done ? e_nclose " *  " c_at title c_at ": " c_at about
     e_nclose " ?  ? ? ?"
   }
-  ('l_ine e_ach w_here quest) c_at 'l_ine e_ach w_here n_ot quest
+  s_ection := { k ->
+    mine := '{ x -> (d_isclose k s_elect h:sides) m_atch d_isclose x } e_ach side
+    q := mine & quest
+    a := mine & n_ot quest
+    head := (d_isclose k s_elect h:headings) c_at @ f_ormat< ". Quests {'+ r_/ q & done} of {'+ r_/ q}; achievements {'+ r_/ a & done} of {'+ r_/ a}."
+    (e_nclose head) c_at ('l_ine e_ach w_here q) c_at 'l_ine e_ach w_here a
+  }
+  (s_ection 1) c_at (e_nclose "") c_at (s_ection 2) c_at (e_nclose "") c_at s_ection 3
 }
 # :: (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
 ## How many quests are done and how many there are, and the same for

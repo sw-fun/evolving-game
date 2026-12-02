@@ -39,7 +39,12 @@ the next. This is the game the others are parts of.
   field. [`deeds-check.xtl`](deeds-check.xtl) proves the attacker's
   deeds earned by sieges and walks played. The program awards them after every game,
   the map says when there are new ones, and the hall of deeds
-  ([`Ledger.xtl`](Ledger.xtl), `board`) shows them all.
+  ([`Ledger.xtl`](Ledger.xtl), `board`) shows them all: one long list
+  in three sections (Common, Defender, Attacker, each with its count),
+  so many lines at a time with a scroll bar. Up and Down, Home and End
+  (`key up`, `key end` ...), Page Up and Page Down (`choose 7 -1`,
+  `choose 7 1`) and the mouse wheel (`choose 6 -1`, `choose 6 1`, a
+  notch) scroll it; B or Space goes back.
 
 - **Music.** Every place plays a set of looping phrases: calm at the
   splash, the front door, the roads, the treasury, the hall and a talk;

@@ -17,6 +17,7 @@ section below it.
 | Status | Kind | Ask | Needed by | Workaround |
 | ------ | ---- | --- | --------- | ---------- |
 | open | performance | A built-in join of boxed texts (raze), and cheaper copying of long texts | every view's picture (`lib/View`), each tick | join in pairs (`t:j_oin`); keep the joins few and the long texts copied as few times as can be |
+| open | feature | Host events for the mouse wheel, and the keys Page Up and Page Down | the hall of deeds' scrolling (`games/castle/Ledger.xtl`, D41) | the page gives them as commands, `choose 6 N` (the wheel) and `choose 7 N` (the page keys), only to a picture marked `data-scrolls` |
 
 ### A built-in join of boxed texts, and cheaper text copying
 
@@ -52,3 +53,18 @@ the picture and the scene are concatenated in a balanced order, so
 each long text is copied about twice, not once for every short text
 in front of it; and a scene's pieces are stood on the terrain in one
 call, not two.
+
+### Host events for the mouse wheel, and Page Up and Page Down
+
+X_eTaL's host events (`[]E_VENT`) are tick, down, move, up, click,
+key, choose and end, and a key is one of UP, DOWN, LEFT, RIGHT, ENTER,
+ESCAPE, BACKSPACE, TAB, DELETE, HOME, END or a printing key. The hall
+of deeds scrolls a long list, by the page keys and the mouse wheel as
+a player expects. Repro: the line `key pageup` given to a program
+that reads `[]E_VENT @` is not an event (bad-event), and there is no
+line for a notch of the wheel. Wanted: the keys PAGEUP and PAGEDOWN,
+and a wheel event (`wheel DY`). Workaround in use: the page gives
+them to a picture that says it scrolls (its svg's `data-scrolls`) as
+the commands `choose 6 N` (a notch of the wheel, N -1 up or 1 down)
+and `choose 7 N` (Page Up or Page Down); `games/castle/Ledger.xtl`
+reads both (docs/plan.md D41).
