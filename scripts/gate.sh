@@ -2,7 +2,9 @@
 # The pre-commit gate: every check in parallel, each to its own log
 # under work/gate/: the pins, spelling, the game tooling's self-test,
 # the shared libraries (types, tests, examples), type comments, doc
-# comments, every game's goldens (a job per game), markdown. Seconds.
+# comments, every game's goldens (a job per game), markdown, and the
+# headless checks that judge (scripts/invariants.sh: invariants, the
+# monkey, the naive players; the known-red ones reported, not failed).
 # Needs neither Blender nor the extensions. Before every commit.
 #   scripts/gate.sh
 set -euo pipefail
@@ -32,6 +34,7 @@ job markdown markdown
 job web scripts/check-web.sh
 job assets scripts/test-assets.sh
 job music scripts/check-music.sh
+job invariants scripts/invariants.sh
 while IFS= read -r slug; do
   [ -n "$slug" ] && job "game-$slug" scripts/test-games.sh "$slug"
 done < <(scripts/games.sh)
@@ -39,5 +42,8 @@ fail=0
 for i in "${!pids[@]}"; do
   if wait "${pids[$i]}"; then echo "ok: ${names[$i]}"; else echo "FAIL: ${names[$i]} (work/gate/${names[$i]}.log)"; cat "$logs/${names[$i]}.log"; fail=1; fi
 done
+# the checks known to fail, by name (tests/invariants/known-red.txt),
+# and any of them that now passes
+grep -E '^(known red|now passes): ' "$logs/invariants.log" | sed 's/^known red: FAIL: /expected failure (known red): /' || true
 [ $fail = 0 ] || { echo "gate: FAILED"; exit 1; }
 echo "gate: ok ($((SECONDS - started)) s)"

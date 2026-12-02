@@ -1,0 +1,123 @@
+#!/usr/bin/env xetal
+## A seeded monkey in every mode (docs/plan.md D58): random events, the
+## same for a seed (lib/Rng, never the host's chance), given as the loop
+## and the page give them: half of them ticks of 0.05 s, the rest keys
+## the mode takes (key, key code down and up, as the page sends a key)
+## and clicks anywhere on the picture. Started again whenever the mode
+## ends, so every event is played. Each mode must keep two promises:
+## - no fault: no event, and no view after it, stops with an error;
+## - every event answered, as the page judges it (web/static/app.js):
+##   the page warns "Stuck?" when nine keys or clicks in a row leave the
+##   picture as it was (a tick that changes it clears the count).
+## The mean time of an event and its view is said for each mode; the
+## tick budget is judged by tests/invariants/budget.xtl, which measures
+## the ticks of the heaviest modes as they should be measured (the best
+## of three runs, again alone when the machine was busy): a mean over
+## all the monkey's events, keys and clicks among them, run beside the
+## gate's other jobs, would fail for want of a core, not of speed.
+## Run by scripts/invariants.sh from games/castle; never blessed.
+"ak:" u_se< "Attacking"
+"at:" u_se< "Atlas"
+"df:" u_se< "Defending"
+"dp:" u_se< "Depths"
+"fr:" u_se< "Front"
+"hd:" u_se< "Hoard"
+"lg:" u_se< "Ledger"
+"ov:" u_se< "Overture"
+"pb:" u_se< "Probe"
+"ps:" u_se< "Passage"
+"rd:" u_se< "Roads"
+"rg:" u_se< "Rng"
+"rm:" u_se< "Roaming"
+"sk:" u_se< "Sketch"
+"sm:" u_se< "Sim"
+"sp:" u_se< "Splash"
+"tk:" u_se< "Talk"
+"un:" u_se< "Unlock"
+"vw:" u_se< "View"
+"wc:" u_se< "Warchest"
+"wk:" u_se< "Walking"
+"wr:" u_se< "Warren"
+"md:" u_se< "Mode"
+
+file := "castle.toml"
+## How many events each mode is given, and the seed.
+events := 80
+seed := 2026
+## An event given to a mode only if it takes it, as the loop gives it.
+u:g_ive := { legal_ step_ s line ->
+  e := sm:p_arse line
+  n_ot (legal_ s) md:a_llows e ? s
+  s step_ e
+}
+## Some event lines given in turn.
+u:g_iveAll := { legal_ step_ (s, lines) ->
+  0 = t_ally lines ? s
+  'step_ 'legal_ u:g_iveAll ((s 'step_ 'legal_ u:g_ive d_isclose f_irst lines), 1 d_rop lines)
+}
+## The i-th event of a mode (k its number, for its own stream of
+## chance) among its keys: its lines, and whether it is a key or a
+## click (which the page counts).
+u:e_vent := { (k, keys, i) ->
+  pick := f_irst ((seed, k) rg:w_ords i) rg:b_elow 10
+  word := f_irst ((seed, 100 + k) rg:w_ords i) rg:b_elow 1000
+  pick <= 5 ? (e_nclose "tick 0.05", 0 = 1)
+  (pick <= 8) & 0 < t_ally keys ? (pb:p_ress d_isclose (1 + word m_od t_ally keys) s_elect keys, 0 = 0)
+  y := f_irst ((seed, 200 + k) rg:w_ords i) rg:b_elow 640
+  (e_nclose "click " c_at (f_ormat word) c_at " " c_at f_ormat y, 0 = 0)
+}
+## The lines of a key as the monkey gives it: the key and its code
+## down and up, without the tick between.
+u:k_eyed := { lines -> 4 > t_ally lines ? lines; (2 t_ake lines) c_at -1 t_ake lines }
+## One of two, by a flag.
+u:i_f := { yes (a, b) -> yes ? a; b }
+## One event played safely: (fault, the state after it, its picture).
+u:s_afe := { step_ legal_ view_ (s, lines) ->
+  '{ @ -> n := 'step_ 'legal_ u:g_iveAll (s, lines); ("", n, vw:p_icture view_ n) } []T_RAP '{ err -> []R_ECOVER ([]E_MESSAGE err, s, "") }
+}
+## The monkey's run: (state, i, picture shown, keys and clicks
+## unanswered in a row, the most, the fault, the restarts).
+u:r_un := { step_ status_ legal_ view_ (start, k, keys, first) (s, i, shown, quiet, most, fault, again) ->
+  i > events ? (s, i, shown, quiet, most, fault, again)
+  0 < t_ally fault ? (s, i, shown, quiet, most, fault, again)
+  (lines, counted) := u:e_vent (k, keys, i)
+  given := counted u:i_f (u:k_eyed lines, lines)
+  (wrong, next, picture) := 'view_ 'legal_ 'step_ u:s_afe (s, given)
+  ended := n_ot md:playing = status_ next
+  heard := ended | n_ot picture m_atch shown
+  q := heard u:i_f (0, quiet + 0 + counted)
+  (start, k, keys, first) 'view_ 'legal_ 'status_ 'step_ u:r_un (ended u:i_f (start, next), i + 1, ended u:i_f (first, picture), q, most m_ax q, wrong, again + 0 + ended)
+}
+## A mode's verdict, from its start (k its number).
+u:m_onkey := { step_ status_ legal_ view_ (name, help, k, start) ->
+  keys := help pb:k_eys legal_ start
+  t0 := pb:n_ow @
+  (_, i, _, _, most, fault, again) := (start, k, keys, vw:p_icture view_ start) 'view_ 'legal_ 'status_ 'step_ u:r_un (start, 1, vw:p_icture view_ start, 0, 0, "", 0)
+  ms := (f_loat (pb:n_ow @) - t0) / f_loat events
+  said := @ f_ormat< "{i - 1} events, restarted {again} times, at most {most} keys or clicks in a row unanswered, {(f_loat f_loor 0.5 + 10.0 * ms) / 10.0} ms an event"
+  faulted := 0 < t_ally fault
+  pb:v_erdict ("monkey-" c_at name, (n_ot faulted) & most < 9, (faulted u:i_f ("fault: " c_at fault c_at "; ", "")) c_at said)
+}
+
+won := (md:nothing md:s_et ("stat.won", 1)) md:s_et ("venue.bridge-1.done", 1)
+fails! := 0
+fails! := fails! + 'sp:v_iew 'sp:l_egal 'sp:s_tatus 'sp:s_tep u:m_onkey ("splash", sp:help, 1, sp:n_ew (file, md:nothing, 1))
+fails! := fails! + 'fr:v_iew 'fr:l_egal 'fr:s_tatus 'fr:s_tep u:m_onkey ("front", fr:help, 2, fr:n_ew ("front.toml", md:nothing, 1))
+fails! := fails! + 'rd:v_iew 'rd:l_egal 'rd:s_tatus 'rd:s_tep u:m_onkey ("roads", rd:help, 3, rd:n_ew ("levels.toml", won, 1))
+fails! := fails! + 'at:v_iew 'at:l_egal 'at:s_tatus 'at:s_tep u:m_onkey ("atlas", at:help, 4, at:n_ew (file, won, 1))
+fails! := fails! + 'un:v_iew 'un:l_egal 'un:s_tatus 'un:s_tep u:m_onkey ("unlock", un:help, 5, un:n_ew (file, md:nothing md:s_et ("unlock.new", 15), 1))
+fails! := fails! + 'sk:v_iew 'sk:l_egal 'sk:s_tatus 'sk:s_tep u:m_onkey ("placeholder", sk:help, 6, sk:n_ew (file, md:nothing md:s_et ("campaign.go", 5), 1))
+fails! := fails! + 'ov:v_iew 'ov:l_egal 'ov:s_tatus 'ov:s_tep u:m_onkey ("card", ov:help, 7, ov:n_ew (file, md:nothing md:s_et ("campaign.go", 4), 1))
+fails! := fails! + 'lg:v_iew 'lg:l_egal 'lg:s_tatus 'lg:s_tep u:m_onkey ("hall", lg:help, 8, lg:n_ew (file, won, 17))
+fails! := fails! + 'hd:v_iew 'hd:l_egal 'hd:s_tatus 'hd:s_tep u:m_onkey ("treasury", hd:help, 9, hd:n_ew ("treasury.toml", won, 15))
+fails! := fails! + 'wc:v_iew 'wc:l_egal 'wc:s_tatus 'wc:s_tep u:m_onkey ("warchest", wc:help, 10, wc:n_ew ("warchest.toml", won, 19))
+fails! := fails! + 'tk:v_iew 'tk:l_egal 'tk:s_tatus 'tk:s_tep u:m_onkey ("troll", tk:help, 11, tk:n_ew ("troll.toml", won, 24))
+fails! := fails! + 'df:v_iew 'df:l_egal 'df:s_tatus 'df:s_tep u:m_onkey ("defense", df:help, 12, df:n_ew ("../defense/level-1.toml", md:nothing, 1))
+fails! := fails! + 'ak:v_iew 'ak:l_egal 'ak:s_tatus 'ak:s_tep u:m_onkey ("siege", ak:help, 13, ak:n_ew ("../defense/attack-1.toml", md:nothing, 20))
+fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:m_onkey ("on-foot", rm:help, 14, rm:n_ew ("../walk/roam.toml", md:nothing, 2))
+fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:m_onkey ("camp", rm:help, 15, rm:n_ew ("../walk/camp.toml", md:nothing, 4))
+fails! := fails! + 'wr:v_iew 'wr:l_egal 'wr:s_tatus 'wr:s_tep u:m_onkey ("gate-maze", wr:help, 16, wr:n_ew (file, md:nothing, 10))
+fails! := fails! + 'dp:v_iew 'dp:l_egal 'dp:s_tatus 'dp:s_tep u:m_onkey ("dungeon", dp:help, 17, dp:n_ew (file, md:nothing, 13))
+fails! := fails! + 'ps:v_iew 'ps:l_egal 'ps:s_tatus 'ps:s_tep u:m_onkey ("second-maze", ps:help, 18, ps:n_ew (file, md:nothing, 14))
+fails! := fails! + 'wk:v_iew 'wk:l_egal 'wk:s_tatus 'wk:s_tep u:m_onkey ("walk", wk:help, 19, wk:n_ew ("../walk/bridge.toml", md:nothing, 1))
+_ := pb:e_nd fails!

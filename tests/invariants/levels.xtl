@@ -1,0 +1,162 @@
+#!/usr/bin/env xetal
+## Invariants of the levels of both sides (levels.toml, docs/plan.md
+## D40, D58), each played by its own mode the way the castle's program
+## plays it (play.xtl), headless:
+## - reach-SIDE: every level of the side can be reached: from a new
+##   profile, winning every open level (its venue done, and the facts
+##   its scenario says a win sets: won-facts, way) opens them all.
+## - second-SIDE-DIFFICULTY: a new player on that side, at Novice and at
+##   Normal, who plays the tutorial the obvious way (below), opens a
+##   second level.
+## - novice-SIDE-ID: Novice cannot be lost ("you cannot lose", the
+##   difficulty's promise) in any level of either side: the obvious
+##   play and a careless one, played to their end, never lose it.
+## The obvious play (tests/lib/Probe.xtl) and the careless, by the
+## kind of level: Castle Defense, the first tower offered built beside
+## the road each wave, or every wave sent at once with nothing built; a
+## siege, the creep the game starts with sent every second, or nothing
+## sent; on foot, straight on for a minute, or standing still; a talk,
+## the first answer always, or the last; a maze or the dungeon, ahead
+## and right; the second maze, straight on, or standing still.
+## Run by scripts/invariants.sh from games/castle; never blessed.
+"ak:" u_se< "Attacking"
+"df:" u_se< "Defending"
+"dp:" u_se< "Depths"
+"md:" u_se< "Mode"
+"pb:" u_se< "Probe"
+"ps:" u_se< "Passage"
+"rd:" u_se< "Roads"
+"st:" u_se< "Strings"
+"rm:" u_se< "Roaming"
+"tk:" u_se< "Talk"
+"vn:" u_se< "Venues"
+"wr:" u_se< "Warren"
+
+file := "castle.toml"
+roads := "levels.toml"
+## A script played to its end, the loop's way: the mode's outcome.
+u:g_o := { step_ status_ legal_ outcome_ (lines, s) -> (_, last) := 'legal_ 'status_ 'step_ md:r_esult (lines, s); outcome_ last }
+## A venue (its number k) played on a script in a world: its outcome.
+u:p_lay := { (k, world, lines) ->
+  kind := vn:k_ind (file, k)
+  path := vn:s_cenario (file, k)
+  kind m_atch "defense" ? 'df:o_utcome 'df:l_egal 'df:s_tatus 'df:s_tep u:g_o (lines, df:n_ew (path, world, k))
+  kind m_atch "attack" ? 'ak:o_utcome 'ak:l_egal 'ak:s_tatus 'ak:s_tep u:g_o (lines, ak:n_ew (path, world, k))
+  kind m_atch "roam" ? 'rm:o_utcome 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:g_o (lines, rm:n_ew (path, world, k))
+  kind m_atch "talk" ? 'tk:o_utcome 'tk:l_egal 'tk:s_tatus 'tk:s_tep u:g_o (lines, tk:n_ew (path, world, k))
+  kind m_atch "maze" ? 'wr:o_utcome 'wr:l_egal 'wr:s_tatus 'wr:s_tep u:g_o (lines, wr:n_ew (file, world, k))
+  kind m_atch "dungeon" ? 'dp:o_utcome 'dp:l_egal 'dp:s_tatus 'dp:s_tep u:g_o (lines, dp:n_ew (file, world, k))
+  kind m_atch "raycaster" ? 'ps:o_utcome 'ps:l_egal 'ps:s_tatus 'ps:s_tep u:g_o (lines, ps:n_ew (file, world, k))
+  "unplayed" []S_IGNAL "no mode for the kind " c_at kind
+}
+## The obvious play of a venue, by its kind.
+u:o_bvious := { k ->
+  kind := vn:k_ind (file, k)
+  path := vn:s_cenario (file, k)
+  kind m_atch "defense" ? pb:d_efend path
+  kind m_atch "attack" ? pb:a_ttack path
+  kind m_atch "talk" ? 12 r_eshape e_nclose "key 1"
+  (kind m_atch "maze") | kind m_atch "dungeon" ? 60 r_eshape "key w" "key w" "key d"
+  pb:w_alk path
+}
+## The careless play of a venue, by its kind.
+u:c_areless := { k ->
+  kind := vn:k_ind (file, k)
+  kind m_atch "defense" ? (5 r_eshape e_nclose "key space") c_at pb:t_icks (0.1, 60.0)
+  kind m_atch "talk" ? 12 r_eshape e_nclose "key 4"
+  (kind m_atch "maze") | kind m_atch "dungeon" ? 60 r_eshape "key d" "key d" "key w"
+  pb:t_icks (0.1, 30.0)
+}
+## A side's levels: their venue numbers.
+u:l_evels := { side -> (vn:n_ames file) i_ndexOf roads []L_IST side }
+## A new profile's world on a side (1 defend, 2 attack) at a difficulty.
+u:p_rofile := { (side, level) -> (md:nothing md:s_et ("session.side", side)) md:s_et ("session.level", level) }
+## The world after a venue's outcome, as the castle's program keeps it:
+## what it changed and brought, and, won, the venue done.
+u:a_fter := { (world, k) outcome ->
+  (status, _, _) := outcome
+  next := world md:a_fter outcome
+  n_ot status = md:won ? next
+  next md:s_et (vn:d_one (file, k), 1)
+}
+## The open levels of a world's side, 1 or 0 each.
+u:o_pen := { world -> (_, _, (_, _, _, _, _, open, _, _, _, _), _) := rd:n_ew (roads, world, 1); open }
+## A side's levels' ids.
+u:i_ds := { side -> roads []L_IST side }
+## Some ids said, a space between.
+u:s_ay := { ids -> " " st:j_oin ids }
+
+### reach
+
+## A field of a scenario that may be left out: its list, or none.
+u:l_isted := { (path, field) ->
+  0 = t_ally path ? 0 t_ake e_nclose ""
+  n_ot path md:h_as field ? 0 t_ake e_nclose ""
+  path md:l_ist field
+}
+## A world with some names set to 1.
+u:s_etAll := { (world, names) ->
+  0 = t_ally names ? world
+  u:s_etAll (world md:s_et (d_isclose f_irst names, 1), 1 d_rop names)
+}
+## A world with venue k won: done, and the facts its win sets.
+u:w_in := { world k ->
+  path := vn:s_cenario (file, k)
+  u:s_etAll (world md:s_et (vn:d_one (file, k), 1), (u:l_isted (path, "won-facts")) c_at u:l_isted (path, "way"))
+}
+## A world with some venues won.
+u:w_inAll := { (world, ks) ->
+  0 = t_ally ks ? world
+  u:w_inAll (world u:w_in f_irst ks, 1 d_rop ks)
+}
+## A world with every open level of the side won.
+u:w_inOpen := { (world, ks) -> (u:w_inAll (world, (0 < u:o_pen world) r_eplicate ks), ks) }
+u:r_each := { (name, side) ->
+  ks := u:l_evels name
+  (last, _) := (t_ally ks) 'u:w_inOpen p_ower (u:p_rofile (side, 3), ks)
+  open := 0 < u:o_pen last
+  shut := (n_ot open) r_eplicate u:i_ds name
+  said := (f_ormat '+ r_/ 0 c_at open) c_at " of " c_at (f_ormat t_ally ks) c_at " levels opened by winning the open ones"
+  pb:v_erdict ("reach-" c_at name, 0 = t_ally shut, said c_at u:n_ever shut)
+}
+u:n_ever := { shut -> 0 = t_ally shut ? ""; ", never: " c_at u:s_ay shut }
+
+### second
+
+## A new player's tutorial played the obvious way: the levels open
+## after it (the tutorial too).
+u:s_econd := { (name, side, level, tag) ->
+  k := f_irst u:l_evels name
+  world := u:p_rofile (side, level)
+  outcome := u:p_lay (k, world, u:o_bvious k)
+  (status, _, _) := outcome
+  open := 0 < u:o_pen (world, k) u:a_fter outcome
+  said := (d_isclose f_irst u:i_ds name) c_at " played the obvious way: " c_at (md:s_tatusName status) c_at "; open after it: " c_at u:s_ay open r_eplicate u:i_ds name
+  pb:v_erdict ("second-" c_at name c_at "-" c_at tag, 1 < '+ r_/ 0 c_at open, said)
+}
+
+### novice
+
+## Venue k at Novice on a side: the obvious and the careless play, how
+## each ended.
+u:n_ovice := { (name, side, k) ->
+  world := u:p_rofile (side, 1)
+  (one, _, _) := u:p_lay (k, world, u:o_bvious k)
+  (two, _, _) := u:p_lay (k, world, u:c_areless k)
+  id := d_isclose k s_elect vn:n_ames file
+  said := "obvious play " c_at (md:s_tatusName one) c_at ", careless play " c_at md:s_tatusName two
+  pb:v_erdict ("novice-" c_at name c_at "-" c_at id, (n_ot one = md:lost) & n_ot two = md:lost, said)
+}
+u:n_ovices := { (name, side) -> '+ r_/ 0 c_at '{ k -> u:n_ovice (name, side, k) } e_ach u:l_evels name }
+
+fails! := 0
+fails! := fails! + u:r_each ("defend", 1)
+fails! := fails! + u:r_each ("attack", 2)
+fails! := fails! + u:s_econd ("defend", 1, 1, "novice")
+fails! := fails! + u:s_econd ("defend", 1, 3, "normal")
+fails! := fails! + u:s_econd ("attack", 2, 1, "novice")
+fails! := fails! + u:s_econd ("attack", 2, 3, "normal")
+fails! := fails! + u:n_ovices ("defend", 1)
+fails! := fails! + u:n_ovices ("attack", 2)
+_ := pb:e_nd fails!
+

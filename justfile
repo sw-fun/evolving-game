@@ -76,6 +76,10 @@ test-lib:
 bless-lib:
     XETAL_BLESS=1 scripts/test-lib.sh
 
+# The headless checks that judge (tests/invariants, the monkey, the naive players in tests/bots); known-red.txt lists the expected failures
+invariants:
+    scripts/invariants.sh
+
 # Make the castle's pieces with Blender into assets/pieces (needs just extensions and Blender)
 assets:
     scripts/assets.sh
