@@ -215,7 +215,7 @@ h:t_op := { (svg, more) -> (-6 d_rop svg) c_at more c_at -6 t_ake svg }
 l:v_iew := { s ->
   (stage, m, _, _, finds, _, said, data) := s
   svg := h:t_op (h:o_ver (mz:d_raw m, (h:a_head (m, finds, data)) c_at h:g_lowSvg l:g_low s), (h:m_arks (m, finds, data)) c_at h:s_aid said)
-  vw:d_rawn (stage, svg, @ f_ormat< "The gate maze. Steps {f_irst mz:y_ou m}. {h:n_ews said}W S: walk, A D: turn, M: map.")
+  vw:d_ark vw:d_rawn (stage, svg, @ f_ormat< "The gate maze. Steps {f_irst mz:y_ou m}. {h:n_ews said}W S: walk, A D: turn, M: map.")
 }
 ## What was just found, written at the foot of the picture (nothing when
 ## nothing was).

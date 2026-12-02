@@ -87,6 +87,9 @@ function draw() {
   const calls = sceneOf(svg);
   // a scene seen through an eye is one the pointer can look round in
   eyed = /^eye\(/m.test(calls);
+  // and only there is the pointer kept: a menu, a map or a card shown
+  // after a walk takes the mouse at once, with no Esc first (F26)
+  if (!eyed && document.pointerLockElement) document.exitPointerLock();
   // a picture with no scene is one a game drew itself: shown alone
   document.body.classList.toggle('drawn', !calls);
   if (solid && calls) {

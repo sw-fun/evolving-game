@@ -366,7 +366,7 @@ l:t_ext := { (stage, models, _, every, caption) ->
 
 ## Which of a view's pieces are things standing on the board: not a
 ## burst (a model that begins with a star), which only a scene shows.
-h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!" } e_ach models }
+h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!&" } e_ach models }
 ## The text after a mark, of the first model that begins with it, or an
 ## empty text.
 h:m_arked := { mark models ->
@@ -414,10 +414,17 @@ h:w_aves := { mute ->
   mute = 1 ? "<path d=\"M19 9l7 10M26 9l-7 10\" stroke=\"#e0503c\" stroke-width=\"2.5\"/>"
   "<path d=\"M19 9q4 5 0 10M22 6q7 8 0 16\" fill=\"none\" stroke=\"#e8e6df\" stroke-width=\"2\"/>"
 }
-## A level and mute from the model "^LEVEL MUTE".
+## A level and mute from the model "^LEVEL MUTE CONTRAST".
 h:s_ound := { models ->
   both := f_loor n_umbers "^" h:m_arked models
   (f_irst both, 2 s_elect both)
+}
+## Is higher contrast in dark places on: the model "^LEVEL MUTE
+## CONTRAST" says 1 (0 for a view with no strip).
+h:c_ontrast := { models ->
+  all := f_loor n_umbers "^" h:m_arked models
+  3 > t_ally all ? 0
+  3 s_elect all
 }
 ## The strip's SVG: a speaker (crossed when muted), quieter, the level,
 ## louder, and the gear that opens the settings panel; nothing for a
@@ -434,10 +441,11 @@ h:s_tripSvg := { (models, place) ->
   "<g class=\"sound\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect x=\"-4\" y=\"-4\" width=\"176\" height=\"36\" rx=\"8\" fill=\"#14151c\" fill-opacity=\"0.6\"/>" c_at speaker c_at (b_ox ("34", "down")) c_at (s_ign ("48", "-")) c_at number c_at (b_ox ("98", "up")) c_at (s_ign ("112", "+")) c_at gear c_at "</g>"
 }
 ## The settings panel's rows (lib/Mode's loop): the music's volume, on
-## or muted, resume playing, exit to the start menu.
+## or muted, higher contrast in dark places or not, resume playing,
+## exit to the start menu.
 h:p_anelRows := { models ->
   (level, mute) := h:s_ound models
-  (e_nclose "Music volume: " c_at (f_ormat level) c_at " of 10") c_at (e_nclose "Music: " c_at d_isclose (1 + mute) s_elect "on" "muted") c_at "Resume playing" "Exit to start menu"
+  (e_nclose "Music volume: " c_at (f_ormat level) c_at " of 10") c_at (e_nclose "Music: " c_at d_isclose (1 + mute) s_elect "on" "muted") c_at (e_nclose "Dark places: " c_at d_isclose (1 + h:c_ontrast models) s_elect "as they are" "higher contrast") c_at "Resume playing" "Exit to start menu"
 }
 ## The panel's chosen row, or 0 when it is closed: a model "%ROW".
 h:p_anelRow := { models ->
@@ -446,12 +454,12 @@ h:p_anelRow := { models ->
   f_irst f_loor n_umbers said
 }
 ## The panel's place and size in a view's picture: its top left corner
-## and how many picture units are one of its own (it is 420 by 270 of
+## and how many picture units are one of its own (it is 420 by 316 of
 ## them, in the middle).
 h:p_anelAt := { (drawn, frame) ->
   wh := h:w_h (drawn, frame)
   s := 1.0 m_ax (f_irst wh) / 800.0
-  (0.5 * (f_irst wh) - s * 420.0, 0.5 * (2 s_elect wh) - s * 270.0, s)
+  (0.5 * (f_irst wh) - s * 420.0, 0.5 * (2 s_elect wh) - s * 316.0, s)
 }
 ## The panel's text: a line for its title, a line a row, the chosen one
 ## marked; nothing when it is closed.
@@ -459,7 +467,7 @@ h:p_anelText := { models ->
   row := h:p_anelRow models
   0 = row ? ""
   rows := h:p_anelRows models
-  "\nPaused: settings (Up Down, Left Right, Enter)" c_at t:j_oin '{ i -> e_nclose "\n" c_at (d_isclose (1 + i = row) s_elect "  " "> ") c_at d_isclose i s_elect rows } e_ach r_ange 4
+  "\nPaused: settings (Up Down, Left Right, Enter)" c_at t:j_oin '{ i -> e_nclose "\n" c_at (d_isclose (1 + i = row) s_elect "  " "> ") c_at d_isclose i s_elect rows } e_ach r_ange 5
 }
 ## The panel's SVG over the picture: a dark box, its title, a row a
 ## line (the chosen one lit); nothing when it is closed.
@@ -469,11 +477,12 @@ h:p_anelSvg := { (models, place) ->
   rows := h:p_anelRows models
   (x, y, s) := place
   r_ow := { i -> "<g data-row=\"" c_at (f_ormat i) c_at "\"><rect x=\"20\" y=\"" c_at (f_ormat 34 + 46 * i) c_at "\" width=\"380\" height=\"38\" rx=\"6\" fill=\"" c_at (d_isclose (1 + i = row) s_elect "#2b2e3d" "#6b5a2e") c_at "\" stroke=\"#a8a08a\"/><text x=\"36\" y=\"" c_at (f_ormat 59 + 46 * i) c_at "\" text-anchor=\"start\" font-size=\"18\" fill=\"#e8e6df\">" c_at (d_isclose i s_elect rows) c_at "</text></g>" }
-  "<g class=\"sound panel\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect width=\"420\" height=\"270\" rx=\"10\" fill=\"#14151c\" fill-opacity=\"0.92\" stroke=\"#a8a08a\"/><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-size=\"20\" fill=\"#e8e6df\">Paused: settings</text>" c_at (t:j_oin '{ i -> e_nclose r_ow i } e_ach r_ange 4) c_at "</g>"
+  "<g class=\"sound panel\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect width=\"420\" height=\"316\" rx=\"10\" fill=\"#14151c\" fill-opacity=\"0.92\" stroke=\"#a8a08a\"/><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-size=\"20\" fill=\"#e8e6df\">Paused: settings</text>" c_at (t:j_oin '{ i -> e_nclose r_ow i } e_ach r_ange 5) c_at "</g>"
 }
 ## A picture a game drew itself with the music's metadata, the sound's
 ## strip and the panel put in, just before its end.
-h:w_ithSound := { (svg, models) ->
+h:w_ithSound := { (drawn, models) ->
+  svg := h:d_arkened (drawn, models)
   frame := 0.0 0.0 0.0 0.0
   more := (h:t_une models) c_at (h:s_tripSvg (models, h:p_lace (svg, frame))) c_at h:p_anelSvg (models, h:p_anelAt (svg, frame))
   0 = t_ally more ? svg
@@ -500,7 +509,7 @@ l:s_trip := { (stage, models, _, _, _) p ->
 }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> Int
 ## Which of the settings panel's rows a picture point is on: view
-## vw:p_anel (px, py), 1 to 4, or 0 for none (and when it is closed).
+## vw:p_anel (px, py), 1 to 5, or 0 for none (and when it is closed).
 l:p_anel := { (stage, models, _, _, _) p ->
   0 = h:p_anelRow models ? 0
   (_, frame, _, _, _, _) := stage
@@ -509,7 +518,7 @@ l:p_anel := { (stage, models, _, _, _) p ->
   v := ((2 s_elect p) - y) / s
   (u < 20.0) | u > 400.0 ? 0
   r := f_loor (v - 34.0) / 46.0
-  (r < 1) | r > 4 ? 0
+  (r < 1) | r > 5 ? 0
   (v - 34.0 + 46.0 * f_loat r) > 38.0 ? 0
   r
 }
@@ -625,7 +634,8 @@ h:d_epths := { pieces -> 2.5 + (f_loat f_loor f_irst_2 pieces) + f_loat f_loor 2
 l:p_icture := { view ->
   (stage, models, _, pieces, caption) := view
   0 < t_ally h:d_rawing models ? h:w_ithSound (h:d_rawing models, models)
-  (_, frame, tiles, depths, _, _) := stage
+  (_, frame, tiles, depths, ground, _) := stage
+  lift := h:l_ifted (ground, models)
   all := tiles c_at h:p_iecesSvg (stage, models, pieces)
   order := g_rade depths c_at h:d_epths ((h:s_olid models) & h:n_ear pieces) r_eplicate pieces
   w := f_ormat h:w_hole 3 s_elect frame
@@ -635,19 +645,84 @@ l:p_icture := { view ->
   said := st:l_ines caption
   words := t:j_oin '{ i -> e_nclose "<text x=\"" c_at (f_ormat h:w_hole h:edge) c_at "\" y=\"" c_at (f_ormat h:w_hole ((4 s_elect frame) - h:edge) - 20.0 * f_loat (t_ally said) - i) c_at "\" font-size=\"16\" fill=\"#e8e6df\">" c_at (d_isclose f_irst (i - 1) d_rop said) c_at "</text>" } e_ach r_ange t_ally said
   front := head c_at "<metadata id=\"scene\">"
-  middle := "</metadata>" c_at (h:t_une models) c_at back c_at "<g class=\"flat\">"
+  middle := "</metadata>" c_at (h:t_une models) c_at (h:f_ilter lift) c_at back c_at h:f_latOpen lift
   after := "</g>" c_at (h:l_abels (stage, models, pieces)) c_at words c_at (h:m_iniSvg (models, pieces)) c_at (h:s_tripSvg (models, h:p_lace ("", frame))) c_at (h:p_anelSvg (models, h:p_anelAt ("", frame))) c_at "</svg>"
-  (front c_at l:s_cene view) c_at (middle c_at (t:j_oin order s_elect all) c_at h:f_lashSvg (models, pieces, w, h)) c_at after
+  (front c_at l:s_cene view) c_at (middle c_at (t:j_oin order s_elect all) c_at h:f_lashSvg (models, pieces, w, h, lift)) c_at after
 }
 ## A flash's wash over the flat picture (a model that begins with !, its
 ## t how bright), last in the flat group: over the tiles, the pieces and
 ## the hour's own wash; nothing when there is no flash.
-h:f_lashSvg := { (models, pieces, w, h) ->
+h:f_lashSvg := { (models, pieces, w, h, lift) ->
   is := '{ m -> "!" m_atch 1 t_ake d_isclose m } e_ach models
   0 = '+ r_/ is ? ""
   a := 0.0 m_ax 1.0 m_in 5 s_elect f_irst is r_eplicate pieces
-  "<rect class=\"flash\" width=\"" c_at w c_at "\" height=\"" c_at h c_at "\" fill=\"#dfe8ff\" fill-opacity=\"" c_at (f_ormat h:f_ine 0.6 * a) c_at "\"/>"
+  "<rect class=\"flash\" width=\"" c_at w c_at "\" height=\"" c_at h c_at "\" fill=\"#dfe8ff\" fill-opacity=\"" c_at (f_ormat h:f_ine 0.6 * a * 1.0 - 0.5 * lift) c_at "\"/>"
 }
+
+### Higher contrast in dark places
+
+## A setting (lib/Mode's sound, the settings panel's third row) that
+## makes every dark place easier to see, applied here and nowhere else:
+## a scene lit by a dark light (lib/Sky's sk:d_ark: dusk, night) has its
+## light lifted that much (sk:l_ift: the sun higher and stronger, the
+## sky's fill stronger and paler, the haze thinner), a flash of
+## lightning's with it (so the flash stands out less: softer) and its
+## flat picture drawn through a filter that lightens dark tones, the
+## flash's wash at half; a picture a game drew of a dark place
+## (vw:d_ark) is drawn through the same filter. A scene at noon, and a
+## drawn picture not marked dark (a menu, a card), are as they are.
+
+## The light's three calls at the head of a lit scene's text (sk:c_alls,
+## put there by vw:l_it), or the text itself when it has fewer lines.
+h:h_ead := { calls ->
+  nl := w_here ((800 m_in t_ally calls) t_ake calls) = f_irst "\n"
+  3 > t_ally nl ? calls
+  (3 s_elect nl) t_ake calls
+}
+## How much a view is lifted, 0 to 1: 0 when the setting is off or its
+## stage is not lit (noon); else as much as its light is dark.
+h:l_ifted := { (ground, models) ->
+  0 = h:c_ontrast models ? 0.0
+  n_ot "sun(" m_atch 4 t_ake ground ? 0.0
+  sk:d_ark sk:r_ead h:h_ead ground
+}
+## Calls with the light at their head lifted: (calls, lift).
+h:c_lear := { (calls, lift) ->
+  lift <= 0.0 ? calls
+  n_ot "sun(" m_atch 4 t_ake calls ? calls
+  head := h:h_ead calls
+  (sk:c_alls sk:l_ift (sk:r_ead head, lift)) c_at (t_ally head) d_rop calls
+}
+## The filter a lifted flat picture is drawn through: each color's
+## dark tones raised (a gamma, 0.55 at a lift of 1), its light ones
+## nearly kept; nothing at a lift of 0.
+h:f_ilter := { lift ->
+  lift <= 0.0 ? ""
+  e := f_ormat h:f_ine 1.0 - 0.45 * lift
+  f_unc := { c -> "<feFunc" c_at c c_at " type=\"gamma\" exponent=\"" c_at e c_at "\"/>" }
+  "<defs><filter id=\"contrast\" color-interpolation-filters=\"sRGB\"><feComponentTransfer>" c_at (f_unc "R") c_at (f_unc "G") c_at (f_unc "B") c_at "</feComponentTransfer></filter></defs>"
+}
+## The flat group's opening tag, through the filter when lifted.
+h:f_latOpen := { lift -> lift <= 0.0 ? "<g class=\"flat\">"; "<g class=\"flat\" filter=\"url(#contrast)\">" }
+## Does a view have a model that begins with a mark.
+h:h_as := { mark models -> 0 < '+ r_/ 0 c_at '{ m -> mark m_atch 1 t_ake d_isclose m } e_ach models }
+## A picture a game drew, through the filter when it is of a dark place
+## (vw:d_ark) and the setting is on: everything inside its svg element
+## wrapped in a group drawn through it.
+h:d_arkened := { (svg, models) ->
+  (n_ot "&" h:h_as models) | 0 = h:c_ontrast models ? svg
+  at := "<svg" st:f_ind svg
+  0 = t_ally at ? svg
+  n_ot "</svg>" m_atch -6 t_ake svg ? svg
+  k := (f_irst at) - 1
+  open := k + f_irst w_here (k d_rop svg) = f_irst ">"
+  ((open t_ake svg) c_at (h:f_ilter 1.0) c_at "<g filter=\"url(#contrast)\">") c_at (-6 d_rop open d_rop svg) c_at "</g></svg>"
+}
+# :: (Any a, Any b) => (a, Box Char, Box Char, Float, b) -> (a, Box Char, Box Char, Float, b)
+## A view a game drew of a dark place (a maze, the dungeon), so the
+## setting for higher contrast lightens it (no part of the scene or
+## the text).
+l:d_ark := { (stage, models, clips, pieces, caption) -> (stage, models c_at e_nclose "&", clips c_at e_nclose "", pieces c_at 1 8 r_eshape 0.0, caption) }
 
 ### The scene
 
@@ -678,12 +753,13 @@ h:b_urstCall := { (kind, y, n) ->
 h:tall := 0.5
 ## One piece's call: piece('model', nums('x z y hx hz', 5)[0], 'clip',
 ## t, nums('x2 z2 y2', 3)[0], dt), from its model, its clip, the height
-## it stands at now and where it will be, and its eight numbers.
-h:p_ieceCall := { (model, clip, y, y2, n) ->
+## it stands at now and where it will be, and its eight numbers; a
+## flash's light lifted as much as the scene's (lift).
+h:p_ieceCall := { (model, clip, y, y2, n, lift) ->
   model m_atch "eye" ? h:e_yeCall (y, n)
   "#" m_atch 1 t_ake model ? ""
-  "!" m_atch 1 t_ake model ? 1 d_rop model
-  (f_irst model) m_ember? "~^%@" ? ""
+  "!" m_atch 1 t_ake model ? h:c_lear (1 d_rop model, lift)
+  (f_irst model) m_ember? "~^%@&" ? ""
   "*" m_atch 1 t_ake model ? h:b_urstCall (1 d_rop model, y, n)
   from := (2 t_ake n) c_at y c_at 2 t_ake 2 d_rop n
   to := (2 t_ake 5 d_rop n) c_at y2
@@ -718,6 +794,7 @@ l:s_cene := { (stage, models, clips, pieces, _) ->
   both := (map, smooth) h:s_tands ((1 2) s_elect_2 pieces) c_at (6 7) s_elect_2 pieces
   now := n t_ake both
   soon := n d_rop both
-  calls := '{ i -> e_nclose h:p_ieceCall (d_isclose f_irst (i - 1) d_rop models, d_isclose f_irst (i - 1) d_rop clips, i s_elect now, i s_elect soon, i s_elect pieces) } e_ach r_ange t_ally pieces
-  ((size c_at camera) c_at ground) c_at t:j_oin calls
+  lift := h:l_ifted (ground, models)
+  calls := '{ i -> e_nclose h:p_ieceCall (d_isclose f_irst (i - 1) d_rop models, d_isclose f_irst (i - 1) d_rop clips, i s_elect now, i s_elect soon, i s_elect pieces, lift) } e_ach r_ange t_ally pieces
+  ((size c_at camera) c_at h:c_lear (ground, lift)) c_at t:j_oin calls
 }

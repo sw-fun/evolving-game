@@ -441,6 +441,18 @@ tiles('entrance', '#c9b27f', nums('0.5 0.5 0.0', 3))
 1
 1
 1
+sun(nums('-0.997 0.04 0.065', 3)[0], '#ffa564', 0.966)
+sky('#1d203c', '#755145', 0.595)
+fog('#6a493e', 0.014)
+
+sun(nums('-0.997 0.27 0.065', 3)[0], '#ffa564', 1.587)
+sky('#6a7596', '#755145', 2.338)
+fog('#6a493e', 0.009)
+
+1
+1
+fixtures/bad-light-lift.toml: light: lift is 1.5: a number from 0 to 1 is wanted ("lift 0.5")
+fixtures/bad-light-number.toml: light: much is not a number
 5.0 4.0 10.0 0.8 1.0 -1000.0 9.431799054145813
 5.0 4.0 10.0 0.8 9.0 56.28354597091675 63.15113317966461
 1

@@ -222,7 +222,7 @@ l:v_iew := { (stage, r, _, hidden, chaser) ->
   you := 4 t_ake rc:y_ou r
   dotted := drawn h:b_efore ("<g class=\"you\">", h:d_ot chaser)
   seen := dotted h:b_efore ("<rect x=\"" c_at (f_ormat f_loor MAPX) c_at "\" y=\"72\" width=\"8\"", h:f_igure (you, rc:s_ees r, chaser))
-  vw:d_rawn (stage, (hidden = 1) h:w_ithoutMap seen, "The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door." c_at h:c_oming (r, chaser))
+  vw:d_ark vw:d_rawn (stage, (hidden = 1) h:w_ithoutMap seen, "The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door." c_at h:c_oming (r, chaser))
 }
 ## The raycaster's picture without its mini map: from the first of the
 ## map's tiles (rects 8 by 8) to the end of you on it (class "you"). The

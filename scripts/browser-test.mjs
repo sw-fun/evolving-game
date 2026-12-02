@@ -594,6 +594,25 @@ if (capture) {
 for (let i = 0; i < 10; i++) await tick();
 await sleep(600);
 check((await suns()) === 1 && (await luma()) < lit, "half a second later it is dark again");
+// Higher contrast in dark places (the settings panel's third row, kept
+// in the world as settings.contrast): turned on, the fields' light is
+// lifted (the sky's light stronger, the sun higher), the 3D view is
+// brighter, and the flat picture is drawn through the filter; turned
+// off again, it is as it was.
+{
+  const sky = () => page("Number((/^sky\\('[^']*', '[^']*', ([\\d.]+)\\)/m.exec(document.querySelector('#flat svg metadata#scene').textContent) || [0, -1])[1])");
+  const turn = async () => { for (const k of ["key ,", "key 3", "key ,"]) await page(`window.game.feed('${k}'), 1`); await sleep(600); };
+  const [before, plain] = [await sky(), await luma()];
+  await page("window.game.feed('key ,'), 1");
+  check(await page("[...document.querySelectorAll('#flat svg .panel text')].some((t) => t.textContent === 'Dark places: as they are')"), "the settings panel has a row for dark places, off at first");
+  await page("window.game.feed('key ,'), 1");
+  await turn();
+  const [after, raised] = [await sky(), await luma()];
+  check(after > before + 1 && raised > plain + 10, `turned on, the fields' light is lifted: the sky's light ${before} to ${after}, the view's brightness ${plain.toFixed(1)} to ${raised.toFixed(1)}`);
+  check(await page("document.querySelector('#flat svg g.flat').getAttribute('filter') === 'url(#contrast)' && !!document.querySelector('#flat svg filter#contrast')"), "and the flat picture is drawn through the filter that lightens it");
+  await turn();
+  check((await sky()) === before && !(await page("document.querySelector('#flat svg g.flat').getAttribute('filter')")), "turned off, the light is as it was");
+}
 await page("document.getElementById('leave').click(), 1");
 
 // The long bridge: a card with the bridge painting, then the walk. It
@@ -625,14 +644,37 @@ check(/^Row (1\d|2\d), column 11/.test(await caption()), "W held walks you onto 
   const told = (await page("window.game.said().filter((l) => l.startsWith('down ')).join('|')")) || "nothing";
   check(/^down -?0\.00\d 0\.0(49|50|51)$/.test(told), `a click on the view seen through your eyes is told as where on it, from its middle (${told})`);
   check(await until(`${rowOf} > 0 && ${rowOf} <= ${before - 4}`, 15000), `and the walker walks by itself along the bridge toward it (row ${before} to ${await page(rowOf)})`);
-  await page("document.exitPointerLock?.(), 1");
 }
+// The pointer held (F26). Headless Chrome refuses a pointer lock (a
+// pointerlockerror), so the browser's lock is stood in for: the stage
+// holds it, and letting it go is counted. In the walk, seen through
+// your eyes, the ticks keep it.
+await page(`(() => {
+  window.held = { by: document.getElementById('stage'), gone: 0 };
+  Object.defineProperty(document, 'pointerLockElement', { configurable: true, get: () => window.held.by });
+  document.exitPointerLock = () => { window.held.by = null; window.held.gone += 1; };
+  return 1;
+})()`);
+await sleep(300);
+check(await page("window.held.by === document.getElementById('stage') && window.held.gone === 0"), "the walk seen through your eyes keeps the pointer as it ticks");
 if (capture) {
   await sleep(600);
   const img = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(root, "images/look/bridge-walk.png"), Buffer.from(img.data, "base64"));
 }
-await page("document.getElementById('leave').click(), 1");
+// Back on the map (the loop's leave, as the Map button and Esc give
+// it), the pointer is free: the map is not a view through your eyes, so
+// a real click on it acts with no Esc first (F26). Here the speaker on
+// the sound strip, clicked twice: muted, then playing again.
+await page("window.game.feed('choose 0 0'), 1");
+check((await caption()).startsWith("The castle and its country") && await until("document.pointerLockElement === null && window.held.gone === 1", 4000), "leaving the walk for the map lets the pointer go");
+{
+  const tune = "(document.querySelector('#flat svg metadata#music') || {}).textContent || ''";
+  const speaker = await page("(() => { const r = document.querySelector('#flat svg .sound [data-control=mute] rect').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
+  for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
+  check(/volume\(0\.0\)$/.test(await page(tune)), "and a click on the map acts at once, with no Esc first (its speaker mutes the music)");
+  for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
+}
 
 // The bridge troll: a talk, drawn as its own picture; answered by a
 // real key, by a click on an answer, and by the arrows and Enter, until
@@ -880,6 +922,56 @@ if (capture) {
   const shot = await send("Page.captureScreenshot", { format: "png" });
   mkdirSync(join(root, "images/look"), { recursive: true });
   writeFileSync(join(root, "images/look/defense.png"), Buffer.from(shot.data, "base64"));
+}
+// The dark places' light (F27, F9): the path in the storm (the sixth
+// place) and at the hill fort (the twenty-third) reads as well as in
+// the snow (the third). Measured on the 3D view as shown: the mean
+// brightness (0 to 255) of the window's pixels at the middle of every
+// road tile, found where the flat picture (hidden, but drawn where the
+// 3D board is) draws road tops.
+const pathLuma = async (place) => {
+  await open("?hold&debug&fresh");
+  await page(`window.game.feed('choose 1 ${place}'), 1`);
+  await ticks(2);
+  await sleep(1200);
+  const at = await page(`(() => {
+    const svg = document.querySelector('#flat svg'), r = document.getElementById('stage').getBoundingClientRect();
+    const [w, h] = svg.getAttribute('viewBox').split(' ').slice(2).map(Number);
+    const fit = Math.min(r.width / w, r.height / h);
+    return [...svg.querySelectorAll('.flat polygon[fill="#b9a37a"]')].map((p) => {
+      const n = p.getAttribute('points').split(/[ ,]+/).map(Number);
+      const x = (n[0] + n[2] + n[4] + n[6]) / 4, y = (n[1] + n[3] + n[5] + n[7]) / 4;
+      return [r.left + r.width / 2 + (x - w / 2) * fit, r.top + r.height / 2 + (y - h / 2) * fit];
+    });
+  })()`);
+  const shot = await send("Page.captureScreenshot", { format: "png" });
+  return page(`new Promise((ok) => {
+    const i = new Image();
+    i.onload = () => {
+      const d = document.createElement('canvas');
+      d.width = i.width; d.height = i.height;
+      const g = d.getContext('2d');
+      g.drawImage(i, 0, 0);
+      const k = i.width / window.innerWidth;
+      let s = 0, n = 0;
+      for (const [x, y] of ${JSON.stringify(at)}) {
+        const p = g.getImageData(Math.round(x * k) - 2, Math.round(y * k) - 2, 5, 5).data;
+        for (let j = 0; j < p.length; j += 4) { s += (p[j] + p[j + 1] + p[j + 2]) / 3; n += 1; }
+      }
+      ok([n ? s / n : 0, ${at.length}]);
+    };
+    i.src = 'data:image/png;base64,${shot.data}';
+  })`);
+};
+{
+  const [snow, n3] = await pathLuma(3), [storm, n6] = await pathLuma(6), [hill, n23] = await pathLuma(23);
+  console.log(`info: the path's brightness: snow ${snow.toFixed(1)} (${n3} tiles), storm ${storm.toFixed(1)} (${n6}), hill fort ${hill.toFixed(1)} (${n23})`);
+  check(n3 > 10 && n6 > 10 && n23 > 10, "the path's tiles are found in each");
+  // the snow's path is lit by a sun twice as high and set in white; two
+  // thirds of it reads plainly on grass and keeps the dusk a dusk (they
+  // were a quarter and an eighth before their light was lifted)
+  check(storm >= 0.65 * snow, `the storm's path reads, near the snow's (${storm.toFixed(1)} against ${snow.toFixed(1)})`);
+  check(hill >= 0.65 * snow, `and the hill fort's (${hill.toFixed(1)} against ${snow.toFixed(1)})`);
 }
 // A road that branches (the storm, the castle's sixth place): each
 // enemy takes the road or a track cutting the corner of the road's

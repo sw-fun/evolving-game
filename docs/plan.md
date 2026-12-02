@@ -903,6 +903,67 @@ defaults drawn from the repositories above.
   dust and hit, the messages) and `games/castle/castle.xtl` (won and
   lost from the campaign's scenario).
 
+- D45. The pointer is held only in a view seen through your
+  eyes (feedback F26: back on a menu after such a walk, the mouse did
+  nothing until Esc). The page keeps the pointer lock D33 takes only
+  while the picture it shows carries an eye (`eye(` in its scene);
+  any other picture (the map, a menu, a card, a talk) lets it go as it
+  is drawn, so a click there acts at once. The page decides nothing
+  new: what is shown is still the program's. Headless Chrome refuses a
+  pointer lock, so the browser test stands in for the browser's lock
+  and checks the page keeps it through the walk's ticks and lets it go
+  on the map.
+- D46. A dark place's light may be lifted, as scenario data
+  (feedback F27, F9 again: the hill fort too dark, its path barely
+  seen; the storm bridge darker than the snow one). A scenario says
+  `light = ["lift 1.0"]` (0 to 1; any other is a message naming the
+  file and the field) and `md:l_ight` gives its hour's light, under its
+  snow, through `sk:l_ift`: the sun raised to shine down at least 0.45
+  times the lift (about 27 degrees up at 1) and made stronger toward 2;
+  the sky's light, the fill, stronger toward 3.5 and paler overhead;
+  the haze thinner; the sun's evening color kept. A sun just over the
+  horizon lit almost nothing but walls, so strength alone was not
+  enough (sun 2 and sky 3, measured, only doubled the path). The storm
+  (`level-3.toml`) and the hill fort (`hill-fort.toml`) say lift 1.0.
+  Measured by the browser test on the 3D view, the mean brightness of
+  the window at the middle of every road tile: before, snow 81, storm
+  20, hill fort 9.5; after, storm 58, hill fort 58: two thirds of the
+  snow's, whose path is lit by a sun twice as high and set in white;
+  the check asks for two thirds. The storm's showers and lightning stay
+  with the year's saga (D26); this is light only. The flat picture's
+  wash follows the sky's strength (`sk:t_int`), so it lightens too.
+- D47. A setting gives every dark place higher contrast
+  (feedback F22, from F2, the user, 2026-11-27). It is the settings
+  panel's third row, "Dark places: higher contrast" or "as they are"
+  (off at first; Left, Right, Enter or 3 turn it), so the panel's
+  rows are now five (Resume playing is 4, Exit to start menu 5). It is
+  kept in the world as `settings.contrast`, beside `settings.music`
+  and `settings.mute`: the loop's sound is now (level, mute, contrast),
+  `md:s_ound` reads it, `md:s_ettings` keeps it, and every view is
+  dressed with it (the model "^LEVEL MUTE CONTRAST"). A settings screen
+  of a mode's own that names the music (the front door's) keeps the
+  contrast as it was. It is applied in one place, `lib/View`, never per
+  game: a scene whose stage is lit by a dark light has its light lifted
+  as much as it is dark (`sk:d_ark`: 0 with the sky's light at its full
+  day strength, 1 at half or less; then `sk:l_ift`, D-NEW-light's, on
+  the light read back from the scene's calls, `sk:r_ead`); a flash of
+  lightning is lifted the same, so it stands out less from the lifted
+  dusk (softer), and its wash over the flat picture is halved; the flat
+  picture is drawn through an SVG gamma filter (0.55 at full) that
+  raises dark tones, so paths and edges lighten. A picture a game draws
+  itself is filtered only when its mode marks it as of a dark place
+  (`vw:d_ark`: the gate maze, the dungeon, the second maze), so a menu,
+  a card or a talk is never changed: the mode states a fact about the
+  place, the library alone decides what the setting does. A noon scene,
+  or one already lifted by its scenario (the storm, the hill fort), is
+  not dark and is unchanged. Proven by `lib/sound-strip.xtl` (the
+  world's setting, the panel row on and off, a dusk scene's calls and
+  picture on and off, noon unchanged, a drawn dark picture filtered and
+  an unmarked one not), `games/castle/pause-check.xtl` (the row in a
+  battle, kept in what comes back) and the browser test (in the fields
+  at dusk, turned on: the sky's light 0.4 to 3.5, the view's mean
+  brightness 27 to 91; turned off, as it was).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

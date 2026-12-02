@@ -65,6 +65,10 @@ kept in your browser between visits, each profile's apart. To start
 over, choose **Start over** on your profile's home: it asks first, then
 forgets what that profile has won (its character and settings stay,
 and every other profile is untouched).
+In every game the gear on the sound strip (or the key ,) opens the
+settings panel; its **Dark places** row gives every dark place (the
+fields at dusk, the mazes, the dungeon) higher contrast: their light
+lifted and their pictures lightened. It is kept with your settings.
 Add `?debug` to the address to see and open every place (as a
 throwaway profile: your saved profiles are neither read nor changed).
 

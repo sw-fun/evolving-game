@@ -96,7 +96,7 @@ l:v_iew := { (stage, c, carried) ->
   (_, _, _, said, _) := c
   y := cr:y_ou c
   (a, kits, r) := (f_loor f_irst carried, f_loor 2 s_elect carried, f_loor 3 s_elect carried)
-  vw:d_rawn (stage, (cr:d_raw c) h:b_and (a, kits, r), (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. Gear: armor {a}, health kits {kits}, revives {r}. ") c_at said)
+  vw:d_ark vw:d_rawn (stage, (cr:d_raw c) h:b_and (a, kits, r), (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. Gear: armor {a}, health kits {kits}, revives {r}. ") c_at said)
 }
 # :: (Any a, Num b, Any c, Any d) => (a, (b, Int, Int, c, d), Float) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: the gold found comes with you, and experience, and the

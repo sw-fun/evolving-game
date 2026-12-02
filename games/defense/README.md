@@ -83,6 +83,13 @@ the file and the field. `defense.xtl` wins the storm with a written
 order of building (towers where the ways have met) and loses it with
 nothing built.
 
+The storm and the hill fort are played at dusk, and their light is
+lifted so the road can be seen: a level may say `light = ["lift
+1.0"]`, from 0 (its hour's light as it is) to 1. The low sun shines
+from higher and stronger, the sky's light is stronger and paler, the
+haze thinner; the sun keeps its evening color. A lift that is not a
+number from 0 to 1 is a message naming the file and the field.
+
 [`effects.toml`](effects.toml), named by every level: what the
 difficulty chosen (Novice to Impossible) and the character's calling
 do to the level: the starting gold, the lives, the towers' costs and

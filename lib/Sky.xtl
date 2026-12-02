@@ -90,6 +90,58 @@ l:s_now := { (light, amount) ->
   (3 t_ake light) c_at sun c_at ((7 s_elect light) * 1.0 - 0.65 * a) c_at top c_at low c_at ((14 s_elect light) + 0.1 * a) c_at haze c_at (18 s_elect light) + 0.008 * a
 }
 
+### A dark light lifted
+
+## The color a lifted sky's light from overhead goes toward: a pale
+## evening blue, so the dusk stays a dusk.
+h:pale := 0.62 0.68 0.82
+# :: (Float, Float) -> Float
+## A light lifted, for a dark place to be seen in: (light, amount),
+## amount from 0 (the light as it was) to 1. A sun just over the
+## horizon lights nothing but walls, so it is raised to shine down at
+## least 0.45 times the amount (about 27 degrees up, lifted fully;
+## shadows shorten), from where it was, and made stronger toward 2; the
+## sky's light, the fill that reaches what the sun does not, is made
+## stronger toward 3.5 and paler overhead; the haze is thinner. The
+## sun's color, and the sky's at the horizon, stay, so a dusk is still
+## a dusk. A sun as strong and as high as that already is not dimmed
+## or lowered.
+l:l_ift := { (light, amount) ->
+  a := h:u_nit amount
+  sun := 7 s_elect light
+  sky := 14 s_elect light
+  to := (f_irst light) c_at ((2 s_elect light) m_ax 0.45 * a) c_at 3 s_elect light
+  top := (3 t_ake 7 d_rop light, h:pale) h:m_ix a
+  to c_at (3 t_ake 3 d_rop light) c_at (sun + a * 0.0 m_ax 2.0 - sun) c_at top c_at (3 t_ake 10 d_rop light) c_at (sky + a * 0.0 m_ax 3.5 - sky) c_at (3 t_ake 14 d_rop light) c_at (18 s_elect light) * 1.0 - 0.6 * a
+}
+
+# :: Float -> Float
+## How dark a light is, from 0 (the sky's light at its full day
+## strength, 1, or more) to 1 (half that, or less): how much a setting
+## for higher contrast lifts it (lib/View).
+## >> "sk:" u_se< "Sky"
+## >> sk:d_ark sk:a_t 12.0
+## 0.0
+l:d_ark := { light -> h:u_nit (1.0 - 14 s_elect light) / 0.5 }
+## The digits of a color as a page writes it.
+h:hex := "0123456789abcdef"
+# :: Char -> Float
+## A light read back from its scene's calls (sk:c_alls: the sun, the
+## sky and the fog, in that order): its 18 numbers, to the thousandth
+## and the 255th the calls were written in.
+## >> "sk:" u_se< "Sky"
+## >> (sk:c_alls sk:r_ead sk:c_alls sk:a_t 17.0) m_atch sk:c_alls sk:a_t 17.0
+## 1
+l:r_ead := { calls ->
+  at := w_here calls = f_irst "#"
+  idx := (((t_ally at) r_eshape 6) r_eplicate at) + (6 * t_ally at) r_eshape 1 2 3 4 5 6
+  d := (h:hex i_ndexOf idx s_elect calls) - 1
+  rgb := (f_loat (16 * ((2 * r_ange 12) - 1) s_elect d) + (2 * r_ange 12) s_elect d) / 255.0
+  plain := (n_ot (r_ange t_ally calls) m_ember? idx c_at at) r_eplicate calls
+  n := n_umbers '{ c -> c m_ember? "0123456789.-" ? c; f_irst " " } e_ach plain
+  (3 t_ake n) c_at (3 t_ake rgb) c_at (6 s_elect n) c_at (6 t_ake 3 d_rop rgb) c_at (7 s_elect n) c_at (3 t_ake 9 d_rop rgb) c_at 8 s_elect n
+}
+
 ### Lightning
 
 ## A storm: lightning that now and then lights a dark scene, each strike
