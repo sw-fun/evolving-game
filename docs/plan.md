@@ -1419,13 +1419,44 @@ defaults drawn from the repositories above.
     your king's name, your kingdom's colors and your castle's shape and
     place (the user: "determines your kings name, kingdom colors,
     castle shape and location"):
-    - Blue-blood the Pure (good): flag colors blue and yellow; the
+    - Blue-blood the Pure, king of the Lowlands (good): flag colors blue and yellow; the
       castle is the existing one, on the flat.
-    - Crimson the Cruel (evil): flag colors red and black; a fortress
+    - Crimson the Cruel, king of the Craggy Coast (evil): flag colors red and black; a fortress
       on a mountain top with cliff walls above a mountain village, on
       the coast, reached by a bridge at high tide and on foot across
       the sands at low tide.
-    - The tide is the rules' (time only as ticks, D6): a fixed cycle;
+    - The kingdoms and their stories (the user: "kingdom of the
+    lowlands (blue); kingdom of the craggy coast (red); blue is
+    inland, natives, many tribes (diversity); red is replenished by sea
+    (think viking warriors from a distant land, invaders with a
+    foothold); develop a backstory for each side. Give motivational
+    talks to the player 'why we fight'"):
+    - The Kingdom of the Lowlands (Blue-blood the Pure): the people who
+      were always here. Many tribes of the rivers, marshes, meadows and
+      forests, each with its own tongue, craft and totem, who swore one
+      oath at the river ford and raised the castle on the flat as their
+      common hall; the king is chosen by the tribes and keeps the oath.
+      Strength: many hands, the land itself, and each tribe's gift.
+      They fight for home: the fields, the ford, the graves of their
+      ancestors, and the promise that no tribe stands alone.
+    - The Kingdom of the Craggy Coast (Crimson the Cruel): sea raiders
+      from a cold, distant land, who seized a mountain on the coast,
+      took its village and built cliff walls above the tide. Every
+      season the longships bring fresh warriors, so their losses are
+      replaced from the sea; their king rules by strength and by the
+      spoils he shares. They fight for glory, plunder and land: a cold
+      home behind them, a rich one before them, and no way back but
+      victory.
+    - "Why we fight": each kingdom's king or a captain speaks to the
+      player, as data: before a first siege, at milestones (a first
+      place won, a place lost, a hard level, the eve of the castle), in
+      the kingdom's own voice (the Lowlands: oath, home, the tribes
+      together; the Coast: glory, the sea, the spoils, the strong
+      survive). Shown in the picture, never a dialog; a key goes on.
+    - The rules can carry the stories later: the Lowlands drawing on
+      many tribes (varied units), the Coast reinforced by sea (waves
+      that come with the tide).
+  - The tide is the rules' (time only as ticks, D6): a fixed cycle;
       the bridge is narrow and guarded, the sands wide and open, so an
       attacker chooses a way and a time, and the defender's creeps'
       paths change with it.
@@ -1448,7 +1479,8 @@ defaults drawn from the repositories above.
     kingdom. Two players at one keyboard first; over the network later
     (an ask of X_eTaL-extensions when it comes).
   - Order (Saga: two kingdoms): kingdoms as data and the choice; the
-    two castles' looks and banners; the maps as lands with holders; the
+    stories and the talks (step 054, taken after 048); the two
+    castles' looks and banners; the maps as lands with holders; the
     war state and the scoreboard; PvAI; PvP at one keyboard.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
