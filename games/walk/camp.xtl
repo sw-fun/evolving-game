@@ -1,12 +1,16 @@
 #!/usr/bin/env xetal
-## The winter camp attacked on foot: a free roam. No road to keep to
-## (camp.toml says no margin), so you make your own way to the gate,
-## and towers rise from the ground as you near the wall (towers = [...]:
-## Roaming.xtl). Six sites, placed by the seed, one in each strip of
-## the map's columns; each rises when you come within its reach, and
-## shoots while you stay in it. Walking straight up the road you are
-## shot down and the attack is lost; running round the towers' reach
-## you come to the gate and win it.
+## The winter camp attacked on foot: a free roam, and the attacker's
+## tutorial. No road to keep to (camp.toml says no margin), so you make
+## your own way to the gate, and towers rise from the ground as you
+## near the wall (towers = [...]: Roaming.xtl). Six sites, placed by
+## the seed, one in each strip of the map's columns and none on the
+## road; each rises when you come within its reach, and shoots while
+## you stay in it. Walking straight up the road you take hits but come
+## to the gate (on Hard you are shot down); running round the towers'
+## reach you come to it almost whole. The difficulty chosen sets your
+## health and a shot's hurt; on Novice the towers cannot shoot you down
+## and the caption hints the way round. Shot down, the walk holds on a
+## picture that says so: Enter or a click tries again, B gives up.
 "rm:" u_se< "Roaming"
 "md:" u_se< "Mode"
 "st:" u_se< "Strings"
@@ -18,13 +22,20 @@ start := rm:n_ew (scenario, md:nothing, 1)
 u:t_icks := { n -> n r_eshape e_nclose "tick 0.05" }
 ## A key (its CODE) held n ticks, then let go.
 u:h_old := { (code, n) -> (e_nclose "choose 2 " c_at code) c_at (u:t_icks n) c_at e_nclose "choose 3 " c_at code }
-u:e_nd := { lines ->
-  (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, start)
+## The state after some events, from a state.
+u:f_rom := { (lines, s0) ->
+  (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, s0)
   s
 }
+u:e_nd := { lines -> u:f_rom (lines, start) }
+## The camp at a difficulty (the world's session.level, 1 Novice to 5
+## Impossible).
+u:l_evel := { level -> rm:n_ew (scenario, md:nothing md:s_et ("session.level", level), 1) }
 ## The tower sites of a state: x, y, when each rose and last shot (ms,
 ## -1 for not yet).
 u:s_ites := { (_, _, _, (_, _, (sites, _))) -> sites }
+## Your health and the most you have.
+u:h_ealth := { (_, _, _, (_, _, (_, g))) -> 5 6 s_elect g }
 u:a_t := { (_, _, n, _) -> 2 t_ake n }
 
 # The scenario is right for the mode; it keeps you to no road: turned
@@ -37,39 +48,84 @@ rm:p_lace u:e_nd (u:h_old ("39", 18)) c_at u:h_old ("87", 200)
 # The six sites, hidden at the start: a row each, x and y (column - 0.5
 # and row - 0.5), not risen (-1) and not shot (-1). One in each strip
 # of four or five columns, in the nine rows south of the wall, none
-# within two tiles of the gate (row 1, column 14).
+# within two tiles of the gate (row 1, column 14) and none on the road
+# (column 14: off-road).
 u:s_ites start
 vw:c_aption rm:v_iew start
 
-# The losing way: W held, walking straight up the road. The sites rise
-# as you come within their reach of 4 tiles: the one at column 17, row
-# 9 when you are at row 12 (4.15 s), the one on the road at row 5 when
-# you are 4 tiles short of it (5.2 s). The one on the road stands in
-# your way: you stop against it, and it and its neighbor shoot you
-# down. Each tower's distance from you when it rose: within 4, by less
-# than a tick's walk.
-lost := u:e_nd u:h_old ("87", 400)
-u:s_ites lost
-risen := w_here 0.0 <= 3 s_elect_2 u:s_ites lost
-when := 0.001 * risen s_elect 3 s_elect_2 u:s_ites lost
-dx := (risen s_elect f_irst_2 u:s_ites lost) - 13.5
-dy := (risen s_elect 2 s_elect_2 u:s_ites lost) - 21.5 - 2.5 * when
+# The straight way: W held, walking up the road. The sites rise as you
+# come within their reach of 4 tiles: the one at column 17, row 9 when
+# you are at row 12 (4.15 s), the one at column 13, row 7 a little
+# later (4.5 s). Each takes 3 seconds to rise (dust, and the caption's
+# warning), so the first is not up until you are almost past it, and
+# shoots no more than every 3 seconds: nothing stands in your way, the
+# one at column 13 shoots you once (7.5 s), and on Normal you come to
+# the gate with 7 of your 8 health, and win. Each tower's distance from
+# you when it rose: within 4, by less than a tick's walk.
+road := u:e_nd u:h_old ("87", 400)
+u:s_ites road
+risen := w_here 0.0 <= 3 s_elect_2 u:s_ites road
+when := 0.001 * risen s_elect 3 s_elect_2 u:s_ites road
+dx := (risen s_elect f_irst_2 u:s_ites road) - 13.5
+dy := (risen s_elect 2 s_elect_2 u:s_ites road) - 21.5 - 2.5 * when
 s_qrt (dx * dx) + dy * dy
-u:a_t lost
-md:s_tatusName rm:s_tatus lost
-vw:c_aption rm:v_iew lost
-# Lost: nothing changes in the world.
-_ := t:l_ines md:l_ines md:nothing md:a_fter rm:o_utcome lost
-(gone, _, _) := rm:o_utcome lost
-md:s_tatusName gone
+u:a_t road
+md:s_tatusName rm:s_tatus road
+vw:c_aption rm:v_iew road
+
+# The difficulty chosen: the same straight walk at each, Novice to
+# Impossible: the health you end with of the most you have, and how it
+# ended. A new player walking straight up the road reaches the gate at
+# every difficulty: one hit, which costs twice as much on Hard and
+# Impossible.
+_ := '{ level ->
+  s := u:f_rom (u:h_old ("87", 400), u:l_evel level)
+  _ := p_rint! (f_ormat f_loor u:h_ealth s) c_at " " c_at md:s_tatusName rm:s_tatus s
+  0
+} e_ach 1 2 3 4 5
+# On Novice the caption hints the way round.
+vw:c_aption rm:v_iew u:l_evel 1
+# Novice: you cannot lose. Walking up into the towers' reach and
+# standing there a minute, shot every 3 s by two towers, you are left
+# with 1 of your 8 health, and still playing.
+stood := u:f_rom ((u:h_old ("87", 120)) c_at u:t_icks 1200, u:l_evel 1)
+u:h_ealth stood
+md:s_tatusName rm:s_tatus stood
+vw:c_aption rm:v_iew stood
+
+# Shot down (Hard, the reckless way: walking into the towers' reach and
+# standing there half a minute): the walk holds where you fell,
+# still playing, and the caption (in the picture and the scene alike)
+# says what happened and what to do; walking and time do nothing now.
+fallen := u:f_rom ((u:h_old ("87", 120)) c_at u:t_icks 600, u:l_evel 4)
+md:s_tatusName rm:s_tatus fallen
+vw:c_aption rm:v_iew fallen
+"Shot down" st:o_ccurrences vw:p_icture rm:v_iew fallen
+(u:a_t fallen) m_atch u:a_t u:f_rom ((e_nclose "choose 2 87") c_at u:t_icks 40, fallen)
+# B gives up: the attack is lost, and nothing changes in the world.
+gone := u:f_rom (e_nclose "key b", fallen)
+md:s_tatusName rm:s_tatus gone
+vw:c_aption rm:v_iew gone
+_ := t:l_ines md:l_ines md:nothing md:a_fter rm:o_utcome gone
+(lost, _, _) := rm:o_utcome gone
+md:s_tatusName lost
+# Enter tries again: back at the entrance, your health whole, the
+# towers sunk in the ground, playing; a click does the same.
+again := u:f_rom (e_nclose "key enter", fallen)
+u:a_t again
+u:h_ealth again
+u:s_ites again
+md:s_tatusName rm:s_tatus again
+vw:c_aption rm:v_iew again
+(u:a_t again) m_atch u:a_t u:f_rom (e_nclose "click 5 5", fallen)
 
 # A tower that has risen is drawn: an archer's tower, facing you,
 # playing its fire clip just after a shot; dust about one rising; a
 # burst before your eyes when you are hit. How many towers, dust
 # clouds and fire bursts the scene has (the camp's six cook fires are
 # fire too): two seconds into the walk none has risen; at 4.2 s one is
-# rising in its dust; at 5.3 s the one on the road rises beside it, and
-# the first has just shot you.
+# rising in its dust; at 5.3 s two are, and none has shot; at 7.55 s
+# both are up and the one at column 13 has just shot you.
 u:d_rawn := { n ->
   scene := vw:s_cene rm:v_iew u:e_nd (e_nclose "choose 2 87") c_at u:t_icks n
   ("piece('archer'" st:o_ccurrences scene) c_at ("particles('dust'" st:o_ccurrences scene) c_at "particles('fire'" st:o_ccurrences scene
@@ -77,16 +133,20 @@ u:d_rawn := { n ->
 u:d_rawn 40
 u:d_rawn 84
 u:d_rawn 106
-# A tick after the first shot (5.15 s, 1 s after it rose): hit, with
+u:d_rawn 151
+# While a tower rises the caption warns of it.
+vw:c_aption rm:v_iew u:e_nd (e_nclose "choose 2 87") c_at u:t_icks 84
+# A tick after the first shot (7.55 s, 3 s after it rose): hit, with
 # the burst before your eyes and the fire clip playing.
-hit := u:e_nd (e_nclose "choose 2 87") c_at u:t_icks 104
+hit := u:e_nd (e_nclose "choose 2 87") c_at u:t_icks 151
 vw:c_aption rm:v_iew hit
 "'fire'" st:o_ccurrences vw:s_cene rm:v_iew hit
 
 # The winning way, running (Shift held): sidestep east five tiles (D),
 # run north up the gap between the towers' reach to the wall (W),
 # sidestep west along it to the gate's column (A), and step in (W).
-# One tower glimpses you long enough to shoot once.
+# The towers rise too slowly to shoot you on the way. It wins at every
+# difficulty: the health left of the most, and how it ended.
 way := (e_nclose "choose 2 16") c_at (u:h_old ("68", 20)) c_at (u:h_old ("87", 84)) c_at (u:h_old ("65", 20)) c_at u:h_old ("87", 20)
 won := u:e_nd way
 u:s_ites won
@@ -94,14 +154,21 @@ u:a_t won
 md:s_tatusName rm:s_tatus won
 vw:c_aption rm:v_iew won
 _ := t:l_ines md:l_ines md:nothing md:a_fter rm:o_utcome won
+_ := '{ level ->
+  s := u:f_rom (way, u:l_evel level)
+  _ := p_rint! (f_ormat f_loor u:h_ealth s) c_at " " c_at md:s_tatusName rm:s_tatus s
+  0
+} e_ach 1 2 3 4 5
 
 # The map on foot is all open ground now: the mini map draws a run of
 # street a row, but where the tents and fires stand.
 "class=\"street\"" st:o_ccurrences vw:p_icture rm:v_iew u:e_nd e_nclose "key m"
 
-# Towers that are wrong are a message naming the file and the field.
-u:w_rong := { name -> '{ @ -> _ := rm:n_ew ("fixtures/bad-towers-" c_at name c_at ".toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+# Towers that are wrong are a message naming the file and the field;
+# so is a difficulty's (towers-hard) that is wrong.
+u:w_rong := { name -> '{ @ -> _ := rm:n_ew ("fixtures/bad-towers-" c_at name c_at ".toml", md:nothing md:s_et ("session.level", 4), 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
 u:w_rong "missing"
 u:w_rong "whole"
 u:w_rong "reach"
 u:w_rong "room"
+u:w_rong "level"

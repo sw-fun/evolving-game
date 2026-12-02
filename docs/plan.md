@@ -963,7 +963,8 @@ defaults drawn from the repositories above.
   drawn once, does not show the towers. Towers that are wrong are a
   message naming the file and the field. Proven by
   `games/walk/camp.xtl` (the sites, each rising within 4 tiles, the
-  straight walk shot down, the run that wins, the scene's towers,
+  straight walk shot down (D60: no longer at Normal), the
+  run that wins, the scene's towers,
   dust and hit, the messages) and `games/castle/castle.xtl` (won and
   lost from the campaign's scenario).
 
@@ -1333,6 +1334,46 @@ defaults drawn from the repositories above.
   after the first bridge held and stormed, both on either side, the
   letter and a click) and the browser test (a stored profile's map
   shows the coin and its tooltip; a real click plays the treasury).
+
+- D60. The attacker's tutorial is gentle, and difficulty
+  reaches the camp's towers (feedback: "the first attack on the map
+  (for a new player on novice) is hard to complete. Towers pop up and
+  attempting to go around them exits the level and no more map levels
+  are playable."; and again: "For a tutorial, it is too hard. Need
+  towers to spawn more slowly, shoot more slowly"). The camp (D44) is the attacker's only open level at
+  first (D40), and its towers shot a new player walking up the road
+  from 5 health to 0 in seconds; the caption said so for one tick and
+  the map came back, which read as the level exiting; Novice, which
+  says "you cannot lose, and hints are shown", was ignored. Now:
+  `towers` may say `off-road`, and the camp does: no site stands on a
+  road tile, so the straight walk up the road is never stopped. The
+  camp's towers are slow: `rise 3` (three seconds in their dust, the
+  caption warning "A tower is rising: it shoots when it is up. Keep
+  moving, out of its reach.") and `every 3` (three seconds between
+  shots), where D44 had 1 and 0.8. The camp's health is 8: on Normal
+  that walk takes one hit and comes to the gate with 7; the way round
+  is not shot at all. The difficulty chosen (the world's `session.level`,
+  as Castle Defense reads it; none chosen is Normal) picks the
+  scenario's `towers-novice`, `towers-easy`, `towers-hard` or
+  `towers-impossible` where it says one (`health`, `hurt`, `least`:
+  the least health the towers leave you); the camp says Novice 8, 1,
+  least 1 (you cannot be shot down), Easy 12, 1, Hard 6, 2 and
+  Impossible 4, 2, so standing in the towers' reach is shot down on
+  Hard and above (the road walk reaches the gate at every
+  difficulty). On Novice the scenario's `hint` is shown with the goal: the
+  way round. Shot down, the walk no longer ends at once: it holds,
+  still playing (the mode protocol ends the loop on any status but
+  playing), where you fell, the caption "Shot down: the attack is
+  lost. Enter or click: try again; B or Esc: back to the map."; walking
+  and time do nothing then. Enter or a click starts again from the
+  entrance (the towers sunk, your health whole, nothing held; the
+  clock goes on); B gives up, the status lost and nothing changed;
+  Esc is the loop's own leave. D44's way round still wins at every
+  difficulty. Proven by `games/walk/camp.xtl` (the straight walk at
+  each difficulty, Novice standing a minute in reach left at 1, the
+  held picture, trying again, giving up, the way round at each, a
+  wrong `towers-hard`), `games/castle/castle.xtl` (the straight walk
+  won at Normal, standing in reach lost on Hard after B) and the browser test's camp.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

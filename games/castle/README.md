@@ -133,8 +133,15 @@ the next. This is the game the others are parts of.
   snow, walked on foot (the walk's `Roaming`, the scenario
   `../walk/camp.toml`) from the south to the palisade's gate, your own
   way over open ground: towers rise from the ground as you near the
-  wall and shoot while you are within their reach. Shot down, the
-  attack is lost and nothing changes.
+  wall and shoot while you are within their reach. It is the
+  attacker's first level: no tower stands on the road, so walking
+  straight up it you take hits but come to the gate; running round the
+  towers is quicker and costs less. The difficulty chosen sets your
+  health and how much a shot hurts: on Novice the towers cannot shoot
+  you down and the caption hints the way round. Shot down, the walk
+  stays where you fell and says so: Enter or a click tries again from
+  the start, B (or Esc) goes back to the map, the attack lost and
+  nothing changed.
 
 - **Cards.** A walk whose scenario names a painting (`art`) opens with
   a card of it ([`Overture.xtl`](Overture.xtl), `card`): space goes

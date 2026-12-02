@@ -58,21 +58,39 @@ it.
 The winter camp ([`camp.toml`](camp.toml)) keeps you to no road: you
 make your own way over open ground to the palisade's gate, and towers
 rise from the ground as you near the wall. A scenario says them as
-`towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 1", "every
-0.8", "hurt 1", "health 5"]`: so many hidden sites in the rows
-nearest the gate, one in each strip of the map's columns, the tile in
-each drawn by the seed (never on water, a wall, a building or within
-two tiles of the gate). A site rises when you come within its reach,
-in tiles, and stands in your way from then on; rise seconds later it
-shoots, and again every so many seconds while you stay within reach.
-Each shot costs hurt of your health (the caption shows it, and a
-burst flares before your eyes); out of health you are shot down, the
-attack is lost and nothing changes in the world. Running (Shift) past
-a tower's reach before it has risen keeps you whole. Towers that are
-wrong (a word missing, half a site, a reach of 0, more sites than the
-ground near the gate has room for) are a message naming the file and
-the field. `camp.xtl` shows the towers rising, a way that is shot
-down and one that wins.
+`towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 3", "every
+3", "hurt 1", "health 8", "off-road"]`: so many hidden sites in the
+rows nearest the gate, one in each strip of the map's columns, the
+tile in each drawn by the seed (never on water, a wall, a building or
+within two tiles of the gate, and with `off-road` never on the road).
+A site rises when you come within its reach, in tiles, and stands in
+your way from then on; rise seconds later it shoots, and again every
+so many seconds while you stay within reach; while one rises, in its
+dust, the caption warns of it. Each shot costs hurt of your health
+(the caption shows it, and a burst flares before your eyes). Passing a
+tower's reach before it has risen keeps you whole; the camp is the
+attacker's tutorial, its towers slow (3 seconds to rise, 3 between
+shots), and walking straight up its road you take a hit but come to
+the gate.
+
+The difficulty chosen (Novice to Impossible) sets your health, the
+hurt of a shot and the least health the towers leave you, where the
+scenario says it: `towers-novice = ["health 8", "hurt 1", "least 1"]`
+(on Novice they cannot shoot you down), and so `towers-easy`,
+`towers-hard`, `towers-impossible`; a difficulty the scenario does not
+name plays as `towers` says. On Novice the scenario's `hint` is shown
+with the goal. Out of health you are shot down: you stay where you
+fell, and the caption says "Shot down: the attack is lost. Enter or
+click: try again; B or Esc: back to the map." Enter or a click starts
+the walk again from the entrance, the towers sunk and your health
+whole; B gives up, the attack is lost and nothing changes in the
+world. Towers that are wrong (a word missing, half a site, a reach of
+0, more sites than the ground near the gate has room for, a
+difficulty's least not below its health) are a message naming the
+file and the field. `camp.xtl` shows the towers rising, the straight
+walk at every difficulty, Novice never shot down, the held picture
+when shot down, trying again and giving up, and the way round that
+wins.
 
 The same mode walks other places, each a scenario naming its zone:
 [`fields.toml`](fields.toml) is the road through the fields, out of
