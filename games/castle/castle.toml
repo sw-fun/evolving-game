@@ -222,7 +222,7 @@ column = "18"
 from = "bridge-1"
 needs = ""
 marker = "shield"
-about = "The castle's coffers fill while you play elsewhere: mints, counting houses, a bank."
+about = "The castle's coffers fill while you defend elsewhere: mints, counting houses, a bank."
 
 [venue.automata]
 title = "Siege Automata"
@@ -266,7 +266,7 @@ column = "21"
 from = "bridge-attack-1"
 needs = ""
 marker = "brute"
-about = "The besiegers' camp earns while you fight elsewhere: raiders and hired companies fill it."
+about = "The besiegers' camp earns while you attack elsewhere: raiders and hired companies fill it."
 
 [venue.bridge-attack-1]
 title = "Storm the Bridge: summer"

@@ -59,7 +59,7 @@ l:mode := "front"
 l:help := "The front door: who is playing, their character, and what to play.\nUp Down: choose a line. Left Right: change it.\nEnter, Space, a click or its number: take it.\nBackspace: back (or erase, typing a name).\n" c_at mn:help c_at "\nTyping a name, the letters are the name's: click the bar, or ? for help."
 ## What each idle game is, said in the help once a profile knows it:
 ## the treasury, the war chest.
-h:idleHelp := "Treasury (home): an idle game; the castle's coffers fill while you play elsewhere." "War chest (home): an idle game; the camp's crowns pile up while you fight elsewhere."
+h:idleHelp := "Treasury (home): an idle game; the castle's coffers fill while you defend elsewhere." "War chest (home): an idle game; the camp's crowns pile up while you attack elsewhere."
 ## The help shown: l:help, and for a profile, what each idle game it
 ## knows is.
 h:h_elp := { s ->
@@ -178,7 +178,7 @@ l:l_ines := { (_, screen, _, name, picks, data, save) ->
 ## Every line a profile's home may have, in order: play, the hall of
 ## deeds, the treasury and the war chest (each once known), settings,
 ## another profile, start over.
-h:home := "Play" "Hall of deeds" "Treasury: earns while you play elsewhere" "War chest: earns while you fight elsewhere" "Settings" "Another profile" "Start over"
+h:home := "Play" "Hall of deeds" "Treasury: earns while you defend elsewhere" "War chest: earns while you attack elsewhere" "Settings" "Another profile" "Start over"
 ## The idle games' venues in the castle's file: the treasury, the war
 ## chest.
 h:idle := "treasury" "warchest"

@@ -41,7 +41,7 @@
 l:mode := "chest"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The war chest multiplies your winnings: your gold is its crowns, and they come in by the second while you watch, up to what the places you won elsewhere since your last visit left, and a small purse every visit; win a place to fill it again.\nR, or a click on the camp: raid by hand (so many raids for each place won).\n1 2 3 4 5: buy foragers, a raiding party, a siege workshop, a mercenary company, a war council: each makes the crowns come faster and every place won bring more. Each opens when you own enough of the one before; each costs more than the last.\nSpace or B: carry the chest out as gold. Esc: leave, keeping it."
+l:help := "The war chest multiplies your winnings: your gold is its crowns, and they come in by the second while you watch, up to what the places you stormed elsewhere since your last visit left, and a small purse every visit; storm a place to fill it again.\nR, or a click on the camp: raid by hand (so many raids for each place won).\n1 2 3 4 5: buy foragers, a raiding party, a siege workshop, a mercenary company, a war council: each makes the crowns come faster and every place won bring more. Each opens when you own enough of the one before; each costs more than the last.\nSpace or B: carry the chest out as gold. Esc: leave, keeping it."
 
 # :: (Num a, Truthy b) => (Char, (Box Char, a)) -> b
 ## Which trophies a world holds (1 for each whose fact it has).

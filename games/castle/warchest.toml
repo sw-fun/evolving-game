@@ -31,8 +31,8 @@ relics-none = ["Trophies: none yet. Walk to the gate, win the dungeon and the ma
 renown-word = ["War banners:"]
 renown-count = ["raised"]
 renown-none = ["War banners: none yet. Every deed in the hall of deeds raises one."]
-full = ["win a place elsewhere to fill the chest again"]
-no-hands = ["No raids by hand left: win a place elsewhere for more."]
+full = ["storm a place elsewhere to fill the chest again"]
+no-hands = ["No raids by hand left: storm a place elsewhere for more."]
 hands = ["raids by hand left"]
 
 # Crowns each place won since the last visit leaves waiting, before

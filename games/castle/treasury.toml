@@ -27,8 +27,8 @@ relics-none = ["Relics: none yet. Win the dungeon, the mazes and the bridge to f
 renown-word = ["Renown:"]
 renown-count = ["deeds"]
 renown-none = ["Renown: none yet. Every deed in the hall of deeds makes each place won bring more coins."]
-full = ["win a place elsewhere to fill the coffers again"]
-no-hands = ["No strikes by hand left: win a place elsewhere for more."]
+full = ["hold a place elsewhere to fill the coffers again"]
+no-hands = ["No strikes by hand left: hold a place elsewhere for more."]
 hands = ["strikes by hand left"]
 
 # Coins each place won since the last visit leaves waiting, before

@@ -60,7 +60,7 @@
 l:mode := "idle"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The treasury multiplies your winnings: your gold is its coins, and they come in by the second while you watch, up to what the places you won elsewhere since your last visit left, and a small purse every visit; win a place to fill it again.\nC, or a click on the treasury: strike a coin by hand (so many strikes for each place won).\n1 2 3 4: buy a mint, a counting house, a merchant fleet, a royal bank: each makes the coins come faster and every place won bring more. Each opens when you own five of the one before; each costs more than the last.\nSpace or B: carry the coins out as gold. Esc: leave, keeping them."
+l:help := "The treasury multiplies your winnings: your gold is its coins, and they come in by the second while you watch, up to what the places you held elsewhere since your last visit left, and a small purse every visit; hold a place to fill it again.\nC, or a click on the treasury: strike a coin by hand (so many strikes for each place won).\n1 2 3 4: buy a mint, a counting house, a merchant fleet, a royal bank: each makes the coins come faster and every place won bring more. Each opens when you own five of the one before; each costs more than the last.\nSpace or B: carry the coins out as gold. Esc: leave, keeping them."
 
 # :: (Num a, Truthy b) => (Char, (Box Char, a)) -> b
 ## Which relics a world holds (1 for each whose fact it has).

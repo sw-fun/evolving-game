@@ -24,7 +24,7 @@ l:mode := "unlock"
 ## How it is used, a line a thing to know.
 l:help := "A reward: an idle game unlocked, and where to find it.\nAny key or a click: go on."
 ## Where an unlocked idle game is found, said on its card.
-h:found := "It is on your home screen (H): it earns while you play elsewhere."
+h:found := "It is on your home screen (H)."
 
 # :: (Any a, Num b, Num c) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Char, Char, Char, c)
 ## The card of the venue the world names (unlock.new): "Unlocked: " and

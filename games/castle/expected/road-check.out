@@ -130,7 +130,7 @@ Defend the Bridge: the storm (normal)
 The bridge troll (normal), won
 Not yet known (normal): locked, win a level joined to it first
 Not yet known (normal): locked, pass the troll first
-The treasury (an idle game, unlocked): The castle's coffers fill while you play elsewhere: mints, counting houses, a bank.
+The treasury (an idle game, unlocked): The castle's coffers fill while you defend elsewhere: mints, counting houses, a bank.
 The winter camp (tutorial), won
 Storm the Bridge: summer (easy)
 The battlefield on foot (easy), won
@@ -187,7 +187,7 @@ Defend the Bridge: snow (easy)
 The hill fort (normal)
 Not yet known (normal): locked, win a level joined to it first
 Not yet known (normal): locked, win a level joined to it first
-The treasury (an idle game, unlocked): The castle's coffers fill while you play elsewhere: mints, counting houses, a bank.
+The treasury (an idle game, unlocked): The castle's coffers fill while you defend elsewhere: mints, counting houses, a bank.
 outcome: won
   changes campaign.go 15
 outcome: won
