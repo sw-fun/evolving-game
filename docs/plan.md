@@ -1413,12 +1413,22 @@ defaults drawn from the repositories above.
   kings/names/colors/banners. Good vs. Evil. Blue-blood the Pure vs
   Crimson the Cruel."; and "this will lead into PvP or PvAI modes where
   there are two players, and a scoreboard"):
-  - Two kingdoms as data (a kingdoms file): Blue-blood the Pure (good:
-    blue and silver, a white lion on blue, a pale castle of spires) and
-    Crimson the Cruel (evil: crimson and black, a black dragon on red, a
-    dark jagged fortress); each a king, a name, colors, a banner, a
-    castle (pieces made through the blender extension, D5, D13) and
-    lands.
+  - Two kingdoms as data (a kingdoms file), each a king, a name,
+    colors, a banner, a castle (pieces made through the blender
+    extension, D5, D13) and lands; the answer to "Good or evil?" sets
+    your king's name, your kingdom's colors and your castle's shape and
+    place (the user: "determines your kings name, kingdom colors,
+    castle shape and location"):
+    - Blue-blood the Pure (good): flag colors blue and yellow; the
+      castle is the existing one, on the flat.
+    - Crimson the Cruel (evil): flag colors red and black; a fortress
+      on a mountain top with cliff walls above a mountain village, on
+      the coast, reached by a bridge at high tide and on foot across
+      the sands at low tide.
+    - The tide is the rules' (time only as ticks, D6): a fixed cycle;
+      the bridge is narrow and guarded, the sands wide and open, so an
+      attacker chooses a way and a time, and the defender's creeps'
+      paths change with it.
   - "Good or evil?" is one of a new player's first questions (the
     user: "early question when playing: good or evil?"), before the
     calling: good serves Blue-blood the Pure, evil Crimson the Cruel;
