@@ -239,9 +239,9 @@ if (capture) {
 // done, which is then counted; ?debug shows every place.
 check(await open("?hold&fresh"), "the page starts with the castle");
 check((await page("document.title")) === "Evolving Game: The castle: ready", "its title is the castle's");
-check((await caption()).startsWith("The castle and its country: 4 of 24 places known, 0 won. Gold 0, experience 0."), "the map shows four places to begin with, and your gold and experience");
+check((await caption()).startsWith("The castle and its country: 5 of 25 places known, 0 won. Gold 0, experience 0."), "the map shows five places to begin with, and your gold and experience");
 await sleep(300);
-check((await page("window.game.player().count().pieces")) === 4, "each a marker on the map");
+check((await page("window.game.player().count().pieces")) === 5, "each a marker on the map");
 check((await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).join('|')")).includes("2 The battlefield on foot"), "with its number and name written over it");
 // The music: the picture names it (lib/Music); the page serves and
 // decodes its phrases at the length the program gives (headless Chrome
@@ -295,7 +295,7 @@ check(/mode +roam/.test(shownDebug) && /place +on-foot/.test(shownDebug) && /pro
 for (const type of ["keyDown", "keyUp"]) await key(type, "`", "Backquote", 192);
 check(await page("document.getElementById('debug').hidden") && (await caption()).includes("W A S D walk"), "and hides it, the game not given the key");
 await page("document.getElementById('leave').click(), 1");
-check((await caption()).startsWith("The castle and its country: 4 of 24"), "the Map button comes back to the map");
+check((await caption()).startsWith("The castle and its country: 5 of 25"), "the Map button comes back to the map");
 // Leaving a battle changes the music fast: once the battle's set is
 // playing, the map's lines name a bridge (left: release), and the page
 // fades the battle out at its next bar line and plays the bridge
@@ -337,7 +337,7 @@ const fadeAt = await page("window.game.music().bridgeAt");
 check(fadeAt - walkLeftAt < walkLeft - 4, `at the walk's next bar line, not its phrase's end (${(fadeAt - walkLeftAt).toFixed(2)} s after leaving, ${walkLeft.toFixed(1)} s before the phrase's end)`);
 check(await until("window.game.music().playing === 'calm' && window.game.music().phrase.name.startsWith('calm-')", 8000), "and the map's calm plan comes in with it");
 check(await open("?hold&debug&fresh"), "the page starts with ?debug");
-check((await caption()).startsWith("The castle and its country: 24 of 24 places known"), "and every place is shown");
+check((await caption()).startsWith("The castle and its country: 25 of 25 places known"), "and every place is shown");
 await page("window.game.feed('choose 1 7'), 1");
 check((await caption()).startsWith("Siege Engineer (not built yet)."), "a place not built yet says what it will be");
 check((await page("document.querySelectorAll('#flat svg text:not([text-anchor])').length")) === 3, "in three lines under the map");
@@ -980,6 +980,8 @@ check(/^The treasury/.test(await page("document.querySelector('#flat svg').textC
 await page("window.game.feed('choose 0 0'), 1");
 for (const k of ["1", "1", "3"]) await page(`window.game.feed('key ${k}'), 1`);
 check((await caption()).startsWith("Defend the castle") && await page("[...document.querySelectorAll('#flat svg #idle g.idle text')].map((x) => x.textContent).join('|') === 'T|The treasury'") && await page("/^The treasury \\(an idle game, unlocked\\): /.test(document.querySelector('#flat svg #idle g.idle circle > title')?.textContent)"), `the level map shows the treasury unlocked: a coin, its letter T and its name at the top right, with a tooltip (${(await caption()).slice(0, 60)})`);
+// The market is known from the start: its coin follows the treasury's.
+check(await page("[...document.querySelectorAll('#flat svg #idle g.market text')].map((x) => x.textContent).join('|') === 'M|The market'"), "the level map shows the market's coin, M, after the treasury's");
 await click(1140, 100);
 check(await until("/^The treasury/.test(document.querySelector('#flat svg').textContent)", 4000), "a click on its coin plays the treasury");
 // ?debug with profiles stored: the map of every place all the same (it
@@ -987,7 +989,7 @@ check(await until("/^The treasury/.test(document.querySelector('#flat svg').text
 // is the hall of deeds), and the save left as it was.
 const stored = await page("localStorage.getItem('evolving-game/castle.save')");
 check(await open("?hold&debug"), "loaded with ?debug, profiles stored");
-check((await caption()).includes("24 of 24 places known"), `?debug opens the map of every place though profiles are stored (${(await caption()).slice(0, 60)})`);
+check((await caption()).includes("25 of 25 places known"), `?debug opens the map of every place though profiles are stored (${(await caption()).slice(0, 60)})`);
 check(await page("localStorage.getItem('evolving-game/castle.save')") === stored, "and the stored save is untouched");
 // Every level shown (campaign.all, the key D of the realm's map, here
 // stored in a profile): the attacker's whole graph, eleven levels over

@@ -275,6 +275,28 @@ the next. This is the game the others are parts of.
   The gold either one carries out is the world's `resource.gold`, the
   gold every other game spends (Castle Defense starts a level with
   it).
+- **The market.** The merchant's stall ([`Market.xtl`](Market.xtl),
+  `market`, [`market.toml`](market.toml)), where that gold buys gear.
+  It is known from the start: a coin with M on it at the top right of
+  either side's level map, after the idle games unlocked; M or a click
+  on it goes there. The goods, with their prices (each between a
+  twentieth and a fifth of what a won battle brings at most): armor
+  (50 gold), a shield (40), a potion of strength (35), a health kit
+  (30), a potion of agility (35), a scroll of stealth (45) and a scroll
+  of smoke (40), at most three of each carried. Each is kept in the
+  world under its gear name (`gear.armor`, `gear.shield`,
+  `gear.strength`, `gear.healthkit`, `gear.agility`, `gear.stealth`,
+  `gear.smoke`), and its line says where it is spent: armor and health
+  kits in a siege as the attacker, as the dungeon's are; the others on
+  foot. 1 to 7, a click on a line, or Enter on the line chosen (Up and
+  Down choose) buys one; space or B is done, and Esc leaves the same
+  way: the gold left and the goods are kept either way. Every key
+  answers: a buy you cannot pay for says what it costs and what you
+  have, a fourth of a good says you carry the most, and any other key
+  says which keys buy. A visit is never a place won.
+  [`market-check.xtl`](market-check.xtl) proves the buying, the gear
+  spent in a siege, and the prices against a battle; a wrong file is a
+  message naming the file and the field.
 
 - **The level maps.** Each side's levels are a mesh
   ([`Roads.xtl`](Roads.xtl), `roads`, [`levels.toml`](levels.toml)):
@@ -300,8 +322,8 @@ the next. This is the game the others are parts of.
   the realm's map). A done one has a check, an open one is gold, and
   an attacker's place with no attack version yet says so (the
   defender's is played); chosen, a dim ring says what opens it. An
-  idle game unlocked (the treasury, the war chest) is a coin at the
-  top right, outside the mesh: it opens nothing. The
+  idle game unlocked (the treasury, the war chest), and the market,
+  is a coin at the top right, outside the mesh: it opens nothing. The
   arrows move to the level joined to the chosen one that lies that
   way; enter, space or a click on its circle goes
   there, if it is open, by setting `campaign.go`; B, backspace or Esc
@@ -376,7 +398,9 @@ bar's (or a click on it). Each game's own events are its own.
 ## Data
 
 [`castle.toml`](castle.toml): the venues. [`levels.toml`](levels.toml):
-each side's mesh of levels, by the venues' ids, with their places and joins. The games' scenarios are
+each side's mesh of levels, by the venues' ids, with their places and joins.
+[`market.toml`](market.toml): the market's goods, their prices, the
+most of each carried, and where each is spent. The games' scenarios are
 their own (`../defense/level-1.toml`, `../walk/roam.toml` ...).
 
 ## Workarounds

@@ -1,0 +1,48 @@
+0
+The market. 0 gold. 1: Armor, 50 gold (you carry 0 of 3): In your next siege as the attacker: every hit on every creep does 1 less a piece; worn out by the siege. 2: Shield, 40 gold (you carry 0 of 3): On foot: takes the next hit that would hurt you, and is gone; one a hit. 3: Potion of strength, 35 gold (you carry 0 of 3): On foot: drunk as a walk starts, it gives you more health for that walk. 4: Health kit, 30 gold (you carry 0 of 3): In a siege as the attacker: H makes every creep on the road whole, a kit a press. 5: Potion of agility, 35 gold (you carry 0 of 3): On foot: drunk as a walk starts, you run faster for that walk. 6: Scroll of stealth, 45 gold (you carry 0 of 3): On foot: read as a walk starts, towers see you from closer and miss more for that walk. 7: Scroll of smoke, 40 gold (you carry 0 of 3): On foot: a smoke screen, a key: the towers are blind for a few seconds; one a screen. Chosen: 1. 1 to 7, a click, or Enter on the chosen line: buy.   Space or B: done.
+fixtures/bad-market-cost.toml: costs: cheap is not a number
+fixtures/bad-market-short.toml: most: it has 1, names has 2: one for each good
+fixtures/bad-market-gear.toml: gear: resource.gold is not a gear name (gear.NAME)
+The market. 0 gold. 1: Armor, 50 gold (you carry 0 of 3): In your next siege as the attacker: every hit on every creep does 1 less a piece; worn out by the siege. 2: Shield, 40 gold (you carry 0 of 3): On foot: takes the next hit that would hurt you, and is gone; one a hit. 3: Potion of strength, 35 gold (you carry 0 of 3): On foot: drunk as a walk starts, it gives you more health for that walk. 4: Health kit, 30 gold (you carry 0 of 3): In a siege as the attacker: H makes every creep on the road whole, a kit a press. 5: Potion of agility, 35 gold (you carry 0 of 3): On foot: drunk as a walk starts, you run faster for that walk. 6: Scroll of stealth, 45 gold (you carry 0 of 3): On foot: read as a walk starts, towers see you from closer and miss more for that walk. 7: Scroll of smoke, 40 gold (you carry 0 of 3): On foot: a smoke screen, a key: the towers are blind for a few seconds; one a screen. Chosen: 1. Armor costs 50 gold: you have 0. Win a battle, or fill the treasury, for more.
+outcome: left
+resource.gold 0
+The market. 40 gold. ... Chosen: 4. Bought: Health kit. You carry 1; 40 gold left.
+The market. 40 gold. ... Chosen: 1. Armor costs 50 gold: you have 40. Win a battle, or fill the treasury, for more.
+outcome: left
+gear.armor 1
+gear.healthkit 1
+resource.gold 40
+left
+left
+playing
+outcome: left
+gear.smoke 1
+resource.gold 80
+The market. 500 gold. ... Chosen: 1. You carry 3 Armor, the most: spend one first.
+The market. 65 gold. ... Chosen: 3. Bought: Potion of strength. You carry 1; 65 gold left.
+The market. 60 gold. ... Chosen: 7. Bought: Scroll of smoke. You carry 1; 60 gold left.
+The market. 60 gold. ... Chosen: 2. Bought: Shield. You carry 1; 60 gold left.
+The market. 100 gold. ... Chosen: 1. Keys: 1 to 7, a click on a line, or Enter buys; Up Down choose; Space or B: done.
+The market. 100 gold. ... Chosen: 1. Keys: 1 to 7, a click on a line, or Enter buys; Up Down choose; Space or B: done.
+The market. 100 gold. ... Chosen: 1. Keys: 1 to 7, a click on a line, or Enter buys; Up Down choose; Space or B: done.
+1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1
+gear.armor 1
+gear.shield 1
+gear.strength 1
+gear.healthkit 1
+gear.agility 1
+gear.stealth 1
+gear.smoke 1
+resource.gold 725
+1
+0 0
+281 371 484 418
+Armor: 50 gold, 18 in a hundred of the least battle
+Shield: 40 gold, 14 in a hundred of the least battle
+Potion of strength: 35 gold, 12 in a hundred of the least battle
+Health kit: 30 gold, 11 in a hundred of the least battle
+Potion of agility: 35 gold, 12 in a hundred of the least battle
+Scroll of stealth: 45 gold, 16 in a hundred of the least battle
+Scroll of smoke: 40 gold, 14 in a hundred of the least battle
+825

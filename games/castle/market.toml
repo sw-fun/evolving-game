@@ -1,0 +1,40 @@
+# The market: the merchant's stall, where your gold buys gear. Read by
+# Market.xtl through lib/Mode; every value is a string. The gold is the
+# world's (resource.gold, the gold battles leave you and the idle games'
+# coins); what you buy is kept in the world under its gear name and
+# spent where its line says (docs/plan.md D37, D61).
+mode = ["market"]
+title = ["The market"]
+
+# Shown over the castle's own map (a path from this file).
+zones = ["../../world/zones.toml"]
+zone = ["realm"]
+time = ["11.0"]
+
+# The painting behind the stall (docs/images, served as art/), and the
+# line saying what to do.
+picture = ["art/block-castle-bazaar.jpg"]
+how = ["1 to 7, a click, or Enter on the chosen line: buy.   Space or B: done."]
+
+# The goods, in the order of their keys (1, 2, 3 ...): each one's name,
+# the world's name it is kept under (gear.NAME), what one costs in gold,
+# how many you may carry at most (so an advantage helps and never wins a
+# level by itself: D61), and where it is spent. Every list is as long as
+# names. The prices are checked against what a won battle of Castle
+# Defense brings at most, 281 to 484 gold (games/castle/idle-check.xtl):
+# each costs between a twentieth and a fifth of the least of them, so a
+# won battle buys a few, and every good carried at most costs more than
+# two battles (market-check.xtl asserts both).
+names = ["Armor", "Shield", "Potion of strength", "Health kit", "Potion of agility", "Scroll of stealth", "Scroll of smoke"]
+gear = ["gear.armor", "gear.shield", "gear.strength", "gear.healthkit", "gear.agility", "gear.stealth", "gear.smoke"]
+costs = ["50", "40", "35", "30", "35", "45", "40"]
+most = ["3", "3", "3", "3", "3", "3", "3"]
+spent = [
+  "In your next siege as the attacker: every hit on every creep does 1 less a piece; worn out by the siege.",
+  "On foot: takes the next hit that would hurt you, and is gone; one a hit.",
+  "On foot: drunk as a walk starts, it gives you more health for that walk.",
+  "In a siege as the attacker: H makes every creep on the road whole, a kit a press.",
+  "On foot: drunk as a walk starts, you run faster for that walk.",
+  "On foot: read as a walk starts, towers see you from closer and miss more for that walk.",
+  "On foot: a smoke screen, a key: the towers are blind for a few seconds; one a screen.",
+]

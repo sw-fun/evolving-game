@@ -31,6 +31,7 @@ const DATA: &[(&str, &str)] = &[
     ("castle.toml", "games/castle/castle.toml"),
     ("treasury.toml", "games/castle/treasury.toml"),
     ("warchest.toml", "games/castle/warchest.toml"),
+    ("market.toml", "games/castle/market.toml"),
     ("front.toml", "games/castle/front.toml"),
     ("music.toml", "games/castle/music.toml"),
     ("levels.toml", "games/castle/levels.toml"),
