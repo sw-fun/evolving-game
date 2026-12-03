@@ -971,7 +971,7 @@ check(await open("?hold"), "loaded again, the other profile having held the firs
 await page("window.game.feed('choose 0 0'), window.game.feed('key q'), 1");
 const zed = await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).find((t) => /^\\d+\\. Zed:/.test(t)) || ''");
 await page(`window.game.feed('key ${zed.slice(0, 1)}'), 1`);
-check(/3\. Treasury: earns while you play elsewhere/.test(await page("document.querySelector('#flat svg').textContent")) && !/War chest/.test(await page("document.querySelector('#flat svg').textContent")), `its home offers the treasury, third, and not the war chest (${zed})`);
+check(/3\. Treasury: earns while you defend elsewhere/.test(await page("document.querySelector('#flat svg').textContent")) && !/War chest/.test(await page("document.querySelector('#flat svg').textContent")), `its home offers the treasury, third, and not the war chest (${zed})`);
 await page("window.game.feed('key 3'), 1");
 check(/^The treasury/.test(await page("document.querySelector('#flat svg').textContent")), "taken, it is the treasury");
 // It is on the level map too (F36): left, home, Play, the side and how
