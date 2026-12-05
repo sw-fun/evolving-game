@@ -1,0 +1,1 @@
+F34: tower and creep tokens in the gate maze and the dungeon, spent free in the next battle (D64).

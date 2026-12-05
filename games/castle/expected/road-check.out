@@ -10,7 +10,7 @@ Not yet known: locked, pass the troll first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
-Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 Winter camp: open, tutorial
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
@@ -88,7 +88,7 @@ joins: 1-? 1-?
 522 678 678
 405 249 561
 fits
-Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
   .  [ 2] ( 4) (  ) 
 [ 1]   .    .    .  
   .  ( 3)*[ 5] (  ) 
@@ -96,7 +96,7 @@ joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
 366 522 522 678 678 834 834
 405 249 561 249 561 249 561
 fits
-Defend Fordhall. Summer bridge: done. Snow bridge: done. Hill fort: open, normal. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. Chosen: Hill fort: open, normal. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: done. Snow bridge: done. Hill fort: open, normal. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Hill fort: open, normal. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
   .  ( 2) ( 4) ( 6)   .  ( 9) 
 ( 1)*  .    .    .  ( 8)   .  
   .  ( 3) ( 5) ( 7)   .  (10) 
@@ -123,6 +123,7 @@ fits
 Defend the Bridge: summer (tutorial)
 Not yet known (easy): locked, win a level joined to it first
 Not yet known (normal): locked, win a level joined to it first
+The market: The merchant's stall: your gold buys armor, shields, health kits, and potions and scrolls of strength, agility, stealth and smoke.
 Defend the Bridge: summer (tutorial), won
 Defend the Bridge: snow (easy), won
 The hill fort (normal)
@@ -131,6 +132,7 @@ The bridge troll (normal), won
 Not yet known (normal): locked, win a level joined to it first
 Not yet known (normal): locked, pass the troll first
 The treasury (an idle game, unlocked): The castle's coffers fill while you defend elsewhere: mints, counting houses, a bank.
+The market: The merchant's stall: your gold buys armor, shields, health kits, and potions and scrolls of strength, agility, stealth and smoke.
 The winter camp (tutorial), won
 Storm the Bridge: summer (easy)
 The battlefield on foot (easy), won
@@ -139,14 +141,16 @@ The road through the fields (easy), won
 The bridge troll (normal), won
 Not yet known (normal): locked, win a level joined to it first
 Not yet known (normal): locked, pass the troll first
+The market: The merchant's stall: your gold buys armor, shields, health kits, and potions and scrolls of strength, agility, stealth and smoke.
 Defend the Bridge: summer (tutorial)
 Not yet known (easy): locked, say &quot;yes&quot; &amp; pay &lt;5&gt; first
+The market: The merchant's stall: your gold buys armor, shields, health kits, and potions and scrolls of strength, agility, stealth and smoke.
 1 0 0
   .  (  )*
 ( 1)   .  
   .  (  ) 
 joins: 1-? 1-?
-Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 playing
   .  (  ) 
 ( 1)*  .  
@@ -181,13 +185,14 @@ Storm the Bridge: summer
 attack
 0 0 0
 1 1 0
-Defend Fordhall. Summer bridge: done. Snow bridge: open, easy. Hill fort: open, normal. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. Chosen: Snow bridge: open, easy. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: done. Snow bridge: open, easy. Hill fort: open, normal. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Snow bridge: open, easy. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 Defend the Bridge: summer (tutorial), won
 Defend the Bridge: snow (easy)
 The hill fort (normal)
 Not yet known (normal): locked, win a level joined to it first
 Not yet known (normal): locked, win a level joined to it first
 The treasury (an idle game, unlocked): The castle's coffers fill while you defend elsewhere: mints, counting houses, a bank.
+The market: The merchant's stall: your gold buys armor, shields, health kits, and potions and scrolls of strength, agility, stealth and smoke.
 outcome: won
   changes campaign.go 15
 outcome: won
@@ -205,16 +210,26 @@ outcome: won
   changes campaign.go 19
 2 1 1
 2 1 1
-Attack Skerryhold. Winter camp: open, tutorial. Summer siege: done. Snow siege: open, easy. The fields: open, easy. 3 places ahead, not yet known. The treasury, unlocked: press T or click it. The war chest, unlocked: press W or click it. Chosen: Winter camp: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Attack Skerryhold. Winter camp: open, tutorial. Summer siege: done. Snow siege: open, easy. The fields: open, easy. 3 places ahead, not yet known. The treasury, unlocked: press T or click it. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: Winter camp: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 outcome: won
   changes campaign.go 19
 outcome: won
   changes campaign.go 15
+1 1 1
+1 1 1
+outcome: won
+  changes campaign.go 25
+outcome: won
+  changes campaign.go 25
+outcome: won
+  changes campaign.go 25
+outcome: won
+  changes campaign.go 25
 outcome: left
 left
 outcome: won
   changes campaign.go 1
-Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
   .  (  ) 
 ( 1)*  .  
   .  (  ) 
@@ -232,9 +247,9 @@ outcome: left
   changes menu.go 4
 outcome: left
   changes menu.go 2
-Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space or a click on it: go there; rest the pointer on a level to read what it is. An idle game unlocked (a coin at the top right): its letter or a click. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
-Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space or a click on it: go there; rest the pointer on a level to read what it is. An idle game unlocked, or the market (a coin at the top right): its letter or a click. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 Summer bridge: done
 Snow bridge: open, easy
 Hill fort: done
@@ -249,13 +264,13 @@ Not yet known: locked, win a level joined to it first
 [ 1]   .    .    .  
   .  [ 3] [ 5] (  )*
 joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
-Defend Fordhall. Summer bridge: done. Snow bridge: open, easy. Hill fort: done. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. Chosen: Not yet known: locked, pass the troll first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: done. Snow bridge: open, easy. Hill fort: done. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Not yet known: locked, pass the troll first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 playing
 outcome: won
   changes campaign.go 9
 outcome: won
   changes campaign.go 9
-Attack Skerryhold. Winter camp: done. Summer siege: open, easy. On foot: done. Snow siege: open, easy. The fields: done. Bridge troll: done. 2 places ahead, not yet known. Chosen: Summer siege: open, easy. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Attack Skerryhold. Winter camp: done. Summer siege: open, easy. On foot: done. Snow siege: open, easy. The fields: done. Bridge troll: done. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer siege: open, easy. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 fixtures/bad-road-needs.toml: defend.bridge-2.needs: "bridge-9" is neither another level of this side nor a name of the world (as fact.troll-way)
 fixtures/bad-road-why.toml: attack.camp.why: a level that needs something says why it is locked (as "pass the troll")
 fixtures/bad-graph-join.toml: defend.bridge-1.joins: "moat" is no other level of this side

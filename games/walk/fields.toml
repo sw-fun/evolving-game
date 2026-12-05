@@ -14,6 +14,10 @@ title = ["The road through the fields"]
 zones = ["../../world/zones.toml"]
 zone = ["fields"]
 
+# What a character's calling gives on foot (a path from this file;
+# lib/Calling): here, a Thief's faster run.
+callings = ["../../world/callings.toml"]
+
 # What stands behind the town's wall: a town made from a seed, so many
 # tiles wide and deep (lib/Village): not the castle's village (seed 7).
 village = ["seed 11", "wide 25", "deep 15"]

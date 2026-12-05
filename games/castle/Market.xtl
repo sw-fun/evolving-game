@@ -1,0 +1,215 @@
+## Market: the merchant's stall (the mode "market"), where your gold
+## buys gear (docs/plan.md D61, D63). The gold is the world's
+## (resource.gold: what battles leave you, and the idle games' coins,
+## D57); the goods are market.toml's, each with its price, how many
+## you may carry at most, the world's name it is kept under (gear.NAME:
+## gear.armor and gear.healthkit are the dungeon's, D37, spent in the
+## attack) and a line saying where it is spent. A good is bought by its
+## number, by a click on its line, or by Enter on the chosen line (Up
+## and Down choose); Space or B is done. Every key answers (D57): a buy
+## you cannot pay for says what it costs and what you have, one more
+## than you may carry says so, and any other key says which keys buy.
+## However it ends (done, or Esc), the gold left is your gold and what
+## you carry is kept in the world: the market is never won, so a visit
+## is no place won.
+##
+## The state is (stage, numbers, held, goods): the numbers are the
+## gold, 1 when done, the line chosen, what was last said (h:s_aid: 0
+## how to buy, 1 bought, 2 too dear, 3 carrying the most, 4 another
+## key) and of which good; held is how many of each good you carry;
+## goods are the file's names, gear names, costs, most, where each is
+## spent, and its words (the painting, how to buy).
+## Import: "mk:" u_se< "Market"
+
+"md:" u_se< "Mode"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+# :: Char
+## The mode's name in scenarios.
+l:mode := "market"
+# :: Char
+## How it is used, a line a thing to know.
+l:help := "The market: your gold buys gear, kept for where each line says it is spent.\n1 to 7, a click on a line, or Enter on the chosen line (Up Down choose): buy one.\nSpace or B: done. Esc: leave. Either way the gold left and what you bought are kept."
+
+### The goods, read and checked
+
+## A wrong file: the message names the file and the field.
+h:f_ail := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+## The lists every good has, in this order.
+h:fields := "names" "gear" "costs" "most" "spent"
+## A whole number above 0 a text is, or the error for the field.
+h:c_ount := { (file, field) text ->
+  n := '{ @ -> f_loat n_umbers text } []T_RAP '{ err -> []R_ECOVER 0 r_eshape 0.0 }
+  n_ot 1 = t_ally n ? (file, field) h:f_ail text c_at " is not a number"
+  (f_irst n) < 1.0 ? (file, field) h:f_ail text c_at " is not a whole number above 0"
+  n_ot (f_irst n) = f_loat f_loor f_irst n ? (file, field) h:f_ail text c_at " is not a whole number above 0"
+  f_irst n
+}
+## A list of whole numbers above 0 from the file.
+h:c_ounts := { (file, field) -> '{ x -> (file, field) h:c_ount d_isclose x } e_ach file md:l_ist field }
+## A gear name is gear. and a word.
+h:g_ear := { (file, name) ->
+  n_ot ("gear." m_atch 5 t_ake name c_at "     ") & 5 < t_ally name ? (file, "gear") h:f_ail name c_at " is not a gear name (gear.NAME)"
+  name
+}
+## The goods of a file, checked: every list as long as names, the costs
+## and the most whole numbers above 0, every gear name gear.NAME; and
+## the words (the painting, how to buy).
+h:g_oods := { file ->
+  names := file md:l_ist "names"
+  0 = t_ally names ? (file, "names") h:f_ail "there is nothing to sell"
+  9 < t_ally names ? (file, "names") h:f_ail "at most 9 goods, a key each"
+  long := '{ f -> t_ally file md:l_ist d_isclose f } e_ach h:fields
+  wrong := w_here long != t_ally names
+  0 < t_ally wrong ? (file, d_isclose (f_irst wrong) s_elect h:fields) h:f_ail @ f_ormat< "it has {(f_irst wrong) s_elect long}, names has {t_ally names}: one for each good"
+  gear := '{ x -> e_nclose h:g_ear (file, d_isclose x) } e_ach file md:l_ist "gear"
+  words := '{ f -> e_nclose file md:f_ield d_isclose f } e_ach "picture" "how"
+  (names, gear, h:c_ounts (file, "costs"), h:c_ounts (file, "most"), file md:l_ist "spent", words)
+}
+# :: Char -> Char
+## What is wrong with a market's file, as a message naming the file and
+## the field, or the empty text: the mode's checks, then the goods'.
+l:p_roblem := { file ->
+  wrong := l:mode md:p_roblem file
+  0 < t_ally wrong ? wrong
+  '{ @ -> _ := h:g_oods file; "" } []T_RAP '{ err ->
+    n_ot "bad-scenario" m_atch []E_CODE err ? []H_ALT err
+    []R_ECOVER []E_MESSAGE err
+  }
+}
+# :: (Num a, Any b, Num c) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Float, Float, (Box Char, Box Char, Float, Float, Box Char, Box Char))
+## The market from its file and the world: the gold you carry, and the
+## goods you already hold (the world's gear).
+l:n_ew := { (file, world, seed) ->
+  goods := h:g_oods file
+  (_, gear, _, _, _, _) := goods
+  held := f_loat '{ g -> world md:g_et d_isclose g } e_ach gear
+  (md:s_tage file, (f_loat world md:g_et "resource.gold") c_at 0.0 1.0 0.0 0.0, held, goods)
+}
+
+### Events
+
+## Numbers with the i-th set to a value.
+h:p_ut := { n (i, v) -> ((i - 1) t_ake n) c_at v c_at i d_rop n }
+## What a state says it did, and of which good (h:s_aid).
+h:s_ay := { (stage, n, held, goods) (what, k) -> (stage, (3 t_ake n) c_at (f_loat what) c_at f_loat k, held, goods) }
+## The k-th line chosen.
+h:c_hoose := { (stage, n, held, goods) k -> (stage, n h:p_ut (3, f_loat k), held, goods) }
+## One of the k-th good bought (and its line chosen), if you carry
+## fewer than the most and the gold is there; if not, it says why.
+h:b_uy := { s k ->
+  (stage, n, held, goods) := s
+  (_, _, costs, most, _, _) := goods
+  chosen := s h:c_hoose k
+  (k s_elect held) >= k s_elect most ? chosen h:s_ay (3, k)
+  cost := k s_elect costs
+  cost > f_irst n ? chosen h:s_ay (2, k)
+  bought := (stage, (n h:p_ut (1, (f_irst n) - cost)) h:p_ut (3, f_loat k), held + f_loat k = r_ange t_ally held, goods)
+  bought h:s_ay (1, k)
+}
+## Where the k-th good's line is (its name's baseline), in the picture.
+h:r_owY := { k -> 168 + 58 * k - 1 }
+## A click on a good's line buys it; anywhere else, it says how to buy.
+h:c_lick := { s xy ->
+  (_, _, held, _) := s
+  y := f_loor 2 s_elect xy
+  on := w_here (y >= (h:r_owY r_ange t_ally held) - 30) & y < (h:r_owY r_ange t_ally held) + 28
+  0 = t_ally on ? s h:s_ay (4, 0)
+  s h:b_uy f_irst on
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Num f) => (a, Float, Float, (b, c, Float, Float, d, e)) -> (Char, f, Char) -> (a, Float, Float, (b, c, Float, Float, d, e))
+## The state after an event: a good's number, a click on its line, or
+## Enter on the chosen line buys it; Up and Down choose; Space or B is
+## done; any other key says which keys buy.
+l:s_tep := { s e ->
+  (stage, n, held, goods) := s
+  e sm:i_s "click" ? s h:c_lick sm:n_umbers e
+  n_ot e sm:i_s "key" ? s
+  key := st:l_ower sm:t_ext e
+  k := t_ally held
+  digit := ("1" "2" "3" "4" "5" "6" "7" "8" "9") i_ndexOf e_nclose key
+  digit <= k ? s h:b_uy digit
+  line := f_loor 3 s_elect n
+  key m_atch "up" ? (s h:c_hoose 1 + (line - 2) m_od k) h:s_ay (0, 0)
+  key m_atch "down" ? (s h:c_hoose 1 + line m_od k) h:s_ay (0, 0)
+  key m_atch "enter" ? s h:b_uy line
+  (key m_atch " ") | (key m_atch "b") | key m_atch "space" ? (stage, n h:p_ut (2, 1.0), held, goods)
+  s h:s_ay (4, 0)
+}
+# :: Any a => a -> Box Char
+## The events it takes: a click, and any key (every one answers).
+l:l_egal := { s -> "click X Y" "key KEY" }
+# :: (Any a, Any b, Any c) => (a, Float, b, c) -> Int
+## Left when done (never won: a visit is no place won); playing until
+## then.
+l:s_tatus := { (_, n, _, _) -> 0.0 < 2 s_elect n ? md:left; md:playing }
+
+### The picture
+
+## The k-th good's line: its key, name, how many you carry, its price.
+h:l_ine := { s k ->
+  (_, _, held, (names, _, costs, most, _, _)) := s
+  @ f_ormat< "{k}: {d_isclose k s_elect names}, {f_loor k s_elect costs} gold (you carry {f_loor k s_elect held} of {f_loor k s_elect most})"
+}
+## What the last key did, and why (or how to buy): 1 bought, 2 too
+## dear, 3 carrying the most, 4 another key, 0 how to buy.
+h:s_aid := { s ->
+  (_, n, held, (names, _, costs, most, _, words)) := s
+  what := f_loor 4 s_elect n
+  k := 1 m_ax f_loor 5 s_elect n
+  name := d_isclose k s_elect names
+  what = 1 ? @ f_ormat< "Bought: {name}. You carry {f_loor k s_elect held}; {f_loor f_irst n} gold left."
+  what = 2 ? @ f_ormat< "{name} costs {f_loor k s_elect costs} gold: you have {f_loor f_irst n}. Win a battle, or fill the treasury, for more."
+  what = 3 ? @ f_ormat< "You carry {f_loor k s_elect most} {name}, the most: spend one first."
+  what = 4 ? @ f_ormat< "Keys: 1 to {t_ally held}, a click on a line, or Enter buys; Up Down choose; Space or B: done."
+  d_isclose 2 s_elect words
+}
+## A text drawn: (x, y, size, color) and the words.
+h:t_ext := { (x, y, size, color) words -> "<text x=\"" c_at (f_ormat x) c_at "\" y=\"" c_at (f_ormat y) c_at "\" font-size=\"" c_at (f_ormat size) c_at "\" fill=\"" c_at color c_at "\">" c_at words c_at "</text>" }
+## The highlight behind the chosen line (none for the others).
+h:m_ark := { (on, y) -> n_ot on ? ""; "<rect x=\"60\" y=\"" c_at (f_ormat y - 32) c_at "\" width=\"880\" height=\"58\" rx=\"10\" fill=\"#c9a66b\" opacity=\"0.25\" stroke=\"#f2c14e\" stroke-width=\"2\"/>" }
+## The k-th good drawn: its line (gold if you can buy it now, gray if it
+## is too dear or you carry the most), where it is spent under it, and
+## the chosen line lit.
+h:g_ood := { s k ->
+  (_, n, held, (_, _, costs, most, spent, _)) := s
+  can := ((k s_elect costs) <= f_irst n) & (k s_elect held) < k s_elect most
+  y := h:r_owY k
+  mark := h:m_ark (k = f_loor 3 s_elect n, y)
+  color := d_isclose (1 + can) s_elect "#8f8a80" "#f2c14e"
+  mark c_at ((80, y, 24, color) h:t_ext s h:l_ine k) c_at (100, y + 20, 16, "#d8c08a") h:t_ext d_isclose k s_elect spent
+}
+## The picture: the painting behind, darkened; the title and your gold;
+## the goods, a line each; and what the last key did (or how to buy).
+h:p_icture := { s ->
+  (_, n, held, (_, _, _, _, _, words)) := s
+  head := "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 640\" width=\"1000\" height=\"640\" font-family=\"Georgia, serif\"><rect width=\"1000\" height=\"640\" fill=\"#17130d\"/><image href=\"" c_at (d_isclose f_irst words) c_at "\" width=\"1000\" height=\"640\" preserveAspectRatio=\"xMidYMid slice\"/><rect x=\"30\" y=\"20\" width=\"940\" height=\"600\" rx=\"18\" fill=\"#140f08\" opacity=\"0.74\" stroke=\"#c9a66b\" stroke-width=\"3\"/>"
+  title := "<text x=\"80\" y=\"80\" font-size=\"40\" fill=\"#e9d6a6\">The market</text><text x=\"920\" y=\"80\" font-size=\"34\" text-anchor=\"end\" fill=\"#f2c14e\">" c_at (f_ormat f_loor f_irst n) c_at " gold</text>"
+  goods := t:j_oin '{ k -> e_nclose s h:g_ood k } e_ach r_ange t_ally held
+  told := 0.0 < 4 s_elect n
+  said := "<text x=\"500\" y=\"598\" font-size=\"21\" text-anchor=\"middle\" fill=\"" c_at (d_isclose (1 + told) s_elect "#e9d6a6" "#f0a060") c_at "\">" c_at (h:s_aid s) c_at "</text>"
+  head c_at title c_at goods c_at said c_at "</svg>"
+}
+# :: (Any a, Num b, Any d) => (a, Float, b, (Box c, d, Float, b, Box Char, Box Char)) -> (a, Box Char, Box Char, Float, Char)
+## What to show: the picture, and the same in words: your gold, every
+## good's line and where it is spent, the chosen one, and what the last
+## key did.
+l:v_iew := { s ->
+  (stage, n, held, (_, _, _, _, spent, _)) := s
+  lines := t:j_oin '{ k -> e_nclose (s h:l_ine k) c_at ": " c_at (d_isclose k s_elect spent) c_at " " } e_ach r_ange t_ally held
+  vw:d_rawn (stage, h:p_icture s, (@ f_ormat< "The market. {f_loor f_irst n} gold. ") c_at lines c_at "Chosen: " c_at (f_ormat f_loor 3 s_elect n) c_at ". " c_at h:s_aid s)
+}
+# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, b, Float, (c, Box Char, d, e, f, g)) -> (Int, (Box Char, Int), (Box Char, Int))
+## However it ended, done or left (Esc): the gold left is your gold
+## (resource.gold, set to it), and every good you carry is kept in the
+## world under its gear name (set to how many). Never won: it brings
+## nothing more.
+l:o_utcome := { s ->
+  (_, n, held, (_, gear, _, _, _, _)) := s
+  some := w_here held > 0.0
+  kept := ((some s_elect gear, f_loor some s_elect held) md:m_erge md:nothing) md:s_et ("resource.gold", f_loor f_irst n)
+  (md:left, kept, md:nothing)
+}

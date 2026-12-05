@@ -12,6 +12,10 @@ title = ["Storm the Bridge: summer"]
 zones = ["../../world/zones.toml"]
 zone = ["battlefield"]
 
+# What a character's calling gives here (a path from this file;
+# lib/Calling): a Merchant's creeps cost less.
+callings = ["../../world/callings.toml"]
+
 # What stands behind the wall: the village, made from a seed, so many
 # tiles wide and deep (lib/Village). The same line in every scenario
 # is the same village.

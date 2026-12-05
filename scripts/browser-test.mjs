@@ -239,9 +239,9 @@ if (capture) {
 // done, which is then counted; ?debug shows every place.
 check(await open("?hold&fresh"), "the page starts with the castle");
 check((await page("document.title")) === "Evolving Game: The castle: ready", "its title is the castle's");
-check((await caption()).startsWith("The castle and its country: 4 of 24 places known, 0 won. Gold 0, experience 0."), "the map shows four places to begin with, and your gold and experience");
+check((await caption()).startsWith("The castle and its country: 5 of 25 places known, 0 won. Gold 0, experience 0."), "the map shows five places to begin with, and your gold and experience");
 await sleep(300);
-check((await page("window.game.player().count().pieces")) === 4, "each a marker on the map");
+check((await page("window.game.player().count().pieces")) === 5, "each a marker on the map");
 check((await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).join('|')")).includes("2 The battlefield on foot"), "with its number and name written over it");
 // The music: the picture names it (lib/Music); the page serves and
 // decodes its phrases at the length the program gives (headless Chrome
@@ -295,7 +295,7 @@ check(/mode +roam/.test(shownDebug) && /place +on-foot/.test(shownDebug) && /pro
 for (const type of ["keyDown", "keyUp"]) await key(type, "`", "Backquote", 192);
 check(await page("document.getElementById('debug').hidden") && (await caption()).includes("W A S D walk"), "and hides it, the game not given the key");
 await page("document.getElementById('leave').click(), 1");
-check((await caption()).startsWith("The castle and its country: 4 of 24"), "the Map button comes back to the map");
+check((await caption()).startsWith("The castle and its country: 5 of 25"), "the Map button comes back to the map");
 // Leaving a battle changes the music fast: once the battle's set is
 // playing, the map's lines name a bridge (left: release), and the page
 // fades the battle out at its next bar line and plays the bridge
@@ -337,7 +337,7 @@ const fadeAt = await page("window.game.music().bridgeAt");
 check(fadeAt - walkLeftAt < walkLeft - 4, `at the walk's next bar line, not its phrase's end (${(fadeAt - walkLeftAt).toFixed(2)} s after leaving, ${walkLeft.toFixed(1)} s before the phrase's end)`);
 check(await until("window.game.music().playing === 'calm' && window.game.music().phrase.name.startsWith('calm-')", 8000), "and the map's calm plan comes in with it");
 check(await open("?hold&debug&fresh"), "the page starts with ?debug");
-check((await caption()).startsWith("The castle and its country: 24 of 24 places known"), "and every place is shown");
+check((await caption()).startsWith("The castle and its country: 25 of 25 places known"), "and every place is shown");
 await page("window.game.feed('choose 1 7'), 1");
 check((await caption()).startsWith("Siege Engineer (not built yet)."), "a place not built yet says what it will be");
 check((await page("document.querySelectorAll('#flat svg text:not([text-anchor])').length")) === 3, "in three lines under the map");
@@ -549,7 +549,8 @@ await page("document.getElementById('leave').click(), 1");
 // to keep to) where towers rise from the ground as you near the wall
 // and shoot while you are within their reach (games/walk/camp.xtl).
 // The clock held, ticks are fed one at a time, so the towers rise
-// where the goldens say.
+// where the goldens say. The fresh profile is a Soldier, whose calling
+// gives 2 more health on foot (world/callings.toml): 10, not 8.
 const campScene = () => page("document.querySelector('#flat svg metadata').textContent");
 const feedTicks = async (n) => { for (let i = 0; i < n; i++) await page("window.game.feed('tick 0.05'), 1"); };
 const heldFor = async (code, n) => {
@@ -559,7 +560,7 @@ const heldFor = async (code, n) => {
 };
 check(await open("?hold&debug&fresh"), "the map opens for the camp");
 await page("window.game.feed('choose 1 4'), 1");
-check((await caption()).startsWith("Row 22, column 14, facing north. Health 8 of 8."), `the winter camp is entered from the south, in good health (${(await caption()).slice(0, 50)})`);
+check((await caption()).startsWith("Row 22, column 14, facing north. Health 10 of 10."), `the winter camp is entered from the south, in good health (${(await caption()).slice(0, 50)})`);
 check(/tiles\('tent'/.test(await campScene()) && /particles\('fire'/.test(await campScene()), "its scene has tents and fires");
 check(!/piece\('archer'/.test(await campScene()), "and no tower stands yet: they are hidden in the ground");
 // No road margin: D held two seconds steps five tiles east of the road,
@@ -579,7 +580,7 @@ if (capture) {
 }
 await feedTicks(36);
 await page("window.game.feed('choose 3 87'), 1");
-check(/Health 8 of 8\./.test(await caption()), `it rises slowly: you are out of its reach before it shoots (${(await caption()).slice(0, 60)})`);
+check(/Health 10 of 10\./.test(await caption()), `it rises slowly: you are out of its reach before it shoots (${(await caption()).slice(0, 60)})`);
 // West along the wall and into the gate: won, and counted on the map.
 await heldFor(65, 20);
 await heldFor(87, 20);
@@ -594,7 +595,7 @@ await page("window.game.feed('choose 2 87'), 1");
 await feedTicks(84);
 check((await caption()).includes("A tower is rising"), `walking up the road, the caption warns of a tower rising (${(await caption()).slice(0, 90)})`);
 await feedTicks(67);
-check(/Hit! Health 7 of 8\./.test(await caption()), `then a tower's shot hits you (${(await caption()).slice(0, 60)})`);
+check(/Hit! Health 9 of 10\./.test(await caption()), `then a tower's shot hits you (${(await caption()).slice(0, 60)})`);
 await feedTicks(40);
 check(await until("document.title.endsWith(': ready')", 4000) && (await caption()).includes("1 won"), `walking straight up the road takes hits but wins the camp at Normal (${(await caption()).slice(0, 60)})`);
 // Novice: you cannot lose. W held into the towers' reach, then standing
@@ -609,7 +610,7 @@ await page("window.game.feed('key d'), window.game.feed('choose 1 4'), 1");
 check((await oneLine()).includes("Hint:"), `at Novice the camp's caption hints the way round (${(await oneLine()).slice(-80)})`);
 await heldFor(87, 120);
 await manyTicks(600);
-check(/^Row \d+, column 14,/.test(await oneLine()) && /Health 1 of 8\./.test(await oneLine()) && !(await oneLine()).includes("Shot down"), `at Novice the towers cannot shoot you down (${(await oneLine()).slice(0, 80)})`);
+check(/^Row \d+, column 14,/.test(await oneLine()) && /Health 1 of 10\./.test(await oneLine()) && !(await oneLine()).includes("Shot down"), `at Novice the towers cannot shoot you down (${(await oneLine()).slice(0, 80)})`);
 // Hard: the reckless way (into their reach, standing there) is shot down, and the walk holds there,
 // saying so and what to do; Enter tries again from the entrance, and B
 // gives up: back on the map, nothing won.
@@ -619,7 +620,7 @@ await heldFor(87, 120);
 await manyTicks(600);
 check(/^Row \d+, column 14,/.test(await oneLine()) && (await oneLine()).includes("Shot down: the attack is lost. Enter or click: try again; B or Esc: back to the map."), `at Hard, shot down, the walk holds and says what to do (${(await oneLine()).slice(0, 80)})`);
 await page("window.game.feed('key enter'), 1");
-check((await oneLine()).startsWith("Row 22, column 14, facing north. Health 6 of 6."), `Enter tries again from the entrance, health whole (${(await oneLine()).slice(0, 60)})`);
+check((await oneLine()).startsWith("Row 22, column 14, facing north. Health 8 of 8."), `Enter tries again from the entrance, health whole (${(await oneLine()).slice(0, 60)})`);
 await heldFor(87, 120);
 await manyTicks(600);
 await page("window.game.feed('key b'), 1");
@@ -893,7 +894,7 @@ check((await caption()).startsWith("Aldra the Witch (he)"), "Left and Right chan
 check(await page("!!document.querySelector('#flat svg g:not(#menu)')"), "the character is drawn beside the look");
 await front("look");
 await page("window.game.feed('key 5'), 1");
-check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1."), "Done goes home");
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1 Witch:"), "Done goes home");
 // The idle games are a reward (plan D27): a fresh profile's home does
 // not offer the treasury or the war chest, not even grayed.
 const homeWords = await page("document.querySelector('#flat svg').textContent");
@@ -904,7 +905,7 @@ check(await page("!!document.querySelector('#flat svg #menu')"), "the menu bar i
 for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "?", code: "Slash", modifiers: 8, windowsVirtualKeyCode: 191, nativeVirtualKeyCode: 191, text: type === "keyDown" ? "?" : undefined });
 check(await page("/Menu bar: H home/.test(document.querySelector('#flat svg #help')?.textContent)"), "? shows the help over the screen");
 await page("window.game.feed('key down'), 1");
-check(!(await page("!!document.querySelector('#flat svg #help')")) && (await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1."), "and a key closes it");
+check(!(await page("!!document.querySelector('#flat svg #help')")) && (await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1 Witch:"), "and a key closes it");
 await page("window.game.feed('key 1'), 1");
 check((await caption()).startsWith("Defend or attack?"), "Play asks for the side");
 await front("side");
@@ -942,7 +943,7 @@ check((await caption()).startsWith("Defend Fordhall"), "Map (Esc) leaves the lev
   check((await caption()).startsWith("Defend Fordhall"), "and Map leaves it for the level map again");
 }
 await page("document.getElementById('leave').click(), 1");
-check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1."), "and again goes back home");
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1 Witch:"), "and again goes back home");
 
 // What is won is kept: a place called done is still won after the page
 // is loaded again; starting over (home's Start over, Yes) forgets it,
@@ -985,6 +986,8 @@ check(/^The treasury/.test(await page("document.querySelector('#flat svg').textC
 await page("window.game.feed('choose 0 0'), 1");
 for (const k of ["1", "1", "3"]) await page(`window.game.feed('key ${k}'), 1`);
 check((await caption()).startsWith("Defend Fordhall") && await page("[...document.querySelectorAll('#flat svg #idle g.idle text')].map((x) => x.textContent).join('|') === 'T|The treasury'") && await page("/^The treasury \\(an idle game, unlocked\\): /.test(document.querySelector('#flat svg #idle g.idle circle > title')?.textContent)"), `the level map shows the treasury unlocked: a coin, its letter T and its name at the top right, with a tooltip (${(await caption()).slice(0, 60)})`);
+// The market is known from the start: its coin follows the treasury's.
+check(await page("[...document.querySelectorAll('#flat svg #idle g.market text')].map((x) => x.textContent).join('|') === 'M|The market'"), "the level map shows the market's coin, M, after the treasury's");
 await click(1140, 100);
 check(await until("/^The treasury/.test(document.querySelector('#flat svg').textContent)", 4000), "a click on its coin plays the treasury");
 // ?debug with profiles stored: the map of every place all the same (it
@@ -992,7 +995,7 @@ check(await until("/^The treasury/.test(document.querySelector('#flat svg').text
 // is the hall of deeds), and the save left as it was.
 const stored = await page("localStorage.getItem('evolving-game/castle.save')");
 check(await open("?hold&debug"), "loaded with ?debug, profiles stored");
-check((await caption()).includes("24 of 24 places known"), `?debug opens the map of every place though profiles are stored (${(await caption()).slice(0, 60)})`);
+check((await caption()).includes("25 of 25 places known"), `?debug opens the map of every place though profiles are stored (${(await caption()).slice(0, 60)})`);
 check(await page("localStorage.getItem('evolving-game/castle.save')") === stored, "and the stored save is untouched");
 // Every level shown (campaign.all, the key D of the realm's map, here
 // stored in a profile): the attacker's whole graph, eleven levels over

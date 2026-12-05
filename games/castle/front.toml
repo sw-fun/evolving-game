@@ -8,9 +8,11 @@ zones = ["../../world/zones.toml"]
 zone = ["realm"]
 
 # The callings a character may have, what each is, and the help it gives
-# when defending and when attacking.
+# when defending and when attacking (made true by world/callings.toml,
+# on foot and wherever things are bought, and by
+# games/defense/effects.toml in Castle Defense).
 callings = ["Soldier", "Merchant", "Spy", "Thief", "Witch/Warlock", "Engineer", "Herald"]
-calling-about = ["towers hit harder; troops are tougher", "the treasury earns more; things cost less", "maze maps start revealed; patrols are seen sooner", "more gold in the dungeon; a bigger haul in a heist", "ice and fire are stronger; storms help you", "towers and engines are cheaper to build", "deeds bring more renown; allies come sooner"]
+calling-about = ["more health on foot; towers hit harder; troops are tougher", "towers and creeps cost less; a richer start", "towers see you later and miss more; foes come weaker", "a faster run on foot; a richer start", "a smoke screen on foot (X) blinds towers; towers hit harder", "towers cost less to build and hit harder", "more experience from places won; allies come sooner"]
 # How a character is spoken of, chosen apart from the build.
 pronouns = ["he", "she", "they"]
 # The title of a Witch/Warlock: the player's choice.

@@ -13,6 +13,10 @@ title = ["The long bridge"]
 zones = ["../../world/zones.toml"]
 zone = ["crossing"]
 
+# What a character's calling gives on foot (a path from this file;
+# lib/Calling): here, a Thief's faster run.
+callings = ["../../world/callings.toml"]
+
 # The hour of the day, 0 to 24 (lib/Sky).
 time = ["16.75"]
 

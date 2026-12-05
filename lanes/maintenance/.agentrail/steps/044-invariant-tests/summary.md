@@ -1,0 +1,1 @@
+D58: invariants, naive bots and a seeded monkey in the gate; known-red list for what is still failing.

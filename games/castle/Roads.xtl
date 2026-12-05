@@ -30,6 +30,9 @@
 ## nothing and is opened by nothing here; its letter (the first of its
 ## title's second word: T the treasury, W the war chest) or a click on
 ## its coin goes there. Locked, there is no coin and no word of it.
+## The market (Market.xtl) is known from the start, and is a coin the
+## same way after them (M, "The market"), in a group of class market,
+## not idle.
 ##
 ## The arrows move to the joined level nearest that way; enter, space
 ## or a click on its circle takes it, if it is open
@@ -69,7 +72,7 @@
 l:mode := "roads"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won; a dim ring is a level\njoined to one you see, not yet known; a locked one says what it needs.\nArrows: move along a path to the level that way. Enter, space\nor a click on it: go there; rest the pointer on a level to read what it is.\nAn idle game unlocked (a coin at the top right): its letter or a click.\nB, Backspace or Esc: back.\n" c_at mn:help
+l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won; a dim ring is a level\njoined to one you see, not yet known; a locked one says what it needs.\nArrows: move along a path to the level that way. Enter, space\nor a click on it: go there; rest the pointer on a level to read what it is.\nAn idle game unlocked, or the market (a coin at the top right): its letter or a click.\nB, Backspace or Esc: back.\n" c_at mn:help
 
 h:tiers := "tutorial" "easy" "normal" "hard"
 ## The places of the grid, as written: a column or a row is a digit.
@@ -185,14 +188,18 @@ h:s_hown := { (joins, open) ->
   named := 0 < open
   (2 * 0 + named) + 0 + (n_ot named) & joins h:n_ear named
 }
+## What kind of coin a venue is, said before what it is about: an idle
+## game, unlocked (a reward), or the market (known from the start).
+h:k_ind := { (castle, i) -> "market" m_atch vn:k_ind (castle, i) ? ": "; " (an idle game, unlocked): " }
 # :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Int, (Box Char, Box Char, Box Char, c, d, e, Int, Box Char, f, Box Char), (Int, Int, g))
 ## The road of a world, from the file: (stage, numbers, road, mesh),
 ## the next level to play chosen (the first open one not done). The
 ## first level is open; a level joined to one won opens if what it
 ## needs is met; a level won stays open. With the world's campaign.all
 ## set (the key D on the realm's map), every level is open and shown.
-## The idle games known in the world (castle.toml's) follow the levels
-## in the venues' numbers, the why (what each is) and the titles.
+## The idle games known in the world (castle.toml's), and the market,
+## follow the levels in the venues' numbers, the why (what each is, said
+## with what kind of thing it is: h:k_ind) and the titles.
 l:n_ew := { (file, world, seed) ->
   side := 1 + 0 + 2 = world md:g_et "session.side"
   name := d_isclose side s_elect "defend" "attack"
@@ -205,8 +212,8 @@ l:n_ew := { (file, world, seed) ->
   open := 0 + all | (0 < done) | near & 0 < met
   next := w_here (0 < open) & 0 = done
   castle := (h:d_ir file) c_at file md:f_ield "castle"
-  idle := w_here (vn:i_dle castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
-  about := '{ i -> e_nclose vn:a_bout (castle, i) } e_ach idle
+  idle := w_here ((vn:i_dle castle) | vn:m_arket castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
+  about := '{ i -> e_nclose (h:k_ind (castle, i)) c_at vn:a_bout (castle, i) } e_ach idle
   named := '{ i -> e_nclose vn:t_itle (castle, i) } e_ach idle
   (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (file, world, side)), (places, joins, h:s_hown (joins, open)))
 }
@@ -272,9 +279,13 @@ h:i_dleAbout := { s j ->
   (_, _, (_, _, _, _, _, _, _, why, _, _), _) := s
   d_isclose ((l:c_ount s) + j) s_elect why
 }
+## Is the j-th coin an idle game (unlocked as a reward), not the
+## market? Said by what it is about (h:k_ind).
+h:u_nlocked := { s j -> " (" m_atch 2 t_ake s h:i_dleAbout j }
 ## The j-th idle game's coin: its middle (x, y), from the top right
-## along the title's line, 260 apart, above the room for the mesh.
-h:c_oin := { j -> (1140 - 260 * j - 1) c_at 100 }
+## along the title's line, 220 apart (so three fit beside the title),
+## above the room for the mesh.
+h:c_oin := { j -> (1140 - 220 * j - 1) c_at 100 }
 ## The j-th idle game's key: the first letter of its title's second
 ## word (T the treasury, W the war chest), small; none ("") if there is
 ## none, or it is a key the map or its menu bar already takes.
@@ -534,19 +545,20 @@ h:l_evel := { s k ->
 h:i_dleSvg := { s j ->
   (x, y) := (f_irst h:c_oin j, 2 s_elect h:c_oin j)
   name := s h:i_dleName j
-  tip := name c_at " (an idle game, unlocked): " c_at s h:i_dleAbout j
+  tip := name c_at s h:i_dleAbout j
   coin := tip h:t_ipped (x, y, 26, "#e0b84a", "#1c160c", 3) h:c_ircle ""
   letter := (x, y + 9, 26, "#1c160c", 1) h:t_ext st:u_pper s h:l_etter j
   words := "<text x=\"" c_at (f_ormat x - 38) c_at "\" y=\"" c_at (f_ormat y + 7) c_at "\" font-size=\"20\" fill=\"#f2ead8\" text-anchor=\"end\">" c_at (h:e_scape name) c_at "</text>"
-  "<g class=\"idle\">" c_at coin c_at letter c_at words c_at "</g>"
+  "<g class=\"" c_at (d_isclose (1 + s h:u_nlocked j) s_elect "market" "idle") c_at "\">" c_at coin c_at letter c_at words c_at "</g>"
 }
 ## The j-th idle game in words: its name, and that its letter or a
 ## click goes there.
 h:i_dleSaid := { s j ->
   key := st:u_pper s h:l_etter j
   name := s h:i_dleName j
-  0 = t_ally key ? name c_at ", unlocked: click it. "
-  name c_at ", unlocked: press " c_at key c_at " or click it. "
+  how := d_isclose (1 + s h:u_nlocked j) s_elect ": " ", unlocked: "
+  0 = t_ally key ? name c_at how c_at "click it. "
+  name c_at how c_at "press " c_at key c_at " or click it. "
 }
 ## A join drawn, a row (from, to) of the joins: a road between the two
 ## circles, dim where it leads to an outline.

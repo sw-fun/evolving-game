@@ -1,0 +1,18 @@
+# A callings file with a base that is no number (lib/Calling).
+callings = ["soldier", "spy"]
+advantages = ["health", "sight"]
+advantage-fields = ["calling", "base", "step", "cap", "says"]
+
+[advantage.health]
+calling = "soldier"
+base = "two"
+step = "1"
+cap = "6"
+says = "{} more health"
+
+[advantage.sight]
+calling = "spy"
+base = "0.5"
+step = "0.25"
+cap = "1.5"
+says = "towers see you {} tiles closer"

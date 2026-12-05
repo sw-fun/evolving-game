@@ -23,14 +23,15 @@ glow = ["20"]
 # What lies at the ends of dead ends: the deck is dealt, shuffled by the
 # seed, one find to a dead end (but where you start and the way out),
 # as many as there are dead ends or cards. Each card names a find.
-# Taking one sets a name of the world to its amount (a fact: gear), or
-# adds its amount to a resource (gold, experience); a find with back 1
+# Taking one sets a name of the world to its amount (a fact), or adds
+# its amount to a resource or to gear (gold, experience; a free tower or
+# a free creep, spent in the next battle); a find with back 1
 # is a monster: you beat it off, and it drives you a step back. Its
 # words are said as you take it, and its mark is its color in the view
 # and on the mini map. What you take comes out with you by the way out.
-finds = ["gold", "shield", "helm", "rat"]
+finds = ["gold", "shield", "helm", "rat", "tower", "creep"]
 find-fields = ["says", "name", "amount", "back", "mark"]
-deck = ["gold", "gold", "gold", "shield", "helm", "rat", "rat"]
+deck = ["gold", "gold", "gold", "shield", "helm", "rat", "rat", "tower", "creep"]
 
 [find.gold]
 says = "A purse in the dust: 15 gold."
@@ -60,3 +61,16 @@ amount = "5"
 back = "1"
 mark = "#e63946"
 
+[find.tower]
+says = "A tower-wright's token: a free tower in your next defense."
+name = "gear.free-tower"
+amount = "1"
+back = "0"
+mark = "#ffb703"
+
+[find.creep]
+says = "A recruiter's token: a free creep in your next siege."
+name = "gear.free-creep"
+amount = "1"
+back = "0"
+mark = "#fb8500"

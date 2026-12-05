@@ -27,9 +27,12 @@
 ##   numbers  gold, lives, the tower chosen (1 to 3), the time in
 ##            seconds, how many waves have been sent, the last thing
 ##            said (a number into h:said), the gap between enemies of
-##            a wave, then when each wave was sent (-1: not yet)
+##            a wave, the free towers left and those brought (the
+##            world's gear.free-tower, found in the dungeon and the gate
+##            maze), then when each wave was sent (-1: not yet)
 ## Import: "df:" u_se< "Defending"
 
+"cl:" u_se< "Calling"
 "md:" u_se< "Mode"
 "sk:" u_se< "Sky"
 "sm:" u_se< "Sim"
@@ -45,7 +48,7 @@ l:mode := "defense"
 l:help := "Enemies come up the road in waves, over the bridge, to the castle gate. Each that reaches it costs a life.\n1, 2, 3: choose a tower to build: archer (quick, far), fire (hurts all round its target), ice (slows).\nClick open ground to build the tower chosen there, if you have the gold.\nSpace: send the next wave. Enemies that fall pay gold. See off the last wave to win."
 
 ## What the game last said, by number (the first is nothing).
-h:said := "" "Built." "Towers stand on open ground." "A tower stands there already." "Not enough gold." "The next wave is coming." "Every wave has been sent."
+h:said := "" "Built." "Towers stand on open ground." "A tower stands there already." "Not enough gold." "The next wave is coming." "Every wave has been sent." "Built free: a tower-wright's token is spent." "Built free: that was the last free tower."
 
 ### Reading the level
 
@@ -103,12 +106,13 @@ h:o_ne := { (tiles, _, _) -> (tiles, 1 r_eshape 0, 1 r_eshape 1) }
 ## A level from a scenario's file, in a world, with a seed: its map lit
 ## as its hour is, its road, its towers', enemies' and waves' numbers,
 ## no tower built, no enemy come. The gold the world holds
-## (resource.gold) is added to what the level starts with. A scenario that is wrong is the error
+## (resource.gold) is added to what the level starts with, and the free
+## towers it holds (gear.free-tower) are brought. A scenario that is wrong is the error
 ## bad-scenario.
 l:n_ew := { (file, world, seed) ->
   map := md:m_ap file
   stage := md:s_tage file
-  e := h:e_ffects (file, world)
+  e := (file, world) h:g_ifted h:e_ffects (file, world)
   read := file h:t_able ("tower", "towers", "tower-fields", 6)
   towers := o_\ (6 c_at f_irst s_hape read) r_eshape ((3 s_elect e) * f_irst_2 read) c_at (2 s_elect_2 read) c_at ((4 s_elect e) * 3 s_elect_2 read) c_at (4 s_elect_2 read) c_at (5 s_elect_2 read) c_at 6 s_elect_2 read
   foe := file h:t_able ("enemy", "enemies", "enemy-fields", 4)
@@ -118,7 +122,8 @@ l:n_ew := { (file, world, seed) ->
   hp := (f_loor f_irst_2 cast) s_elect f_irst_2 enemies
   foes := o_\ (3 c_at t_ally hp) r_eshape hp c_at ((t_ally hp) r_eshape -1.0) c_at (t_ally hp) r_eshape 0.0
   start := ((f_irst e) * file md:r_ule ("start", "gold")) + f_loat world md:g_et "resource.gold"
-  n := start c_at (1.0 m_ax (2 s_elect e) + file md:r_ule ("start", "lives")) c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at waves r_eshape -1.0
+  free := f_loat world md:g_et "gear.free-tower"
+  n := start c_at (1.0 m_ax (2 s_elect e) + file md:r_ule ("start", "lives")) c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at free c_at free c_at waves r_eshape -1.0
   facts := (file md:l_ist "won-facts", file md:l_ist "lost-facts")
   (stage, (file, seed) md:r_oads t_ally hp, (towers, enemies, cast, facts), 0 7 r_eshape 0.0, foes, n)
 }
@@ -139,6 +144,15 @@ h:e_ffects := { (file, world) ->
   bonus := h:b_onus (callings, c)
   both := (k s_elect levels) * bonus
   (f_irst both) c_at ((2 s_elect k s_elect levels) + 2 s_elect bonus) c_at 2 d_rop both
+}
+## The effects with the calling's advantages in Castle Defense (lib/Calling,
+## where the scenario names a callings file): a Merchant's price (the
+## towers cost that share less) and an Engineer's towers (they do that
+## share more damage).
+h:g_ifted := { (file, world) e ->
+  less := (file, world) cl:a_dvantage "price"
+  more := (file, world) cl:a_dvantage "towers"
+  (2 t_ake e) c_at ((3 s_elect e) * 1.0 - less) c_at ((4 s_elect e) * 1.0 + more) c_at 5 s_elect e
 }
 ## The row of the difficulty chosen: Normal (the third) if none is.
 h:l_evel := { (chosen, n) ->
@@ -212,7 +226,7 @@ h:t_ick := { s dt ->
   now := dt + 4 s_elect n
   long := h:e_nd road
   kind := f_loor f_irst_2 cast
-  mine := (f_loor 2 s_elect_2 cast) s_elect 7 d_rop n
+  mine := (f_loor 2 s_elect_2 cast) s_elect h:w_aves n
   due := (mine >= 0.0) & now >= mine + (7 s_elect n) * (3 s_elect_2 cast) - 1.0
   hp := f_irst_2 foes
   slow := 3 s_elect_2 foes
@@ -231,8 +245,11 @@ h:t_ick := { s dt ->
 
 ## The numbers with what was last said set.
 h:s_aying := { n k -> (5 t_ake n) c_at (f_loat k) c_at 6 d_rop n }
+## When each wave was sent (-1: not yet), the numbers' last part.
+h:w_aves := { n -> 9 d_rop n }
 ## A tower of the kind chosen built on the tile under a point of the
-## picture, if that is grass, free and paid for; else what is wrong is
+## picture, if that is grass, free and paid for (a free tower carried
+## pays for it, the first spent before any gold); else what is wrong is
 ## what was last said.
 h:b_uild := { s xy ->
   (stage, _, _, _, _, _) := s
@@ -249,18 +266,20 @@ h:b_uildAt := { s rk ->
   taken := ((2 s_elect_2 towers) = f_loat f_irst rk) & (3 s_elect_2 towers) = f_loat 2 s_elect rk
   0 < '+ r_/ taken c_at 0 = 1 ? (stage, road, level, towers, foes, n h:s_aying 3)
   kind := f_loor 3 s_elect n
+  free := 8 s_elect n
+  made := (f_loat kind) c_at (f_loat rk) c_at 0.0 0.0 0.0 9.0
+  free >= 1.0 ? (stage, road, level, towers c_at 1 7 r_eshape made, foes, ((7 t_ake n) c_at (free - 1.0) c_at 8 d_rop n) h:s_aying 7 + free < 2.0)
   cost := f_irst kind s_elect tt
   cost > f_irst n ? (stage, road, level, towers, foes, n h:s_aying 4)
-  made := (f_loat kind) c_at (f_loat rk) c_at 0.0 0.0 0.0 9.0
   (stage, road, level, towers c_at 1 7 r_eshape made, foes, (((f_irst n) - cost) c_at 1 d_rop n) h:s_aying 1)
 }
 ## The next wave sent now, if one is left.
 h:s_end := { s ->
   (stage, road, level, towers, foes, n) := s
   sent := f_loor 5 s_elect n
-  waves := (t_ally n) - 7
+  waves := t_ally h:w_aves n
   sent >= waves ? (stage, road, level, towers, foes, n h:s_aying 6)
-  n2 := ((4 t_ake n) c_at (f_loat sent + 1) c_at 5.0 c_at (7 s_elect n) c_at (sent t_ake 7 d_rop n) c_at (4 s_elect n) c_at (sent + 1) d_rop 7 d_rop n)
+  n2 := ((4 t_ake n) c_at (f_loat sent + 1) c_at 5.0 c_at (3 t_ake 6 d_rop n) c_at (sent t_ake h:w_aves n) c_at (4 s_elect n) c_at (sent + 1) d_rop h:w_aves n)
   (stage, road, level, towers, foes, n2)
 }
 ## A tower chosen by its key: 1, 2 or 3.
@@ -293,7 +312,7 @@ l:s_tatus := { s ->
   (_, road, _, _, foes, n) := s
   (2 s_elect n) <= 0.0 ? md:lost
   gone := ((2 s_elect_2 foes) >= 0.0) & n_ot h:o_ut (road, f_irst_2 foes, 2 s_elect_2 foes)
-  ((f_loor 5 s_elect n) = (t_ally n) - 7) & '& r_/ gone ? md:won
+  ((f_loor 5 s_elect n) = t_ally h:w_aves n) & '& r_/ gone ? md:won
   md:playing
 }
 
@@ -311,19 +330,27 @@ l:c_ount := { s ->
   (f_loor 2 t_ake n) c_at (f_loor 5 s_elect n) c_at (t_ally towers) c_at ('+ r_/ out) c_at ('+ r_/ (prog >= 0.0) & (hp <= 0.0) & n_ot through) c_at '+ r_/ through
 }
 ## The line under the picture: how it stands, the tower chosen and its
-## cost, and what was last said.
+## cost, the free towers left (when any were brought), and what was
+## last said.
 h:c_aption := { s ->
   (_, _, level, _, _, n) := s
   (tt, _, _, _) := level
   c := l:c_ount s
   kind := f_loor 3 s_elect n
   name := d_isclose kind s_elect "archer" "fire" "ice"
-  how := @ f_ormat< "Gold {f_irst c}, lives {2 s_elect c}, wave {3 s_elect c} of {(t_ally n) - 7}. Building: {name} ({f_loor f_irst kind s_elect tt} gold)."
+  how := (@ f_ormat< "Gold {f_irst c}, lives {2 s_elect c}, wave {3 s_elect c} of {t_ally h:w_aves n}. Building: {name} ({f_loor f_irst kind s_elect tt} gold).") c_at h:f_ree n
   end := d_isclose (1 + l:s_tatus s) s_elect "" " The castle stands: every wave is beaten." " The gate has fallen." ""
   said := d_isclose (1 + f_loor 6 s_elect n) s_elect h:said
   0 < t_ally end ? how c_at end
   0 < t_ally said ? how c_at " " c_at said
   how c_at " 1 2 3 choose a tower, a click on open ground builds it, space sends a wave."
+}
+## The free towers left, said when any were brought: how many, or
+## that none is left.
+h:f_ree := { n ->
+  0.0 = 9 s_elect n ? ""
+  0.0 = 8 s_elect n ? " Free towers: none left."
+  @ f_ormat< " Free towers: {f_loor 8 s_elect n} (the next tower built costs nothing)."
 }
 # :: (Any a, Num b, Num c, Any d, Num e, Any f) => (a, (b, Int, Int), (c, d, e, f), Float, Float, Float) -> (a, Box Char, Box Char, Float, Char)
 ## What to show (lib/View): the battlefield, every enemy and every
@@ -370,15 +397,22 @@ l:v_iew := { s ->
 ## the world; won, and the bridge is held and the world's gold is what
 ## was left at the end (the world's gold was spent here, so it is set,
 ## not added to), and it brings experience: 10 a wave and 2 a life
-## left.
+## left. Free towers brought went into the battle: played to its end,
+## won or lost, the world keeps those not used (set; not named when none
+## was brought).
 l:o_utcome := { s ->
   (_, _, level, _, _, n) := s
   (_, _, _, (won, lost)) := level
   status := l:s_tatus s
   status = md:playing ? (md:left, md:nothing, md:nothing)
-  status = md:lost ? (md:lost, h:f_acts (e_nclose "fact.gate-breached") c_at lost, md:nothing)
-  xp := (10 * (t_ally n) - 7) + 2 * f_loor 2 s_elect n
-  (md:won, (h:f_acts (e_nclose "fact.defense-won") c_at won) md:s_et ("resource.gold", f_loor f_irst n), md:nothing md:s_et ("resource.xp", xp))
+  status = md:lost ? (md:lost, n h:k_ept h:f_acts (e_nclose "fact.gate-breached") c_at lost, md:nothing)
+  xp := (10 * t_ally h:w_aves n) + 2 * f_loor 2 s_elect n
+  (md:won, (n h:k_ept h:f_acts (e_nclose "fact.defense-won") c_at won) md:s_et ("resource.gold", f_loor f_irst n), md:nothing md:s_et ("resource.xp", xp))
+}
+## Changes with the free towers left set, when any were brought.
+h:k_ept := { n changes ->
+  0.0 = 9 s_elect n ? changes
+  changes md:s_et ("gear.free-tower", f_loor 8 s_elect n)
 }
 ## The world's changes that set each of some names to 1: a level's facts
 ## (fact.defense-won or fact.gate-breached, and the scenario's own

@@ -45,10 +45,10 @@ Bob of the Craggy Coast: Thief, level 1, 5 places held
 Free a slot
 Settings
 1 2
-Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 2. Experience 120, gold 0. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 2 Soldier: 3 more health on foot. Experience 120, gold 0. Play
 Defend Fordhall: build towers, hold the walls
 Attack Skerryhold: raise an army, break the gate
-Bob the Thief (he). For Crimson the Cruel and the Craggy Coast. Level 1. Experience 0, gold 0. Play
+Bob the Thief (he). For Crimson the Cruel and the Craggy Coast. Level 1 Thief: you run 20% faster. Experience 0, gold 0. Play
 Defend Skerryhold: build towers, hold the walls
 Attack Fordhall: raise an army, break the gate
 2
@@ -108,7 +108,7 @@ Cyd of the Lowlands: Spy, level 1, 0 places held
 Dee of the Lowlands: Herald, level 2, 2 places held
 Free a slot
 Settings
-Ann the Soldier (she). For Blue-blood the Pure and the Lowlands. Level 3. Experience 250, gold 40. Play
+Ann the Soldier (she). For Blue-blood the Pure and the Lowlands. Level 3 Soldier: 4 more health on foot. Experience 250, gold 40. Play
 profile 1
 front.name.ann 1
 character.calling 1
@@ -140,11 +140,11 @@ outcome: won
   changes character.kingdom 1
   changes front.slot 1
   changes front.name.ann 1
-Dee the Herald (he). For Blue-blood the Pure and the Lowlands. Level 2. Experience 120, gold 0. Play
+Dee the Herald (he). For Blue-blood the Pure and the Lowlands. Level 2 Herald: 25% more experience from places won. Experience 120, gold 0. Play
 Free a slot. Choose the game to forget; its slot is then empty. Ann of the Lowlands: Soldier, level 3, 3 places held
 Player of the Lowlands: Merchant, level 2, 2 places held
 Empty: begin a new game
 Empty: begin a new game
 Free a slot
 Settings
-Player the Merchant (he). For Blue-blood the Pure and the Lowlands. Level 2. Experience 140, gold 25. Play
+Player the Merchant (he). For Blue-blood the Pure and the Lowlands. Level 2 Merchant: towers and creeps cost 12.5% less. Experience 140, gold 25. Play

@@ -1,0 +1,12 @@
+# A market whose good is kept under no gear name: the message names gear.
+mode = ["market"]
+title = ["A bad market"]
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+picture = ["art/block-castle-bazaar.jpg"]
+how = ["1 2: buy."]
+names = ["Armor", "Gold"]
+gear = ["gear.armor", "resource.gold"]
+costs = ["50", "40"]
+most = ["3", "3"]
+spent = ["In a siege.", "Everywhere."]

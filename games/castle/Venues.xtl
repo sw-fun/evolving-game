@@ -98,3 +98,7 @@ l:u_nlocked := { (file, before, after) ->
 ## Which venues are idle games (of kind idle, the treasury, or chest,
 ## the war chest), 1 or 0 each.
 l:i_dle := { file -> '{ x -> ("idle" m_atch d_isclose x) | "chest" m_atch d_isclose x } e_ach 2 s_elect_2 h:t_able file }
+# :: Truthy a => Char -> a
+## Which venues are the market (of kind market), 1 or 0 each: known
+## from the start, a coin on the level maps as an idle game is.
+l:m_arket := { file -> '{ x -> "market" m_atch d_isclose x } e_ach 2 s_elect_2 h:t_able file }

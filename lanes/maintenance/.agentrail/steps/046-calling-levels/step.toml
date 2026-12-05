@@ -1,9 +1,9 @@
 number = 46
 slug = "calling-levels"
-status = "pending"
+status = "completed"
 description = "D61: an advantage grows with the profile's level (experience from places won ..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T00:41:54"
-commits = []
-reserved_for = "agent: callings and market"
+completed_at = "2026-12-05T09:41:39"
+commits = ["ee049c40a7f81515424980a21f3e2ba930631bbd"]

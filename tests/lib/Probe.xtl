@@ -1,0 +1,129 @@
+## Probe: what the headless checks share (docs/plan.md D58): the
+## verdict lines they print, the keys as the page gives them, what a
+## player sees of a view, the clock for a tick's budget, and the
+## obvious play of a first-timer in each kind of level. The checks are
+## tests/invariants/*.xtl and tests/bots/naive.xtl; scripts/invariants.sh
+## runs them with tests/lib on XETAL_PATH, from games/castle.
+## Import: "pb:" u_se< "Probe"
+"md:" u_se< "Mode"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"vw:" u_se< "View"
+"w:" u_se< "World"
+
+### Verdicts
+
+## A check's line: "ok: NAME: what was seen" or "FAIL: NAME: why",
+## printed; 0 for ok, 1 for a failure, to be summed.
+l:v_erdict := { (name, good, said) ->
+  _ := p_rint! (d_isclose (1 + 0 + good) s_elect "FAIL: " "ok: ") c_at name c_at ": " c_at said
+  0 + n_ot good
+}
+## The end of a check: an error (exit status 1) when any failed.
+l:e_nd := { fails ->
+  0 < fails ? "invariant-failed" []S_IGNAL (f_ormat fails) c_at " check(s) failed"
+  0
+}
+
+### Keys
+
+## The keys the page gives (web/static/app.js), by the names it gives
+## them, and the key code it also sends ("choose 2 CODE" down, "choose
+## 3 CODE" up) for the modes that hold keys.
+l:names := "up" "down" "left" "right" "home" "end" "enter" "backspace" "space" "a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o" "p" "q" "r" "s" "t" "u" "v" "w" "x" "y" "z" "0" "1" "2" "3" "4" "5" "6" "7" "8" "9" "?"
+l:codes := 38 40 37 39 36 35 13 8 32 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 48 49 50 51 52 53 54 55 56 57 191
+## The keys a menu is moved and taken with: what a mode that takes any
+## key is pressed with.
+l:moves := "up" "down" "left" "right" "enter" "space" "backspace"
+## The key code of a key's name.
+l:c_ode := { name -> f_ormat (f_irst (l:names i_ndexOf e_nclose name) c_at 1) s_elect l:codes c_at 0 }
+## A key pressed as the page gives it, then a tick, then let go: the
+## event lines.
+l:p_ress := { name -> (e_nclose "key " c_at name) c_at (e_nclose "choose 2 " c_at l:c_ode name) c_at (e_nclose "tick 0.05") c_at e_nclose "choose 3 " c_at l:c_ode name }
+## The keys a mode says it takes (its legal lines "key NAME"), by name:
+## help legal. For a mode that takes any key ("key KEY", a capital
+## word), the keys that move and take in a menu that its help names
+## (the arrows by "arrows"), or all of them when it names none. The
+## sound's keys are the loop's.
+l:k_eys := { help legal ->
+  keys := '{ l -> "key " m_atch 4 t_ake (d_isclose l) c_at "    " } e_ach legal
+  words := '{ l -> e_nclose 4 d_rop d_isclose l } e_ach keys r_eplicate legal
+  any := '{ w -> (1 < t_ally d_isclose w) & 0 = '+ r_/ 0 c_at n_ot (d_isclose w) m_ember? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" } e_ach words
+  own := ('{ w -> e_nclose st:l_ower d_isclose w } e_ach (n_ot any) r_eplicate words)
+  named := (own m_ember? l:names) r_eplicate own
+  u_nique named c_at (0 < '+ r_/ 0 c_at any) r_eplicate h:m_oves help
+}
+## The menu keys a help names, as it writes them (a capital, but space
+## may be written small), all of them when it names none.
+h:written := " Up" " Down" " Left" " Right" " Enter" " Space" " Backspace"
+h:m_oves := { help ->
+  said := " " c_at ("\n" " ") st:r_eplace help
+  arrows := (" Arrow" st:i_nfix? said) | " arrow" st:i_nfix? said
+  named := '{ k -> ((k <= 4) & arrows) | ((d_isclose k s_elect h:written) st:i_nfix? said) | (k = 6) & " space" st:i_nfix? said } e_ach r_ange t_ally l:moves
+  0 = '+ r_/ 0 c_at 0 + named ? l:moves
+  named r_eplicate l:moves
+}
+
+### What is seen
+
+## What a player sees of a view: its caption and its picture, one text.
+l:s_een := { v -> (vw:c_aption v) c_at vw:p_icture v }
+## The first whole number in a caption (the coins of an idle game: "The
+## treasury. 15 coins, ..."), or -1 when it has none.
+l:c_ount := { caption ->
+  words := st:w_ords caption
+  is := '{ w -> h:w_hole d_isclose w } e_ach words
+  0 = '+ r_/ 0 c_at is ? -1
+  f_irst n_umbers d_isclose f_irst is r_eplicate words
+}
+h:w_hole := { w -> (0 < t_ally w) & 0 = '+ r_/ 0 c_at n_ot w m_ember? "0123456789" }
+
+### The clock
+
+## Milliseconds since midnight, for a tick's budget (never in a rule).
+l:n_ow := { @ -> t := []TS; (7 s_elect t) + 1000 * (6 s_elect t) + 60 * (5 s_elect t) + 60 * 4 s_elect t }
+
+### Obvious play
+
+## Ticks of so many seconds, for so many seconds.
+l:t_icks := { (dt, seconds) -> (f_loor 0.5 + seconds / dt) r_eshape e_nclose "tick " c_at f_ormat dt }
+## A key held for so many seconds (the page's choose 2 CODE, ticks of a
+## tenth, choose 3 CODE).
+l:h_old := { (name, seconds) -> (e_nclose "choose 2 " c_at l:c_ode name) c_at (l:t_icks (0.1, seconds)) c_at e_nclose "choose 3 " c_at l:c_ode name }
+## Where a first-timer builds in Castle Defense: open ground beside the
+## road, nearest the gate first (rows and columns of the map as the
+## level sees it, "choose R C").
+l:s_pots := { file ->
+  map := md:m_ap file
+  kinds := w:t_iles map
+  (rows, cols) := (f_irst s_hape kinds, 2 s_elect s_hape kinds)
+  (tiles, _, ends) := (file, 1) md:r_oads 1
+  route := r_ev (1 + f_irst ends) t_ake tiles
+  (rr, cc) := (f_irst_2 route, 2 s_elect_2 route)
+  n := t_ally rr
+  r2 := r_avel o_\ (4 c_at n) r_eshape (rr - 1) c_at (rr + 1) c_at rr c_at rr
+  c2 := r_avel o_\ (4 c_at n) r_eshape cc c_at cc c_at (cc - 1) c_at cc + 1
+  inside := (r2 >= 1) & (r2 <= rows) & (c2 >= 1) & c2 <= cols
+  at := (cols * (inside r_eplicate r2) - 1) + inside r_eplicate c2
+  ground := 1 = at s_elect r_avel kinds
+  ok := u_nique ground r_eplicate at
+  '{ i -> e_nclose "choose " c_at (f_ormat 1 + (i - 1) d_iv cols) c_at " " c_at f_ormat 1 + (i - 1) m_od cols } e_ach ok
+}
+## The k-th wave's spots: the next two (fewer when they run out).
+l:n_ext := { (spots, k) ->
+  rest := (2 * k - 2) d_rop spots
+  (2 m_in t_ally rest) t_ake rest
+}
+## A first-timer's Castle Defense: every wave, the first tower offered
+## (the key 1) tried at the next two spots beside the road, the wave
+## sent, and twelve seconds watched; then a minute more.
+l:d_efend := { file ->
+  spots := l:s_pots file
+  w_ave := { k -> (e_nclose "key 1") c_at (l:n_ext (spots, k)) c_at (e_nclose "key space") c_at l:t_icks (0.1, 12.0) }
+  (w_ave 1) c_at (w_ave 2) c_at (w_ave 3) c_at (w_ave 4) c_at (w_ave 5) c_at l:t_icks (0.1, 60.0)
+}
+## A first-timer's siege: the creep the game starts with sent (space)
+## every second, for two minutes.
+l:a_ttack := { file -> 360 r_eshape "key space" "tick 0.5" "tick 0.5" }
+## A first-timer on foot: straight on (W held) for a minute.
+l:w_alk := { file -> l:h_old ("w", 60.0) }

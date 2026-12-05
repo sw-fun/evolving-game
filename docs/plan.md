@@ -1309,6 +1309,99 @@ defaults drawn from the repositories above.
     budget kept.
   An agent whose change breaks an invariant reports it and does not
   change the invariant; an invariant changes only with the user.
+  - As built (maintenance step 044): `just invariants`
+    (`scripts/invariants.sh`), run by the gate as one job. Every check
+    prints `ok: NAME: what was seen` or `FAIL: NAME: why`; the
+    programs are X_eTaL, run from `games/castle` with `tests/lib` on
+    the path (`tests/lib/Probe.xtl`: the verdict lines, the keys as
+    the page gives them, what a player sees, the clock, the obvious
+    play), and they play each mode through `lib/Mode`'s loop
+    (`md:r_esult`: an event a mode does not take never reaches it).
+    `tests/invariants/known-red.txt` names the checks known to fail
+    until their fix lands: the gate reports them by name as expected
+    failures; a name removed makes its check binding, a listed check
+    that passes is said, and a name no check prints fails the gate.
+    The parts, each with its time alone on this machine (all run at
+    once, about 30 s; beside the gate's other jobs, about 55 s, so the
+    gate, about two minutes, takes no longer: its slowest jobs, the
+    castle's and Castle Defense's goldens, take longer still):
+  - `levels.xtl` (25 s): reach-defend and reach-attack (from a new
+    profile, winning every open level, its venue done and the facts
+    its scenario's win sets, `won-facts` and `way`, opens every level
+    of the side); second-SIDE-novice and -normal (the tutorial played
+    the obvious way opens a second level); novice-SIDE-ID for every
+    level of both sides (at Novice, the obvious play and a careless
+    one, played to their end, are never lost). The obvious play by
+    kind: Castle Defense, the key 1 and an archer at the next two
+    spots of open ground beside the road, nearest the gate first, then
+    the wave sent and twelve seconds watched, five times; a siege,
+    space every second; on foot, W held a minute; a talk, the first
+    answer; a maze or the dungeon, ahead and right. The careless:
+    every wave at once with nothing built; nothing sent or standing
+    still; the last answer.
+  - `idle.xtl` (3 s): idle-rises-NAME (the count, the caption's first
+    number, rises second by second for three seconds after the key 1
+    has bought something) and idle-waiting-NAME (sat at twenty minutes,
+    buying all it can, ten seconds a tick: in all at most a won
+    battle's best, 281, and in the twentieth minute at most a battle's
+    minute, 93; D30's measure), for the treasury and the war chest,
+    from a profile with the first bridge held.
+  - `keys.xtl` (9 s): keys-MODE for every mode where a player meets it
+    (twenty: the splash, the front door, both level maps, the realm's
+    map, the reward card, a placeholder, a painting's card, the hall,
+    both idle games, the troll, Castle Defense, a siege, two walks,
+    both mazes, the dungeon, the walk game): every key it takes (its
+    legal `key NAME` lines; for one that takes any key, the menu keys
+    its help names) given as the page gives it (the key, its code down,
+    a tick, its code up), then again from there, must change the
+    caption or the picture, or end the mode, against a tick alone.
+  - `budget.xtl` (9 s): tick-budget, twelve modes ticked as the loop
+    does, a view drawn after each tick; a mode's time is the best of
+    three runs of ten ticks; the heaviest (the city, about 21 ms) must
+    be at most 50 ms. Beside the gate's other jobs it measured up to
+    52 ms, so when over budget it is measured again once the other
+    checks are done, and that is the verdict.
+  - `monkey.xtl` (20 s): monkey-MODE in nineteen modes, 80 events each
+    from `lib/Rng` (seed 2026, a stream a mode): half ticks, the rest
+    the mode's keys and clicks anywhere; restarted when the mode ends.
+    Each must have no fault (every step and view trapped) and never
+    nine keys or clicks in a row that leave the picture as it was (the
+    page's "Stuck?"). Each mode's time an event is said, not judged
+    (a mean over keys and clicks beside the gate's other jobs is the
+    machine's load; the budget is budget.xtl's).
+  - The naive players, `tests/bots/` (20 s each, the four at once):
+    bot-SIDE-novice and -normal. `naive.xtl` prints a first-timer's
+    events: past the splash, a new profile (Naive, a Soldier), Play,
+    the side, the difficulty, then twice the first open level taken
+    (Enter, and Enter again past a card) and played the obvious way
+    whatever it is (the key 1, the next spots of the level the map
+    offers, space, W held, a dozen seconds of ticks of 0.25, five
+    times; then half a minute). The castle's program plays them
+    (`play.xtl`, pictures to a temporary folder, about 110 MB a run,
+    removed); `judge.xtl` reads the level map's captions it printed:
+    at the last, a level won and one open and not won.
+  - Skipped, for speed or because the command line cannot: the monkey
+    gives 80 events a mode, not thousands; a key is pressed twice, not
+    in every state; Novice is tried with two plays a level, not every
+    script; the naive players play two levels, not a campaign; the
+    tick budget is the heaviest of twelve modes, not every scenario.
+    The naive players do not buy in the treasury: at the command line
+    nothing is kept between the profile's home and the map (play.xtl
+    keeps the world only in a browser), so a profile back at its home
+    has lost its winnings and the treasury is not known; the idle
+    games' buying is checked by idle.xtl on the mode instead.
+  - Red on their first run, against the main of 2026-12-02: the winter
+    camp (novice-attack-camp, second-attack-novice and -normal,
+    bot-attack-novice and -normal: walked straight at the gate, shot
+    down at Novice, and nothing else open) and the idle games
+    (idle-rises-treasury and -warchest; keys-treasury and -warchest,
+    a buy that cannot be paid saying nothing), as expected; and, not
+    known before: the second maze's chaser catches a Novice
+    (novice-defend-ray-maze, novice-attack-ray-maze); keys that change
+    nothing and say nothing in the front door, both level maps, the
+    hall, Castle Defense, a siege and both mazes; and the monkey in
+    the front door (arrows and clicks while a name is typed: eleven in
+    a row unanswered). All are in known-red.txt, each with why.
 
 - D59. An unlocked idle game is on the level map too
   (feedback F36: a player won the first bridge, the treasury unlocked
@@ -1406,7 +1499,6 @@ defaults drawn from the repositories above.
   - Balance: an advantage helps and never wins a level by itself;
     every level stays winnable at level 1 for every calling and is not
     trivial at the cap (D58's invariants check both).
-
 - D62. Two kingdoms at war (the user, 2026-12-02: "two castles, two
   kingdoms at war; your character can defend your castle or attack the
   other castle. They need to look different. have different
@@ -1493,6 +1585,190 @@ defaults drawn from the repositories above.
     war state and the scoreboard; PvAI; PvP at one keyboard (PvAI
     first, the user: "PvAI at first").
 
+- D63. The market, built (D61's market part; the user: "Or
+  we could have a marketplace to exchange coins for armor, shields,
+  spells of (strength, healing, agility, stealth, etc.)"). A mode of
+  its own (`games/castle/Market.xtl`, the mode `market`), a shop
+  screen like the treasury's (D57), its goods data
+  (`games/castle/market.toml`): a name, the world's name it is kept
+  under, a price, the most carried, and a line saying where it is
+  spent, every list checked (a message naming the file and the field).
+  - The goods: armor 50 gold (`gear.armor`, D37's: in the next siege
+    as the attacker every hit on every creep does 1 less a piece; worn
+    out by it), a shield 40 (`gear.shield`), a potion of strength 35
+    (`gear.strength`), a health kit 30 (`gear.healthkit`, D37's: the
+    attack's key H makes every creep on the road whole), a potion of
+    agility 35 (`gear.agility`), a scroll of stealth 45
+    (`gear.stealth`) and a scroll of smoke 40 (`gear.smoke`); at most
+    three of each carried (the dungeon's count too), so gear helps and
+    never wins a level by itself. Healing is the health kit: the
+    attack already spends it. Revives stay the dungeon's alone.
+  - The prices against a battle (`market-check.xtl`, with
+    `idle-check.xtl`'s measure: a won battle brings at most 281 to
+    484 gold): each good costs between a twentieth and a fifth of the
+    least (11 to 18 in a hundred of it), so a won battle buys a few;
+    every good carried at most costs 825, more than two battles, so
+    the market is not filled by one. The gold is the world's
+    (`resource.gold`, D57: what battles leave and the idle games'
+    coins), so the defender pays for gear with the gold the next level
+    would have started with. The attacker's siege starts with the
+    level's purse or the world's gold, whichever is more (D48), so gold
+    spent below it costs the attacker nothing there; left as it is,
+    since the purse is what makes the first sieges winnable.
+  - Spent: armor and health kits in the attack (`Attacking.xtl`,
+    proven again from a market's outcome); the goods for on foot
+    (`gear.shield`, `gear.strength`, `gear.agility`, `gear.stealth`,
+    `gear.smoke`) are set in the world here and are the walk's to
+    spend (the callings' step, D61): a shield takes the next hit that
+    would hurt you and is gone; a potion of strength, drunk as a walk
+    starts, gives more health for that walk; a potion of agility a
+    faster run for that walk; a scroll of stealth, read as a walk
+    starts, makes towers see you from closer and miss more for that
+    walk; a scroll of smoke is one smoke screen (a key), the towers
+    blind for a few seconds. Each is one used and the count set to
+    what is left in the walk's outcome, as the attack does with kits.
+  - Reached: known from the start (`castle.toml`'s venue `market`,
+    from ""), a coin with M at the top right of either side's level
+    map after the idle games known (D59's coin, in a group of class
+    `market`; the coins are now 220 apart, not 260, so three fit
+    beside the title). From the profile's home it is not yet: the home
+    is `Front.xtl`, the callings' file in this round; a line "Market"
+    there going to venue 25 is left for a step that may change it.
+  - Every key answers (D57): a buy too dear says the price and the
+    gold you have; one past the most says so; any other key or a click
+    off the goods says which keys buy. However it ends (space or B,
+    or Esc) the gold left and the goods are the world's; it is never
+    won, so a visit is no place won (the treasury counts places won).
+- D64. Finds give free towers and free creeps (feedback F34,
+  a player's emails: "items to collect in the dungeon that can be
+  used for free towers or creepers"; "a way to get free troops").
+  - Where and how often: the gate maze's deck (D36) gains two cards,
+    `tower` and `creep` (`maze.toml`), dealt by the seed to the dead
+    ends with the rest; an 8 by 8 maze has dead ends for all nine
+    cards, so every maze holds one of each (30 of 30 mazes measured).
+    The dungeon (D37) gains two kinds of gear, T and C
+    (`dungeon.toml`): one map in three holds a T, one a C, one both,
+    the map and the places drawn by the seed (21 and 18 of 30
+    dungeons measured). Taken, each says what it is for ("A
+    tower-wright's token: a free tower in your next defense.").
+  - Carried: the maze's and the dungeon's outcome add them to the
+    world, `gear.free-tower` and `gear.free-creep` (the maze's gear
+    names are now added as its resources are; its facts are still
+    set). Won only: lost or left in the dungeon, they are lost.
+  - Spent: Castle Defense (`Defending.xtl`) brings the world's free
+    towers; while any is left a build costs no gold. The attack
+    (`Attacking.xtl`) brings the free creeps; while any is left a
+    creep sent costs no gold, its buttons read "free, N left", and the
+    siege is not lost for want of gold. The first are spent before any
+    gold. The line under the picture says how many are left, "Built
+    free" or "Sent free" when one is used, and "none left" after the
+    last. Played to its end, won or lost, the world keeps those not
+    used (set, as D37's kits); left before the end, nothing changes.
+    Proven by `games/castle/finds-check.xtl` (found, carried, spent
+    once) and `games/defense/free.xtl` (spent, none left, a build
+    refused spends none, none carried reads as before).
+  - The cheap creep was not added (measured again against the summer
+    siege on copies of `attack-1.toml`, the runner's place taken by a
+    1-gold creep of 4 to 10 hit points at 0.7 to 1.2 tiles a second,
+    sent every second from a new profile's purse): alone it never got
+    one through (60 sent, all fell); sent with a brute each second it
+    turned the brute's win (20 sent, 6 gold left) into a loss with 2
+    to 4 through, since it fills the cart's 60 places; with shield
+    bearers it won as they win alone, slower, with no gold saved. Easy
+    to kill, as asked, but a trap for a new player. Free creeps are
+    the free troops asked for.
+  - Not yet: the profile's home names the dungeon's gear but not the
+    tokens (`Front.xtl`, another step's file in this round).
+
+- D65. Each calling's advantage is data (D61's first
+  part; the user, 2026-12-01: "spy can sneak by towers (hard to see,
+  hard to hit). Strong players should have more health. Wizards should
+  be able to cast a smoke screen, etc."). The advantages are a file of
+  their own, `world/callings.toml` (not front.toml: the modes of three
+  games read it, and a game never reaches into another), a table an
+  advantage: its calling (by name, in front.toml's order, so the
+  world's `character.calling` is a number into both) and its amount.
+  A scenario names the file (`callings = ["../../world/callings.toml"]`,
+  as it names its zones) and its mode asks `lib/Calling` for the
+  advantages it has a use for with its world: the world alone carries
+  the calling (rule 6); another calling's advantage, no calling, or a
+  scenario that names no file is 0; a wrong file is a message naming
+  the file and the field. At level 1: Soldier 2 more health on foot;
+  Spy, towers see you 0.5 tiles closer than their reach (3.5, not 4,
+  in the camp) and 20% of their shots miss (a draw a shot, the towers'
+  seed, stream 2, so the same events miss the same; the caption says
+  "Missed!"); Witch/Warlock, X on foot casts a smoke screen: for 3
+  seconds the towers neither rise nor shoot, a cloud of smoke stands
+  about you, and the caption counts it down, then the 20 seconds until
+  it is ready again (X does nothing until then, and nothing for another
+  calling); Thief, a run (Shift) a fifth faster (6 tiles a second, not
+  5); Merchant, the towers of Castle Defense and the creeps of the
+  attack cost a tenth less (a creep a whole number of gold, at least
+  1; effects.toml's Merchant cost of 0.9 is now 1.0, so the discount
+  is not taken twice); Engineer, the towers built hit a tenth harder
+  (effects.toml keeps them a fifth cheaper); Herald, a fifth more
+  experience from a place won (the campaign's `play.xtl` applies it to
+  a won place's rewards, through castle.toml's callings). The scenarios
+  that name it: every walk on foot of the campaign (the camp, the
+  battlefield, the crossing, the city, the fields), every level of
+  Castle Defense and both attacks. The calling screen's promises were
+  rewritten to what is true ("maze maps start revealed", "the treasury
+  earns more", "storms help you" were promised and never built):
+  Soldier "more health on foot; towers hit harder; troops are
+  tougher", Merchant "towers and creeps cost less; a richer start",
+  Spy "towers see you later and miss more; foes come weaker", Thief "a
+  faster run on foot; a richer start", Witch/Warlock "a smoke screen
+  on foot (X) blinds towers; towers hit harder", Engineer "towers cost
+  less to build and hit harder", Herald "more experience from places
+  won; allies come sooner" (effects.toml's rows make the Castle Defense
+  halves true, as before). Balance (D61): proven by
+  `games/walk/callings.xtl` (every calling wins the camp at level 1,
+  up the road and the way round; standing in reach on Hard is shot
+  down whatever the calling, a Witch or Warlock casting the smoke
+  whenever it is ready), `games/defense/callings.xtl` (Defend the
+  Bridge in summer and Storm the Bridge in summer won by every calling
+  at level 1 by the same scripts; nothing built loses for every
+  calling) and `lib/callings-check.xtl` (the file, its order against
+  front.toml's, the Herald's reward, the messages). The page's store
+  holds the file under each path a scenario names it by
+  (`web/build.rs`).
+  Then each grows with the profile's level (D61's second part; the
+  user, 2026-12-01: "strong characters grow stronger, stealth
+  characters get stealthier, etc. as they complete more
+  accomplishments"). The level is the front door's: 1, and one more
+  for every 100 experience (`resource.xp`, from places won and deeds,
+  both sides); `lib/Calling` now gives it (`cl:l_evel`) and the front
+  door uses it. An advantage's amount was replaced by three numbers,
+  `base` (at level 1, the amounts above), `step` (what each level
+  after adds; less than 0 for the recharge, which shrinks) and `cap`
+  (never past it): its amount is base plus a step a level, at most the
+  cap (at least, for a step below 0). A cap on the wrong side of base
+  is a message naming the file and the field. Every advantage comes to
+  its cap at level 5 (400 experience, about ten places won), so a
+  calling's edge is felt to grow early and then holds: Soldier 2 to 6
+  more health (a step of 1); Spy 0.5 to 1.5 tiles closer (0.25) and
+  20% to 40% missed (5%); Witch/Warlock 3 to 5 s of smoke (0.5) and a
+  recharge of 20 down to 12 s (-2); Thief 20% to 40% faster (5%);
+  Merchant 10% to 20% less (2.5%); Engineer 10% to 30% harder (5%);
+  Herald 20% to 40% more experience (5%). The profile's home says
+  what it is now, under its heading ("Level 4 Spy: towers see you 1.25
+  tiles closer, and miss 35% of shots.", the title chosen for a Witch
+  or Warlock, "(at its most)" once every one is at its cap; from the
+  callings file castle.toml names, through `cl:s_ays`), with the
+  experience, gold and gear on a smaller line below it. The level
+  read is the world's, so an advantage changes only between places,
+  never during one. Balance at the cap: `games/walk/callings.xtl`
+  (the camp still won up the road by every calling at level 9, the
+  towers still shooting all but the Spy, whose reach of 2.5 tiles a
+  walk passes before a tower has risen; standing in reach on Hard
+  still shot down by every calling, the Soldier's 12 health and the
+  Witch's smoke whenever ready included), `games/defense/callings.xtl`
+  (the costs and damage at the cap; nothing built still loses for the
+  Merchant and the Engineer), `lib/callings-check.xtl` (each
+  advantage at levels 1 to 9, what the home says at levels 1, 4 and 9
+  for every calling, a Herald of level 5 bringing 21 of 15) and
+  `games/castle/front-check.xtl` (the home of a level 3 Soldier, a
+  level 4 Spy and a level 9 Warlock).
 - D-NEW-slots. Game slots and the kingdoms as data (D62's first step,
   as built):
   - The kingdoms are `games/castle/kingdoms.toml` (Kingdoms.xtl): two,

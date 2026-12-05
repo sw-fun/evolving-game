@@ -11,6 +11,10 @@ title = ["The castle"]
 # map the venues are shown on.
 zones = ["../../world/zones.toml"]
 zone = ["realm"]
+
+# What a character's calling gives over the whole campaign (a path from
+# this file; lib/Calling): a Herald's more experience from a place won.
+callings = ["../../world/callings.toml"]
 # The venues stand three tiles apart each way (rows 6, 9 and 12), so a
 # click within a tile of one is that one and no other; the middle row
 # is a tile to the east of the others, so no two names lie on one line
@@ -26,7 +30,7 @@ village = ["seed 7", "wide 35", "deep 21"]
 time = ["10.5"]
 
 # The venues, in the order of their numbers on the map.
-venues = ["bridge-1", "on-foot", "bridge-2", "camp", "town", "bridge-3", "engineer", "commander", "crossing", "gate-maze", "rune-keep", "tactics", "dungeon", "ray-maze", "treasury", "automata", "hall", "city", "warchest", "bridge-attack-1", "bridge-attack-2", "fields", "hill-fort", "troll"]
+venues = ["bridge-1", "on-foot", "bridge-2", "camp", "town", "bridge-3", "engineer", "commander", "crossing", "gate-maze", "rune-keep", "tactics", "dungeon", "ray-maze", "treasury", "automata", "hall", "city", "warchest", "bridge-attack-1", "bridge-attack-2", "fields", "hill-fort", "troll", "market"]
 venue-fields = ["title", "kind", "scenario", "row", "column", "from", "needs", "marker", "about"]
 
 # Deeds: quests (known from the start, so you know what to try) and
@@ -42,7 +46,8 @@ deed-fields = ["title", "kind", "side", "needs", "least", "xp", "about"]
 # A venue: its title; its kind (the mode that plays it: defense, attack
 # (Castle Defense as the besieger), roam, idle for the treasury, chest
 # for the war chest, board for the hall of deeds, talk for a talk with
-# a character (Talk.xtl), or placeholder for
+# a character (Talk.xtl), market for the market (Market.xtl), or
+# placeholder for
 # one not built yet) and
 # its scenario (a path from
 # this file; none for a placeholder); its row and column on the realm's
@@ -57,7 +62,9 @@ deed-fields = ["title", "kind", "side", "needs", "least", "xp", "about"]
 # chest by the first bridge stormed (bridge-attack-1); the win that
 # makes one known says so once (Unlock.xtl), and it is then reached
 # from the profile's home (Front.xtl) or the coin for it on either
-# side's level map (Roads.xtl), not as a level of a side.
+# side's level map (Roads.xtl), not as a level of a side. The market is
+# known from the start and is reached the same way, by its coin on
+# either side's level map.
 
 [venue.bridge-1]
 title = "Defend the Bridge: summer"
@@ -491,3 +498,14 @@ needs = "venue.camp.done fact.walked-in"
 least = "1"
 xp = "15"
 about = "Walked both the winter camp and the battlefield on foot."
+
+[venue.market]
+title = "The market"
+kind = "market"
+scenario = "market.toml"
+row = "7"
+column = "10"
+from = ""
+needs = ""
+marker = "shield"
+about = "The merchant's stall: your gold buys armor, shields, health kits, and potions and scrolls of strength, agility, stealth and smoke."

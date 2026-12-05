@@ -17,12 +17,14 @@
 ## lib/Mode's loop.
 "ak:" u_se< "Attacking"
 "at:" u_se< "Atlas"
+"cl:" u_se< "Calling"
 "dd:" u_se< "Deeds"
 "df:" u_se< "Defending"
 "dp:" u_se< "Depths"
 "fr:" u_se< "Front"
 "hd:" u_se< "Hoard"
 "lg:" u_se< "Ledger"
+"mk:" u_se< "Market"
 "ov:" u_se< "Overture"
 "ps:" u_se< "Passage"
 "rd:" u_se< "Roads"
@@ -222,16 +224,18 @@ u:v_isit := { (world, k) ->
   kind m_atch "raycaster" ? 'ps:o_utcome u:h_eard tune 'ps:o_utcome 'ps:v_iew 'ps:l_egal 'ps:s_tatus 'ps:s_tep mu:p_lay ps:n_ew (file, world, k)
   kind m_atch "idle" ? u:h_oard (world, k, path)
   kind m_atch "chest" ? 'wc:o_utcome u:h_eard tune 'wc:o_utcome 'wc:v_iew 'wc:l_egal 'wc:s_tatus 'wc:s_tep mu:p_lay wc:n_ew (path, world, k)
-  kind m_atch "talk" ? 'tk:o_utcome u:h_eard tune 'tk:o_utcome 'tk:v_iew 'tk:l_egal 'tk:s_tatus 'tk:s_tep mu:p_lay tk:n_ew (path, world, k)
+  kind m_atch "market" ? 'mk:o_utcome u:h_eard tune 'mk:o_utcome 'mk:v_iew 'mk:l_egal 'mk:s_tatus 'mk:s_tep mu:p_lay mk:n_ew (path, world, k)
+  kind m_atch "talk" ?'tk:o_utcome u:h_eard tune 'tk:o_utcome 'tk:v_iew 'tk:l_egal 'tk:s_tatus 'tk:s_tep mu:p_lay tk:n_ew (path, world, k)
   kind m_atch "board" ? 'lg:o_utcome u:h_eard tune 'lg:o_utcome 'lg:v_iew 'lg:l_egal 'lg:s_tatus 'lg:s_tep mu:p_lay lg:n_ew (file, world, k)
   'sk:o_utcome u:h_eard tune 'sk:o_utcome 'sk:v_iew 'sk:l_egal 'sk:s_tatus 'sk:s_tep mu:p_lay sk:n_ew (file, world, k)
 }
-## The world after a venue's outcome: what it changed and brought; won,
-## the venue marked done and counted (stat.won); and every deed it has
-## now earned awarded (Deeds.xtl).
+## The world after a venue's outcome: what it changed and brought (a
+## Herald's reward the more: lib/Calling, the callings file castle.toml
+## names); won, the venue marked done and counted (stat.won); and every
+## deed it has now earned awarded (Deeds.xtl).
 u:a_fter := { (world, k) outcome ->
-  (status, _, _) := outcome
-  next := world md:a_fter outcome
+  (status, changes, rewards) := outcome
+  next := world md:a_fter (status, changes, (file, world) cl:r_ewarded rewards)
   n_ot status = md:won ? dd:a_ward (file, next)
   done := next md:s_et (vn:d_one (file, k), 1)
   dd:a_ward (file, done md:s_et ("stat.won", '+ r_/ 3 s_elect_2 vn:s_tanding (file, done)))

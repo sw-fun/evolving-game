@@ -9,6 +9,10 @@ title = ["The hill fort"]
 # Where: the castle's zones (a path from this file) and the zone.
 zones = ["../../world/zones.toml"]
 zone = ["hill-fort"]
+
+# What a character's calling gives here (a path from this file;
+# lib/Calling): a Merchant's towers cost less, an Engineer's hit harder.
+callings = ["../../world/callings.toml"]
 # Seen as the defender sees it: from behind the fort's wall, looking
 # out and down at the road the enemy comes up (the map turned half
 # round).

@@ -172,7 +172,7 @@ vn:k_ind ("castle.toml", 20)
 # (1140 100) takes it (venue 15), and W does nothing. The levels are as
 # they were: as many, the same open, the same sketch. The first bridge
 # stormed, the attacker's map has the war chest (W, venue 19); with
-# both, both, on either side, the war chest's coin second (880 100).
+# both, both, on either side, the war chest's coin second (920 100).
 u:i_dle := { world -> svg := vw:p_icture rd:v_iew rd:n_ew (file, world, 1); ("<g class=\"idle\"" st:o_ccurrences svg) c_at ("The treasury" st:i_nfix? svg) c_at "The war chest" st:i_nfix? svg }
 u:i_dle defender
 u:i_dle one
@@ -192,8 +192,19 @@ both := stormed u:w_on e_nclose "bridge-1"
 u:i_dle both
 u:i_dle both md:s_et ("session.side", 1)
 vw:c_aption rd:v_iew rd:n_ew (file, both, 1)
-_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 880 100", both)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 920 100", both)
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key t", both)
+# The market is known from the start: a coin on either side's map, in
+# a group of its own class (market, not idle), after the idle games
+# known (alone, at 1140 100; with both, third, at 700 100), with M on
+# it and a tooltip; M or a click on its coin takes it (venue 25).
+u:m_arket := { world -> svg := vw:p_icture rd:v_iew rd:n_ew (file, world, 1); ("<g class=\"market\"" st:o_ccurrences svg) c_at ("The market" st:i_nfix? svg) c_at "The market: The merchant" st:i_nfix? svg }
+u:m_arket defender
+u:m_arket attacker
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key m", defender)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 1140 100", defender)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 700 100", both)
+_ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key m", both)
 # Backspace leaves, changing nothing; and B.
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "key backspace", defender)
 md:s_tatusName rd:s_tatus u:r_oad (1 r_eshape e_nclose "key b", defender)

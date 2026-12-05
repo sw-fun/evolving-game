@@ -1,0 +1,102 @@
+#!/usr/bin/env xetal
+## The callings in the sieges (docs/plan.md D61): what a calling gives
+## where things are bought and built, from the callings file the levels
+## name (world/callings.toml, lib/Calling), read through the world's
+## character.calling. A Merchant's towers (Castle Defense) and creeps
+## (the attack) cost less; an Engineer's towers hit harder (and cost
+## less, as effects.toml has it). An advantage helps and never wins by
+## itself: the first level of each side is won by every calling at the
+## start (level 1), and Castle Defense with nothing built is lost by
+## every calling. The advantages grow with the level (the world's
+## resource.xp) to a cap, and at the cap nothing built is still lost.
+"ak:" u_se< "Attacking"
+"df:" u_se< "Defending"
+"md:" u_se< "Mode"
+
+names := "none" "Soldier" "Merchant" "Spy" "Thief" "Witch/Warlock" "Engineer" "Herald"
+u:t_icks := { (n, dt) -> n r_eshape e_nclose "tick " c_at dt }
+## A world of a calling (0 none, 1 Soldier ... 7 Herald), on Normal.
+u:w_orld := { c -> (md:nothing md:s_et ("session.level", 3)) md:s_et ("character.calling", c) }
+## A line: a calling's name, then a text.
+u:s_how := { (c, text) ->
+  _ := p_rint! (15 t_ake (d_isclose (1 + c) s_elect names) c_at ": ") c_at text
+  0
+}
+
+# Castle Defense, its first level (Defend the Bridge in summer): the
+# towers' costs and damage (archer, fire, ice; the damage in
+# hundredths) for each calling. A
+# Merchant's cost a tenth less; an Engineer's a fifth less (effects.toml)
+# and hit a tenth harder; a Soldier's and a Witch's or Warlock's hit
+# harder (effects.toml).
+defend := "level-1.toml"
+u:t_owers := { c ->
+  (_, _, (tt, _, _, _), _, _, _) := df:n_ew (defend, u:w_orld c, 1)
+  (f_irst_2 tt) c_at f_loat f_loor 0.5 + 100.0 * 3 s_elect_2 tt
+}
+_ := '{ c -> u:s_how (c, f_ormat u:t_owers c) } e_ach (r_ange 8) - 1
+# Every calling holds it, building in the same order with what the
+# fallen pay (defense.xtl's): the counts at the end (gold, lives first),
+# and how it ended.
+u:h_eld := { (c, lines) ->
+  (_, s) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (lines, df:n_ew (defend, u:w_orld c, 1))
+  s
+}
+w1 := "key 1" "choose 6 16" "choose 6 13" "key space" c_at u:t_icks (500, "0.05")
+w2 := w1 c_at "choose 6 10" "key space" c_at u:t_icks (600, "0.05")
+w3 := w2 c_at "key 3" "choose 9 8" "key 1" "choose 7 9" "key space" c_at u:t_icks (600, "0.05")
+w4 := w3 c_at "key 2" "choose 7 8" "key 1" "choose 10 13" "key space" c_at u:t_icks (800, "0.05")
+w5 := w4 c_at "key 2" "choose 13 13" "key 1" "choose 13 15" "choose 15 13" "key 3" "choose 10 15" "key space" c_at u:t_icks (1000, "0.05")
+_ := '{ c ->
+  s := u:h_eld (c, w5)
+  u:s_how (c, (f_ormat df:c_ount s) c_at " " c_at md:s_tatusName df:s_tatus s)
+} e_ach (r_ange 8) - 1
+# Nothing built, every wave sent at once: lost by every calling.
+_ := '{ c -> u:s_how (c, md:s_tatusName df:s_tatus u:h_eld (c, (5 r_eshape e_nclose "key space") c_at u:t_icks (1200, "0.05"))) } e_ach (r_ange 8) - 1
+
+# The attack, its first level (Storm the Bridge in summer): the creeps'
+# costs (runner, brute, shield bearer) for each calling: a Merchant's a
+# tenth less, whole.
+storm := "attack-1.toml"
+u:c_osts := { c ->
+  (_, _, (_, et, _), _, _, _) := ak:n_ew (storm, u:w_orld c, 1)
+  f_loor 5 s_elect_2 et
+}
+_ := '{ c -> u:s_how (c, f_ormat u:c_osts c) } e_ach (r_ange 8) - 1
+# Every calling storms it from a new profile's purse, sending shield
+# bearers once a second as the gold pays (attack-check.xtl's way): the
+# counts at the end, and how it ended.
+u:s_tormed := { (c, lines) ->
+  (_, s) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (lines, ak:n_ew (storm, u:w_orld c, 1))
+  s
+}
+shields := (e_nclose "key 3") c_at r_avel 300 11 r_eshape (e_nclose "key space") c_at u:t_icks (10, "0.1")
+_ := '{ c ->
+  s := u:s_tormed (c, shields)
+  u:s_how (c, (f_ormat ak:c_ount s) c_at " " c_at md:s_tatusName ak:s_tatus s)
+} e_ach (r_ange 8) - 1
+
+# The advantages grow with the level (the world's resource.xp: level 1,
+# and one more for every 100), a step a level to a cap
+# (world/callings.toml). At the cap (level 9, 800 experience; every
+# advantage is at its most from level 5): a Merchant's towers and
+# creeps cost a fifth less, an Engineer's towers hit three tenths
+# harder.
+## A world of a calling on Normal, with so much experience.
+u:s_easoned := { (c, xp) -> (u:w_orld c) md:s_et ("resource.xp", xp) }
+u:t_owersAt := { (c, xp) ->
+  (_, _, (tt, _, _, _), _, _, _) := df:n_ew (defend, u:s_easoned (c, xp), 1)
+  (f_irst_2 tt) c_at f_loat f_loor 0.5 + 100.0 * 3 s_elect_2 tt
+}
+_ := '{ c -> u:s_how (c, f_ormat u:t_owersAt (c, 800)) } e_ach 0 2 6
+u:c_ostsAt := { (c, xp) ->
+  (_, _, (_, et, _), _, _, _) := ak:n_ew (storm, u:s_easoned (c, xp), 1)
+  f_loor 5 s_elect_2 et
+}
+_ := '{ c -> u:s_how (c, f_ormat u:c_ostsAt (c, 800)) } e_ach 0 2
+# At the cap, Castle Defense with nothing built is still lost, by the
+# Merchant and the Engineer as by anyone.
+_ := '{ c ->
+  (_, s) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult ((5 r_eshape e_nclose "key space") c_at u:t_icks (1200, "0.05"), df:n_ew (defend, u:s_easoned (c, 800), 1))
+  u:s_how (c, md:s_tatusName df:s_tatus s)
+} e_ach 2 6

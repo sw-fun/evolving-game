@@ -1,11 +1,11 @@
 1 1 1
-0.0 0.0 0.0
-The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0. Find the way out (>). Arrow keys or WASD to move; walk into a monster to fight.
+0.0 0.0 0.0 0.0 0.0
+The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. Find the way out (>). Arrow keys or WASD to move; walk into a monster to fight.
 0
-1.0 0.0 0.0
-The dungeon. Health 12, gold 0, turns 1. Gear: armor 1, health kits 0, revives 0. You pick up armor, worn in the next siege. 
+1.0 0.0 0.0 0.0 0.0
+The dungeon. Health 12, gold 0, turns 1. Gear: armor 1, health kits 0, revives 0, free towers 0, free creeps 0. You pick up armor, worn in the next siege. 
 1
-1.0 1.0 1.0
+1.0 1.0 1.0 0.0 0.0
 outcome: playing
 outcome: won
 fact.dungeon-cleared 1
@@ -14,5 +14,5 @@ gear.healthkit 1
 gear.revive 1
 resource.gold 0
 resource.xp 25
-Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
-Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Gear: armor 1, health kits 0, revives 2. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Gear: armor 1, health kits 0, revives 2. Play

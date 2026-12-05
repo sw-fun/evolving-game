@@ -1,0 +1,94 @@
+#!/usr/bin/env xetal
+## Invariant (docs/plan.md D57, D58): every key in every mode is
+## answered. A player who presses a key the game takes must see that
+## it did: the picture or the caption changes, or the mode ends, or a
+## line says why nothing happened (which is a change of the caption).
+## Each mode, from where a player first meets it, is given every key it
+## says it takes (its legal "key NAME" lines; for a mode that takes any
+## key, the keys that move and take in a menu), as the page gives a key
+## (key, key code down, a tick, key code up), and then the same key
+## again from where the first left it. A key is answered when what is
+## seen differs from what a tick alone would have shown. The sound's
+## keys are the loop's (lib/Mode) and are not a mode's.
+## Run by scripts/invariants.sh from games/castle; never blessed.
+"ak:" u_se< "Attacking"
+"at:" u_se< "Atlas"
+"df:" u_se< "Defending"
+"dp:" u_se< "Depths"
+"fr:" u_se< "Front"
+"hd:" u_se< "Hoard"
+"lg:" u_se< "Ledger"
+"ov:" u_se< "Overture"
+"pb:" u_se< "Probe"
+"ps:" u_se< "Passage"
+"rd:" u_se< "Roads"
+"rm:" u_se< "Roaming"
+"sk:" u_se< "Sketch"
+"sp:" u_se< "Splash"
+"tk:" u_se< "Talk"
+"un:" u_se< "Unlock"
+"wc:" u_se< "Warchest"
+"wk:" u_se< "Walking"
+"wr:" u_se< "Warren"
+"md:" u_se< "Mode"
+"t:" u_se< "Text"
+
+file := "castle.toml"
+## A script played on a state, the loop's way (a key the mode does not
+## take never reaches it): the last state.
+u:a_fter := { step_ status_ legal_ (lines, s) -> (_, last) := 'legal_ 'status_ 'step_ md:r_esult (lines, s); last }
+## Is a key answered in a state: is what is seen after it (or how the
+## mode stands) not what a tick alone leaves? And the state after it.
+u:a_nswered := { step_ status_ legal_ view_ (s, key) ->
+  alone := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 0.05", s)
+  pressed := 'legal_ 'status_ 'step_ u:a_fter (pb:p_ress key, s)
+  ended := n_ot (status_ pressed) = status_ alone
+  (ended | n_ot (pb:s_een view_ alone) m_atch pb:s_een view_ pressed, pressed)
+}
+## Each key pressed, and again where it left the mode (while it is still
+## played): the key, if unanswered, said ("2, ", or "2 again, "), or "".
+u:s_ilent := { step_ status_ legal_ view_ (s, key) ->
+  (once, there) := 'view_ 'legal_ 'status_ 'step_ u:a_nswered (s, key)
+  n_ot once ? key c_at ", "
+  n_ot md:playing = status_ there ? ""
+  (twice, _) := 'view_ 'legal_ 'status_ 'step_ u:a_nswered (there, key)
+  twice ? ""
+  key c_at " again, "
+}
+## What the check says: how many keys, or which were not answered.
+u:s_aid := { all (keys, quiet) ->
+  all ? (f_ormat t_ally keys) c_at " keys, each pressed twice, all answered"
+  "unanswered: " c_at -2 d_rop quiet
+}
+## The check of one mode, from a state: its verdict.
+u:c_heck := { step_ status_ legal_ view_ (name, help, s) ->
+  keys := help pb:k_eys legal_ s
+  quiet := t:j_oin '{ k -> e_nclose 'view_ 'legal_ 'status_ 'step_ u:s_ilent (s, d_isclose k) } e_ach keys
+  said := (0 = t_ally quiet) u:s_aid (keys, quiet)
+  pb:v_erdict ("keys-" c_at name, 0 = t_ally quiet, said)
+}
+
+won := (md:nothing md:s_et ("stat.won", 1)) md:s_et ("venue.bridge-1.done", 1)
+u:g_oing := { k -> md:nothing md:s_et ("campaign.go", k) }
+fails! := 0
+fails! := fails! + 'sp:v_iew 'sp:l_egal 'sp:s_tatus 'sp:s_tep u:c_heck ("splash", sp:help, sp:n_ew (file, md:nothing, 1))
+fails! := fails! + 'fr:v_iew 'fr:l_egal 'fr:s_tatus 'fr:s_tep u:c_heck ("front", fr:help, fr:n_ew ("front.toml", md:nothing, 1))
+fails! := fails! + 'rd:v_iew 'rd:l_egal 'rd:s_tatus 'rd:s_tep u:c_heck ("roads-defend", rd:help, rd:n_ew ("levels.toml", md:nothing md:s_et ("session.side", 1), 1))
+fails! := fails! + 'rd:v_iew 'rd:l_egal 'rd:s_tatus 'rd:s_tep u:c_heck ("roads-attack", rd:help, rd:n_ew ("levels.toml", md:nothing md:s_et ("session.side", 2), 1))
+fails! := fails! + 'at:v_iew 'at:l_egal 'at:s_tatus 'at:s_tep u:c_heck ("atlas", at:help, at:n_ew (file, md:nothing, 1))
+fails! := fails! + 'un:v_iew 'un:l_egal 'un:s_tatus 'un:s_tep u:c_heck ("unlock", un:help, un:n_ew (file, md:nothing md:s_et ("unlock.new", 15), 1))
+fails! := fails! + 'sk:v_iew 'sk:l_egal 'sk:s_tatus 'sk:s_tep u:c_heck ("placeholder", sk:help, sk:n_ew (file, u:g_oing 5, 1))
+fails! := fails! + 'ov:v_iew 'ov:l_egal 'ov:s_tatus 'ov:s_tep u:c_heck ("card", ov:help, ov:n_ew (file, u:g_oing 4, 1))
+fails! := fails! + 'lg:v_iew 'lg:l_egal 'lg:s_tatus 'lg:s_tep u:c_heck ("hall", lg:help, lg:n_ew (file, won, 17))
+fails! := fails! + 'hd:v_iew 'hd:l_egal 'hd:s_tatus 'hd:s_tep u:c_heck ("treasury", hd:help, hd:n_ew ("treasury.toml", won, 15))
+fails! := fails! + 'wc:v_iew 'wc:l_egal 'wc:s_tatus 'wc:s_tep u:c_heck ("warchest", wc:help, wc:n_ew ("warchest.toml", won, 19))
+fails! := fails! + 'tk:v_iew 'tk:l_egal 'tk:s_tatus 'tk:s_tep u:c_heck ("troll", tk:help, tk:n_ew ("troll.toml", md:nothing, 24))
+fails! := fails! + 'df:v_iew 'df:l_egal 'df:s_tatus 'df:s_tep u:c_heck ("defense", df:help, df:n_ew ("../defense/level-1.toml", md:nothing, 1))
+fails! := fails! + 'ak:v_iew 'ak:l_egal 'ak:s_tatus 'ak:s_tep u:c_heck ("siege", ak:help, ak:n_ew ("../defense/attack-1.toml", md:nothing, 20))
+fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:c_heck ("on-foot", rm:help, rm:n_ew ("../walk/roam.toml", md:nothing, 2))
+fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:c_heck ("camp", rm:help, rm:n_ew ("../walk/camp.toml", md:nothing, 4))
+fails! := fails! + 'wr:v_iew 'wr:l_egal 'wr:s_tatus 'wr:s_tep u:c_heck ("gate-maze", wr:help, wr:n_ew (file, md:nothing, 10))
+fails! := fails! + 'dp:v_iew 'dp:l_egal 'dp:s_tatus 'dp:s_tep u:c_heck ("dungeon", dp:help, dp:n_ew (file, md:nothing, 13))
+fails! := fails! + 'ps:v_iew 'ps:l_egal 'ps:s_tatus 'ps:s_tep u:c_heck ("second-maze", ps:help, ps:n_ew (file, md:nothing, 14))
+fails! := fails! + 'wk:v_iew 'wk:l_egal 'wk:s_tatus 'wk:s_tep u:c_heck ("walk", wk:help, wk:n_ew ("../walk/bridge.toml", md:nothing, 1))
+_ := pb:e_nd fails!

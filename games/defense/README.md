@@ -28,6 +28,12 @@ them, whatever their number.
   when no life is left.
 - Winning tells the world the bridge was held and keeps the gold;
   losing tells it the gate was breached.
+- Free towers found in the castle's dungeon and gate maze (the world's
+  `gear.free-tower`) come into the next battle: each builds the tower
+  chosen at no cost, the first spent before any gold. The line under
+  the picture says how many are left ("Free towers: 1"), says when one
+  is used and when none is left. Played to its end, won or lost, the
+  world keeps those not used. [`free.xtl`](free.xtl) proves it.
 
 ## What you see
 
@@ -94,7 +100,14 @@ number from 0 to 1 is a message naming the file and the field.
 difficulty chosen (Novice to Impossible) and the character's calling
 do to the level: the starting gold, the lives, the towers' costs and
 damage, and the enemies' hit points. With no difficulty chosen a level
-plays at Normal; with no calling, without a bonus.
+plays at Normal; with no calling, without a bonus. Every level names
+the callings file too (`callings = ["../../world/callings.toml"]`,
+`lib/Calling`): a Merchant's towers cost less, an Engineer's hit
+harder, and in the attack a Merchant's creeps cost less; each grows
+with the profile's level to a cap. `callings.xtl` shows the towers'
+and the creeps' costs and damage for each calling, the first level of
+each side won by every calling, and Castle Defense with nothing built
+lost by every calling, at level 1 and at the cap.
 
 ## The other side: Storm the Bridge
 
@@ -140,6 +153,13 @@ the defender's towers do.
   to fall up again, whole, where it fell. Played to its end, won or
   lost, the world keeps the kits and revives not used; the armor is
   worn out. [`gear.xtl`](gear.xtl) proves each.
+- Free creeps found in the dungeon and the gate maze (the world's
+  `gear.free-creep`) send the creep chosen at no cost, the first spent
+  before any gold; the buttons read "free, N left" while any is
+  carried, the line under the picture says when one is used and when
+  none is left, and a siege is not lost while one is left to send.
+  Played to its end, the world keeps those not used.
+  [`free.xtl`](free.xtl) proves it.
 - Played to its end, a siege leaves marks in the world for the
   castle's hall of deeds: `fact.creep-through` once a creep reached
   the gate, `fact.siege-failed` when it was lost, `fact.storm-geared`

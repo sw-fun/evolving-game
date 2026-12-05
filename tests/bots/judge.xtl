@@ -1,0 +1,40 @@
+#!/usr/bin/env xetal
+## The judge of a naive player (tests/bots/naive.xtl, docs/plan.md
+## D58): reads, a line each, the captions of the level map the castle's
+## program showed while the player played ("Defend Fordhall. Summer
+## bridge: done. Snow bridge: open, easy. ..."), and says whether the
+## player made progress: a level won, and still a level open and not
+## won to go on with (no dead end). --cfg attack and --cfg novice name
+## the player, as they chose it.
+## scripts/invariants.sh gives it the captions; never blessed.
+"pb:" u_se< "Probe"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+
+name := "bot-" c_at (d_isclose (1 + 0 + @ c_fg< "attack") s_elect "defend" "attack") c_at "-" c_at d_isclose (1 + 0 + @ c_fg< "novice") s_elect "normal" "novice"
+## The lines given, to the end.
+u:r_ead := { lines ->
+  line := '{ @ -> []R_EAD @ } []T_RAP '{ err -> []R_ECOVER "\n" }
+  "\n" m_atch line ? lines
+  u:r_ead lines c_at e_nclose line
+}
+lines := u:r_ead 0 t_ake e_nclose ""
+## The levels a caption names with a standing ("Snow bridge: open,
+## easy"): how many are done and how many open, and the labels done.
+u:s_tanding := { caption ->
+  all := ". " st:s_plit caption
+  parts := ('{ p -> n_ot "Chosen: " st:p_refix? d_isclose p } e_ach all) r_eplicate all
+  done := '{ p -> ": done" st:s_uffix? d_isclose p } e_ach parts
+  open := '{ p -> ": open, " st:i_nfix? d_isclose p } e_ach parts
+  won := ", " st:j_oin '{ p -> e_nclose -6 d_rop d_isclose p } e_ach done r_eplicate parts
+  ('+ r_/ 0 c_at 0 + done, '+ r_/ 0 c_at 0 + open, won)
+}
+## The labels won, or "none".
+u:w_on := { (done, won) -> 0 = done ? "none"; won }
+u:j_udge := { lines ->
+  0 = t_ally lines ? pb:v_erdict (name, 0 = 1, "the level map was never shown")
+  (done, open, won) := u:s_tanding d_isclose f_irst -1 t_ake lines
+  said := (f_ormat t_ally lines) c_at " level maps shown; at the last, won: " c_at (u:w_on (done, won)) c_at "; open and not won: " c_at f_ormat open
+  pb:v_erdict (name, (0 < done) & 0 < open, said)
+}
+_ := pb:e_nd u:j_udge lines

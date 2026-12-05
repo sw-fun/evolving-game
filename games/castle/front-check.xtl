@@ -140,3 +140,18 @@ u:i_dle := { save -> '{ w -> (d_isclose w) st:i_nfix? vw:c_aption fr:v_iew u:f_r
 u:i_dle ann
 u:i_dle held
 u:i_dle both
+
+# A profile's home says its level and what its calling's advantages are
+# now (plan D61, world/callings.toml): growing a step a level to a cap.
+# Ann a Soldier of level 3 (250 experience); a Spy of level 4 (340);
+# a Witch (the title Warlock) of level 9, every advantage at its most;
+# in the picture, under the heading, the experience smaller below it.
+u:h_ome := { (calling, xp) ->
+  save := ((ann md:s_et ("p.ann.character.calling", calling)) md:s_et ("p.ann.resource.xp", xp)) md:s_et ("p.ann.character.title", 2)
+  vw:c_aption fr:v_iew u:f_ront (1 r_eshape e_nclose "key 1", save)
+}
+u:h_ome (1, 250)
+u:h_ome (3, 340)
+u:h_ome (5, 800)
+svg := vw:p_icture fr:v_iew u:f_ront (1 r_eshape e_nclose "key 1", ann md:s_et ("p.ann.character.calling", 3))
+("Level 1 Spy: towers see you 0.5 tiles closer, and miss 20% of shots." st:i_nfix? svg) c_at "Experience 0, gold 0." st:i_nfix? svg

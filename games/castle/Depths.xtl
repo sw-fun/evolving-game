@@ -8,10 +8,12 @@
 ## draws but never picks up); walking onto one picks it up here, and
 ## the dungeon won brings it into the world (gear.armor,
 ## gear.healthkit, gear.revive) for the next siege (the mode attack,
-## Attacking.xtl, which spends it).
+## Attacking.xtl, which spends it). So are the tokens (T, C): a free
+## tower in the next Castle Defense (gear.free-tower, Defending.xtl
+## spends it) and a free creep in the next siege (gear.free-creep).
 ##
 ## The state is (stage, the dungeon's own state, the gear carried:
-## armor, health kits, revives).
+## armor, health kits, revives, free towers, free creeps).
 ## Import: "dp:" u_se< "Depths"
 
 "cr:" u_se< "Crawl"
@@ -25,22 +27,22 @@
 ## entities stand and their kinds, to pick up the gear.
 "h" ec:c_omponents< "pos:2 hp atk kind chase heal gold player goal"
 ## The gear's kinds, by their names in dungeon.toml (armor, a health
-## kit, a revive); the world's names they come out as; what picking
-## each up says.
-gear := ("dungeon.toml" []L_IST "kinds") i_ndexOf "armor" "kit" "revive"
-h:names := "gear.armor" "gear.healthkit" "gear.revive"
-h:found := "You pick up armor, worn in the next siege. " "You pick up a health kit, for the next siege. " "You pick up a revive, for the next siege. "
+## kit, a revive, the tokens of a tower and a creep); the world's
+## names they come out as; what picking each up says.
+gear := ("dungeon.toml" []L_IST "kinds") i_ndexOf "armor" "kit" "revive" "tower" "creep"
+h:names := "gear.armor" "gear.healthkit" "gear.revive" "gear.free-tower" "gear.free-creep"
+h:found := "You pick up armor, worn in the next siege. " "You pick up a health kit, for the next siege. " "You pick up a revive, for the next siege. " "A tower-wright's token: a free tower in your next defense. " "A recruiter's token: a free creep in your next siege. "
 
 # :: Char
 ## The mode's name in scenarios.
 l:mode := "dungeon"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nA is armor, H a health kit, R a revive: gear for the next siege, brought out when you find the way out.\nEsc or the Map button leaves it."
+l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nA is armor, H a health kit, R a revive: gear for the next siege, brought out when you find the way out.\nT is a free tower in your next defense, C a free creep in your next siege.\nEsc or the Map button leaves it."
 
 # :: (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float)
 ## A new dungeon, from the program's seed, no gear carried.
-l:n_ew := { (file, world, seed) -> (md:s_tage file, cr:n_ew seed, 0.0 0.0 0.0) }
+l:n_ew := { (file, world, seed) -> (md:s_tage file, cr:n_ew seed, 0.0 0.0 0.0 0.0 0.0) }
 ## The step a key asks for (row, column), or none.
 h:w_ay := { e ->
   k := ("UP" "DOWN" "LEFT" "RIGHT" "w" "s" "a" "d") i_ndexOf e_nclose sm:o_ld e
@@ -69,18 +71,20 @@ h:p_ickUp := { c ->
   ((W ec:d_espawn w_here k m_ember? gear, g, n, m c_at t:j_oin (got > 0.0) r_eplicate h:found, lv), got)
 }
 ## The dungeon's picture with a band under it saying the gear carried
-## (armor, kits, revives): its frame made taller by the band. A
+## (armor, kits, revives, free towers, free creeps): its frame made
+## taller by the band. A
 ## picture not drawn as Crawl.xtl draws it at the pin is left as it is.
-h:b_and := { svg (a, kits, r) ->
+h:b_and := { svg (a, kits, r, t, c) ->
   frame := "viewBox=\"0 0 2500 1000 \" width=\"1000\" height=\"400\""
   at := frame vw:f_ind svg
   0 = t_ally at ? svg
   taller := "viewBox=\"0 0 2500 1080 \" width=\"1000\" height=\"432\""
-  band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"44\" fill=\"#e9ecef\">Gear for the next siege: armor {a} (A), health kits {kits} (H), revives {r} (R)</text>"
+  band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"38\" fill=\"#e9ecef\">Gear for the next siege: armor {a} (A), health kits {kits} (H), revives {r} (R), free towers {t} (T), free creeps {c} (C)</text>"
   (((f_irst at) - 1) t_ake svg) c_at taller c_at (-6 d_rop ((f_irst at) + (t_ally frame) - 1) d_rop svg) c_at band c_at "</svg>"
 }
 # :: (Any a, Any b, Any c) => (a, b, c) -> c
-## The gear carried: armor, health kits, revives.
+## The gear carried: armor, health kits, revives, free towers, free
+## creeps.
 l:g_ear := { (_, _, carried) -> carried }
 # :: Any a => a -> Box Char
 ## The events it takes.
@@ -94,8 +98,8 @@ l:s_tatus := { (_, c, _) -> 1 = cr:s_tatus c ? md:won; 2 = cr:s_tatus c ? md:los
 l:v_iew := { (stage, c, carried) ->
   (_, _, _, said, _) := c
   y := cr:y_ou c
-  (a, kits, r) := (f_loor f_irst carried, f_loor 2 s_elect carried, f_loor 3 s_elect carried)
-  vw:d_ark vw:d_rawn (stage, (cr:d_raw c) h:b_and (a, kits, r), (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. Gear: armor {a}, health kits {kits}, revives {r}. ") c_at said)
+  (a, kits, r, t, k) := (f_loor f_irst carried, f_loor 2 s_elect carried, f_loor 3 s_elect carried, f_loor 4 s_elect carried, f_loor 5 s_elect carried)
+  vw:d_ark vw:d_rawn (stage, (cr:d_raw c) h:b_and (a, kits, r, t, k), (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. Gear: armor {a}, health kits {kits}, revives {r}, free towers {t}, free creeps {k}. ") c_at said)
 }
 # :: (Any a, Num b, Any c, Any d) => (a, (b, Int, Int, c, d), Float) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: the gold found comes with you, and experience, and the

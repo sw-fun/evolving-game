@@ -11,3 +11,4 @@ l:s_tanding : (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
 l:n_eeds : (Char, Int) -> Char
 l:u_nlocked : (Num a, Num b) => (Char, (Box Char, a), (Box Char, b)) -> Int
 l:i_dle : Truthy a => Char -> a
+l:m_arket : Truthy a => Char -> a

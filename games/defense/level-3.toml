@@ -10,6 +10,10 @@ title = ["Defend the Bridge: the storm"]
 # Where: the castle's zones (a path from this file) and the zone.
 zones = ["../../world/zones.toml"]
 zone = ["battlefield"]
+
+# What a character's calling gives here (a path from this file;
+# lib/Calling): a Merchant's towers cost less, an Engineer's hit harder.
+callings = ["../../world/callings.toml"]
 # Seen as the defender sees it: from behind the castle's wall, looking
 # out at the road the enemy comes along (the map turned half round).
 facing = ["out"]

@@ -1,0 +1,1 @@
+D63: the market sells armor, shields, potions and scrolls for gold; reached by a coin on the level maps.

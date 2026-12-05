@@ -11,6 +11,7 @@
 ## slot forgets its game.
 ## Import: "sl:" u_se< "Slots"
 
+"cl:" u_se< "Calling"
 "kg:" u_se< "Kingdoms"
 "md:" u_se< "Mode"
 "st:" u_se< "Strings"
@@ -66,7 +67,7 @@ h:c_ap := { name -> 0 = t_ally name ? name; (st:u_pper 1 t_ake name) c_at 1 d_ro
 l:l_ine := { (save, callings, kingdoms) name ->
   0 = t_ally name ? "Empty: begin a new game"
   k := 1 m_ax (t_ally callings) m_in save h:f_ield (name, "character.calling")
-  level := 1 + (save h:f_ield (name, "resource.xp")) d_iv 100
+  level := cl:l_evel md:nothing md:s_et ("resource.xp", save h:f_ield (name, "resource.xp"))
   held := save h:f_ield (name, "stat.won")
   places := (f_ormat held) c_at (d_isclose (1 + held = 1) s_elect " places" " place") c_at " held"
   realm := kg:f_ield (kingdoms, l:k_ingdom (save, name), "short")

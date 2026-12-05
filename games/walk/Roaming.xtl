@@ -64,10 +64,18 @@
 ## milliseconds, -1 for not yet), and reach, rise, every
 ## (milliseconds), hurt, your health, the most you have, when you were
 ## last hit, the least the towers leave you, where you started (x, y,
-## heading), and 1 when you gave up. Every site against you is one
-## table a tick.
+## heading), and 1 when you gave up; then what the calling gives
+## (lib/Calling, where the scenario names a callings file: the world's
+## character.calling at its level): the share of shots that miss (a
+## Spy's), the towers' seed and the draws made, when a shot last
+## missed, the smoke's seconds and its recharge (a Witch's or
+## Warlock's), until when the smoke lasts and when it is ready again,
+## and the run's more (a Thief's). A Soldier's more health is in your
+## health, a Spy's sight in the towers' reach. Every site against you
+## is one table a tick.
 ## Import: "rm:" u_se< "Roaming"
 
+"cl:" u_se< "Calling"
 "md:" u_se< "Mode"
 "rg:" u_se< "Rng"
 "sk:" u_se< "Sky"
@@ -81,7 +89,7 @@
 l:mode := "roam"
 # :: Char
 ## How it is played, a line a thing to know.
-l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nWalls, water and cliffs stop you."
+l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nWalls, water and cliffs stop you."
 
 ## The keys' numbers and what each holds: 1 forward, 2 back, 3 left, 4
 ## right, 5 turn left, 6 turn right, 7 run.
@@ -166,7 +174,8 @@ l:n_ew := { (file, world, seed) ->
   mini := vw:m_ini (stage, blocked | (w:t_iles map) m_ember? h:stops)
   level := h:l_evel world
   goal := (h:g_oal file) c_at (file, level) h:h_int 0
-  (goal, stage, n, (blocked, mini, h:g_uard (file, map, blocked, level, 3 t_ake n)))
+  gift := '{ w -> (file, world) cl:a_dvantage d_isclose w } e_ach h:gifts
+  (goal, stage, n, (blocked, mini, h:g_uard (file, map, blocked, level, 3 t_ake n, gift)))
 }
 ## The difficulty chosen in a world (session.level, 1 Novice to 5
 ## Impossible): Normal (3) where none is.
@@ -226,8 +235,9 @@ h:l_ook := { n d ->
   pitch := -60.0 m_ax 60.0 m_in (4 s_elect n) - 0.15 * 2 s_elect d
   (2 t_ake n) c_at ((3 s_elect n) + 0.003 * f_irst d) c_at pitch c_at 4 d_rop n
 }
-## The numbers after s seconds: turned and moved by what is held.
-h:w_alk := { (stage, n, blocked) s ->
+## The numbers after s seconds: turned and moved by what is held. A
+## run is twice a walk, and a Thief's (run, its share more) faster.
+h:w_alk := { (stage, n, blocked, run) s ->
   held := 7 t_ake 4 d_rop n
   keyed := (f_irst held) - 2 s_elect held
   aside := (4 s_elect held) - 3 s_elect held
@@ -237,7 +247,7 @@ h:w_alk := { (stage, n, blocked) s ->
   turned := (3 s_elect n) + s * (p_i @) * (14 s_elect n) * ((6 s_elect held) - 5 s_elect held) / 180.0
   h := ((f_loat going) * h:a_im way) + turned * f_loat n_ot going
   ahead := keyed + f_loat going
-  pace := (left + h:far * f_loat n_ot going) m_in s * (13 s_elect n) * 1.0 + 7 s_elect held
+  pace := (left + h:far * f_loat n_ot going) m_in s * (13 s_elect n) * (1.0 + 7 s_elect held) * 1.0 + run * 7 s_elect held
   dx := pace * (ahead * s_in h) + aside * c_os h
   dy := pace * (aside * s_in h) - ahead * c_os h
   x := f_irst n
@@ -266,14 +276,25 @@ h:r_ules := { file ->
 ## The guard of a scenario, at a difficulty, from where you start (x,
 ## y, heading): its tower sites and numbers (see above); none, and no
 ## health, where it says no towers.
-h:g_uard := { (file, map, blocked, level, at) ->
-  n_ot file md:h_as "towers" ? (0 4 r_eshape 0.0, 0.0 0.0 0.0 0.0 0.0 0.0 -1.0 0.0 0.0 0.0 0.0 0.0)
+h:g_uard := { (file, map, blocked, level, at, gift) ->
+  more := (3 s_elect gift) c_at 0.0 0.0 -1.0 c_at (4 5 s_elect gift) c_at -1.0 0.0 c_at 6 s_elect gift
+  n_ot file md:h_as "towers" ? (0 4 r_eshape 0.0, 0.0 0.0 0.0 0.0 0.0 0.0 -1.0 0.0 0.0 0.0 0.0 0.0 c_at more)
   v := h:r_ules file
   off := f_loor f_loat 0.0 < file md:r_ule ("towers", "off-road")
   sites := (file, map, blocked) h:s_ites (f_loor 3 t_ake v) c_at off
   t := (file, level, v) h:t_uned 0
-  (sites, (4 s_elect v) c_at (1000.0 * 5 6 s_elect v) c_at (2 s_elect t) c_at (f_irst t) c_at (f_irst t) c_at -1.0 c_at (3 s_elect t) c_at at c_at 0.0)
+  health := (f_irst t) + f_loat f_loor f_irst gift
+  reach := 0.5 m_ax (4 s_elect v) - 2 s_elect gift
+  (sites, reach c_at (1000.0 * 5 6 s_elect v) c_at (2 s_elect t) c_at health c_at health c_at -1.0 c_at (3 s_elect t) c_at at c_at 0.0 c_at (f_irst more) c_at (2 s_elect v) c_at 2 d_rop more)
 }
+## The advantages of a calling (lib/Calling) the guard uses, in the
+## order it keeps them: a Soldier's more health, a Spy's sight (towers
+## see you so many tiles closer than their reach) and miss (the share
+## of their shots that miss, drawn from the towers' seed, stream 2), a
+## Witch's or Warlock's smoke (X: so many seconds the towers are blind)
+## and its recharge (the seconds after it clears before it is ready
+## again), a Thief's run (so much faster).
+h:gifts := "health" "sight" "miss" "smoke" "recharge" "run"
 ## The difficulties, in session.level's order; a scenario may say the
 ## towers' health, hurt and least for each (towers-novice = [...]).
 h:levels := "novice" "easy" "normal" "hard" "impossible"
@@ -340,24 +361,45 @@ h:w_atch := { (sites, g) (xy, ms) ->
   0 = t_ally sites ? (sites, g)
   dx := (f_irst_2 sites) - f_irst xy
   dy := (2 s_elect_2 sites) - 2 s_elect xy
-  near := f_loat (f_irst g) >= s_qrt (dx * dx) + dy * dy
+  blind := f_loat ms < 19 s_elect g
+  near := (1.0 - blind) * f_loat (f_irst g) >= s_qrt (dx * dx) + dy * dy
   was := 3 s_elect_2 sites
   up := f_loat was >= 0.0
   raised := (up * was) + (1.0 - up) * (near * ms + 1.0) - 1.0
   shot := 4 s_elect_2 sites
   due := near * (f_loat raised >= 0.0) * (f_loat ms >= raised + 2 s_elect g) * f_loat (shot < 0.0) | ms >= shot + 3 s_elect g
-  hits := '+ r_/ 0.0 c_at due
+  shots := f_loor '+ r_/ 0.0 c_at due
+  hits := f_loat g h:l_anded shots
   hit := f_loat hits > 0.0
+  missed := f_loat hits < f_loat shots
+  drawn := (15 s_elect g) + (f_loat shots) * f_loat 0.0 < 13 s_elect g
   k := t_ally sites
   after := o_\ (4 c_at k) r_eshape (f_irst_2 sites) c_at (2 s_elect_2 sites) c_at raised c_at (due * ms) + (1.0 - due) * shot
-  (after, (4 t_ake g) c_at ((8 s_elect g) m_ax (5 s_elect g) - hits * 4 s_elect g) c_at (6 s_elect g) c_at ((hit * ms) + (1.0 - hit) * 7 s_elect g) c_at 7 d_rop g)
+  (after, (4 t_ake g) c_at ((8 s_elect g) m_ax (5 s_elect g) - hits * 4 s_elect g) c_at (6 s_elect g) c_at ((hit * ms) + (1.0 - hit) * 7 s_elect g) c_at (7 t_ake 7 d_rop g) c_at drawn c_at ((missed * ms) + (1.0 - missed) * 16 s_elect g) c_at 16 d_rop g)
+}
+## How many of so many shots hit: all, where the towers never miss;
+## else each draws a fraction (the towers' seed, stream 2, the draws
+## after those already drawn) and hits when it is not below the miss.
+h:l_anded := { g shots ->
+  (shots = 0) | 0.0 = 13 s_elect g ? shots
+  u := (f_loor 14 s_elect g, 2) rg:u_nit (f_loor 15 s_elect g) rg:a_fter shots
+  '+ r_/ u >= 13 s_elect g
+}
+## The state after X: where the calling has a smoke screen and it is
+## ready, the towers are blind from now for its seconds, and it is
+## ready again its recharge after that; else as it was.
+h:s_moke := { (zone, stage, n, (blocked, mini, (sites, g))) z ->
+  ms := 12 s_elect n
+  (0.0 = 17 s_elect g) | ms < 20 s_elect g ? (zone, stage, n, (blocked, mini, (sites, g)))
+  until := ms + 1000.0 * 17 s_elect g
+  (zone, stage, n, (blocked, mini, (sites, (18 t_ake g) c_at until c_at (until + 1000.0 * 18 s_elect g) c_at 20 d_rop g)))
 }
 ## The state's numbers and the rest after s seconds: you walk (the
 ## risen towers in your way as buildings are), then the towers see
 ## where you are, unless you are in the gate.
 h:t_ick := { (zone, stage, n, (blocked, mini, (sites, g))) s ->
   (map, _, _, _, _, _) := stage
-  walked := h:s_kies (stage, n, blocked | h:r_isen (map, sites)) h:w_alk s
+  walked := h:s_kies (stage, n, blocked | h:r_isen (map, sites), 21 s_elect g) h:w_alk s
   (h:p_lace 2 t_ake walked) m_atch w:g_ate map ? (zone, stage, walked, (blocked, mini, (sites, g)))
   (zone, stage, walked, (blocked, mini, (sites, g) h:w_atch (2 t_ake walked, 12 s_elect walked)))
 }
@@ -373,13 +415,13 @@ h:g_one := { s ->
 ## and your health whole (the time goes on); nothing else is done.
 h:f_allen := { (zone, stage, n, (blocked, mini, (sites, g))) e ->
   key := st:l_ower sm:t_ext e
-  (e sm:i_s "key") & key m_atch "b" ? (zone, stage, n, (blocked, mini, (sites, (11 t_ake g) c_at 1.0)))
+  (e sm:i_s "key") & key m_atch "b" ? (zone, stage, n, (blocked, mini, (sites, (11 t_ake g) c_at 1.0 c_at 12 d_rop g)))
   again := ((e sm:i_s "key") & key m_atch "enter") | (e sm:i_s "click") | e sm:i_s "down"
   n_ot again ? (zone, stage, n, (blocked, mini, (sites, g)))
   k := t_ally sites
   sunk := o_\ (4 c_at k) r_eshape (f_irst_2 sites) c_at (2 s_elect_2 sites) c_at (2 * k) r_eshape -1.0
   m := (3 t_ake 8 d_rop g) c_at 0.0 c_at (7 r_eshape 0.0) c_at (4 t_ake 11 d_rop n) c_at 0.0 c_at 16 d_rop n
-  (zone, stage, m, (blocked, mini, (sunk, (4 t_ake g) c_at (6 s_elect g) c_at (6 s_elect g) c_at -1.0 c_at (4 t_ake 7 d_rop g) c_at 0.0)))
+  (zone, stage, m, (blocked, mini, (sunk, (4 t_ake g) c_at (6 s_elect g) c_at (6 s_elect g) c_at -1.0 c_at (4 t_ake 7 d_rop g) c_at 0.0 c_at 12 d_rop g)))
 }
 ## The towers as pieces: each risen one an archer's tower facing you,
 ## playing its fire clip just after it shoots; dust about one while it
@@ -405,14 +447,19 @@ h:t_owers := { (n, (sites, g)) ->
   h := 3 s_elect n
   hit := 1 8 r_eshape ((f_irst n) + 0.6 * s_in h) c_at ((2 s_elect n) - 0.6 * c_os h) c_at 0.0 0.1 120.0 0.0 0.0 50.0
   b := f_loor f_loat struck
-  models := (k r_eshape e_nclose "archer") c_at (j r_eshape e_nclose "*dust") c_at b r_eshape e_nclose "*fire"
-  clips := ((1 + firing) s_elect "idle" "fire") c_at (j + b) r_eshape e_nclose ""
-  (models, clips, stand c_at dust c_at b t_ake hit)
+  smoked := f_loor f_loat ms < 19 s_elect g
+  cloud := 1 8 r_eshape (f_irst n) c_at (2 s_elect n) c_at 0.2 0.1 80.0 0.0 0.0 70.0
+  models := (k r_eshape e_nclose "archer") c_at (j r_eshape e_nclose "*dust") c_at (b r_eshape e_nclose "*fire") c_at smoked r_eshape e_nclose "*smoke"
+  clips := ((1 + firing) s_elect "idle" "fire") c_at (j + b + smoked) r_eshape e_nclose ""
+  (models, clips, stand c_at dust c_at (b t_ake hit) c_at smoked t_ake cloud)
 }
-## What the towers add to the caption: your health, a hit, a warning
-## while one rises, or that you were shot down; nothing where there are
-## none.
-h:g_uardSays := { s ->
+## What the towers add to the caption: what they do, and what a smoke
+## screen does.
+h:g_uardSays := { s -> (h:w_arned s) c_at h:s_moked s }
+## What the towers do, in the caption: your health, a hit or a miss, a
+## warning while one rises, or that you were shot down; nothing where
+## there are none.
+h:w_arned := { s ->
   (_, _, n, (_, _, (sites, g))) := s
   0 = t_ally sites ? ""
   h:g_one s ? " Shot down: the attack is lost."
@@ -421,11 +468,26 @@ h:g_uardSays := { s ->
   hit := (last >= 0.0) & 600.0 > (12 s_elect n) - last
   health := @ f_ormat< " Health {f_loor 5 s_elect g} of {f_loor 6 s_elect g}."
   hit ? " Hit!" c_at health
+  missed := ((16 s_elect g) >= 0.0) & 600.0 > (12 s_elect n) - 16 s_elect g
+  missed ? " Missed!" c_at health
   md:won = l:s_tatus s ? health
   up := 3 s_elect_2 sites
   rising := 0 < '+ r_/ 0 c_at (up >= 0.0) & (12 s_elect n) < up + 2 s_elect g
   rising ? health c_at " A tower is rising: it shoots when it is up. Keep moving, out of its reach."
   health c_at " Towers rise as you near the wall: keep out of their reach."
+}
+
+## What a smoke screen adds to the caption, for a calling that has one
+## (lib/Calling), where there are towers, while you are neither down
+## nor in: the towers blind for so many seconds more, the smoke ready
+## in so many, or ready (X).
+h:s_moked := { s ->
+  (_, _, n, (_, _, (sites, g))) := s
+  (0 = t_ally sites) | (0.0 = 17 s_elect g) | (h:d_own s) | md:won = l:s_tatus s ? ""
+  ms := 12 s_elect n
+  ms < 19 s_elect g ? @ f_ormat< " Smoke: the towers cannot see you for {f_loor 0.999 + 0.001 * (19 s_elect g) - ms} s."
+  ms < 20 s_elect g ? @ f_ormat< " Smoke ready in {f_loor 0.999 + 0.001 * (20 s_elect g) - ms} s."
+  " X: a smoke screen."
 }
 
 ## The scenario's storm (lib/Sky), from the seed: none (no numbers)
@@ -468,6 +530,7 @@ l:s_tep := { (zone, stage, n, kept) e ->
   h:d_own (zone, stage, n, kept) ? (zone, stage, n, kept) h:f_allen e
   at := sm:n_umbers e
   "key m" m_atch sm:l_ine e ? (zone, stage, (14 t_ake n) c_at (1.0 - 15 s_elect n) c_at 15 d_rop n, kept)
+  "key x" m_atch sm:l_ine e ? (zone, stage, n, kept) h:s_moke 0
   e sm:i_s "key" ? (zone, stage, n, kept)
   e sm:i_s "tick" ? (zone, stage, n, kept) h:t_ick 0.001 * f_loat sm:m_illis e
   e sm:i_s "move" ? (zone, stage, n h:l_ook at, kept)
@@ -481,7 +544,7 @@ l:s_tep := { (zone, stage, n, kept) e ->
 ## The events it takes: time, keys down and up, the pointer, M for
 ## the mini map, clicks on the picture and on the eye's view, and,
 ## shot down, Enter and B.
-l:l_egal := { s -> "tick S" "choose A N" "move X Y" "key m" "click X Y" "down X Y" "key enter" "key b" }
+l:l_egal := { s -> "tick S" "choose A N" "move X Y" "key m" "key x" "click X Y" "down X Y" "key enter" "key b" }
 # :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> Int
 ## Where you stand: a row and a column.
 l:p_lace := { s -> h:p_lace h:a_t s }

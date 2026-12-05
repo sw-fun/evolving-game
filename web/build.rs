@@ -31,6 +31,7 @@ const DATA: &[(&str, &str)] = &[
     ("castle.toml", "games/castle/castle.toml"),
     ("treasury.toml", "games/castle/treasury.toml"),
     ("warchest.toml", "games/castle/warchest.toml"),
+    ("market.toml", "games/castle/market.toml"),
     ("front.toml", "games/castle/front.toml"),
     // the two kingdoms at war (Kingdoms.xtl): the front door and the
     // level maps read them
@@ -86,6 +87,13 @@ const DATA: &[(&str, &str)] = &[
         "world/hill-fort.toml",
     ),
     ("../../world/hill-fort.toml", "world/hill-fort.toml"),
+    // the callings' advantages (lib/Calling), as every scenario names it
+    ("../../world/callings.toml", "world/callings.toml"),
+    ("../walk/../../world/callings.toml", "world/callings.toml"),
+    (
+        "../defense/../../world/callings.toml",
+        "world/callings.toml",
+    ),
 ];
 
 fn main() {

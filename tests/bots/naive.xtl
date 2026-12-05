@@ -1,0 +1,49 @@
+#!/usr/bin/env xetal
+## A naive player (docs/plan.md D58): the events a first-timer gives the
+## castle's program (games/castle/play.xtl), printed a line each, to be
+## played by it from a new game: past the splash, the first slot, good
+## (the Lowlands), a new game
+## named Naive (a Soldier, as offered), Play, the side and the
+## difficulty (--cfg attack for the attacker, else the defender; --cfg
+## novice for Novice, else Normal); then twice: the first open level
+## taken (Enter on the level map, and Enter again past a card), and
+## played the obvious way, whatever it is: the first tower offered (the
+## key 1) built at the next spots beside the road, the next wave or the
+## creep the game starts with sent (space), straight on (W held), a
+## dozen seconds watched, five times over; then half a minute more.
+## Events meant for one kind of level are passed over by the others
+## (lib/Mode's loop gives a mode only what it takes). The spots are
+## those of the level the map would offer: its tutorial, then the first
+## level a win of the tutorial opens. scripts/invariants.sh plays it
+## and tests/bots/judge.xtl reads what the program showed.
+"md:" u_se< "Mode"
+"pb:" u_se< "Probe"
+"rd:" u_se< "Roads"
+"t:" u_se< "Text"
+"vn:" u_se< "Venues"
+
+file := "castle.toml"
+roads := "levels.toml"
+side := 1 + 0 + @ c_fg< "attack"
+level := 3 - 2 * 0 + @ c_fg< "novice"
+name := d_isclose side s_elect "defend" "attack"
+## The spots beside the road of venue k, if it is Castle Defense.
+u:s_pots := { k ->
+  n_ot "defense" m_atch vn:k_ind (file, k) ? 0 t_ake e_nclose ""
+  pb:s_pots vn:s_cenario (file, k)
+}
+## A round: the first open level taken, played the obvious way.
+u:r_ound := { spots ->
+  w_ave := { j -> (e_nclose "key 1") c_at (pb:n_ext (spots, j)) c_at "key space" "choose 2 87" c_at pb:t_icks (0.25, 12.0) }
+  "key enter" "key enter" c_at (w_ave 1) c_at (w_ave 2) c_at (w_ave 3) c_at (w_ave 4) c_at (w_ave 5) c_at (e_nclose "choose 3 87") c_at pb:t_icks (0.25, 30.0)
+}
+## The levels the map offers: the tutorial, then the level it would
+## choose with the tutorial won.
+ids := (vn:n_ames file) i_ndexOf roads []L_IST name
+first := f_irst ids
+won := ((md:nothing md:s_et ("session.side", side)) md:s_et ("session.level", level)) md:s_et (vn:d_one (file, first), 1)
+(_, n, _, _) := rd:n_ew (roads, won, 1)
+second := (f_irst n) s_elect ids
+profile := "key space" "key enter" "key 1" "key n" "key a" "key i" "key v" "key e" "key enter" "key 1" "key 5" "key 1"
+choices := (e_nclose "key " c_at f_ormat side) c_at e_nclose "key " c_at f_ormat level
+_ := t:l_ines profile c_at choices c_at (u:r_ound u:s_pots first) c_at u:r_ound u:s_pots second

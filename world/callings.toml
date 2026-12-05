@@ -1,0 +1,101 @@
+# What a character's calling gives (docs/plan.md D61): each calling's
+# advantage, read by lib/Calling.xtl. A scenario names this file
+# (callings = ["../../world/callings.toml"], a path from the scenario)
+# and its mode asks for the advantages it has a use for, for the
+# calling and the level the world says (character.calling, and
+# resource.xp: level 1, and one more for every 100 experience); a
+# scenario that names no callings file is played as written. The
+# profile's home says what the advantages are now. Every value is a
+# string.
+#
+# The callings, in the order of games/castle/front.toml's callings: the
+# world's character.calling is the number of one (none chosen, none).
+callings = ["soldier", "merchant", "spy", "thief", "witch", "engineer", "herald"]
+
+# The advantages, each a calling's: the calling (a name above); what it
+# gives at level 1 (base), what each level after adds (step: less than
+# 0 for one that shrinks, as a recharge does) and the most it grows to
+# (cap: never past it, whatever the level); and how the profile's home
+# says it ({} is the amount, {%} the amount as a percentage). An
+# advantage helps and never wins a level by itself: every level stays
+# winnable at level 1 for every calling, and the cap leaves the towers
+# dangerous (games/walk/callings.xtl, games/defense/callings.xtl).
+advantages = ["health", "sight", "miss", "smoke", "recharge", "run", "price", "towers", "reward"]
+advantage-fields = ["calling", "base", "step", "cap", "says"]
+
+# Soldier: more health on foot, added to what the towers allow you
+# (whole: a half is not had).
+[advantage.health]
+calling = "soldier"
+base = "2"
+step = "1"
+cap = "6"
+says = "{} more health on foot"
+
+# Spy: stealth. Towers see you this many tiles closer than their
+# reach ...
+[advantage.sight]
+calling = "spy"
+base = "0.5"
+step = "0.25"
+cap = "1.5"
+says = "towers see you {} tiles closer"
+
+# ... and miss this share of their shots (drawn by lib/Rng).
+[advantage.miss]
+calling = "spy"
+base = "0.2"
+step = "0.05"
+cap = "0.4"
+says = "and miss {%}% of shots"
+
+# Witch or Warlock: a smoke screen on foot (X): the towers are blind
+# for so many seconds ...
+[advantage.smoke]
+calling = "witch"
+base = "3"
+step = "0.5"
+cap = "5"
+says = "smoke (X) blinds towers {} s"
+
+# ... and it is ready again so many seconds after it clears.
+[advantage.recharge]
+calling = "witch"
+base = "20"
+step = "-2"
+cap = "12"
+says = "ready again in {} s"
+
+# Thief: a faster run on foot (Shift), this share faster.
+[advantage.run]
+calling = "thief"
+base = "0.2"
+step = "0.05"
+cap = "0.4"
+says = "you run {%}% faster"
+
+# Merchant: things cost less where they are bought: the towers built
+# in Castle Defense and the creeps sent in the attack.
+[advantage.price]
+calling = "merchant"
+base = "0.1"
+step = "0.025"
+cap = "0.2"
+says = "towers and creeps cost {%}% less"
+
+# Engineer: stronger towers built in Castle Defense, this share more
+# damage.
+[advantage.towers]
+calling = "engineer"
+base = "0.1"
+step = "0.05"
+cap = "0.3"
+says = "your towers hit {%}% harder"
+
+# Herald: bigger rewards, this share more experience from a place won.
+[advantage.reward]
+calling = "herald"
+base = "0.2"
+step = "0.05"
+cap = "0.4"
+says = "{%}% more experience from places won"

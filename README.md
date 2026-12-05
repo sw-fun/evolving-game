@@ -134,6 +134,7 @@ just xetal                           # build the pinned X_eTaL (bin/xetal)
 just eval "'+ r_/_2 2 3 r_eshape r_ange 6"   # try it: row sums, 6 15
 just test-lib                        # the shared libraries: types, tests, examples
 just new-game walk "Walk"            # start a game from games/_template
+just invariants                      # headless checks that judge: invariants, a monkey, naive players
 just gate                            # the pre-commit gate
 ```
 

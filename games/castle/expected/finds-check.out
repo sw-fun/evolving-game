@@ -1,0 +1,24 @@
+21 18
+1 1
+0 1
+0.0 0.0 0.0 1.0 0.0
+The dungeon. Health 12, gold 0, turns 1. Gear: armor 0, health kits 0, revives 0, free towers 1, free creeps 0. A tower-wright's token: a free tower in your next defense. 
+0.0 0.0 0.0 1.0 1.0
+The dungeon. Health 12, gold 0, turns 2. Gear: armor 0, health kits 0, revives 0, free towers 1, free creeps 1. A recruiter's token: a free creep in your next siege. 
+outcome: won
+  changes fact.dungeon-cleared 1
+  brings gear.free-tower 1
+  brings gear.free-creep 1
+  brings resource.gold 0
+  brings resource.xp 25
+30 30
+The gate maze. Steps 34. A tower-wright's token: a free tower in your next defense. W S: walk, A D: turn, M: map.
+0 0 0 0 1 0
+outcome: won
+  changes fact.maze-walked 1
+  brings resource.xp 20
+  brings gear.free-tower 1
+2 1
+Gold 100, lives 10, wave 0 of 5. Building: archer (40 gold). Free towers: 2 (the next tower built costs nothing). 1 2 3 choose a tower, a click on open ground builds it, space sends a wave.
+Gold 100, lives 10, wave 0 of 5. Building: archer (40 gold). Free towers: 1 (the next tower built costs nothing). Built free: a tower-wright's token is spent.
+1

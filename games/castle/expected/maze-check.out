@@ -16,30 +16,36 @@ outcome: won
 1
 0.8
 1
- 33 1
- 91 2
-155 4
+ 33 5
+ 91 1
+121 3
+155 1
 159 1
+201 2
 203 4
-261 3
-269 1
+261 4
+269 6
 key w
 1
 1
 1
-The gate maze. Steps 36. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
-The gate maze. Steps 50. A shield on a hook: yours now. W S: walk, A D: turn, M: map.
-The gate maze. Steps 70. A giant rat! You beat it off and fall back a step (5 experience). W S: walk, A D: turn, M: map.
-The gate maze. Steps 97. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
-The gate maze. Steps 113. A giant rat! You beat it off and fall back a step (5 experience). W S: walk, A D: turn, M: map.
-The gate maze. Steps 134. A helm under the cobwebs: yours now. W S: walk, A D: turn, M: map.
-The gate maze. Steps 150. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 36. A tower-wright's token: a free tower in your next defense. W S: walk, A D: turn, M: map.
+The gate maze. Steps 50. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 68. A helm under the cobwebs: yours now. W S: walk, A D: turn, M: map.
+The gate maze. Steps 86. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 114. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 128. A shield on a hook: yours now. W S: walk, A D: turn, M: map.
+The gate maze. Steps 142. A giant rat! You beat it off and fall back a step (5 experience). W S: walk, A D: turn, M: map.
+The gate maze. Steps 163. A giant rat! You beat it off and fall back a step (5 experience). W S: walk, A D: turn, M: map.
+The gate maze. Steps 178. A recruiter's token: a free creep in your next siege. W S: walk, A D: turn, M: map.
 29
-3 1 1 2
+3 1 1 2 1 1
 outcome: won
   changes fact.maze-walked 1
   changes fact.maze-shield 1
   changes fact.maze-helm 1
   brings resource.gold 45
   brings resource.xp 30
+  brings gear.free-tower 1
+  brings gear.free-creep 1
 outcome: left
