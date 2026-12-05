@@ -55,7 +55,7 @@ u:g_lows u:p_lay (keys, maze)
 # Finds at the ends of dead ends (feedback F14), maze.toml's, drawn by
 # the seed: gold, gear, or a monster that drives you back a step. The
 # maze's finds, a row each: its block and its kind (1 gold, 2 a shield,
-# 3 a helm, 4 a rat).
+# 3 a helm, 4 a rat, 5 a tower token, 6 a creep token).
 wr:f_inds maze
 # The way to the first: one step short of it, it is in sight ahead (a
 # disk on the floor of the view); M shows it on the mini map.
@@ -65,7 +65,7 @@ short := u:p_lay (-1 d_rop first, maze)
 "<ellipse class=\"find\"" st:i_nfix? vw:p_icture wr:v_iew short
 "<rect class=\"find\"" st:i_nfix? vw:p_icture wr:v_iew u:p_lay (e_nclose "key m", short)
 # The step onto it takes it: the picture says what it was, at its foot.
-"A purse in the dust: 15 gold.</text>" st:i_nfix? vw:p_icture wr:v_iew u:p_lay (first, maze)
+"A tower-wright's token: a free tower in your next defense.</text>" st:i_nfix? vw:p_icture wr:v_iew u:p_lay (first, maze)
 # Walked to each in turn: what is said as each is taken (a monster
 # leaves you a step back), and the steps to the way out after.
 u:a_ll := { s ->

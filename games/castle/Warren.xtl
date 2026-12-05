@@ -26,7 +26,7 @@
 l:mode := "maze"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The gate maze: find the way out. The light grows as you near it.\nDead ends hold gold, gear, or a monster that drives you back.\nW or Up: a step forward. S or Down: a step back. A D or Left Right: turn.\nM: the map of what you have seen.\nEsc or the Map button leaves it."
+l:help := "The gate maze: find the way out. The light grows as you near it.\nDead ends hold gold, gear, a token for a free tower or creep, or a monster that drives you back.\nW or Up: a step forward. S or Down: a step back. A D or Left Right: turn.\nM: the map of what you have seen.\nEsc or the Map button leaves it."
 ## The maze's own data.
 h:file := "maze.toml"
 
@@ -258,15 +258,16 @@ h:w_alk := { (d, B, at, f, keys) ->
 ### Out of it
 
 ## The changes and rewards with what was taken of kinds k and on: a
-## resource's amount added for each one taken (it comes out as a
-## reward), any other name set to its amount (gear: a fact).
+## resource's or a gear's amount added for each one taken (it comes out
+## as a reward: gold, experience, a free tower or creep), any other name
+## set to its amount (a fact).
 h:b_ring := { (k, found, data, changes, rewards) ->
   k > t_ally found ? (changes, rewards)
   n := k s_elect found
   name := d_isclose k s_elect h:n_ames data
   amount := k s_elect h:a_mounts data
   n = 0 ? h:b_ring (k + 1, found, data, changes, rewards)
-  "resource." st:p_refix? name ? h:b_ring (k + 1, found, data, changes, rewards md:a_dd (name, n * amount))
+  ("resource." st:p_refix? name) | "gear." st:p_refix? name ? h:b_ring (k + 1, found, data, changes, rewards md:a_dd (name, n * amount))
   h:b_ring (k + 1, found, data, changes md:s_et (name, amount), rewards)
 }
 # :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o) => (a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o)) -> (Int, (Box Char, Int), (Box Char, Int))

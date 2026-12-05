@@ -104,15 +104,20 @@ the next. This is the game the others are parts of.
   start, so a maze is not always as long as it can be, and a steady
   light grows over the view as you near it (from `glow` steps away in
   `maze.toml`). The ends of its dead ends hold gold, gear, or a giant
-  rat that drives you a step back, dealt from the deck in `maze.toml`;
+  rat that drives you a step back, or a token (a tower-wright's: a
+  free tower in your next Castle Defense; a recruiter's: a free creep
+  in your next siege), dealt from the deck in `maze.toml`;
   what you take comes out with you by the way out
   ([`maze-check.xtl`](maze-check.xtl)). The dungeon also holds gear, a letter each:
-  A armor, H a health kit, R a revive. Walk onto one to pick it up;
+  A armor, H a health kit, R a revive, and on some maps the tokens, T
+  a free tower and C a free creep. Walk onto one to pick it up;
   found the way out, it comes out with you into the world
   (`gear.armor`, `gear.healthkit`, `gear.revive`), is shown on your
   home screen, and goes into your next siege as the attacker (the
   defense game's `attack` mode). [`gear-check.xtl`](gear-check.xtl)
-  proves it. In the second maze something comes after you: it
+  proves it. The tokens come out as `gear.free-tower` and
+  `gear.free-creep`, added to what the world holds, and are spent in
+  the next battle ([`finds-check.xtl`](finds-check.xtl)). In the second maze something comes after you: it
   stirs a few steps behind you, then walks the maze toward you by the
   shortest way, about half your pace (`raycaster.toml`'s `chaser`);
   if it reaches you, the maze is lost and stays open to try again.

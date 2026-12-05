@@ -444,9 +444,9 @@ To do: 1 Defend the Bridge: summer, 2 The battlefield on foot, 17 The hall of de
 The gate maze. Steps 0. W S: walk, A D: turn, M: map.
 The gate maze. Steps 1. W S: walk, A D: turn, M: map.
 outcome: left
-The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0. Find the way out (>). Arrow keys or WASD to move; walk into a monster to fight.
-The dungeon. Health 12, gold 0, turns 1. Gear: armor 0, health kits 0, revives 0. A wall. 
-The dungeon. Health 12, gold 0, turns 2. Gear: armor 0, health kits 0, revives 0. A wall. 
+The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. Find the way out (>). Arrow keys or WASD to move; walk into a monster to fight.
+The dungeon. Health 12, gold 0, turns 1. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. A wall. 
+The dungeon. Health 12, gold 0, turns 2. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. A wall. 
 outcome: playing
 The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door. Something stirs in the dark.
 outcome: left

@@ -1,0 +1,92 @@
+#!/usr/bin/env xetal
+## Free towers and free creeps, spent in a battle (feedback F34): the
+## world's gear.free-tower and gear.free-creep, found in the dungeon and
+## the gate maze (games/castle/Depths.xtl and Warren.xtl, whose golden
+## is games/castle/finds-check.xtl). In Castle Defense (Defending.xtl)
+## a free tower builds the tower chosen at no cost; in the attack
+## (Attacking.xtl) a free creep sends the creep chosen at no cost. The
+## line under the picture says how many free ones are left, and says
+## so when one is used and when the last is gone. They go into the
+## battle: played to its end, won or lost, the world keeps what was not
+## used; left before it ends, nothing changes. A battle without them
+## plays and reads as before.
+"ak:" u_se< "Attacking"
+"df:" u_se< "Defending"
+"md:" u_se< "Mode"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+## A world holding so many of a find.
+u:w_ith := { (name, k) -> md:nothing md:s_et (name, k) }
+## An outcome and the world after it, a line each.
+u:s_ay := { outcome ->
+  (status, _, _) := outcome
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  t_ally t:l_ines md:l_ines md:nothing md:a_fter outcome
+}
+
+### Castle Defense: a free tower
+
+defend := "defend.toml"
+u:d_efend := { (world, lines) ->
+  (_, s) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (lines, df:n_ew (defend, world, 1))
+  s
+}
+u:t_ell := { s -> _ := p_rint! f_ormat df:c_ount s; vw:c_aption df:v_iew s }
+two := u:w_ith ("gear.free-tower", 2)
+# Two free towers carried: the line says so before any is built (the
+# counts: gold, lives, waves sent, towers built, ...).
+u:t_ell u:d_efend (two, 0 r_eshape e_nclose "")
+# The first archer tower is built free: the gold is as it was.
+u:t_ell u:d_efend (two, "key 1" "choose 6 16")
+# The second is the last free one, and the line says none is left.
+u:t_ell u:d_efend (two, "key 1" "choose 6 16" "choose 6 13")
+# The third is paid for (40 gold), and none is left.
+u:t_ell u:d_efend (two, "key 1" "choose 6 16" "choose 6 13" "choose 6 10")
+# A build refused (on the road) spends nothing.
+u:t_ell u:d_efend (two, "key 1" "choose 5 16")
+# Played to its end with one used (every wave sent at once): what is
+# left of them is the world's.
+_ := u:s_ay df:o_utcome u:d_efend (two, ("key 1" "choose 6 16" "key space" "key space" "key space" "key space" "key space") c_at 1200 r_eshape e_nclose "tick 0.05")
+# Left before its end: nothing changes.
+_ := u:s_ay df:o_utcome u:d_efend (two, "key 1" "choose 6 16")
+# None carried: as ever, no word of them.
+u:t_ell u:d_efend (md:nothing, "key 1" "choose 6 16")
+
+### The attack: a free creep
+
+attack := "attack-1.toml"
+u:a_ttack := { (world, lines) ->
+  (_, s) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (lines, ak:n_ew (attack, world, 1))
+  s
+}
+u:s_how := { s -> _ := p_rint! f_ormat ak:c_ount s; vw:c_aption ak:v_iew s }
+## The buttons' words (a creep each; the one chosen marked).
+u:b_uttons := { s ->
+  (_, models, _, _, _) := ak:v_iew s
+  t_ally t:l_ines ('{ m -> "#" m_atch 1 t_ake d_isclose m } e_ach models) r_eplicate models
+}
+twice := u:w_ith ("gear.free-creep", 2)
+# Two free creeps carried: the line and the buttons say so (the counts:
+# gold, sent, on the road, fallen, through, towers).
+start := u:a_ttack (twice, 0 r_eshape e_nclose "")
+u:s_how start
+_ := u:b_uttons start
+# A brute sent free: the gold is as it was.
+u:s_how u:a_ttack (twice, "key 2" "key space")
+# The second is the last, and the line says none is left.
+last := u:a_ttack (twice, "key 2" "key space" "key space")
+u:s_how last
+_ := u:b_uttons last
+# The third is paid for (20 gold).
+u:s_how u:a_ttack (twice, "key 2" "key space" "key space" "key space")
+# The free ones go first, then the purse: seventeen runners sent, two
+# free and fifteen paying for the 150 gold.
+spent := u:a_ttack (twice, (e_nclose "key 1") c_at 17 r_eshape e_nclose "key space")
+u:s_how spent
+# Played to its end with both used: none left in the world.
+_ := u:s_ay ak:o_utcome u:a_ttack (twice, ((e_nclose "key 3") c_at 8 r_eshape e_nclose "key space") c_at 1800 r_eshape e_nclose "tick 0.1")
+# Left before its end: nothing changes.
+_ := u:s_ay ak:o_utcome u:a_ttack (twice, "key 2" "key space")
+# None carried: as ever, no word of them.
+u:s_how u:a_ttack (md:nothing, "key 2" "key space")

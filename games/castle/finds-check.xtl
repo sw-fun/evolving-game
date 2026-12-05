@@ -1,0 +1,125 @@
+#!/usr/bin/env xetal
+## Finds that give a free tower or free creeps (feedback F34): found in
+## the dungeon (a letter on its floor: T a tower-wright's token, C a
+## recruiter's token) and in the gate maze (cards of its deck, dealt to
+## the ends of dead ends), each by the seed; carried in the world
+## (gear.free-tower, gear.free-creep) through the outcome, added to
+## what it holds; and spent in the next battle: a free tower in Castle
+## Defense (its own golden is games/defense/free.xtl, which spends free
+## creeps in the attack too). The rules are Depths.xtl's, Warren.xtl's
+## and Defending.xtl's.
+"df:" u_se< "Defending"
+"dp:" u_se< "Depths"
+"ec:" u_se< "Ecs"
+"md:" u_se< "Mode"
+"sm:" u_se< "Sim"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+"wr:" u_se< "Warren"
+
+file := "castle.toml"
+## The layout of the dungeon's world, as Crawl.xtl writes it (to set
+## you down where the test needs you).
+"u" ec:c_omponents< "pos:2 hp atk kind chase heal gold player goal"
+kinds := "dungeon.toml" []L_IST "kinds"
+## The rows of the living entities of a kind, by its name.
+u:o_f := { W name -> w_here (ec:a_live W) & (f_loor u:k_ind W) = f_irst kinds i_ndexOf e_nclose name }
+## You.
+u:m_e := { W -> f_irst w_here 0 < u:p_layer W }
+## A dungeon with you set down at a point (row, column).
+u:p_ut := { (stage, (W, g, n, m, lv), gear) p -> (stage, (W u:s_etPos (u:m_e W, p), g, n, m, lv), gear) }
+## A dungeon after keys.
+u:k_eys := { s keys -> 'dp:l_egal 'dp:s_tatus 'dp:s_tep md:r_esult (keys, s) }
+## The dungeon's world.
+u:e_nts := { (_, (W, _, _, _, _), _) -> W }
+## How many tokens of a tower and of a creep lie on a dungeon's floor.
+u:t_okens := { s -> (t_ally (u:e_nts s) u:o_f "tower") c_at t_ally (u:e_nts s) u:o_f "creep" }
+## A dungeon with you set beside the first of a kind and stepped onto
+## it (from its left, a step right).
+u:o_nto := { s name ->
+  W := u:e_nts s
+  at := (f_irst W u:o_f name) s_elect u:p_os W
+  (_, took) := (s u:p_ut at - 0.0 1.0) u:k_eys 1 r_eshape e_nclose "key d"
+  took
+}
+## A maze after keys, a step each.
+u:w_alk := { (keys, s) ->
+  0 = t_ally keys ? s
+  u:w_alk (1 d_rop keys, s wr:s_tep sm:p_arse d_isclose f_irst keys)
+}
+## An outcome, a line a change or reward.
+u:s_ay := { (status, changes, rewards) ->
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+  t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
+}
+
+### In the dungeon
+
+# How often: thirty new dungeons, each a map drawn by the seed (one map
+# in three holds a tower's token, one a creep's, one both): how many
+# hold a tower's token, and how many a creep's.
+many := '{ k -> e_nclose u:t_okens dp:n_ew (file, md:nothing, k) } e_ach r_ange 30
+('+ r_/ '{ x -> 0 < f_irst d_isclose x } e_ach many) c_at '+ r_/ '{ x -> 0 < 2 s_elect d_isclose x } e_ach many
+# A dungeon that holds both.
+u:b_oth := { k ->
+  s := dp:n_ew (file, md:nothing, k)
+  2 = '+ r_/ 0 < u:t_okens s ? s
+  u:b_oth k + 1
+}
+deep := u:b_oth 1
+u:t_okens deep
+# Walked onto the tower's token: it is gone from the floor, carried, and
+# the caption says what it is for.
+tower := deep u:o_nto "tower"
+u:t_okens tower
+dp:g_ear tower
+vw:c_aption dp:v_iew tower
+# And onto the creep's: both carried.
+both := tower u:o_nto "creep"
+dp:g_ear both
+vw:c_aption dp:v_iew both
+# Out by the way out: both come into the world, as gear.
+(_, (W, _, _, _, _), _) := both
+goal := f_irst w_here 0 < u:g_oal W
+(_, out) := (both u:p_ut (goal s_elect u:p_os W) - 0.0 1.0) u:k_eys 1 r_eshape e_nclose "key d"
+dungeon := dp:o_utcome out
+_ := u:s_ay dungeon
+
+### In the gate maze
+
+# How often: thirty mazes, each dealt its deck by the seed (the deck's
+# nine cards to as many dead ends as there are): how many hold a
+# tower's token, and how many a creep's.
+u:k_inds := { s -> (5 m_ember? 2 s_elect_2 wr:f_inds s) c_at 6 m_ember? 2 s_elect_2 wr:f_inds s }
+mazes := '{ k -> e_nclose u:k_inds wr:n_ew (file, md:nothing, k) } e_ach r_ange 30
+('+ r_/ '{ x -> f_irst d_isclose x } e_ach mazes) c_at '+ r_/ '{ x -> 2 s_elect d_isclose x } e_ach mazes
+# A maze with both: walked to the tower's token, the caption says what
+# it is for.
+maze := wr:n_ew (file, md:nothing, 9)
+rows := wr:f_inds maze
+at := (f_irst w_here 5 = 2 s_elect_2 rows) s_elect f_irst_2 rows
+found := u:w_alk (wr:w_ay (maze, at), maze)
+vw:c_aption wr:v_iew found
+wr:f_ound found
+# Out by the way out: the token is gear, added to the world (a reward),
+# not a fact.
+gate := wr:o_utcome u:w_alk (wr:w_ay (found, wr:o_ut found), found)
+_ := u:s_ay gate
+
+### Carried, and spent once
+
+# The world after the dungeon and the maze: two free towers and a free
+# creep, added up.
+world := (md:nothing md:a_fter dungeon) md:a_fter gate
+'{ x -> world md:g_et d_isclose x } e_ach "gear.free-tower" "gear.free-creep"
+# The next Castle Defense says them, and builds the first tower free.
+defend := "../defense/level-1.toml"
+start := df:n_ew (defend, world, 1)
+vw:c_aption df:v_iew start
+(_, built) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult ("key 1" "choose 6 16", start)
+vw:c_aption df:v_iew built
+# Played to its end (every wave sent at once), the one left is the
+# world's.
+(_, ended) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (("key 1" "choose 6 16" "key space" "key space" "key space" "key space" "key space") c_at 1600 r_eshape e_nclose "tick 0.05", start)
+(world md:a_fter df:o_utcome ended) md:g_et "gear.free-tower"

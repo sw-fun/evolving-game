@@ -21,6 +21,12 @@
 # revive), and brings it out of the dungeon won into the world
 # (gear.armor, gear.healthkit, gear.revive), for the next siege (the
 # mode attack). A letter each: A armor, H a health kit, R a revive.
+# And the tokens (tower, creep), one map in three holding each and the
+# third both, where on the floor drawn by the seed as everything is:
+# T a tower-wright's token, a free tower in the next Castle Defense
+# (gear.free-tower), C a recruiter's token, a free creep in the next
+# siege (gear.free-creep). The tokens are the last letters of their
+# maps, so what comes before them stands where it stood without them.
 maps = [
   "#########################",
   "#....#.......r......#...#",
@@ -29,7 +35,7 @@ maps = [
   "#....#..#.#..g..#####...#",
   "##.###..........#..$....#",
   "#..H....#####...+...R...#",
-  "#...!...#...#...#....g..#",
+  "#...!...#...#...#....g.T#",
   "#########################",
   "#########################",
   "#.......#.......#.......#",
@@ -38,7 +44,7 @@ maps = [
   "####+#######+#######+####",
   "#.......#.......#.......#",
   "#.!.....+...$...+..r..g.#",
-  "#.......#.......#.....!.#",
+  "#.......#.......#.....!C#",
   "#########################",
   "#########################",
   "#...........#...........#",
@@ -47,14 +53,14 @@ maps = [
   "#.#.$.#.#A#####.#.#.!.#.#",
   "#.#...#.#...$...#.#...#.#",
   "#.##+##.###H#R###.##+##.#",
-  "#.....g.....#.....!..r..#",
+  "#.....g.....#.....!..rTC#",
   "#########################",
 ]
 
 # You: your hit points, then your attack.
 player = ["12", "2"]
 
-kinds = ["rat", "goblin", "potion", "gold", "armor", "kit", "revive"]
+kinds = ["rat", "goblin", "potion", "gold", "armor", "kit", "revive", "tower", "creep"]
 fields = ["glyph", "hp", "atk", "chase", "heal", "gold", "color"]
 
 [kind.rat]
@@ -119,3 +125,21 @@ chase = "0"
 heal = "0"
 gold = "0"
 color = "#f4a6ff"
+
+[kind.tower]
+glyph = "T"
+hp = "0"
+atk = "0"
+chase = "0"
+heal = "0"
+gold = "0"
+color = "#ffb703"
+
+[kind.creep]
+glyph = "C"
+hp = "0"
+atk = "0"
+chase = "0"
+heal = "0"
+gold = "0"
+color = "#fb8500"
