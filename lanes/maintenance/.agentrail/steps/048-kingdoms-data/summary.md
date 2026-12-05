@@ -1,0 +1,1 @@
+D66: three game slots; good or evil chooses the Lowlands or the Craggy Coast; kingdoms as data; old saves become slots.
