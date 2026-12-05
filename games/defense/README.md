@@ -28,6 +28,12 @@ them, whatever their number.
   when no life is left.
 - Winning tells the world the bridge was held and keeps the gold;
   losing tells it the gate was breached.
+- Free towers found in the castle's dungeon and gate maze (the world's
+  `gear.free-tower`) come into the next battle: each builds the tower
+  chosen at no cost, the first spent before any gold. The line under
+  the picture says how many are left ("Free towers: 1"), says when one
+  is used and when none is left. Played to its end, won or lost, the
+  world keeps those not used. [`free.xtl`](free.xtl) proves it.
 
 ## What you see
 
@@ -140,6 +146,13 @@ the defender's towers do.
   to fall up again, whole, where it fell. Played to its end, won or
   lost, the world keeps the kits and revives not used; the armor is
   worn out. [`gear.xtl`](gear.xtl) proves each.
+- Free creeps found in the dungeon and the gate maze (the world's
+  `gear.free-creep`) send the creep chosen at no cost, the first spent
+  before any gold; the buttons read "free, N left" while any is
+  carried, the line under the picture says when one is used and when
+  none is left, and a siege is not lost while one is left to send.
+  Played to its end, the world keeps those not used.
+  [`free.xtl`](free.xtl) proves it.
 - Played to its end, a siege leaves marks in the world for the
   castle's hall of deeds: `fact.creep-through` once a creep reached
   the gate, `fact.siege-failed` when it was lost, `fact.storm-geared`

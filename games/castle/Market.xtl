@@ -1,5 +1,5 @@
 ## Market: the merchant's stall (the mode "market"), where your gold
-## buys gear (docs/plan.md D61, D-NEW-market). The gold is the world's
+## buys gear (docs/plan.md D61, D63). The gold is the world's
 ## (resource.gold: what battles leave you, and the idle games' coins,
 ## D57); the goods are market.toml's, each with its price, how many
 ## you may carry at most, the world's name it is kept under (gear.NAME:

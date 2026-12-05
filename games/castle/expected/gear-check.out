@@ -1,11 +1,11 @@
 1 1 1
-0.0 0.0 0.0
-The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0. Find the way out (>). Arrow keys or WASD to move; walk into a monster to fight.
+0.0 0.0 0.0 0.0 0.0
+The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. Find the way out (>). Arrow keys or WASD to move; walk into a monster to fight.
 0
-1.0 0.0 0.0
-The dungeon. Health 12, gold 0, turns 1. Gear: armor 1, health kits 0, revives 0. You pick up armor, worn in the next siege. 
+1.0 0.0 0.0 0.0 0.0
+The dungeon. Health 12, gold 0, turns 1. Gear: armor 1, health kits 0, revives 0, free towers 0, free creeps 0. You pick up armor, worn in the next siege. 
 1
-1.0 1.0 1.0
+1.0 1.0 1.0 0.0 0.0
 outcome: playing
 outcome: won
 fact.dungeon-cleared 1

@@ -1639,6 +1639,46 @@ defaults drawn from the repositories above.
     off the goods says which keys buy. However it ends (space or B,
     or Esc) the gold left and the goods are the world's; it is never
     won, so a visit is no place won (the treasury counts places won).
+- D64. Finds give free towers and free creeps (feedback F34,
+  a player's emails: "items to collect in the dungeon that can be
+  used for free towers or creepers"; "a way to get free troops").
+  - Where and how often: the gate maze's deck (D36) gains two cards,
+    `tower` and `creep` (`maze.toml`), dealt by the seed to the dead
+    ends with the rest; an 8 by 8 maze has dead ends for all nine
+    cards, so every maze holds one of each (30 of 30 mazes measured).
+    The dungeon (D37) gains two kinds of gear, T and C
+    (`dungeon.toml`): one map in three holds a T, one a C, one both,
+    the map and the places drawn by the seed (21 and 18 of 30
+    dungeons measured). Taken, each says what it is for ("A
+    tower-wright's token: a free tower in your next defense.").
+  - Carried: the maze's and the dungeon's outcome add them to the
+    world, `gear.free-tower` and `gear.free-creep` (the maze's gear
+    names are now added as its resources are; its facts are still
+    set). Won only: lost or left in the dungeon, they are lost.
+  - Spent: Castle Defense (`Defending.xtl`) brings the world's free
+    towers; while any is left a build costs no gold. The attack
+    (`Attacking.xtl`) brings the free creeps; while any is left a
+    creep sent costs no gold, its buttons read "free, N left", and the
+    siege is not lost for want of gold. The first are spent before any
+    gold. The line under the picture says how many are left, "Built
+    free" or "Sent free" when one is used, and "none left" after the
+    last. Played to its end, won or lost, the world keeps those not
+    used (set, as D37's kits); left before the end, nothing changes.
+    Proven by `games/castle/finds-check.xtl` (found, carried, spent
+    once) and `games/defense/free.xtl` (spent, none left, a build
+    refused spends none, none carried reads as before).
+  - The cheap creep was not added (measured again against the summer
+    siege on copies of `attack-1.toml`, the runner's place taken by a
+    1-gold creep of 4 to 10 hit points at 0.7 to 1.2 tiles a second,
+    sent every second from a new profile's purse): alone it never got
+    one through (60 sent, all fell); sent with a brute each second it
+    turned the brute's win (20 sent, 6 gold left) into a loss with 2
+    to 4 through, since it fills the cart's 60 places; with shield
+    bearers it won as they win alone, slower, with no gold saved. Easy
+    to kill, as asked, but a trap for a new player. Free creeps are
+    the free troops asked for.
+  - Not yet: the profile's home names the dungeon's gear but not the
+    tokens (`Front.xtl`, another step's file in this round).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

@@ -1,5 +1,5 @@
 #!/usr/bin/env xetal
-## The market, proved (docs/plan.md D61, D-NEW-market): your gold
+## The market, proved (docs/plan.md D61, D63): your gold
 ## (resource.gold) buys gear (market.toml), kept in the world under its
 ## gear name. A buy with enough gold is made, one without says what it
 ## costs and what you have, one more than the most says so, and every

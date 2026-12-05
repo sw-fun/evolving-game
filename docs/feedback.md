@@ -44,7 +44,7 @@ commit), won't fix (why), duplicate (of which).
 | F31 | 2026-11-29 | In the city, brushing along the buildings still looks like being inside their walls. | duplicate (F12, fixed in D35, not yet live when reported) |  |
 | F32 | 2026-11-29 | The mini map reads inside out: the ways should be dark and the walls light, so it reads as a maze. | fixed (D52): the mini map draws the ways dark on light stone | 030 |
 | F33 | 2026-11-29 | The dungeon answers a key about a second late. | fixed (D53): a key waited behind slow picture searches (1057 ms); now 68 ms, a browser check keeps it under 400 | 031 |
-| F34 | 2026-11-29 | The dungeon and the gate maze: more finds, some giving free creeps or towers for the battles. | triaged | 035 |
+| F34 | 2026-11-29 | The dungeon and the gate maze: more finds, some giving free creeps or towers for the battles. | fixed (D64): tower and creep tokens in the gate maze and the dungeon, spent for a free tower in the next defense or a free creep in the next siege; a 1-gold creep measured and not added (it traps new players) | 035 |
 | F35 | 2026-11-29 | The second maze: mouse support, and sliding along a wall instead of stopping at it. | fixed (D54): the second maze slides you along walls, and a click walks you there | 032 |
 | F36 | 2026-11-29 | The treasury, unlocked by the first bridge held (D27), shows on the profile's home but not on the map, and was missed; show it on the map too. | fixed (D59): an unlocked idle game is a coin at the top right of both level maps, T or W or a click goes there | 033 |
 | F37 | 2026-11-29 | Attacking on foot you can walk off the path into the camp. | duplicate (F20, fixed in D34, not yet live when reported) |  |
