@@ -1,0 +1,52 @@
+name: the Kingdom of the Lowlands
+short: the Lowlands
+king: Blue-blood the Pure
+side: good
+colors: #2456a6 #f2c230
+banner: band
+castle: Fordhall
+lands: the rivers, marshes, meadows and forests inland
+motives: peace, stability and fairness
+The people who were always here: many tribes of river, marsh,
+meadow and forest, each with its own tongue, craft and totem.
+At the river ford they swore one oath: every tribe is heard,
+and none is ruled by force. Fordhall on the flat is their hall,
+and Blue-blood the Pure, chosen by the tribes, keeps the oath.
+Now raiders from the sea want the ford. The tribes stand as one.
+name: the Kingdom of the Craggy Coast
+short: the Craggy Coast
+king: Crimson the Cruel
+side: evil
+colors: #a3161d #141414
+banner: chevron
+castle: Skerryhold
+lands: a mountain on the coast, its village and the tidal sands
+motives: conquest, expansion and absolute control
+They came over the sea from a cold, far land, in longships.
+They seized a mountain on the coast and the village below it,
+and raised cliff walls above the tide: Skerryhold.
+Every season the ships bring fresh blades to replace the fallen.
+Crimson the Cruel shares the spoils with the strong; his word
+is law. Behind them only the cold; ahead, a land for the taking.
+Good Evil
+2 1
+1
+2
+1
+<g class="banner" data-kingdom="1"><path d="M 95.2 50.0 h 49.6 M 97.6 45.2 v 72.0" stroke="#3a2a14" stroke-width="2.8" stroke-linecap="round" fill="none"/><path d="M 100.0 50.0 h 40.0 v 56.0 l -20.0 -11.2 l -20.0 11.2 z" fill="#2456a6" stroke="#0e0f15" stroke-width="1.2"/><path d="M 103.2 71.3 q 8.4 -6.4 16.8 0 t 16.8 0" fill="none" stroke="#f2c230" stroke-width="4.0"/><path d="M 103.2 81.4 q 8.4 -6.4 16.8 0 t 16.8 0" fill="none" stroke="#f2c230" stroke-width="4.0"/></g>
+<g class="banner" data-kingdom="2"><path d="M 95.2 50.0 h 49.6 M 97.6 45.2 v 72.0" stroke="#3a2a14" stroke-width="2.8" stroke-linecap="round" fill="none"/><path d="M 100.0 50.0 h 40.0 v 56.0 l -20.0 -11.2 l -20.0 11.2 z" fill="#a3161d" stroke="#0e0f15" stroke-width="1.2"/><path d="M 102.4 84.7 L 120.0 65.7 L 137.6 84.7" fill="none" stroke="#141414" stroke-width="4.0"/></g>
+1
+Defend Fordhall
+Attack Skerryhold
+Defend Skerryhold
+Attack Fordhall
+fixtures/bad-kingdom-count.toml: kingdoms: two kingdoms, at war
+fixtures/bad-kingdom-blank.toml: kingdom.coast.castle: it is wanted
+fixtures/bad-kingdom-side.toml: kingdom.coast.side: the side is good or evil
+fixtures/bad-kingdom-both.toml: kingdom.coast.side: one kingdom is good and the other evil
+fixtures/bad-kingdom-color.toml: kingdom.lowlands.colors: two colors, a space between, each #rrggbb
+fixtures/bad-kingdom-banner.toml: kingdom.coast.banner: the device is one of band, chevron, cross
+fixtures/bad-kingdom-story.toml: kingdom.lowlands.story: at most 6 lines, a | between
+fixtures/bad-kingdom-long.toml: kingdom.lowlands.story: a line of more than 64 characters
+fixtures/bad-kingdom-fields.toml: kingdom-fields: the fields must be name short king side colors banner castle lands story motives
+fixtures/bad-kingdom-sign.toml: kingdom.lowlands.king: the characters < > & cannot be said

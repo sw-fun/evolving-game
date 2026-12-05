@@ -1,0 +1,78 @@
+## Slots: the game slots of the first screen (plan D62). A game is a
+## profile of the one save (its names p.NAME.: a world of worlds, as
+## Front.xtl keeps them); a slot holds one game or none. There are
+## three slots, or as many as the save holds games when a save from
+## before the slots holds more, so no game is lost. A game keeps its
+## slot (front.slot in its world); a game with none (a save from before
+## the slots), or one whose slot another game has, takes the first slot
+## free, in the save's order. An empty slot begins a new game; a used
+## one shows its game: its name, the kingdom it serves (and its
+## banner), its calling, its level and the places it holds. Freeing a
+## slot forgets its game.
+## Import: "sl:" u_se< "Slots"
+
+"kg:" u_se< "Kingdoms"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+
+## Slots there are at least.
+h:least := 3
+
+# :: Any a => (Box Char, a) -> Box Char
+## The games a save holds, by name (each has p.NAME.profile), in the
+## save's order.
+l:p_rofiles := { (names, values) ->
+  is := '{ x -> ("p." m_atch 2 t_ake (d_isclose x) c_at "  ") & ".profile" m_atch -8 t_ake "        " c_at d_isclose x } e_ach names
+  '{ x -> e_nclose -8 d_rop 2 d_rop d_isclose x } e_ach is r_eplicate names
+}
+## A number of a game's world in the save: save h:f_ield (name, key).
+h:f_ield := { save (name, key) -> save md:g_et "p." c_at name c_at "." c_at key }
+
+# :: (Box Char, Int) -> Box Char
+## The slots of a save, the name of the game each holds ("" for an
+## empty one): three, or as many as there are games.
+l:s_lots := { save ->
+  names := l:p_rofiles save
+  n := h:least m_ax t_ally names
+  want := 0 c_at '{ x -> save h:f_ield (d_isclose x, "front.slot") } e_ach names
+  at := (1 d_rop want) i_ndexOf r_ange n
+  placed := at <= t_ally names
+  rest := (n_ot (r_ange t_ally names) m_ember? placed r_eplicate at) r_eplicate r_ange t_ally names
+  free := (t_ally rest) t_ake w_here n_ot placed
+  which := (placed * at) + (n_ot placed) * '{ k -> (free i_ndexOf k) s_elect rest c_at 0 } e_ach r_ange n
+  '{ i -> 0 = i ? e_nclose ""; i s_elect names } e_ach which
+}
+# :: (Box Char, Int) -> Char -> Int
+## The slot of a game, by its name (past the slots for none).
+l:s_lot := { save name -> (l:s_lots save) i_ndexOf e_nclose name }
+# :: (Box Char, a) -> Char -> (Box Char, a)
+## The save with a slot freed: its game's world (p.NAME.) forgotten,
+## and the front door's mark of its home (front.home.NAME); every
+## other game as it was.
+l:f_ree := { (names, values) name ->
+  pre := "p." c_at name c_at "."
+  home := "front.home." c_at name
+  mine := '{ x -> pre m_atch (t_ally pre) t_ake (d_isclose x) c_at (t_ally pre) r_eshape " " } e_ach names
+  door := '{ x -> home m_atch d_isclose x } e_ach names
+  keep := n_ot mine | door
+  (keep r_eplicate names, keep r_eplicate values)
+}
+## A name with its first letter a capital.
+h:c_ap := { name -> 0 = t_ally name ? name; (st:u_pper 1 t_ake name) c_at 1 d_rop name }
+# :: ((Box Char, Int), Box Char, Box Char) -> Char -> Char
+## A slot's line: an empty one begins a new game; a used one says its
+## game: the name, the kingdom served, the calling, the level and the
+## places held (won).
+l:l_ine := { (save, callings, kingdoms) name ->
+  0 = t_ally name ? "Empty: begin a new game"
+  k := 1 m_ax (t_ally callings) m_in save h:f_ield (name, "character.calling")
+  level := 1 + (save h:f_ield (name, "resource.xp")) d_iv 100
+  held := save h:f_ield (name, "stat.won")
+  places := (f_ormat held) c_at (d_isclose (1 + held = 1) s_elect " places" " place") c_at " held"
+  realm := kg:f_ield (kingdoms, l:k_ingdom (save, name), "short")
+  (h:c_ap name) c_at " of " c_at realm c_at ": " c_at (d_isclose k s_elect callings) c_at ", level " c_at (f_ormat level) c_at ", " c_at places
+}
+# :: ((Box Char, Int), Char) -> Int
+## The kingdom a game serves, its number (the Lowlands for a game from
+## before the kingdoms).
+l:k_ingdom := { (save, name) -> 1 m_ax 2 m_in save h:f_ield (name, "character.kingdom") }

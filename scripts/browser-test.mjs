@@ -97,8 +97,8 @@ const open = async (query, level = "3") => {
 // difficulty given, 1 Novice to 5 Impossible): made new, or chosen when
 // the save has it.
 const enter = async (level = "3") => {
-  const fresh = !(await page("document.querySelector('#flat svg').textContent")).includes("Debug: ");
-  const keys = fresh ? ["enter", "d", "e", "b", "u", "g", "enter", "1", "5", "1", "1", level] : ["1", "1", "1", level];
+  const fresh = !(await page("document.querySelector('#flat svg').textContent")).includes("Debug of ");
+  const keys = fresh ? ["enter", "1", "d", "e", "b", "u", "g", "enter", "1", "5", "1", "1", level] : ["1", "1", "1", level];
   for (const k of keys) await page(`window.game.feed('key ${k}'), 1`);
 };
 const key = async (type, k, code, n) => send("Input.dispatchKeyEvent", { type, key: k, code, windowsVirtualKeyCode: n, nativeVirtualKeyCode: n });
@@ -862,7 +862,7 @@ if (capture) {
   writeFileSync(join(root, "images/look/splash.png"), Buffer.from(img.data, "base64"));
 }
 await click(600, 400);
-check((await caption()).startsWith("Who is playing?"), "a click goes on to the front door: who is playing");
+check((await caption()).startsWith("Choose a game"), "a click goes on to the front door: the game slots");
 const front = async (name) => {
   if (!capture) return;
   await sleep(300);
@@ -870,9 +870,14 @@ const front = async (name) => {
   writeFileSync(join(root, `images/look/front-${name}.png`), Buffer.from(img.data, "base64"));
 };
 await front("profiles");
-check((await caption()).includes("New profile"), "with a new profile to make");
+check((await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).filter((t) => /^\\d\\. Empty: begin a new game$/.test(t)).length")) === 3, "three slots, all empty");
 await page("window.game.feed('key enter'), 1");
-check((await caption()).startsWith("A new profile"), "Enter on it asks for a name");
+check((await caption()).startsWith("Good or evil?") && (await caption()).includes("Good: Blue-blood the Pure, the Lowlands") && (await caption()).includes("swore one oath") && (await caption()).includes("They fight for peace, stability and fairness."), "an empty slot begins a new game: good or evil, the Lowlands' story told");
+check((await page("[...document.querySelectorAll('#flat svg g.banner')].map((g) => g.dataset.kingdom).join(' ')")) === "1 2 1", "both kingdoms' banners are drawn, the one chosen large");
+await page("window.game.feed('key down'), 1");
+check((await caption()).includes("Evil: Crimson the Cruel, the Craggy Coast") && (await caption()).includes("longships") && (await caption()).includes("They fight for conquest, expansion and absolute control."), "Down tells the Craggy Coast's story");
+await page("window.game.feed('key up'), window.game.feed('key enter'), 1");
+check((await caption()).startsWith("A new game"), "good chosen, it asks for a name");
 for (const k of ["a", "l", "d", "r", "x"]) await key("keyDown", k, `Key${k.toUpperCase()}`, k.toUpperCase().charCodeAt(0)), await key("keyUp", k, `Key${k.toUpperCase()}`, k.toUpperCase().charCodeAt(0));
 await key("keyDown", "Backspace", "Backspace", 8); await key("keyUp", "Backspace", "Backspace", 8);
 await key("keyDown", "a", "KeyA", 65); await key("keyUp", "a", "KeyA", 65);
@@ -888,7 +893,7 @@ check((await caption()).startsWith("Aldra the Witch (he)"), "Left and Right chan
 check(await page("!!document.querySelector('#flat svg g:not(#menu)')"), "the character is drawn beside the look");
 await front("look");
 await page("window.game.feed('key 5'), 1");
-check((await caption()).startsWith("Aldra the Witch (he) Level 1."), "Done goes home");
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1."), "Done goes home");
 // The idle games are a reward (plan D27): a fresh profile's home does
 // not offer the treasury or the war chest, not even grayed.
 const homeWords = await page("document.querySelector('#flat svg').textContent");
@@ -899,7 +904,7 @@ check(await page("!!document.querySelector('#flat svg #menu')"), "the menu bar i
 for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "?", code: "Slash", modifiers: 8, windowsVirtualKeyCode: 191, nativeVirtualKeyCode: 191, text: type === "keyDown" ? "?" : undefined });
 check(await page("/Menu bar: H home/.test(document.querySelector('#flat svg #help')?.textContent)"), "? shows the help over the screen");
 await page("window.game.feed('key down'), 1");
-check(!(await page("!!document.querySelector('#flat svg #help')")) && (await caption()).startsWith("Aldra the Witch (he) Level 1."), "and a key closes it");
+check(!(await page("!!document.querySelector('#flat svg #help')")) && (await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1."), "and a key closes it");
 await page("window.game.feed('key 1'), 1");
 check((await caption()).startsWith("Defend or attack?"), "Play asks for the side");
 await front("side");
@@ -907,7 +912,7 @@ await page("window.game.feed('key 1'), 1");
 check((await caption()).startsWith("How hard?"), "then how hard");
 await front("difficulty");
 await page("window.game.feed('key 3'), 1");
-check((await caption()).startsWith("Defend the castle"), "and then the defender's road of levels");
+check((await caption()).startsWith("Defend Fordhall"), "and then the defender's road of levels");
 check(await page("document.querySelector('#flat svg image').getAttribute('href') === 'art/block-castle-keep.jpg'"), "over the keep painting");
 await front("road");
 // The level map is a graph that grows (plan D40): at the start the
@@ -927,17 +932,17 @@ check(await page("![...document.querySelectorAll('#flat svg #levels text')].some
 await page("window.game.feed('key enter'), 1");
 check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), "Enter on the first level plays it: Castle Defense in summer");
 await page("document.getElementById('leave').click(), 1");
-check((await caption()).startsWith("Defend the castle"), "Map (Esc) leaves the level for the road");
+check((await caption()).startsWith("Defend Fordhall"), "Map (Esc) leaves the level for the road");
 {
   // a real click on the tutorial's circle takes it, as Enter did
   const at = await page("(() => { const c = [...document.querySelectorAll('#flat svg #levels circle')].find((c) => c.getAttribute('fill') === '#c9a66b'); return [Number(c.getAttribute('cx')), Number(c.getAttribute('cy'))]; })()");
   await click(at[0], at[1]);
   check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), `a click on the summer bridge's circle (${at}) plays it`);
   await page("document.getElementById('leave').click(), 1");
-  check((await caption()).startsWith("Defend the castle"), "and Map leaves it for the level map again");
+  check((await caption()).startsWith("Defend Fordhall"), "and Map leaves it for the level map again");
 }
 await page("document.getElementById('leave').click(), 1");
-check((await caption()).startsWith("Aldra the Witch (he) Level 1."), "and again goes back home");
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1."), "and again goes back home");
 
 // What is won is kept: a place called done is still won after the page
 // is loaded again; starting over (home's Start over, Yes) forgets it,
@@ -969,9 +974,9 @@ check(await page("!/^p\\.(?!zed\\.)[^.\\n]+\\.venue\\.[^ ]+\\.done 1$/m.test(loc
 await page("localStorage.setItem('evolving-game/castle.save', localStorage.getItem('evolving-game/castle.save') + '\\np.zed.venue.bridge-1.done 1'), 1");
 check(await open("?hold"), "loaded again, the other profile having held the first bridge");
 await page("window.game.feed('choose 0 0'), window.game.feed('key q'), 1");
-const zed = await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).find((t) => /^\\d+\\. Zed:/.test(t)) || ''");
+const zed = await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).find((t) => /^\\d+\\. Zed of /.test(t)) || ''");
 await page(`window.game.feed('key ${zed.slice(0, 1)}'), 1`);
-check(/3\. Treasury: earns while you play elsewhere/.test(await page("document.querySelector('#flat svg').textContent")) && !/War chest/.test(await page("document.querySelector('#flat svg').textContent")), `its home offers the treasury, third, and not the war chest (${zed})`);
+check(/3\. Treasury: earns while you defend elsewhere/.test(await page("document.querySelector('#flat svg').textContent")) && !/War chest/.test(await page("document.querySelector('#flat svg').textContent")), `its home offers the treasury, third, and not the war chest (${zed})`);
 await page("window.game.feed('key 3'), 1");
 check(/^The treasury/.test(await page("document.querySelector('#flat svg').textContent")), "taken, it is the treasury");
 // It is on the level map too (F36): left, home, Play, the side and how
@@ -979,7 +984,7 @@ check(/^The treasury/.test(await page("document.querySelector('#flat svg').textC
 // right and its tooltip; a real click on the coin plays the treasury.
 await page("window.game.feed('choose 0 0'), 1");
 for (const k of ["1", "1", "3"]) await page(`window.game.feed('key ${k}'), 1`);
-check((await caption()).startsWith("Defend the castle") && await page("[...document.querySelectorAll('#flat svg #idle g.idle text')].map((x) => x.textContent).join('|') === 'T|The treasury'") && await page("/^The treasury \\(an idle game, unlocked\\): /.test(document.querySelector('#flat svg #idle g.idle circle > title')?.textContent)"), `the level map shows the treasury unlocked: a coin, its letter T and its name at the top right, with a tooltip (${(await caption()).slice(0, 60)})`);
+check((await caption()).startsWith("Defend Fordhall") && await page("[...document.querySelectorAll('#flat svg #idle g.idle text')].map((x) => x.textContent).join('|') === 'T|The treasury'") && await page("/^The treasury \\(an idle game, unlocked\\): /.test(document.querySelector('#flat svg #idle g.idle circle > title')?.textContent)"), `the level map shows the treasury unlocked: a coin, its letter T and its name at the top right, with a tooltip (${(await caption()).slice(0, 60)})`);
 await click(1140, 100);
 check(await until("/^The treasury/.test(document.querySelector('#flat svg').textContent)", 4000), "a click on its coin plays the treasury");
 // ?debug with profiles stored: the map of every place all the same (it
@@ -999,8 +1004,39 @@ await page("window.game.feed('key space'), 1");
 {
   const all = await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).find((t) => /^\\d+\\. All/.test(t)) || ''");
   for (const k of [all.slice(0, 1), "1", "2", "3"]) await page(`window.game.feed('key ${k}'), 1`);
-  check((await caption()).startsWith("Attack the castle") && (await page("document.querySelectorAll('#flat svg #levels circle[fill=\"#c9a66b\"]').length")) === 11, `the attacker's level map with all eleven levels named (${(await caption()).slice(0, 40)})`);
+  check((await caption()).startsWith("Attack Skerryhold") && (await page("document.querySelectorAll('#flat svg #levels circle[fill=\"#c9a66b\"]').length")) === 11, `the attacker's level map with all eleven levels named (${(await caption()).slice(0, 40)})`);
   check(await levelsFit(), "and every level fits the window: nothing scrolls");
+}
+// Game slots (plan D62): a game kept from before the slots is in the
+// first; an evil game begun in an empty slot serves Crimson the Cruel,
+// shows his banner and besieges Fordhall; a slot freed is asked first,
+// then forgotten, every other game kept.
+{
+  const slotTexts = () => page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).filter((t) => /^\\d\\. /.test(t)).join('|')");
+  const banners = () => page("[...document.querySelectorAll('#flat svg g.banner')].map((g) => g.dataset.kingdom).join(' ')");
+  const feedKeys = async (keys) => { for (const k of keys) await page(`window.game.feed('key ${k}'), 1`); };
+  await page("localStorage.setItem('evolving-game/castle.save', 'p.ann.profile 1\\np.ann.front.name.ann 1\\np.ann.resource.xp 250\\np.ann.stat.won 3'), 1");
+  await send("Page.navigate", { url: base + "?hold" });
+  check(await until("document.title.endsWith(': ready')"), "loaded with a game saved before the slots");
+  await feedKeys(["space"]);
+  check((await slotTexts()).startsWith("1. Ann of the Lowlands: Soldier, level 3, 3 places held|2. Empty: begin a new game|3. Empty: begin a new game|4. Free a slot"), `it is in the first slot, serving the Lowlands; the others are empty (${await slotTexts()})`);
+  await feedKeys(["2", "2", "v", "a", "l", "enter", "4", "5"]);
+  check((await caption()).startsWith("Val the Thief (") && (await caption()).includes("For Crimson the Cruel and the Craggy Coast.") && (await banners()) === "2", `evil, in the second slot: Val serves Crimson the Cruel, under his banner (${(await caption()).slice(0, 80)})`);
+  check(await page("(() => { const s = localStorage.getItem('evolving-game/castle.save'); return /^p\\.val\\.character\\.kingdom 2$/m.test(s) && /^p\\.val\\.front\\.slot 2$/m.test(s); })()"), "the new game is kept at once, its kingdom and its slot in the save");
+  await feedKeys(["q"]);
+  check((await slotTexts()).includes("2. Val of the Craggy Coast: Thief, level 1, 0 places held") && (await banners()) === "1 2", `the slots show both games and their banners (${await slotTexts()})`);
+  await feedKeys(["2", "1", "2", "3"]);
+  check((await caption()).startsWith("Attack Fordhall"), `resumed, Val's attack besieges the Lowlands' castle (${(await caption()).slice(0, 40)})`);
+  await page("window.game.feed('choose 0 0'), 1");
+  await feedKeys(["q", "4"]);
+  check((await caption()).startsWith("Free a slot"), "Free a slot lists the games");
+  await feedKeys(["2"]);
+  check((await caption()).startsWith("Free the slot of Val?") && (await caption()).includes("No, keep this game"), "one chosen is asked again in the picture, No chosen");
+  await feedKeys(["1"]);
+  check((await caption()).startsWith("Free a slot") && await page("/p\\.val\\.profile/.test(localStorage.getItem('evolving-game/castle.save'))"), "No keeps it");
+  await feedKeys(["2", "2"]);
+  check((await caption()).startsWith("Choose a game") && (await slotTexts()).includes("2. Empty: begin a new game"), `Yes frees the slot (${await slotTexts()})`);
+  check(await page("(() => { const s = localStorage.getItem('evolving-game/castle.save'); return !/p\\.val\\./.test(s) && /^p\\.ann\\.resource\\.xp 250$/m.test(s); })()"), "the freed game is forgotten in the save, the other kept");
 }
 await page(`localStorage.setItem('evolving-game/castle.save', ${JSON.stringify(stored)}), 1`);
 

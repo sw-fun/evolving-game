@@ -47,12 +47,15 @@
 ## attack version is coming, it is done, it is open; its venue's number
 ## in castle.toml, why it is locked, whether its needs are met, and its
 ## venue's title (the idle games known follow the levels in the
-## venues' numbers, the why, there what each is, and the titles); the
+## venues' numbers, the why, there what each is, and the titles; and
+## last of the titles, the map's own, by the kingdom served: "Defend
+## Fordhall", "Attack Skerryhold"); the
 ## mesh is each level's place (a row each:
 ## column, row), the joins (a row each: from, to; both ways), and how
 ## each level is shown (2 named, 1 a dim outline, 0 not at all).
 ## Import: "rd:" u_se< "Roads"
 
+"kg:" u_se< "Kingdoms"
 "md:" u_se< "Mode"
 "mn:" u_se< "Menu"
 "sm:" u_se< "Sim"
@@ -182,7 +185,7 @@ h:s_hown := { (joins, open) ->
   named := 0 < open
   (2 * 0 + named) + 0 + (n_ot named) & joins h:n_ear named
 }
-# :: (Num a, Any b, Num c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g, Num h, Truthy h) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Int, (Box Char, Box Char, Box Char, d, e, f, Int, Box Char, g, Box Char), (Int, Int, h))
+# :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Int, (Box Char, Box Char, Box Char, c, d, e, Int, Box Char, f, Box Char), (Int, Int, g))
 ## The road of a world, from the file: (stage, numbers, road, mesh),
 ## the next level to play chosen (the first open one not done). The
 ## first level is open; a level joined to one won opens if what it
@@ -205,7 +208,16 @@ l:n_ew := { (file, world, seed) ->
   idle := w_here (vn:i_dle castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
   about := '{ i -> e_nclose vn:a_bout (castle, i) } e_ach idle
   named := '{ i -> e_nclose vn:t_itle (castle, i) } e_ach idle
-  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named), (places, joins, h:s_hown (joins, open)))
+  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (file, world, side)), (places, joins, h:s_hown (joins, open)))
+}
+## The title of the side's mesh, by the kingdom the world serves
+## (kingdoms.toml, its path in the file: Kingdoms.xtl): defending holds
+## its own castle, attacking besieges the other kingdom's.
+h:h_eading := { (file, world, side) ->
+  kingdoms := kg:r_ead (h:d_ir file) c_at file md:f_ield "kingdoms"
+  k := kg:o_f world
+  castle := kg:f_ield (kingdoms, side s_elect k c_at kg:f_oe k, "castle")
+  (d_isclose side s_elect "Defend " "Attack ") c_at castle
 }
 # :: Char -> Char
 ## What is wrong with a road file, as a message naming the file and the
@@ -463,8 +475,8 @@ l:l_ine := { s k ->
   0 = k s_elect h:n_amed s ? "Not yet known: " c_at s h:s_tanding k
   (s h:l_abel k) c_at ": " c_at (s h:s_tanding k) c_at s h:c_oming k
 }
-## The title of the side's mesh.
-h:t_itle := { (_, n, _, _) -> d_isclose (4 s_elect n) s_elect "Defend the castle" "Attack the castle" }
+## The title of the side's mesh (the last of the titles: h:h_eading).
+h:t_itle := { (_, _, (_, _, _, _, _, _, _, _, _, titles), _) -> d_isclose f_irst -1 t_ake titles }
 h:how := "Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help."
 ## A drawing when a flag is 1, else nothing.
 h:i_f := { yes drawing -> 0 = yes ? ""; drawing }

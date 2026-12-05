@@ -1493,6 +1493,41 @@ defaults drawn from the repositories above.
     war state and the scoreboard; PvAI; PvP at one keyboard (PvAI
     first, the user: "PvAI at first").
 
+- D-NEW-slots. Game slots and the kingdoms as data (D62's first step,
+  as built):
+  - The kingdoms are `games/castle/kingdoms.toml` (Kingdoms.xtl): two,
+    one good and one evil, each a name and a short name, a king, two
+    colors (#rrggbb: the banner's field, then its device), a device
+    (band: two wavy lines, the river at the ford; chevron: a peak, the
+    crag and the prow; cross), a castle (Fordhall, the castle there
+    is now, on the flat; Skerryhold, on the crag), lands, a story (at
+    most six lines of 64 characters) and what it fights for. Anything
+    wrong is a message naming the file and the field.
+  - The world keeps the kingdom served as `character.kingdom` (its
+    number in the file), so starting over keeps it with the character.
+    A game from before the kingdoms serves the Lowlands: the castle it
+    has defended is theirs. The level maps are titled by the castles
+    ("Defend Fordhall", "Attack Skerryhold" for the Lowlands; the other
+    way round for the Coast); the home says "For Blue-blood the Pure
+    and the Lowlands"; the side's choice names both castles.
+  - The first screen is the slots: three, or as many as the save holds
+    games if more (a save from before the slots with four profiles
+    shows four, none lost). A game is a profile of the save, as
+    before; it keeps its slot as `front.slot` (kept on starting over),
+    and a game without one takes the first free slot in the save's
+    order. An empty slot begins a new game: good or evil (the story
+    told under the choice and in the caption), then the name, the
+    calling and the look; Done keeps the game at once (`front.go` 6)
+    and goes to its home. Free a slot (shown when a slot is used) lists
+    the games, then asks again in the picture, No chosen; Yes is
+    `front.go` 7, and the castle's program forgets that game's world
+    and writes the save. Proven by `slots-check.xtl` with two old saves
+    (`fixtures/old-save.txt`, four profiles; `fixtures/old-world.txt`,
+    a world from before the profiles).
+  - At the command line, where nothing is kept, a new game's home is
+    opened on a save holding that game alone, so its character is not
+    lost on the way home.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

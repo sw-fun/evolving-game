@@ -1,0 +1,7 @@
+front.name.player 1
+character.calling 2
+resource.xp 140
+resource.gold 25
+stat.won 2
+venue.bridge-1.done 1
+venue.bridge-2.done 1

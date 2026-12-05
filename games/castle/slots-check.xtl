@@ -1,0 +1,115 @@
+#!/usr/bin/env xetal
+## The game slots of the first screen (Slots.xtl, Front.xtl; plan D62),
+## scripted: three empty slots at first; an empty one begins a new game,
+## asking good or evil (each kingdom's story told) before the name, the
+## calling and the look, and the game is kept at once in its slot, the
+## kingdom it serves in its world; a used slot says its game and
+## resumes it; a slot freed, asked again first. And no save is lost: a
+## save from before the slots (four profiles) and one from before the
+## profiles become slots, their games whole.
+"fr:" u_se< "Front"
+"md:" u_se< "Mode"
+"sl:" u_se< "Slots"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+file := "front.toml"
+u:l_ast := { (_, s) -> s }
+## The front door after a script of events, from a save.
+u:f_ront := { (lines, save) -> u:l_ast 'fr:l_egal 'fr:s_tatus 'fr:s_tep md:r_esult (lines, fr:n_ew (file, save, 1)) }
+## What the screen says after a script: its caption.
+u:s_ays := { (lines, save) -> vw:c_aption fr:v_iew u:f_ront (lines, save) }
+## The lines of the screen after a script, printed.
+u:l_ines := { (lines, save) -> t_ally t:l_ines fr:l_ines u:f_ront (lines, save) }
+## The outcome after a script, printed.
+u:o_ut := { (lines, save) ->
+  (status, changes, _) := fr:o_utcome u:f_ront (lines, save)
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  t_ally t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+}
+## The banners drawn after a script: the kingdom of each, in order.
+u:b_anners := { (lines, save) ->
+  svg := vw:p_icture fr:v_iew u:f_ront (lines, save)
+  pieces := 1 d_rop "data-kingdom=\"" st:s_plit svg
+  " " st:j_oin '{ p -> e_nclose 1 t_ake d_isclose p } e_ach pieces
+}
+none := 0 t_ake e_nclose "x"
+## A new game, typed: good (1) or evil (2), the name ann, a Soldier,
+## its look as it comes.
+u:n_ew := { side -> ((e_nclose "key 1") c_at e_nclose "key " c_at f_ormat side) c_at "key a" "key n" "key n" "key enter" "key 1" "key 5" }
+
+# An empty save: three empty slots, then Settings (nothing to free).
+_ := u:l_ines (none, md:nothing)
+u:s_ays (none, md:nothing)
+# An empty slot begins a new game: good or evil first, each kingdom's
+# story told under the choice (and in the words), both banners drawn
+# and the one chosen large.
+u:s_ays (1 r_eshape e_nclose "key 1", md:nothing)
+u:s_ays ("key 1" "key down", md:nothing)
+u:b_anners (1 r_eshape e_nclose "key 1", md:nothing)
+u:b_anners ("key 1" "key down", md:nothing)
+# Backspace from the name goes back to good or evil, and from there to
+# the slots.
+u:s_ays ("key 1" "key 2" "key backspace", md:nothing)
+u:s_ays ("key 1" "key 2" "key backspace" "key backspace", md:nothing)
+# Good: the name, the calling, the look, and Done begins the game
+# (front.go 6): its kingdom 1, the Lowlands, and its slot 1.
+_ := u:o_ut (u:n_ew 1, md:nothing)
+# Evil: the kingdom 2, the Craggy Coast; begun in the third slot.
+_ := u:o_ut (("key 3" "key 2") c_at 2 d_rop u:n_ew 2, md:nothing)
+
+# A save with ann serving the Lowlands and bob the Coast (in slot 3):
+# the slots say each game, its kingdom, calling, level and places held,
+# with its banner; bob stays in his slot, the second is empty.
+pair := ((((((md:nothing md:s_et ("p.ann.profile", 1)) md:s_et ("p.ann.character.calling", 1)) md:s_et ("p.ann.resource.xp", 120)) md:s_et ("p.ann.stat.won", 1)) md:s_et ("p.bob.profile", 1)) md:s_et ("p.bob.character.kingdom", 2)) md:s_et ("p.bob.front.slot", 3)
+two := (pair md:s_et ("p.bob.character.calling", 4)) md:s_et ("p.bob.stat.won", 5)
+_ := u:l_ines (none, two)
+u:b_anners (none, two)
+# A used slot resumes its game: its home names the kingdom served, and
+# its side screen its own castle to defend and the other's to attack.
+u:s_ays (1 r_eshape e_nclose "key 1", two)
+_ := u:l_ines ("key 1" "key 1", two)
+u:s_ays (1 r_eshape e_nclose "key 3", two)
+_ := u:l_ines ("key 3" "key 1", two)
+u:b_anners ("key 3" "key 1", two)
+# Its outcome keeps its kingdom and its slot.
+_ := u:o_ut ("key 3" "key 1" "key 1" "key 3", two)
+# The empty slot between them begins a new game.
+u:s_ays (1 r_eshape e_nclose "key 2", two)
+
+# Freeing a slot: Free a slot (4) lists the games, then Back; one
+# chosen asks again, No chosen; No goes back to the list, and Yes
+# frees it (front.go 7, the game named): the castle's program forgets
+# it.
+_ := u:l_ines (1 r_eshape e_nclose "key 4", two)
+u:s_ays ("key 4" "key 2", two)
+u:s_ays ("key 4" "key 2" "key 1", two)
+u:s_ays ("key 4" "key 2" "key backspace", two)
+u:s_ays ("key 4" "key 3", two)
+_ := u:o_ut ("key 4" "key 2" "key 2", two)
+# The save with bob's slot freed: ann as she was, bob's world gone, his
+# slot empty again; and a slot freed with a home marked forgets it too.
+freed := two sl:f_ree "bob"
+_ := t_ally t:l_ines md:l_ines freed
+_ := t_ally t:l_ines '{ x -> e_nclose "[" c_at (d_isclose x) c_at "]" } e_ach sl:s_lots freed
+_ := t_ally t:l_ines md:l_ines (two md:s_et ("front.home.ann", 1)) sl:f_ree "ann"
+
+# No save is lost. A save from before the slots, four profiles, none
+# with a slot or a kingdom: four slots, in the save's order, each its
+# game, serving the Lowlands it has always defended.
+old := md:f_rom []N_GET "fixtures/old-save.txt"
+_ := u:l_ines (none, old)
+# Ann resumed: her level, experience and gold as they were; her world
+# whole out of the save; and her outcome now keeps her kingdom and slot.
+u:s_ays (1 r_eshape e_nclose "key 1", old)
+_ := t_ally t:l_ines md:l_ines old fr:o_ut "ann"
+_ := u:o_ut ("key 1" "key 1" "key 1" "key 3", old)
+# Dee, the fourth, resumes too; Free a slot is the fifth line.
+u:s_ays (1 r_eshape e_nclose "key 4", old)
+u:s_ays (1 r_eshape e_nclose "key 5", old)
+# A save from before the profiles (a world alone) is the game "player"
+# in the first slot, its progress whole.
+older := fr:m_igrate md:f_rom []N_GET "fixtures/old-world.txt"
+_ := u:l_ines (none, older)
+u:s_ays (1 r_eshape e_nclose "key 1", older)

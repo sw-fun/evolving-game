@@ -1,15 +1,17 @@
 Evolving Game. Click, or press any key, to begin.
-Who is playing?. Choose a profile, or make a new one. New profile
-A new profile. Type a name (letters and digits), then Enter. Name: _
-A new profile. Type a name (letters and digits), then Enter. Name: d_
-A new profile. Type a name (letters and digits), then Enter. Name: de_
-A new profile. Type a name (letters and digits), then Enter. Name: deb_
-A new profile. Type a name (letters and digits), then Enter. Name: debu_
-A new profile. Type a name (letters and digits), then Enter. Name: debug_
+Choose a game. Resume a game, or begin a new one in an empty slot. Empty: begin a new game
+Good or evil?. Choose the kingdom you will serve. Its story is told below. Good: Blue-blood the Pure, the Lowlands The people who were always here: many tribes of river, marsh, meadow and forest, each with its own tongue, craft and totem. At the river ford they swore one oath: every tribe is heard, and none is ruled by force. Fordhall on the flat is their hall, and Blue-blood the Pure, chosen by the tribes, keeps the oath. Now raiders from the sea want the ford. The tribes stand as one. They fight for peace, stability and fairness.
+A new game. Type your name (letters and digits), then Enter. Name: _
+A new game. Type your name (letters and digits), then Enter. Name: d_
+A new game. Type your name (letters and digits), then Enter. Name: de_
+A new game. Type your name (letters and digits), then Enter. Name: deb_
+A new game. Type your name (letters and digits), then Enter. Name: debu_
+A new game. Type your name (letters and digits), then Enter. Name: debug_
 Choose a calling. Each helps a little when you defend and when you attack. Soldier: towers hit harder; troops are tougher
 Debug the Spy (they). Up and Down choose a line; Left and Right change it; Enter on Done. Build: masculine  - - - O - - -  feminine
-Debug the Spy (they). Level 1. Experience 0, gold 0. Play
-Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
+Debug the Spy (they). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Debug the Spy (they). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Defend or attack?. You serve Blue-blood the Pure. Choose your side for this game. Defend Fordhall: build towers, hold the walls
 How hard?. Your settings say Normal. Normal: as the game is meant
 ........................
 ........................
@@ -386,23 +388,25 @@ Gold 125, through 0 of 5, sent 1, towers 2, wave 1 of 5 (0.5 gold a tile). Sendi
 .@..@..@..@S..@..@..@..@
 The castle and its country: 24 of 24 places known, 0 won. Gold 0, experience 0. (Every place shown: D hides them again.)
 Click a place to go there.
-Debug the Soldier (he). Level 1. Experience 0, gold 0. Play
-Debug the Soldier (he). Level 1. Experience 0, gold 0. Play
-Help. The front door: who is playing, their character, and what to play. Up Down: choose a line. Left Right: change it. Enter, Space, a click or its number: take it. Backspace: back (or erase, typing a name). Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Typing a name, the letters are the name's: click the bar, or ? for help. Any key or a click closes this.
-Debug the Soldier (he). Level 1. Experience 0, gold 0. Play
-Who is playing?. Choose a profile, or make a new one. New profile
-A new profile. Type a name (letters and digits), then Enter. Name: _
-A new profile. Type a name (letters and digits), then Enter. Name: a_
-A new profile. Type a name (letters and digits), then Enter. Name: an_
-A new profile. Type a name (letters and digits), then Enter. Name: ann_
+Debug the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Debug the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Help. The front door: your games (a slot each), the kingdom you serve, your character, and what to play. Up Down: choose a line. Left Right: change it. Enter, Space, a click or its number: take it. Backspace: back (or erase, typing a name). Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Typing a name, the letters are the name's: click the bar, or ? for help. Any key or a click closes this.
+Debug the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Choose a game. Resume a game, or begin a new one in an empty slot. Empty: begin a new game
+Good or evil?. Choose the kingdom you will serve. Its story is told below. Good: Blue-blood the Pure, the Lowlands The people who were always here: many tribes of river, marsh, meadow and forest, each with its own tongue, craft and totem. At the river ford they swore one oath: every tribe is heard, and none is ruled by force. Fordhall on the flat is their hall, and Blue-blood the Pure, chosen by the tribes, keeps the oath. Now raiders from the sea want the ford. The tribes stand as one. They fight for peace, stability and fairness.
+A new game. Type your name (letters and digits), then Enter. Name: _
+A new game. Type your name (letters and digits), then Enter. Name: a_
+A new game. Type your name (letters and digits), then Enter. Name: an_
+A new game. Type your name (letters and digits), then Enter. Name: ann_
 Choose a calling. Each helps a little when you defend and when you attack. Soldier: towers hit harder; troops are tougher
 Ann the Soldier (they). Up and Down choose a line; Left and Right change it; Enter on Done. Build: masculine  - - - O - - -  feminine
-Ann the Soldier (they). Level 1. Experience 0, gold 0. Play
-Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
+Ann the Soldier (they). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Ann the Soldier (they). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Defend or attack?. You serve Blue-blood the Pure. Choose your side for this game. Defend Fordhall: build towers, hold the walls
 How hard?. Your settings say Normal. Normal: as the game is meant
-Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space or a click on it: go there; rest the pointer on a level to read what it is. An idle game unlocked (a coin at the top right): its letter or a click. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
-Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 The hall of deeds. Experience 0, gold 0. Quests 0 of 7; achievements 0 of 11.
 Common. Quests 0 of 1; achievements 0 of 4.
 [ ] Find the way in: Walk the battlefield on foot to the castle gate.
@@ -423,17 +427,17 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 Lines 1 to 18 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
-Ann the Soldier (he). Level 1. Experience 0, gold 0. Play
-Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Defend or attack?. You serve Blue-blood the Pure. Choose your side for this game. Defend Fordhall: build towers, hold the walls
 How hard?. Your settings say Novice. Novice: you cannot lose, and hints are shown
 How hard?. Your settings say Novice. Normal: as the game is meant
-Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Novice
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Easy
-Ann the Soldier (he). Level 1. Experience 0, gold 0. Play
-Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1. Experience 0, gold 0. Play
+Defend or attack?. You serve Blue-blood the Pure. Choose your side for this game. Defend Fordhall: build towers, hold the walls
 How hard?. Your settings say Easy. Easy: fewer and weaker enemies, more gold
 How hard?. Your settings say Easy. Normal: as the game is meant
-Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Who is playing?. Choose a profile, or make a new one. New profile
-A new profile. Type a name (letters and digits), then Enter. Name: _
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Choose a game. Resume a game, or begin a new one in an empty slot. Empty: begin a new game
+Good or evil?. Choose the kingdom you will serve. Its story is told below. Good: Blue-blood the Pure, the Lowlands The people who were always here: many tribes of river, marsh, meadow and forest, each with its own tongue, craft and totem. At the river ford they swore one oath: every tribe is heard, and none is ruled by force. Fordhall on the flat is their hall, and Blue-blood the Pure, chosen by the tribes, keeps the oath. Now raiders from the sea want the ford. The tribes stand as one. They fight for peace, stability and fairness.

@@ -1,6 +1,6 @@
 l:mode : Char
 l:help : Char
-l:n_ew : (Num a, Any b, Num c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g, Num h, Truthy h) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Int, (Box Char, Box Char, Box Char, d, e, f, Int, Box Char, g, Box Char), (Int, Int, h))
+l:n_ew : (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Int, (Box Char, Box Char, Box Char, c, d, e, Int, Box Char, f, Box Char), (Int, Int, g))
 l:p_roblem : Char -> Char
 l:c_ount : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any i, Any j, Any k, Any l, Any m) => (a, b, (c, d, e, f, g, h, i, j, k, l), m) -> Int
 l:s_hown : (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, (d, e, f)) -> f

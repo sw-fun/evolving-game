@@ -314,13 +314,38 @@ the next. This is the game the others are parts of.
   reached, the picture at the start, midway and full (drawn as text:
   `rd:s_ketch`), the arrows and clicks, the tooltips (escaped for
   SVG), and the files that are wrong.
+- **Game slots.** The first screen is three game slots
+  ([`Slots.xtl`](Slots.xtl)), empty at first. An empty slot begins a
+  new game: "Good or evil?" first, each kingdom's story told under the
+  choice and its banner drawn, then a typed name, the calling and the
+  look; the game is kept in its slot at once. A used slot shows its
+  game (the name, the kingdom it serves and its banner, the calling,
+  the level and the places held) and resumes it. Free a slot lists the
+  games; one chosen is asked again in the picture (No chosen), and Yes
+  forgets it. A save from before the slots keeps every game: each
+  profile is a slot (more than three if it held more), serving the
+  Lowlands, and a save from before the profiles is the game "player"
+  ([`slots-check.xtl`](slots-check.xtl), with
+  [`fixtures/old-save.txt`](fixtures/old-save.txt) and
+  [`fixtures/old-world.txt`](fixtures/old-world.txt)).
+- **Two kingdoms at war.** [`kingdoms.toml`](kingdoms.toml), read and
+  checked by [`Kingdoms.xtl`](Kingdoms.xtl): the Kingdom of the
+  Lowlands (good: Blue-blood the Pure, blue and yellow, Fordhall on
+  the flat) and the Kingdom of the Craggy Coast (evil: Crimson the
+  Cruel, red and black, Skerryhold on its crag), each a name, a king,
+  colors, a banner, a castle, lands, a story and what it fights for.
+  The world keeps the kingdom a game serves (`character.kingdom`);
+  defending holds its own castle and attacking besieges the other's,
+  and the home, the side's choice and the level maps say so ("Defend
+  Fordhall", "Attack Skerryhold"). A file that is wrong is a message
+  naming the file and the field
+  ([`kingdoms-check.xtl`](kingdoms-check.xtl)).
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
-  `front`, [`front.toml`](front.toml)): who is playing (a profile, or
-  a new one with a typed name), the character (a calling, a build,
-  pronouns, a title for a Witch/Warlock, a cloak), the profile's home
-  (play, the hall of deeds, the treasury and the war chest once each
-  is unlocked, settings, another profile, start over), then the side
-  and how hard. Up and Down choose a line, Left and
+  `front`, [`front.toml`](front.toml)): the slots, the character (a
+  calling, a build, pronouns, a title for a Witch/Warlock, a cloak),
+  the game's home (play, the hall of deeds, the treasury and the war
+  chest once each is unlocked, settings, back to the slots, start
+  over), then the side and how hard. Up and Down choose a line, Left and
   Right change it, Enter, space, a click or its number takes it,
   Backspace goes back. Settings is a list: the default difficulty,
   pronouns, title, cloak, the music's volume (0 to 10, 6 at first,
@@ -333,8 +358,8 @@ the next. This is the game the others are parts of.
   (D), Settings (S), Help (?) and Leave (Q), each a button to click or
   a key, in small letters or capitals. Help shows the screen's help
   over it until the next key or click; Leave goes back to the
-  profiles. Hall is grayed out where no profile is chosen (the
-  profiles, a new name being typed). While a name is typed the letters are the name's: click
+  slots. Hall is grayed out where no game is chosen (the slots, a new
+  name being typed). While a name is typed the letters are the name's: click
   the bar (or ? for help). From the road, the bar leaves saying where
   to (`menu.go`: 2 the hall, 3 settings, 4 the profiles), and the
   castle's program goes there.
