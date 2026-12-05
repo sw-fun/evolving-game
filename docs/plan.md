@@ -1680,6 +1680,96 @@ defaults drawn from the repositories above.
   - Not yet: the profile's home names the dungeon's gear but not the
     tokens (`Front.xtl`, another step's file in this round).
 
+- D65. Each calling's advantage is data (D61's first
+  part; the user, 2026-12-01: "spy can sneak by towers (hard to see,
+  hard to hit). Strong players should have more health. Wizards should
+  be able to cast a smoke screen, etc."). The advantages are a file of
+  their own, `world/callings.toml` (not front.toml: the modes of three
+  games read it, and a game never reaches into another), a table an
+  advantage: its calling (by name, in front.toml's order, so the
+  world's `character.calling` is a number into both) and its amount.
+  A scenario names the file (`callings = ["../../world/callings.toml"]`,
+  as it names its zones) and its mode asks `lib/Calling` for the
+  advantages it has a use for with its world: the world alone carries
+  the calling (rule 6); another calling's advantage, no calling, or a
+  scenario that names no file is 0; a wrong file is a message naming
+  the file and the field. At level 1: Soldier 2 more health on foot;
+  Spy, towers see you 0.5 tiles closer than their reach (3.5, not 4,
+  in the camp) and 20% of their shots miss (a draw a shot, the towers'
+  seed, stream 2, so the same events miss the same; the caption says
+  "Missed!"); Witch/Warlock, X on foot casts a smoke screen: for 3
+  seconds the towers neither rise nor shoot, a cloud of smoke stands
+  about you, and the caption counts it down, then the 20 seconds until
+  it is ready again (X does nothing until then, and nothing for another
+  calling); Thief, a run (Shift) a fifth faster (6 tiles a second, not
+  5); Merchant, the towers of Castle Defense and the creeps of the
+  attack cost a tenth less (a creep a whole number of gold, at least
+  1; effects.toml's Merchant cost of 0.9 is now 1.0, so the discount
+  is not taken twice); Engineer, the towers built hit a tenth harder
+  (effects.toml keeps them a fifth cheaper); Herald, a fifth more
+  experience from a place won (the campaign's `play.xtl` applies it to
+  a won place's rewards, through castle.toml's callings). The scenarios
+  that name it: every walk on foot of the campaign (the camp, the
+  battlefield, the crossing, the city, the fields), every level of
+  Castle Defense and both attacks. The calling screen's promises were
+  rewritten to what is true ("maze maps start revealed", "the treasury
+  earns more", "storms help you" were promised and never built):
+  Soldier "more health on foot; towers hit harder; troops are
+  tougher", Merchant "towers and creeps cost less; a richer start",
+  Spy "towers see you later and miss more; foes come weaker", Thief "a
+  faster run on foot; a richer start", Witch/Warlock "a smoke screen
+  on foot (X) blinds towers; towers hit harder", Engineer "towers cost
+  less to build and hit harder", Herald "more experience from places
+  won; allies come sooner" (effects.toml's rows make the Castle Defense
+  halves true, as before). Balance (D61): proven by
+  `games/walk/callings.xtl` (every calling wins the camp at level 1,
+  up the road and the way round; standing in reach on Hard is shot
+  down whatever the calling, a Witch or Warlock casting the smoke
+  whenever it is ready), `games/defense/callings.xtl` (Defend the
+  Bridge in summer and Storm the Bridge in summer won by every calling
+  at level 1 by the same scripts; nothing built loses for every
+  calling) and `lib/callings-check.xtl` (the file, its order against
+  front.toml's, the Herald's reward, the messages). The page's store
+  holds the file under each path a scenario names it by
+  (`web/build.rs`).
+  Then each grows with the profile's level (D61's second part; the
+  user, 2026-12-01: "strong characters grow stronger, stealth
+  characters get stealthier, etc. as they complete more
+  accomplishments"). The level is the front door's: 1, and one more
+  for every 100 experience (`resource.xp`, from places won and deeds,
+  both sides); `lib/Calling` now gives it (`cl:l_evel`) and the front
+  door uses it. An advantage's amount was replaced by three numbers,
+  `base` (at level 1, the amounts above), `step` (what each level
+  after adds; less than 0 for the recharge, which shrinks) and `cap`
+  (never past it): its amount is base plus a step a level, at most the
+  cap (at least, for a step below 0). A cap on the wrong side of base
+  is a message naming the file and the field. Every advantage comes to
+  its cap at level 5 (400 experience, about ten places won), so a
+  calling's edge is felt to grow early and then holds: Soldier 2 to 6
+  more health (a step of 1); Spy 0.5 to 1.5 tiles closer (0.25) and
+  20% to 40% missed (5%); Witch/Warlock 3 to 5 s of smoke (0.5) and a
+  recharge of 20 down to 12 s (-2); Thief 20% to 40% faster (5%);
+  Merchant 10% to 20% less (2.5%); Engineer 10% to 30% harder (5%);
+  Herald 20% to 40% more experience (5%). The profile's home says
+  what it is now, under its heading ("Level 4 Spy: towers see you 1.25
+  tiles closer, and miss 35% of shots.", the title chosen for a Witch
+  or Warlock, "(at its most)" once every one is at its cap; from the
+  callings file castle.toml names, through `cl:s_ays`), with the
+  experience, gold and gear on a smaller line below it. The level
+  read is the world's, so an advantage changes only between places,
+  never during one. Balance at the cap: `games/walk/callings.xtl`
+  (the camp still won up the road by every calling at level 9, the
+  towers still shooting all but the Spy, whose reach of 2.5 tiles a
+  walk passes before a tower has risen; standing in reach on Hard
+  still shot down by every calling, the Soldier's 12 health and the
+  Witch's smoke whenever ready included), `games/defense/callings.xtl`
+  (the costs and damage at the cap; nothing built still loses for the
+  Merchant and the Engineer), `lib/callings-check.xtl` (each
+  advantage at levels 1 to 9, what the home says at levels 1, 4 and 9
+  for every calling, a Herald of level 5 bringing 21 of 15) and
+  `games/castle/front-check.xtl` (the home of a level 3 Soldier, a
+  level 4 Spy and a level 9 Warlock).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

@@ -51,6 +51,7 @@
 ##            gear.free-creep, found in the dungeon and the gate maze)
 ## Import: "ak:" u_se< "Attacking"
 
+"cl:" u_se< "Calling"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
 "st:" u_se< "Strings"
@@ -153,7 +154,7 @@ h:s_tanding := { (plan, now) -> now >= 4 s_elect_2 plan }
 
 ### The protocol
 
-# :: (Num a, Num b) => (Char, (Box Char, a), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int), (Float, Float, Float), Float, Float, Float)
+# :: Num a => (Char, (Box Char, Int), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), (Int, Int, Int), (Float, Float, Float), Float, Float, Float)
 ## A level from a scenario's file, in a world, with a seed: its map lit
 ## as its hour is and seen from the camp, its road, its towers',
 ## creeps' and plan's numbers, nothing sent. The purse is the world's
@@ -170,7 +171,7 @@ l:n_ew := { (file, world, seed) ->
   map := md:m_ap file
   stage := md:s_tage file
   towers := file h:t_able ("tower", "towers", "tower-fields", 2 3 4 5 6 7)
-  enemies := file h:t_able ("enemy", "enemies", "enemy-fields", 2 3 4 5 7)
+  enemies := (file, world) h:p_riced file h:t_able ("enemy", "enemies", "enemy-fields", 2 3 4 5 7)
   plan := h:p_lan (file, map)
   need := file md:r_ule ("win", "through")
   need < 1.0 ? (file, "win") h:f_ail "how many must get through: \"through N\", N at least 1"
@@ -186,6 +187,16 @@ l:n_ew := { (file, world, seed) ->
   free := f_loat world md:g_et "gear.free-creep"
   n := gold c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at need c_at cheap c_at gear c_at (1 d_rop gear) c_at loot c_at free c_at free
   (stage, (file, seed) md:r_oads slots, (towers, enemies, plan), made, foes, n)
+}
+
+## The creeps' table with a Merchant's price (lib/Calling, where the
+## scenario names a callings file): each costs that share less, a whole
+## number of gold, and at least 1.
+h:p_riced := { (file, world) creeps ->
+  less := (file, world) cl:a_dvantage "price"
+  less = 0.0 ? creeps
+  cost := 1.0 m_ax f_loat f_loor 0.5 + (5 s_elect_2 creeps) * 1.0 - less
+  o_\ (5 c_at f_irst s_hape creeps) r_eshape (f_irst_2 creeps) c_at (2 s_elect_2 creeps) c_at (3 s_elect_2 creeps) c_at (4 s_elect_2 creeps) c_at cost
 }
 
 ### A tick

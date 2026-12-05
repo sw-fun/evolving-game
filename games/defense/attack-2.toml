@@ -12,6 +12,10 @@ title = ["Storm the Bridge: snow"]
 zones = ["../../world/zones.toml"]
 zone = ["battlefield"]
 
+# What a character's calling gives here (a path from this file;
+# lib/Calling): a Merchant's creeps cost less.
+callings = ["../../world/callings.toml"]
+
 # A second way to the bridge: a track leaves the road and joins it
 # again nearer the gate, laid as road over the grass between. Its
 # corners are rows and columns of the zone's map as its file draws it

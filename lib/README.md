@@ -9,6 +9,7 @@ library of X_eTaL-libraries at `LIBRARIES_COMMIT`).
 
 | Library | What it gives |
 | ------- | ------------- |
+| `Calling.xtl` | what a character's calling gives, as data: the callings file a scenario names (`cl:f_ile`, `world/callings.toml`), read and checked, a message naming the file and the field for a wrong one (`cl:r_ead`), a world's level from its experience (`cl:l_evel`), an advantage by name for the world's `character.calling` at its level, a step a level to a cap (`cl:a_dvantage`, 0 for another calling or none), what the calling's advantages are now, said (`cl:s_ays`), and a Herald's reward on a place's rewards (`cl:r_ewarded`). `callings-check.xtl` shows the castle's (`expected/callings-check.out`) |
 | `Camp.xtl` | the besiegers' camp from a seed: cook fires either side of the road, a ring of tents about each, a banner by each, a cart (`cp:l_ayout`), the tiles they stand on (`cp:b_locked`), and its scene lines with flames and smoke (`cp:c_alls`) |
 | `Game.xtl` | the game's name, written once (`g:name`), and a game's title under it (`g:t_itle`) |
 | `Rng.xtl` | chance from a seed, the same everywhere: a word or a fraction for each count of a key `(seed, stream)` (`rg:w_ords`, `rg:u_nit`), a whole number from 1 to k (`rg:b_elow`), an order (`rg:o_rder`), the next counts (`rg:a_fter`). Over X_eTaL-libraries' `Random` (Philox); nothing is remembered, so a game saves only how many it has drawn |

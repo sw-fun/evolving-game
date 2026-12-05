@@ -29,4 +29,3 @@ monkey-front                  # eleven keys and clicks in a row unanswered (arro
 # nothing. Found when the camp fix met these checks.
 keys-on-foot                  # enter, b say nothing while walking
 keys-camp                     # the same in the camp
-monkey-on-foot                # 11 keys in a row unanswered (Enter, B among them)

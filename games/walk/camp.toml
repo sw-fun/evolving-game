@@ -10,6 +10,11 @@ title = ["The winter camp"]
 zones = ["../../world/zones.toml"]
 zone = ["camp"]
 
+# What a character's calling gives on foot (a path from this file;
+# lib/Calling): a Soldier more health, a Spy stealth, a Witch or Warlock
+# a smoke screen, a Thief a faster run.
+callings = ["../../world/callings.toml"]
+
 # The camp on this map, made from a seed: so many cook fires, a ring
 # of tents about each (lib/Camp).
 camp = ["seed 3", "fires 6"]

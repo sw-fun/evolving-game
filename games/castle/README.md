@@ -347,7 +347,15 @@ the next. This is the game the others are parts of.
   pronouns, a title for a Witch/Warlock, a cloak), the profile's home
   (play, the hall of deeds, the treasury and the war chest once each
   is unlocked, settings, another profile, start over), then the side
-  and how hard. Up and Down choose a line, Left and
+  and how hard. What the calling screen says each calling does is what
+  it does: the callings file ([`world/callings.toml`](../../world/callings.toml),
+  `lib/Calling`) on foot, where things are bought and for a Herald's
+  more experience from a place won (`play.xtl`), and
+  `games/defense/effects.toml` in Castle Defense. An advantage grows
+  with the profile's level (1, and one more for every 100 experience)
+  to a cap, and the profile's home says what it is now, under its
+  heading ("Level 4 Spy: towers see you 1.25 tiles closer, and miss
+  35% of shots."), the experience, gold and gear below. Up and Down choose a line, Left and
   Right change it, Enter, space, a click or its number takes it,
   Backspace goes back. Settings is a list: the default difficulty,
   pronouns, title, cloak, the music's volume (0 to 10, 6 at first,

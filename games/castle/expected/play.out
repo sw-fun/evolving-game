@@ -6,9 +6,9 @@ A new profile. Type a name (letters and digits), then Enter. Name: de_
 A new profile. Type a name (letters and digits), then Enter. Name: deb_
 A new profile. Type a name (letters and digits), then Enter. Name: debu_
 A new profile. Type a name (letters and digits), then Enter. Name: debug_
-Choose a calling. Each helps a little when you defend and when you attack. Soldier: towers hit harder; troops are tougher
+Choose a calling. Each helps a little when you defend and when you attack. Soldier: more health on foot; towers hit harder; troops are tougher
 Debug the Spy (they). Up and Down choose a line; Left and Right change it; Enter on Done. Build: masculine  - - - O - - -  feminine
-Debug the Spy (they). Level 1. Experience 0, gold 0. Play
+Debug the Spy (they). Level 1 Spy: towers see you 0.5 tiles closer, and miss 20% of shots. Experience 0, gold 0. Play
 Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
 How hard?. Your settings say Normal. Normal: as the game is meant
 ........................
@@ -386,18 +386,18 @@ Gold 125, through 0 of 5, sent 1, towers 2, wave 1 of 5 (0.5 gold a tile). Sendi
 .@..@..@..@S..@..@..@..@
 The castle and its country: 25 of 25 places known, 0 won. Gold 0, experience 0. (Every place shown: D hides them again.)
 Click a place to go there.
-Debug the Soldier (he). Level 1. Experience 0, gold 0. Play
-Debug the Soldier (he). Level 1. Experience 0, gold 0. Play
+Debug the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Debug the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Help. The front door: who is playing, their character, and what to play. Up Down: choose a line. Left Right: change it. Enter, Space, a click or its number: take it. Backspace: back (or erase, typing a name). Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Typing a name, the letters are the name's: click the bar, or ? for help. Any key or a click closes this.
-Debug the Soldier (he). Level 1. Experience 0, gold 0. Play
+Debug the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Who is playing?. Choose a profile, or make a new one. New profile
 A new profile. Type a name (letters and digits), then Enter. Name: _
 A new profile. Type a name (letters and digits), then Enter. Name: a_
 A new profile. Type a name (letters and digits), then Enter. Name: an_
 A new profile. Type a name (letters and digits), then Enter. Name: ann_
-Choose a calling. Each helps a little when you defend and when you attack. Soldier: towers hit harder; troops are tougher
+Choose a calling. Each helps a little when you defend and when you attack. Soldier: more health on foot; towers hit harder; troops are tougher
 Ann the Soldier (they). Up and Down choose a line; Left and Right change it; Enter on Done. Build: masculine  - - - O - - -  feminine
-Ann the Soldier (they). Level 1. Experience 0, gold 0. Play
+Ann the Soldier (they). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
 How hard?. Your settings say Normal. Normal: as the game is meant
 Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
@@ -423,14 +423,14 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 Lines 1 to 18 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
-Ann the Soldier (he). Level 1. Experience 0, gold 0. Play
+Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
 How hard?. Your settings say Novice. Novice: you cannot lose, and hints are shown
 How hard?. Your settings say Novice. Normal: as the game is meant
 Defend the castle. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Novice
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Easy
-Ann the Soldier (he). Level 1. Experience 0, gold 0. Play
+Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Defend or attack?. Choose your side for this game. Defend the castle: build towers, hold the walls
 How hard?. Your settings say Easy. Easy: fewer and weaker enemies, more gold
 How hard?. Your settings say Easy. Normal: as the game is meant

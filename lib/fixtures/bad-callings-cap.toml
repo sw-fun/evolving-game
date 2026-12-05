@@ -1,0 +1,19 @@
+# A callings file with a cap below its base where the step rises
+# (lib/Calling).
+callings = ["soldier", "spy"]
+advantages = ["health", "sight"]
+advantage-fields = ["calling", "base", "step", "cap", "says"]
+
+[advantage.health]
+calling = "soldier"
+base = "2"
+step = "1"
+cap = "1"
+says = "{} more health"
+
+[advantage.sight]
+calling = "spy"
+base = "0.5"
+step = "0.25"
+cap = "1.5"
+says = "towers see you {} tiles closer"

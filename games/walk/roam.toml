@@ -8,6 +8,10 @@ title = ["The battlefield on foot"]
 zones = ["../../world/zones.toml"]
 zone = ["battlefield"]
 
+# What a character's calling gives on foot (a path from this file;
+# lib/Calling): here, a Thief's faster run.
+callings = ["../../world/callings.toml"]
+
 # What stands behind the wall: the village, made from a seed, so many
 # tiles wide and deep (lib/Village). The same line in every scenario
 # is the same village.

@@ -17,6 +17,7 @@
 ## lib/Mode's loop.
 "ak:" u_se< "Attacking"
 "at:" u_se< "Atlas"
+"cl:" u_se< "Calling"
 "dd:" u_se< "Deeds"
 "df:" u_se< "Defending"
 "dp:" u_se< "Depths"
@@ -207,12 +208,13 @@ u:v_isit := { (world, k) ->
   kind m_atch "board" ? 'lg:o_utcome u:h_eard tune 'lg:o_utcome 'lg:v_iew 'lg:l_egal 'lg:s_tatus 'lg:s_tep mu:p_lay lg:n_ew (file, world, k)
   'sk:o_utcome u:h_eard tune 'sk:o_utcome 'sk:v_iew 'sk:l_egal 'sk:s_tatus 'sk:s_tep mu:p_lay sk:n_ew (file, world, k)
 }
-## The world after a venue's outcome: what it changed and brought; won,
-## the venue marked done and counted (stat.won); and every deed it has
-## now earned awarded (Deeds.xtl).
+## The world after a venue's outcome: what it changed and brought (a
+## Herald's reward the more: lib/Calling, the callings file castle.toml
+## names); won, the venue marked done and counted (stat.won); and every
+## deed it has now earned awarded (Deeds.xtl).
 u:a_fter := { (world, k) outcome ->
-  (status, _, _) := outcome
-  next := world md:a_fter outcome
+  (status, changes, rewards) := outcome
+  next := world md:a_fter (status, changes, (file, world) cl:r_ewarded rewards)
   n_ot status = md:won ? dd:a_ward (file, next)
   done := next md:s_et (vn:d_one (file, k), 1)
   dd:a_ward (file, done md:s_et ("stat.won", '+ r_/ 3 s_elect_2 vn:s_tanding (file, done)))
