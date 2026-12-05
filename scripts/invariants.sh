@@ -43,7 +43,7 @@ bot() {
   if grep -q '^error\[' "$logs/$name.play.err"; then
     echo "FAIL: $name: the castle's program stopped: $(grep -m1 '^error\[' "$logs/$name.play.err")" >"$logs/$name.out"
   else
-    grep -E '^(Defend|Attack) the castle\. ' "$logs/$name.play" >"$logs/$name.maps" || true
+    grep -E '^(Defend|Attack) [A-Z][a-z]+\. ' "$logs/$name.play" >"$logs/$name.maps" || true
     (cd "$castle" && "$xetal" run --seed 1 ${flags[@]+"${flags[@]}"} "$root/tests/bots/judge.xtl") <"$logs/$name.maps" >"$logs/$name.out" 2>>"$logs/$name.err" || true
   fi
   echo "$((SECONDS - t))" >"$logs/$name.time"

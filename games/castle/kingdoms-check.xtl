@@ -1,0 +1,48 @@
+#!/usr/bin/env xetal
+## The two kingdoms (kingdoms.toml, Kingdoms.xtl), scripted: each one's
+## name, king, side, colors, banner, castle, lands, story and what it
+## fights for, as read; the kingdom a world serves (and the Lowlands for
+## a world from before the kingdoms); the banners drawn; a file that
+## is wrong, said by a message naming the file and the field; and the
+## level maps titled by the kingdom served.
+"kg:" u_se< "Kingdoms"
+"md:" u_se< "Mode"
+"rd:" u_se< "Roads"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+file := "kingdoms.toml"
+realm := kg:r_ead file
+fields := "name" "short" "king" "side" "colors" "banner" "castle" "lands" "motives"
+u:s_ay := { k -> t_ally t:l_ines '{ f -> e_nclose (d_isclose f) c_at ": " c_at kg:f_ield (realm, k, d_isclose f) } e_ach fields }
+# The Lowlands, good: Blue-blood the Pure, blue and yellow, Fordhall.
+_ := u:s_ay 1
+_ := t_ally t:l_ines kg:s_tory (realm, 1)
+# The Craggy Coast, evil: Crimson the Cruel, red and black, Skerryhold.
+_ := u:s_ay 2
+_ := t_ally t:l_ines kg:s_tory (realm, 2)
+# As offered: Good, Evil; each at war with the other.
+(kg:s_ide (realm, 1)) c_at " " c_at kg:s_ide (realm, 2)
+(kg:f_oe 1) c_at kg:f_oe 2
+# The kingdom a world serves: its character.kingdom, the Lowlands when
+# it has none (a game from before the kingdoms).
+kg:o_f md:nothing
+kg:o_f md:nothing md:s_et ("character.kingdom", 2)
+kg:o_f md:nothing md:s_et ("character.kingdom", 1)
+# The banners: the Lowlands' blue cloth with two yellow wavy lines (the
+# river at the ford), the Coast's red with a black peak.
+(realm, 1) kg:b_anner (100.0, 50.0, 40.0)
+(realm, 2) kg:b_anner (100.0, 50.0, 40.0)
+# The file is checked: none wrong here.
+0 = t_ally kg:p_roblem file
+# The level maps name the castle of the kingdom served: defending its
+# own, attacking the other's (the Lowlands defending and attacking,
+# then the Coast).
+u:t_itle := { (side, k) ->
+  c := vw:c_aption rd:v_iew rd:n_ew ("levels.toml", (md:nothing md:s_et ("session.side", side)) md:s_et ("character.kingdom", k), 1)
+  ((f_irst w_here c = f_irst ".") - 1) t_ake c
+}
+_ := t_ally t:l_ines '{ k -> e_nclose u:t_itle (1 + (k - 1) m_od 2, 1 + (k - 1) d_iv 2) } e_ach 1 2 3 4
+# What is wrong is said, naming the file and the field.
+_ := t:l_ines '{ f -> e_nclose kg:p_roblem "fixtures/" c_at d_isclose f } e_ach "bad-kingdom-count.toml" "bad-kingdom-blank.toml" "bad-kingdom-side.toml" "bad-kingdom-both.toml" "bad-kingdom-color.toml" "bad-kingdom-banner.toml" "bad-kingdom-story.toml" "bad-kingdom-long.toml" "bad-kingdom-fields.toml" "bad-kingdom-sign.toml"

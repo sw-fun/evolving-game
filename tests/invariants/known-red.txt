@@ -22,7 +22,6 @@ keys-defense                  # 1, 2 or 3 again for the tower already chosen: no
 keys-siege                    # 1 for the creep already chosen (and 2, 3 again): nothing said
 keys-gate-maze                # S or Down into the wall behind you at the start: nothing said
 keys-second-maze              # S, A or Down again into a wall: nothing said
-monkey-front                  # eleven keys and clicks in a row unanswered (arrows and clicks while typing a name): the page would say "Stuck?"
 
 # The camp's shot-down hold (D60): Enter and B are taken only once you
 # are shot down; on foot before that they change nothing and say

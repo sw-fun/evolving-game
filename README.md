@@ -61,10 +61,15 @@ gone round. One world is carried through: the gold kept at the bridge
 is the next level's to spend, and a place won shows where it leads.
 Winning brings experience; quests and achievements are awarded as you
 earn them, and the hall of deeds shows them. What you have won is
-kept in your browser between visits, each profile's apart. To start
-over, choose **Start over** on your profile's home: it asks first, then
-forgets what that profile has won (its character and settings stay,
-and every other profile is untouched).
+kept in your browser between visits, in three game slots. An empty
+slot begins a new game, which asks first: good or evil? Serve
+Blue-blood the Pure and the Kingdom of the Lowlands, or Crimson the
+Cruel and the Kingdom of the Craggy Coast; each kingdom's story is
+told as you choose. A used slot resumes its game, and **Free a slot**
+forgets one (it asks first). To start over, choose **Start over** on
+your game's home: it asks first, then forgets what that game has won
+(its character, kingdom and settings stay, and every other game is
+untouched).
 In every game the gear on the sound strip (or the key ,) opens the
 settings panel; its **Dark places** row gives every dark place (the
 fields at dusk, the mazes, the dungeon) higher contrast: their light

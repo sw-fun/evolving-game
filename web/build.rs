@@ -33,6 +33,9 @@ const DATA: &[(&str, &str)] = &[
     ("warchest.toml", "games/castle/warchest.toml"),
     ("market.toml", "games/castle/market.toml"),
     ("front.toml", "games/castle/front.toml"),
+    // the two kingdoms at war (Kingdoms.xtl): the front door and the
+    // level maps read them
+    ("kingdoms.toml", "games/castle/kingdoms.toml"),
     ("music.toml", "games/castle/music.toml"),
     ("levels.toml", "games/castle/levels.toml"),
     ("maze.toml", "games/castle/maze.toml"),

@@ -1,0 +1,15 @@
+# Kingdoms that are wrong (kingdoms-check.xtl): one kingdom, not two.
+kingdoms = ["lowlands"]
+kingdom-fields = ["name", "short", "king", "side", "colors", "banner", "castle", "lands", "story", "motives"]
+
+[kingdom.lowlands]
+name = "the Kingdom of the Lowlands"
+short = "the Lowlands"
+king = "Blue-blood the Pure"
+side = "good"
+colors = "#2456a6 #f2c230"
+banner = "band"
+castle = "Fordhall"
+lands = "inland"
+story = "The tribes."
+motives = "peace"

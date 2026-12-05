@@ -34,6 +34,7 @@
 "mu:" u_se< "Music"
 "rm:" u_se< "Roaming"
 "sk:" u_se< "Sketch"
+"sl:" u_se< "Slots"
 "sp:" u_se< "Splash"
 "sm:" u_se< "Sim"
 "t:" u_se< "Text"
@@ -127,7 +128,9 @@ u:t_une := { (kind, world) ->
 ## deeds, the treasury or the war chest, and back to the profile's
 ## home after; or
 ## starting over, this profile's winnings forgotten (its character and
-## settings kept, every other profile as it was), and home again. The
+## settings kept, every other profile as it was), and home again; or a
+## new game begun in its slot, kept, and its home; or a slot freed, its
+## game forgotten, and the slots again. The
 ## events ended, the profile's world as it stands.
 u:d_oor := { save -> u:e_nter (save, fr:n_ew ("front.toml", save, 1)) }
 ## The front door played from a state of it (new, or new with an event
@@ -137,8 +140,10 @@ u:e_nter := { (save, start) ->
   (status, picks, _) := fr:o_utcome ended
   n_ot status = md:won ? u:a_gain save u:i_nto heard
   name := u:n_ame picks
+  7 = picks md:g_et "front.go" ? u:d_oor u:f_reed name
   world := u:c_alm u:k_eep (save fr:o_ut name) md:m_erge picks md:m_erge heard
   go := world md:g_et "front.go"
+  go = 6 ? u:b_egun world
   go = 2 ? u:t_hen (world, 17)
   go = 3 ? u:t_hen (world, 15)
   go = 5 ? u:t_hen (world, 19)
@@ -151,6 +156,22 @@ u:t_hen := { (world, k) -> u:h_ome u:k_eep (world, k) u:a_fter u:v_isit (world, 
 ## The front door again, at the profile's home (straight away: the
 ## front door itself ends the game when the events have ended).
 u:h_ome := { world -> u:d_oor (fr:m_igrate u:k_ept @) md:s_et ("front.home." c_at u:n_ame world, 1) }
+## A new game begun (front.go 6): its home, in a save that holds it (in
+## a browser, the kept one; at the command line, where nothing is kept,
+## this game alone, so its character is not lost on the way home).
+u:b_egun := { world ->
+  name := u:n_ame world
+  u:d_oor ((fr:m_igrate u:k_ept @, name) fr:i_n world) md:s_et ("front.home." c_at name, 1)
+}
+## A slot freed (front.go 7): its game's world forgotten in the kept
+## save (in a browser), every other game as it was; the save the front
+## door opens on again.
+u:f_reed := { name ->
+  freed := (fr:m_igrate u:k_ept @) sl:f_ree name
+  n_ot web ? freed
+  _ := (md:t_ext freed) []N_PUT "castle.save"
+  freed
+}
 ## The front door left (Esc): again from the start, unless the events
 ## have ended.
 u:a_gain := { save ->

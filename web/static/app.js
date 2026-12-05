@@ -396,7 +396,7 @@ function start() {
   // ?debug goes past the splash and shows every place at once
   // ?debug goes past the splash and the front door (a profile "debug",
   // played as a defender) and shows every place at once
-  if (q.has('debug') && program === 'castle/play.xtl') { for (const k of ['space', 'enter', 'd', 'e', 'b', 'u', 'g', 'enter', '1', '5', '1', '1', '3', 'd']) { logged(`key ${k}`); wasm.feed(`key ${k}`); } }
+  if (q.has('debug') && program === 'castle/play.xtl') { for (const k of ['space', 'enter', '1', 'd', 'e', 'b', 'u', 'g', 'enter', '1', '5', '1', '1', '3', 'd']) { logged(`key ${k}`); wasm.feed(`key ${k}`); } }
   draw();
   if (!q.has('hold')) timer = setInterval(tick, TICK * 1000);
 }

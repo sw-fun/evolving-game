@@ -1,0 +1,6 @@
+l:p_rofiles : Any a => (Box Char, a) -> Box Char
+l:s_lots : (Box Char, Int) -> Box Char
+l:s_lot : (Box Char, Int) -> Char -> Int
+l:f_ree : (Box Char, a) -> Char -> (Box Char, a)
+l:l_ine : ((Box Char, Int), Box Char, Box Char) -> Char -> Char
+l:k_ingdom : ((Box Char, Int), Char) -> Int

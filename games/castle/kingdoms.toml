@@ -1,0 +1,43 @@
+# The two kingdoms at war (plan D62): read by Kingdoms.xtl through
+# lib/Mode; every value is a string, or a list of strings. A game serves
+# one of them, chosen when it begins ("Good or evil?"): defending is
+# holding your kingdom's castle and lands, attacking is besieging the
+# other's. What is wrong with this file is a message naming the file
+# and the field.
+
+# The kingdoms, in the order they are offered: the good one first.
+kingdoms = ["lowlands", "coast"]
+
+# A kingdom: its name and its short name (as said in a sentence); its
+# king; its side (good or evil, one each); its colors, two, a space
+# between ("#rrggbb": the banner's field, then its device); its banner's
+# device (band: two wavy lines across, the river at the ford; chevron:
+# a peak, the crag and the prow; cross); its castle and its lands; its
+# story, told when good or evil is chosen (lines a | between, at most
+# six, each at most 64 characters, none of < > &); and what it fights
+# for.
+kingdom-fields = ["name", "short", "king", "side", "colors", "banner", "castle", "lands", "story", "motives"]
+
+[kingdom.lowlands]
+name = "the Kingdom of the Lowlands"
+short = "the Lowlands"
+king = "Blue-blood the Pure"
+side = "good"
+colors = "#2456a6 #f2c230"
+banner = "band"
+castle = "Fordhall"
+lands = "the rivers, marshes, meadows and forests inland"
+story = "The people who were always here: many tribes of river, marsh,|meadow and forest, each with its own tongue, craft and totem.|At the river ford they swore one oath: every tribe is heard,|and none is ruled by force. Fordhall on the flat is their hall,|and Blue-blood the Pure, chosen by the tribes, keeps the oath.|Now raiders from the sea want the ford. The tribes stand as one."
+motives = "peace, stability and fairness"
+
+[kingdom.coast]
+name = "the Kingdom of the Craggy Coast"
+short = "the Craggy Coast"
+king = "Crimson the Cruel"
+side = "evil"
+colors = "#a3161d #141414"
+banner = "chevron"
+castle = "Skerryhold"
+lands = "a mountain on the coast, its village and the tidal sands"
+story = "They came over the sea from a cold, far land, in longships.|They seized a mountain on the coast and the village below it,|and raised cliff walls above the tide: Skerryhold.|Every season the ships bring fresh blades to replace the fallen.|Crimson the Cruel shares the spoils with the strong; his word|is law. Behind them only the cold; ahead, a land for the taking."
+motives = "conquest, expansion and absolute control"

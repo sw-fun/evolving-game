@@ -27,3 +27,7 @@ level-about = ["you cannot lose, and hints are shown", "fewer and weaker enemies
 # The castle's venues (a path from this file): what makes the idle
 # games known to a profile, so its home shows them (plan D27).
 castle = ["castle.toml"]
+
+# The two kingdoms at war (a path from this file, Kingdoms.xtl): a new
+# game asks which it serves, good or evil (plan D62).
+kingdoms = ["kingdoms.toml"]

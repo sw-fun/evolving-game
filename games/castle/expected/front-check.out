@@ -2,22 +2,22 @@
 1 0
 1 0
 1 0
-Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Hard
 won
-Who is playing?. Choose a profile, or make a new one. Ann: Soldier, level 1
-Who is playing?. Choose a profile, or make a new one. Ann: Soldier, level 1
+Choose a game. Resume a game, or begin a new one in an empty slot. Ann of the Lowlands: Soldier, level 1, 0 places held
+Choose a game. Resume a game, or begin a new one in an empty slot. Ann of the Lowlands: Soldier, level 1, 0 places held
 playing
-A new profile. Type a name (letters and digits), then Enter. Name: hdq_
+A new game. Type your name (letters and digits), then Enter. Name: hdq_
 1 1
-Who is playing?. Choose a profile, or make a new one. Ann: Soldier, level 1
-Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Choose a game. Resume a game, or begin a new one in an empty slot. Ann of the Lowlands: Soldier, level 1, 0 places held
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Hard
 won
-Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
-Help. The front door: who is playing, their character, and what to play. Up Down: choose a line. Left Right: change it. Enter, Space, a click or its number: take it. Backspace: back (or erase, typing a name). Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Typing a name, the letters are the name's: click the bar, or ? for help. Any key or a click closes this.
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Help. The front door: your games (a slot each), the kingdom you serve, your character, and what to play. Up Down: choose a line. Left Right: change it. Enter, Space, a click or its number: take it. Backspace: back (or erase, typing a name). Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Typing a name, the letters are the name's: click the bar, or ? for help. Any key or a click closes this.
 1 1
-Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 1 0
 Default difficulty: Hard
 Pronouns: he
@@ -47,6 +47,8 @@ outcome: won
   changes front.go 1
   changes settings.music 3
   changes settings.mute 1
+  changes character.kingdom 1
+  changes front.slot 1
   changes front.name.ann 1
 Music volume: 10 of 10
 Music volume: 0 of 10
@@ -54,19 +56,19 @@ Music volume: 0 of 10
 Music volume: 7 of 10
 Music volume: 0 of 10
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Hard
-Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 1
 1
 0
 Play
 Hall of deeds
 Settings
-Another profile
+Back to the slots
 Start over
 5
 Start over as Ann?. Your places, deeds, gold and experience are forgotten; your character and settings stay. No, keep my progress
-Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
-Ann the Soldier (he). Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 playing
 outcome: won
   changes character.calling 1
@@ -80,6 +82,8 @@ outcome: won
   changes front.go 4
   changes settings.music 6
   changes settings.mute 0
+  changes character.kingdom 1
+  changes front.slot 1
   changes front.name.ann 1
 p.bob.profile 1
 p.bob.resource.gold 7
@@ -93,14 +97,14 @@ Play
 Hall of deeds
 Treasury: earns while you defend elsewhere
 Settings
-Another profile
+Back to the slots
 Start over
 6
 Play
 Hall of deeds
 War chest: earns while you attack elsewhere
 Settings
-Another profile
+Back to the slots
 Start over
 6
 Play
@@ -108,7 +112,7 @@ Hall of deeds
 Treasury: earns while you defend elsewhere
 War chest: earns while you attack elsewhere
 Settings
-Another profile
+Back to the slots
 Start over
 7
 outcome: won
@@ -123,6 +127,8 @@ outcome: won
   changes front.go 3
   changes settings.music 6
   changes settings.mute 0
+  changes character.kingdom 1
+  changes front.slot 1
   changes front.name.ann 1
 outcome: won
   changes character.calling 1
@@ -136,6 +142,8 @@ outcome: won
   changes front.go 5
   changes settings.music 6
   changes settings.mute 0
+  changes character.kingdom 1
+  changes front.slot 1
   changes front.name.ann 1
 outcome: won
   changes character.calling 1
@@ -149,13 +157,15 @@ outcome: won
   changes front.go 5
   changes settings.music 6
   changes settings.mute 0
+  changes character.kingdom 1
+  changes front.slot 1
   changes front.name.ann 1
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Hard
 Start over as Ann?. Your places, deeds, gold and experience are forgotten; your character and settings stay. No, keep my progress
 0 0
 1 0
 1 1
-Ann the Soldier (he). Level 3 Soldier: 4 more health on foot. Experience 250, gold 0. Play
-Ann the Spy (he). Level 4 Spy: towers see you 1.25 tiles closer, and miss 35% of shots. Experience 340, gold 0. Play
-Ann the Warlock (he). Level 9 Warlock: smoke (X) blinds towers 5 s, ready again in 12 s (at its most). Experience 800, gold 0. Play
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 3 Soldier: 4 more health on foot. Experience 250, gold 0. Play
+Ann the Spy (he). For Blue-blood the Pure and the Lowlands. Level 4 Spy: towers see you 1.25 tiles closer, and miss 35% of shots. Experience 340, gold 0. Play
+Ann the Warlock (he). For Blue-blood the Pure and the Lowlands. Level 9 Warlock: smoke (X) blinds towers 5 s, ready again in 12 s (at its most). Experience 800, gold 0. Play
 1 1

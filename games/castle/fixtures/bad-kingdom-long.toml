@@ -1,0 +1,28 @@
+# Kingdoms that are wrong (kingdoms-check.xtl): a line of the story too
+# long for the picture.
+kingdoms = ["lowlands", "coast"]
+kingdom-fields = ["name", "short", "king", "side", "colors", "banner", "castle", "lands", "story", "motives"]
+
+[kingdom.lowlands]
+name = "the Kingdom of the Lowlands"
+short = "the Lowlands"
+king = "Blue-blood the Pure"
+side = "good"
+colors = "#2456a6 #f2c230"
+banner = "band"
+castle = "Fordhall"
+lands = "inland"
+story = "The tribes.|They swore one oath at the river ford, and every one of them has kept it since."
+motives = "peace"
+
+[kingdom.coast]
+name = "the Kingdom of the Craggy Coast"
+short = "the Craggy Coast"
+king = "Crimson the Cruel"
+side = "evil"
+colors = "#a3161d #141414"
+banner = "chevron"
+castle = "Skerryhold"
+lands = "the coast"
+story = "The raiders."
+motives = "conquest"

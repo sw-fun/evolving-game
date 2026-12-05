@@ -1,7 +1,7 @@
 #!/usr/bin/env xetal
 ## The judge of a naive player (tests/bots/naive.xtl, docs/plan.md
 ## D58): reads, a line each, the captions of the level map the castle's
-## program showed while the player played ("Defend the castle. Summer
+## program showed while the player played ("Defend Fordhall. Summer
 ## bridge: done. Snow bridge: open, easy. ..."), and says whether the
 ## player made progress: a level won, and still a level open and not
 ## won to go on with (no dead end). --cfg attack and --cfg novice name
