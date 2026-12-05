@@ -1682,6 +1682,49 @@ defaults drawn from the repositories above.
   keys-warchest, keys-defense, keys-siege. Still red, in other hands:
   the front door, the mazes, on foot and the camp.
 
+- D-NEW-npc-lib. The talk machinery is shared, and a walk can be cast
+  (D31's first part; maintenance step 021). `Talk.xtl` and
+  `Strategy.xtl` moved from `games/castle` to `lib/` unchanged (their
+  type goldens moved with them, equal; the troll's `talk-check.xtl`
+  and every castle golden unchanged), as D24 said they would once a
+  second game opens a talk. `lib/Cast.xtl` is that second opener:
+  - Data, in the walk's own scenario: `characters` (ids),
+    `character-fields = ["cell", "talk", "model"]` and a table
+    `character.ID` each: `cell` a row and a column of the zone's map,
+    `talk` the character's talk file (from the scenario's folder),
+    `model` the piece it is drawn as. Checked when read (`cs:r_ead`,
+    `cs:p_roblem`): a cell that is not two whole numbers or is off the
+    map, a talk file missing or wrong (its own message quoted), the
+    fields not the three, a model not one word: a message naming the
+    file and `character.ID.FIELD`. A character's temper (helper,
+    prankster, trader, obstacle) is its talk's lines and strategy, so
+    a new one is a talk file and a line in a walk's cast, no code.
+  - A walk is cast by handing its functions over, as `lib/Mode`'s loop
+    is handed a mode's: `cs:n_ew`, `cs:s_tep` (with the walk's
+    `p_lace`, where its walker stands), `cs:l_egal`, `cs:s_tatus`,
+    `cs:v_iew`, `cs:o_utcome` wrap the walk's own, so the cast walk is
+    itself a mode. A walker that comes onto a character's cell from
+    another opens its talk (in the world as it then stands, the seed
+    and the count of talks as its seed); while it is open the talk
+    takes the events (ticks are not the talk's, so the walk is
+    paused) and is shown; when it ends (its end seen, a key) the walk
+    goes on from where it was, the walker on that cell, and walking
+    off and back opens it again. What the talks changed (gold paid or
+    given, facts, the way, the experience a talk won brings) is kept
+    in the state and reaches the world only through the cast walk's
+    outcome, under the walk's own changes (rule 6); a talk still open
+    when the walk is left keeps what it changed so far, as a talk does.
+    The walk's view has each character as a piece on its cell.
+  - Proven by `games/castle/meet-check.xtl` on
+    `fixtures/bridge-grubb.toml` (the walk to the gate with Grubb on
+    its road, his `troll.toml`): walked into, talked to (his toll
+    paid), walked on to the gate, the outcome carrying the gold paid,
+    the way open, his experience and the walk's own; and four wrong
+    casts. Not yet: no real walk is cast (the mazes, the camps and the
+    city are later steps, in other hands), so there is no browser
+    check yet; a large tick can carry a walker over a cell (the page's
+    ticks are a twentieth of a second, a tile is crossed in more).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

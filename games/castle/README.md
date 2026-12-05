@@ -165,7 +165,7 @@ the next. This is the game the others are parts of.
   hill: the road winds to and fro up the hill to the fort's gate (the
   scenario `../defense/hill-fort.toml`, its map
   [`world/hill-fort.toml`](../../world/hill-fort.toml)).
-- **The bridge troll.** A talk ([`Talk.xtl`](Talk.xtl), `talk`,
+- **The bridge troll.** A talk ([`lib/Talk.xtl`](../../lib/Talk.xtl), `talk`,
   [`troll.toml`](troll.toml)) with Grubb, who keeps the long bridge
   and wants ten gold, or the answer to his riddle, before you cross.
   He sizes up your purse: carrying more than forty gold, his toll is a
@@ -194,7 +194,7 @@ the next. This is the game the others are parts of.
   A talk is a state machine. Its state is where the talk is, what has
   been said, and the character's measures; each answer is a step, and
   the character's strategy chooses the reaction among the written
-  ones. Grubb's strategy ([`Strategy.xtl`](Strategy.xtl), its
+  ones. Grubb's strategy ([`lib/Strategy.xtl`](../../lib/Strategy.xtl), its
   measures, tags and rules in `troll.toml`) is greed and pride: flattery
   lowers his toll a gold a time, and haggling by two, never below six
   (his lines say the toll as it stands: "Ten gold" becomes "Eight
@@ -222,6 +222,17 @@ the next. This is the game the others are parts of.
   lost. [`talk-check.xtl`](talk-check.xtl) walks every ending and his
   strategy; [`images/look/troll.png`](../../images/look/troll.png)
   shows the talk.
+
+  A character can also stand on a cell of a walk's map
+  ([`lib/Cast.xtl`](../../lib/Cast.xtl)): the walk's scenario lists
+  its `characters`, each with its `cell`, its `talk` file and the
+  `model` it is drawn as. Walking into one opens its talk, the walk
+  waiting; when the talk ends the walk goes on from where it was, and
+  what the talk changed comes out with the walk's outcome.
+  [`meet-check.xtl`](meet-check.xtl) walks to the gate past Grubb
+  standing on the road (`fixtures/bridge-grubb.toml`), pays him and
+  walks on; a cast that is wrong is a message naming the file and the
+  field.
 
 - **The idle games are a reward.** A new profile sees neither the
   treasury nor the war chest: not on the map, not on a road, not on its

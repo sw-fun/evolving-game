@@ -1,0 +1,34 @@
+0
+1
+talking to: nobody
+status: playing
+Row 16, column 8; 37 steps to walk, 7 walked.
+talking to: grubb
+status: playing
+The bridge troll. You carry 20 gold.
+  ...   4. Out of my way, you overgrown turnip.
+talking to: grubb
+status: playing
+The bridge troll. You carry 20 gold.
+  ...   4. Out of my way, you overgrown turnip.
+talking to: grubb
+status: playing
+The bridge troll. You carry 10 gold.
+  ... Grubb waves you over his bridge. The way is open. Any key: go on.
+talking to: nobody
+status: playing
+Row 13, column 14; 37 steps to walk, 16 walked.
+talking to: nobody
+status: won
+Row 4, column 11; 37 steps to walk, 37 walked. At the gate.
+outcome: won
+  changes resource.gold 10
+  changes fact.troll-way 1
+  changes resource.xp 5
+  changes zone.battlefield.gate-open 1
+  brings resource.gold 5
+outcome: left
+fixtures/bad-cast-cell.toml: character.grubb.cell: row 13, column 44 is off the map (20 rows, 20 columns)
+fixtures/bad-cast-words.toml: character.grubb.cell: "by the bridge" is not a row and a column (two whole numbers)
+fixtures/bad-cast-talk.toml: character.grubb.talk: the talk fixtures/../grubb.toml is wrong: []T_ABLE: fixtures/../grubb.toml: No such file or directory (os error 2)
+fixtures/bad-cast-fields.toml: character-fields: the fields must be cell talk model

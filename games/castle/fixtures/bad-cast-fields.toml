@@ -1,0 +1,11 @@
+# A cast whose fields are not the three (lib/Cast): an error.
+mode = ["walk"]
+title = ["A bad cast"]
+zones = ["../../../world/zones.toml"]
+zone = ["battlefield"]
+characters = ["grubb"]
+character-fields = ["cell", "talk"]
+
+[character.grubb]
+cell = "13 14"
+talk = "../troll.toml"

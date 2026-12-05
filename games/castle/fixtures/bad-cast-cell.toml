@@ -1,0 +1,12 @@
+# A cast whose character stands off the map (lib/Cast): an error.
+mode = ["walk"]
+title = ["A bad cast"]
+zones = ["../../../world/zones.toml"]
+zone = ["battlefield"]
+characters = ["grubb"]
+character-fields = ["cell", "talk", "model"]
+
+[character.grubb]
+cell = "13 44"
+talk = "../troll.toml"
+model = "troll"
