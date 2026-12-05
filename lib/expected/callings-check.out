@@ -1,15 +1,16 @@
 fixtures/../../world/callings.toml
+1 1 2 4 9 1
 1
 1 1 1 1 1 1 1
-health 1 2.0
-sight 3 0.5
-miss 3 0.2
-smoke 5 3.0
-recharge 5 20.0
-run 4 0.2
-price 2 0.1
-towers 6 0.1
-reward 7 0.2
+health 1 2.0 1.0 6.0
+sight 3 0.5 0.25 1.5
+miss 3 0.2 0.05 0.4
+smoke 5 3.0 0.5 5.0
+recharge 5 20.0 -2.0 12.0
+run 4 0.2 0.05 0.4
+price 2 0.1 0.025 0.2
+towers 6 0.1 0.05 0.3
+reward 7 0.2 0.05 0.4
 1 1 2 1 2 1 1
 0.0 2.0 0.0 0.0 0.0 0.0 0.0 0.0
 0.0 0.0 0.0 0.5 0.0 0.0 0.0 0.0
@@ -20,6 +21,39 @@ reward 7 0.2
 0.0 0.0 0.1 0.0 0.0 0.0 0.0 0.0
 0.0 0.0 0.0 0.0 0.0 0.0 0.1 0.0
 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.2
+2.0 3.0 4.0 5.0 6.0 6.0 6.0 6.0 6.0
+0.5 0.75 1.0 1.25 1.5 1.5 1.5 1.5 1.5
+0.2 0.25 0.3 0.35 0.4 0.4 0.4 0.4 0.4
+3.0 3.5 4.0 4.5 5.0 5.0 5.0 5.0 5.0
+20.0 18.0 16.0 14.0 12.0 12.0 12.0 12.0 12.0
+0.2 0.25 0.3 0.35 0.4 0.4 0.4 0.4 0.4
+0.1 0.125 0.15 0.175 0.2 0.2 0.2 0.2 0.2
+0.1 0.15 0.2 0.25 0.3 0.3 0.3 0.3 0.3
+0.2 0.25 0.3 0.35 0.4 0.4 0.4 0.4 0.4
+0 1: 
+0 4: 
+0 9: 
+1 1: 2 more health on foot
+1 4: 5 more health on foot
+1 9: 6 more health on foot (at its most)
+2 1: towers and creeps cost 10% less
+2 4: towers and creeps cost 17.5% less
+2 9: towers and creeps cost 20% less (at its most)
+3 1: towers see you 0.5 tiles closer, and miss 20% of shots
+3 4: towers see you 1.25 tiles closer, and miss 35% of shots
+3 9: towers see you 1.5 tiles closer, and miss 40% of shots (at its most)
+4 1: you run 20% faster
+4 4: you run 35% faster
+4 9: you run 40% faster (at its most)
+5 1: smoke (X) blinds towers 3 s, ready again in 20 s
+5 4: smoke (X) blinds towers 4.5 s, ready again in 14 s
+5 9: smoke (X) blinds towers 5 s, ready again in 12 s (at its most)
+6 1: your towers hit 10% harder
+6 4: your towers hit 25% harder
+6 9: your towers hit 30% harder (at its most)
+7 1: 20% more experience from places won
+7 4: 35% more experience from places won
+7 9: 40% more experience from places won (at its most)
 0.0
 0.0
 resource.gold 1
@@ -27,6 +61,9 @@ resource.xp 18
 resource.gold 1
 resource.xp 15
 resource.gold 1
+resource.gold 1
+resource.xp 21
 fixtures/bad-callings-stranger.toml: advantage.sight: calling: "spie" is not one of the callings (soldier, spy)
-fixtures/bad-callings-amount.toml: advantage.health: amount: "two" is not a number
-fixtures/bad-callings-missing.toml: advantage.sight: amount: it says none
+fixtures/bad-callings-amount.toml: advantage.health: base: "two" is not a number
+fixtures/bad-callings-missing.toml: advantage.sight: step: it says none
+fixtures/bad-callings-cap.toml: advantage.health: cap: it is past base the way step does not go (a cap at least base where step is 0 or more, at most base where it is less)

@@ -1,14 +1,18 @@
 # A callings file with an advantage of no calling (lib/Calling).
 callings = ["soldier", "spy"]
 advantages = ["health", "sight"]
-advantage-fields = ["calling", "amount", "says"]
+advantage-fields = ["calling", "base", "step", "cap", "says"]
 
 [advantage.health]
 calling = "soldier"
-amount = "2"
+base = "2"
+step = "1"
+cap = "6"
 says = "{} more health"
 
 [advantage.sight]
 calling = "spie"
-amount = "0.5"
+base = "0.5"
+step = "0.25"
+cap = "1.5"
 says = "towers see you {} tiles closer"

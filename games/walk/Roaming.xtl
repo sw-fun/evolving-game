@@ -64,8 +64,15 @@
 ## milliseconds, -1 for not yet), and reach, rise, every
 ## (milliseconds), hurt, your health, the most you have, when you were
 ## last hit, the least the towers leave you, where you started (x, y,
-## heading), and 1 when you gave up. Every site against you is one
-## table a tick.
+## heading), and 1 when you gave up; then what the calling gives
+## (lib/Calling, where the scenario names a callings file: the world's
+## character.calling at its level): the share of shots that miss (a
+## Spy's), the towers' seed and the draws made, when a shot last
+## missed, the smoke's seconds and its recharge (a Witch's or
+## Warlock's), until when the smoke lasts and when it is ready again,
+## and the run's more (a Thief's). A Soldier's more health is in your
+## health, a Spy's sight in the towers' reach. Every site against you
+## is one table a tick.
 ## Import: "rm:" u_se< "Roaming"
 
 "cl:" u_se< "Calling"

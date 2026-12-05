@@ -7,7 +7,8 @@
 ## less, as effects.toml has it). An advantage helps and never wins by
 ## itself: the first level of each side is won by every calling at the
 ## start (level 1), and Castle Defense with nothing built is lost by
-## every calling.
+## every calling. The advantages grow with the level (the world's
+## resource.xp) to a cap, and at the cap nothing built is still lost.
 "ak:" u_se< "Attacking"
 "df:" u_se< "Defending"
 "md:" u_se< "Mode"
@@ -74,3 +75,28 @@ _ := '{ c ->
   s := u:s_tormed (c, shields)
   u:s_how (c, (f_ormat ak:c_ount s) c_at " " c_at md:s_tatusName ak:s_tatus s)
 } e_ach (r_ange 8) - 1
+
+# The advantages grow with the level (the world's resource.xp: level 1,
+# and one more for every 100), a step a level to a cap
+# (world/callings.toml). At the cap (level 9, 800 experience; every
+# advantage is at its most from level 5): a Merchant's towers and
+# creeps cost a fifth less, an Engineer's towers hit three tenths
+# harder.
+## A world of a calling on Normal, with so much experience.
+u:s_easoned := { (c, xp) -> (u:w_orld c) md:s_et ("resource.xp", xp) }
+u:t_owersAt := { (c, xp) ->
+  (_, _, (tt, _, _, _), _, _, _) := df:n_ew (defend, u:s_easoned (c, xp), 1)
+  (f_irst_2 tt) c_at f_loat f_loor 0.5 + 100.0 * 3 s_elect_2 tt
+}
+_ := '{ c -> u:s_how (c, f_ormat u:t_owersAt (c, 800)) } e_ach 0 2 6
+u:c_ostsAt := { (c, xp) ->
+  (_, _, (_, et, _), _, _, _) := ak:n_ew (storm, u:s_easoned (c, xp), 1)
+  f_loor 5 s_elect_2 et
+}
+_ := '{ c -> u:s_how (c, f_ormat u:c_ostsAt (c, 800)) } e_ach 0 2
+# At the cap, Castle Defense with nothing built is still lost, by the
+# Merchant and the Engineer as by anyone.
+_ := '{ c ->
+  (_, s) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult ((5 r_eshape e_nclose "key space") c_at u:t_icks (1200, "0.05"), df:n_ew (defend, u:s_easoned (c, 800), 1))
+  u:s_how (c, md:s_tatusName df:s_tatus s)
+} e_ach 2 6

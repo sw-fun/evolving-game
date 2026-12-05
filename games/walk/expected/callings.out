@@ -57,3 +57,36 @@ Thief: 0 6 playing
 Witch/Warlock: 0 6 playing
 Engineer: 0 6 playing
 Herald: 0 6 playing
+none:          4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Soldier:       4.0 12.0 12.0 0.0 0.0 0.0 0.0
+Merchant:      4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Spy:           3.0 8.0 8.0 0.3 0.0 0.0 0.0
+Thief:         4.0 8.0 8.0 0.0 0.0 0.0 0.3
+Witch/Warlock: 4.0 8.0 8.0 0.0 4.0 16.0 0.0
+Engineer:      4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Herald:        4.0 8.0 8.0 0.0 0.0 0.0 0.0
+none:          4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Soldier:       4.0 14.0 14.0 0.0 0.0 0.0 0.0
+Merchant:      4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Spy:           2.5 8.0 8.0 0.4 0.0 0.0 0.0
+Thief:         4.0 8.0 8.0 0.0 0.0 0.0 0.4
+Witch/Warlock: 4.0 8.0 8.0 0.0 5.0 12.0 0.0
+Engineer:      4.0 8.0 8.0 0.0 0.0 0.0 0.0
+Herald:        4.0 8.0 8.0 0.0 0.0 0.0 0.0
+none: 7 8 won
+Soldier: 13 14 won
+Merchant: 7 8 won
+Spy: 8 8 won
+Thief: 7 8 won
+Witch/Warlock: 7 8 won
+Engineer: 7 8 won
+Herald: 7 8 won
+none: 0 6 playing
+Soldier: 0 12 playing
+Merchant: 0 6 playing
+Spy: 0 6 playing
+Thief: 0 6 playing
+Witch/Warlock: 0 6 playing
+Engineer: 0 6 playing
+Herald: 0 6 playing
+14

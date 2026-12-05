@@ -38,3 +38,10 @@ Thief:         21 13 6 2 5 3 won
 Witch/Warlock: 21 13 6 2 5 3 won
 Engineer:      21 13 6 2 5 3 won
 Herald:        21 13 6 2 5 3 won
+none:          40.0 70.0 50.0 400.0 600.0 100.0
+Merchant:      32.0 56.0 40.0 400.0 600.0 100.0
+Engineer:      32.0 56.0 40.0 520.0 780.0 130.0
+none:          10 20 25
+Merchant:      8 16 20
+Merchant:      lost
+Engineer:      lost

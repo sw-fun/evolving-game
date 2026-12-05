@@ -1456,7 +1456,46 @@ defaults drawn from the repositories above.
   Bridge in summer and Storm the Bridge in summer won by every calling
   at level 1 by the same scripts; nothing built loses for every
   calling) and `lib/callings-check.xtl` (the file, its order against
-  front.toml's, the Herald's reward, the messages).
+  front.toml's, the Herald's reward, the messages). The page's store
+  holds the file under each path a scenario names it by
+  (`web/build.rs`).
+  Then each grows with the profile's level (D61's second part; the
+  user, 2026-12-01: "strong characters grow stronger, stealth
+  characters get stealthier, etc. as they complete more
+  accomplishments"). The level is the front door's: 1, and one more
+  for every 100 experience (`resource.xp`, from places won and deeds,
+  both sides); `lib/Calling` now gives it (`cl:l_evel`) and the front
+  door uses it. An advantage's amount was replaced by three numbers,
+  `base` (at level 1, the amounts above), `step` (what each level
+  after adds; less than 0 for the recharge, which shrinks) and `cap`
+  (never past it): its amount is base plus a step a level, at most the
+  cap (at least, for a step below 0). A cap on the wrong side of base
+  is a message naming the file and the field. Every advantage comes to
+  its cap at level 5 (400 experience, about ten places won), so a
+  calling's edge is felt to grow early and then holds: Soldier 2 to 6
+  more health (a step of 1); Spy 0.5 to 1.5 tiles closer (0.25) and
+  20% to 40% missed (5%); Witch/Warlock 3 to 5 s of smoke (0.5) and a
+  recharge of 20 down to 12 s (-2); Thief 20% to 40% faster (5%);
+  Merchant 10% to 20% less (2.5%); Engineer 10% to 30% harder (5%);
+  Herald 20% to 40% more experience (5%). The profile's home says
+  what it is now, under its heading ("Level 4 Spy: towers see you 1.25
+  tiles closer, and miss 35% of shots.", the title chosen for a Witch
+  or Warlock, "(at its most)" once every one is at its cap; from the
+  callings file castle.toml names, through `cl:s_ays`), with the
+  experience, gold and gear on a smaller line below it. The level
+  read is the world's, so an advantage changes only between places,
+  never during one. Balance at the cap: `games/walk/callings.xtl`
+  (the camp still won up the road by every calling at level 9, the
+  towers still shooting all but the Spy, whose reach of 2.5 tiles a
+  walk passes before a tower has risen; standing in reach on Hard
+  still shot down by every calling, the Soldier's 12 health and the
+  Witch's smoke whenever ready included), `games/defense/callings.xtl`
+  (the costs and damage at the cap; nothing built still loses for the
+  Merchant and the Engineer), `lib/callings-check.xtl` (each
+  advantage at levels 1 to 9, what the home says at levels 1, 4 and 9
+  for every calling, a Herald of level 5 bringing 21 of 15) and
+  `games/castle/front-check.xtl` (the home of a level 3 Soldier, a
+  level 4 Spy and a level 9 Warlock).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

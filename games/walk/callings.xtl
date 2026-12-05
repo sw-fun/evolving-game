@@ -8,7 +8,9 @@
 ## faster run; the others (Merchant, Engineer, Herald) nothing on foot.
 ## An advantage helps and never wins by itself: the camp is won by
 ## every calling, and standing in the towers' reach on Hard is shot
-## down whatever the calling.
+## down whatever the calling. Each advantage grows with the level (the
+## world's resource.xp) to a cap, and at the cap the camp is still won
+## and standing in reach on Hard still shot down.
 "rm:" u_se< "Roaming"
 "cl:" u_se< "Calling"
 "md:" u_se< "Mode"
@@ -55,9 +57,9 @@ u:e_veryOne := { (lines, thief, level) z ->
 # calling's own advantages are more than 0; a calling with none on
 # foot has all 0.
 gifts := "health" "sight" "miss" "smoke" "recharge" "run"
-## A line: a calling's name, then numbers.
+## A line: a calling's name, then numbers (to thousandths).
 u:s_how := { (c, v) ->
-  _ := p_rint! (15 t_ake (d_isclose (1 + c) s_elect names) c_at ": ") c_at f_ormat v
+  _ := p_rint! (15 t_ake (d_isclose (1 + c) s_elect names) c_at ": ") c_at f_ormat (f_loat f_loor 0.5 + 1000.0 * v) / 1000.0
   0
 }
 _ := '{ c -> u:s_how (c, '{ w -> (scenario, u:w_orld (c, 3)) cl:a_dvantage d_isclose w } e_ach gifts) } e_ach (r_ange 8) - 1
@@ -142,3 +144,31 @@ run := (e_nclose "choose 2 16") c_at u:h_old ("87", 40)
 # every calling is shot down.
 cast2 := (u:h_old ("87", 120)) c_at r_avel 600 2 r_eshape "key x" "tick 0.05"
 _ := u:e_very (cast2, 4)
+
+# The advantages grow with the level (the world's resource.xp: level 1,
+# and one more for every 100), a step a level to a cap
+# (world/callings.toml). The guard as each calling starts it, on
+# Normal, at level 3 (250 experience) and at the cap (level 9, 800
+# experience; every advantage is at its most from level 5).
+## The camp for a calling at a difficulty, with so much experience.
+u:c_ampAt := { (calling, level, xp) -> rm:n_ew (scenario, (u:w_orld (calling, level)) md:s_et ("resource.xp", xp), 1) }
+_ := '{ c -> u:s_how (c, 1 5 6 13 17 18 21 s_elect u:g_uard u:c_ampAt (c, 3, 250)) } e_ach (r_ange 8) - 1
+_ := '{ c -> u:s_how (c, 1 5 6 13 17 18 21 s_elect u:g_uard u:c_ampAt (c, 3, 800)) } e_ach (r_ange 8) - 1
+## A line a calling, as u:e_very, with so much experience.
+u:e_veryAt := { (lines, level, xp) ->
+  _ := '{ c ->
+    _ := p_rint! (d_isclose (1 + c) s_elect names) c_at ": " c_at u:e_nded u:f_rom (lines, u:c_ampAt (c, level, xp))
+    0
+  } e_ach (r_ange 8) - 1
+  0
+}
+# At the cap the camp is still won by every calling up the road on
+# Normal, and its towers still shoot (the health left of the most) ...
+_ := u:e_veryAt (road, 3, 800)
+# ... and they are not harmless: standing in their reach on Hard,
+# every calling at the cap is shot down (a Witch or Warlock casting
+# the smoke whenever it is ready).
+_ := u:e_veryAt (cast2, 4, 800)
+# A Thief's run at the cap: two fifths faster (14 tiles in two seconds,
+# not 10).
+f_loor 0.5 + 21.5 - 2 s_elect u:a_t u:f_rom (run, u:c_ampAt (4, 3, 800))
