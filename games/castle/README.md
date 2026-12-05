@@ -44,7 +44,8 @@ the next. This is the game the others are parts of.
   so many lines at a time with a scroll bar. Up and Down, Home and End
   (`key up`, `key end` ...), Page Up and Page Down (`choose 7 -1`,
   `choose 7 1`) and the mouse wheel (`choose 6 -1`, `choose 6 1`, a
-  notch) scroll it; B or Space goes back.
+  notch) scroll it; B or Space goes back. A way to scroll that moves
+  nothing (Up at the top, End at the end) says so on the foot line.
 
 - **Music.** Every place plays a set of looping phrases: calm at the
   splash, the front door, the roads, the treasury, the hall and a talk;
@@ -252,7 +253,8 @@ the next. This is the game the others are parts of.
   and every place won bring more, each opening when you own five of
   the one before. C, or a click, strikes a coin by hand, ten strikes
   for each place won. Every key answers: one that changes nothing (a
-  strike with none left, a thing not open or too dear) says why. Every deed in the hall of deeds is renown (each
+  strike with none left, a thing not open or too dear) says why, and
+  pressed again counts the tries ("(tried 2 times)"). Every deed in the hall of deeds is renown (each
   place won brings more), and relics found in the dungeon, the mazes
   and at the bridge each make one thing better: what things cost, the
   rate, what waits for you, or a strike. Its picture lies over the
@@ -327,7 +329,11 @@ the next. This is the game the others are parts of.
   arrows move to the level joined to the chosen one that lies that
   way; enter, space or a click on its circle goes
   there, if it is open, by setting `campaign.go`; B, backspace or Esc
-  goes back. The file is
+  goes back. A key that does nothing (an arrow with no level that
+  way, Enter on a locked level) says why at the foot, and pressed
+  again counts the tries
+  ([`why-check.xtl`](why-check.xtl), with the hall's, the idle games'
+  and Castle Defense's). The file is
   checked when read: a join to no level of the side, a level no join
   reaches from the tutorial, two levels on one place, a column or row
   that is no digit, each is a message naming the file and the field.

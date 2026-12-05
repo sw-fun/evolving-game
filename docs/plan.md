@@ -1640,6 +1640,48 @@ defaults drawn from the repositories above.
     or Esc) the gold left and the goods are the world's; it is never
     won, so a visit is no place won (the treasury counts places won).
 
+- D-NEW-keys. A key that changes nothing says why, and says it again
+  (D57's rule, made binding for more modes by D58's keys check;
+  maintenance step 055). The check presses each key twice and wants
+  what is seen to differ from a tick alone both times; the second press
+  of a key that changed nothing used to leave the same why line, so it
+  counted as unanswered. That check is right (nothing changed), so the
+  game answers: `lib/Why.xtl` keeps, beside what a mode last said it
+  did not do, how many times in a row (`wy:t_ries`), and the line
+  counts the tries from the second on ("... (tried 2 times)",
+  `wy:l_ine`). Chosen over a line that blinks or alternates: it reads
+  as the game hearing you, and a tick never resets it (only a key that
+  does something, or another why, does). Where:
+  - The level maps (`Roads.xtl`): an arrow with no level that way
+    ("No level lies left of Summer bridge: the arrows follow the
+    paths."), Enter or space on a locked level ("Cannot go there:
+    locked, win a level joined to it first."), any other key that does
+    nothing ("That key does nothing here: arrows move, Enter goes, B
+    goes back."), at the picture's foot in place of the keys, and at
+    the caption's end.
+  - The hall of deeds (`Ledger.xtl`): a way to scroll that moves
+    nothing (Up, Page Up, Home, a wheel notch up at the top; Down, Page
+    Down, End, a notch down at the end; any when the list fits) says
+    "Already at the top of the list ..." or "at the end", or "The whole
+    list is in view", on the foot line.
+  - The treasury and the war chest (`Hoard.xtl`): the same why (too
+    dear, not open, no strike left) counts its tries; a tick between
+    keeps the count.
+  - Castle Defense and a siege (`games/defense`, kept to a few lines
+    beside other work there): the tower or creep chosen already, chosen
+    again, says so ("The archer tower is chosen already: click open
+    ground to build it."; "The runner is chosen already: space or a
+    click on it sends one."), the tries kept in the said number (100
+    and up). Found on the way: the page gives a key's code as
+    `choose 2 CODE` and `choose 3 CODE`, which Castle Defense took as
+    a build at row 2 or 3, column CODE, off the map, so every key there
+    ended saying "Towers stand on open ground."; a `choose` past the
+    map's columns now changes nothing.
+  Golden: `games/castle/why-check.xtl`. Out of `known-red.txt`:
+  keys-roads-defend, keys-roads-attack, keys-hall, keys-treasury,
+  keys-warchest, keys-defense, keys-siege. Still red, in other hands:
+  the front door, the mazes, on foot and the camp.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

@@ -334,6 +334,46 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 Lines 1 to 18 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
+The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+Common. Quests 0 of 1; achievements 2 of 4.
+[ ] Find the way in: Walk the battlefield on foot to the castle gate.
+ *  A full purse: Held 150 gold at once.
+ *  Veteran: Earned 100 experience.
+ ?  ? ? ?
+ ?  ? ? ?
+
+Defender. Quests 1 of 3; achievements 1 of 3.
+[x] Hold the bridge in summer: Win the first level of Defend the Bridge.
+[ ] Hold the bridge in every season: Win all three levels: summer, snow and the storm.
+[ ] Cross the long bridge: Hold the bridge, get past its troll, then cross to the castle.
+ *  First blood: Won a level of Castle Defense.
+ ?  ? ? ?
+ ?  ? ? ?
+
+Attacker. Quests 0 of 3; achievements 0 of 4.
+[ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
+[ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
+Already at the top of the list: Down, Page Down, End or the wheel scroll it. B or Space: back to the map.
+The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+Common. Quests 0 of 1; achievements 2 of 4.
+[ ] Find the way in: Walk the battlefield on foot to the castle gate.
+ *  A full purse: Held 150 gold at once.
+ *  Veteran: Earned 100 experience.
+ ?  ? ? ?
+ ?  ? ? ?
+
+Defender. Quests 1 of 3; achievements 1 of 3.
+[x] Hold the bridge in summer: Win the first level of Defend the Bridge.
+[ ] Hold the bridge in every season: Win all three levels: summer, snow and the storm.
+[ ] Cross the long bridge: Hold the bridge, get past its troll, then cross to the castle.
+ *  First blood: Won a level of Castle Defense.
+ ?  ? ? ?
+ ?  ? ? ?
+
+Attacker. Quests 0 of 3; achievements 0 of 4.
+[ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
+[ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
+Already at the top of the list: Down, Page Down, End or the wheel scroll it. B or Space: back to the map. (tried 2 times)
 outcome: left
 1
 1
@@ -1420,7 +1460,16 @@ The treasury. 1350 coins, 210.0 a place won. 1: Mint x5: the next costs 105 coin
 The treasury. 1350 coins, 210.0 a place won. 1: Mint x5: the next costs 105 coins, +15 a place won. 2: Counting house x1: the next costs 240 coins, +120 a place won. 3: Merchant fleet: opens with 5 of Counting house (4 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 1830 coins in this visit, 15.0 a second; 200 strikes by hand left. Space or B: carry the coins out.
 The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. Space or B: carry the coins out.
 The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more.
-The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more.
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 2 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 3 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 4 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 5 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 6 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 7 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 8 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 9 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 10 times)
+The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 30 coins in this visit, 1.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 10 times)
 The treasury. 0 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second; 10 strikes by hand left. Space or B: carry the coins out.
 The treasury. 1 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second; 9 strikes by hand left. Space or B: carry the coins out.
 The treasury. 2 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second; 8 strikes by hand left. Space or B: carry the coins out.
@@ -1439,7 +1488,8 @@ The treasury. 8 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +1
 The treasury. 9 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second; 1 strikes by hand left. Space or B: carry the coins out.
 The treasury. 10 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second. Space or B: carry the coins out.
 The treasury. 10 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second. No strikes by hand left: hold a place elsewhere for more.
-The treasury. 10 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second. No strikes by hand left: hold a place elsewhere for more.
+The treasury. 10 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 2 times)
+The treasury. 10 coins, 15.0 a place won. 1: Mint x0: the next costs 10 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (5 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 45 coins in this visit, 2.0 a second. No strikes by hand left: hold a place elsewhere for more. (tried 2 times)
 The treasury. 0 coins, 33.0 a place won. 1: Mint x1: the next costs 16 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (4 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 0 of 63 coins in this visit, 3.2 a second; 10 strikes by hand left. Space or B: carry the coins out.
 The treasury. 32 coins, 33.0 a place won. 1: Mint x1: the next costs 16 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (4 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 32 of 63 coins in this visit, 3.2 a second; 10 strikes by hand left. Space or B: carry the coins out.
 The treasury. 32 coins, 33.0 a place won. 1: Mint x1: the next costs 16 coins, +15 a place won. 2: Counting house: opens with 5 of Mint (4 more). 3: Merchant fleet: opens with 5 of Counting house (5 more). 4: Royal bank: opens with 5 of Merchant fleet (5 more). 32 of 63 coins in this visit, 3.2 a second; 10 strikes by hand left. Space or B: carry the coins out.

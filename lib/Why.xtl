@@ -1,0 +1,38 @@
+## Why: the line a key that changes nothing says (docs/plan.md D57:
+## every key is answered), and how many times in a row it was said. A
+## key pressed again where it changed nothing before still changes what
+## is seen: the line counts the tries, so the player sees the game took
+## the key (the page's "Stuck?" never comes, and the invariants' keys
+## check, D58, sees an answer). A mode keeps two numbers in its state:
+## what it last said (its own code, 0 for nothing) and the tries; each
+## step gives the code it says now to wy:t_ries, and its view shows its
+## line through wy:l_ine.
+## Import: "wy:" u_se< "Why"
+
+# :: (Num a, Num b) => (a, b) -> a -> b
+## The tries after a step: from what was said before and how many
+## times in a row, and the code said now (0 for nothing): 0 when
+## nothing is said, one more when the same is said again, else 1.
+## >> "wy:" u_se< "Why"
+## >> (0, 0) wy:t_ries 3
+## 1
+## >> (3, 1) wy:t_ries 3
+## 2
+## >> (3, 2) wy:t_ries 0
+## 0
+l:t_ries := { (before, times) now ->
+  0 = now ? 0 * times
+  now = before ? times + 1
+  1 + 0 * times
+}
+# :: Num a => Char -> a -> Char
+## A line saying why, with its tries from the second on.
+## >> "wy:" u_se< "Why"
+## >> "Already at the top." wy:l_ine 1
+## Already at the top.
+## >> "Already at the top." wy:l_ine 3
+## Already at the top. (tried 3 times)
+l:l_ine := { line times ->
+  2 > times ? line
+  line c_at " (tried " c_at (f_ormat f_loor times) c_at " times)"
+}

@@ -9,11 +9,17 @@
 ## wheel, so the page gives them as commands, and only to a picture that
 ## says it scrolls (its svg's data-scrolls): "choose 7 -1" and "choose 7
 ## 1" a page up or down, "choose 6 -1" and "choose 6 1" a notch up or
-## down (docs/plan.md D41). B or the space bar goes back to the map.
+## down (docs/plan.md D41). B or the space bar goes back to the map. A
+## way to scroll that moves nothing (Up or Home at the top, End at the
+## end) says why at the foot (plan D57); again, the line counts the
+## tries (lib/Why).
 ##
-## The state is (stage, said, lines, top, left): what the head says
-## after the hall's name (experience, gold, the counts), the list's
-## lines, the first line in view (from 0), and 1 once it is left.
+## The state is (stage, said, lines, top, left, told): what the head
+## says after the hall's name (experience, gold, the counts), the
+## list's lines, the first line in view (from 0), 1 once it is left,
+## and what the last way to scroll said it did not do (0 nothing, 1 at
+## the top, 2 at the end, 3 the whole list in view) with how many
+## times in a row.
 ## Import: "lg:" u_se< "Ledger"
 
 "dd:" u_se< "Deeds"
@@ -22,6 +28,7 @@
 "st:" u_se< "Strings"
 "t:" u_se< "Text"
 "vw:" u_se< "View"
+"wy:" u_se< "Why"
 
 # :: Char
 ## The mode's name in scenarios.
@@ -54,40 +61,57 @@ h:n_ame := { e ->
 h:m_ost := { lines -> 0 m_ax (t_ally lines) - h:rows }
 ## The lines in view.
 h:s_hown := { (lines, top) -> (h:rows m_in (t_ally lines) - top) t_ake top d_rop lines }
-## What the foot of the page says: which lines are in view, and the keys.
-h:f_oot := { (lines, top) ->
+## What the foot of the page says: why the last way to scroll moved
+## nothing (with its tries), else which lines are in view, and the keys.
+h:f_oot := { (lines, top, told) ->
   n := t_ally lines
+  (said, times) := (f_irst told, 2 s_elect told)
+  said = 1 ? "Already at the top of the list: Down, Page Down, End or the wheel scroll it. B or Space: back to the map." wy:l_ine times
+  said = 2 ? "Already at the end of the list: Up, Page Up, Home or the wheel scroll it. B or Space: back to the map." wy:l_ine times
+  said = 3 ? "The whole list is in view: there is nothing to scroll. B or Space: back to the map." wy:l_ine times
   n <= h:rows ? "B or Space: back to the map."
   @ f_ormat< "Lines {1 + top} to {top + t_ally h:s_hown (lines, top)} of {n}. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map."
 }
 
-# :: (Num a, Any b, Num c, Num d, Num e) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Char, Box Char, d, e)
+# :: (Num a, Any b, Num c, Num d, Num e, Num f) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Char, Box Char, d, e, f)
 ## The hall for a world: what it has earned, from the castle's file, its
 ## first line in view.
 l:n_ew := { (file, world, seed) ->
   c := dd:t_ally (file, world)
   said := @ f_ormat< "Experience {world md:g_et \"resource.xp\"}, gold {world md:g_et \"resource.gold\"}. Quests {f_irst c} of {2 s_elect c}; achievements {3 s_elect c} of {4 s_elect c}."
-  (md:s_tage file, said, dd:l_ines (file, world), 0, 0)
+  (md:s_tage file, said, dd:l_ines (file, world), 0, 0, 0 0)
 }
-# :: (Any a, Any b, Num d) => (a, b, c, Int, d) -> (Char, Float, Char) -> (a, b, c, Int, d)
+# :: (Any a, Any b, Num d, Num e) => (a, b, c, Int, d, e) -> (Char, Float, Char) -> (a, b, c, Int, d, e)
 ## The state after an event: a way to scroll moves the list, kept
 ## within its ends; another command changes nothing; any other key it
-## takes goes back.
-l:s_tep := { (stage, said, lines, top, left) e ->
+## takes goes back. A way to scroll that moves nothing says why: at
+## the top (it went up), at the end (down), or nothing to scroll.
+l:s_tep := { (stage, said, lines, top, left, told) e ->
   name := h:n_ame e
-  0 = t_ally name ? (stage, said, lines, top, left)
+  0 = t_ally name ? (stage, said, lines, top, left, told)
   at := h:keys i_ndexOf e_nclose name
-  at > t_ally h:keys ? (stage, said, lines, top, 1)
+  at > t_ally h:keys ? (stage, said, lines, top, 1, told)
   most := h:m_ost lines
-  (stage, said, lines, 0 m_ax most m_in at s_elect h:m_oves (top, most), left)
+  next := 0 m_ax most m_in at s_elect h:m_oves (top, most)
+  up := 1 = at m_od 2
+  why := (n_ot next = top) h:w_hy (0 = most, up)
+  (stage, said, lines, next, left, why c_at (f_irst told, 2 s_elect told) wy:t_ries why)
+}
+## What a way to scroll said it did not do, when it did not move (0
+## when it moved): 3 nothing to scroll, 1 at the top, 2 at the end.
+h:w_hy := { moved (none, up) ->
+  moved ? 0
+  none ? 3
+  up ? 1
+  2
 }
 # :: Any a => a -> Box Char
 ## The events it takes: the arrows up and down, home, end, the page's
 ## commands for the page keys and the wheel, B, and the space bar.
 l:l_egal := { s -> "key up" "key down" "key home" "key end" "choose 6 N" "choose 7 N" "key b" "key B" "key space" }
-# :: (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> Int
+# :: (Any a, Any b, Any c, Any d, Num e, Any f) => (a, b, c, d, e, f) -> Int
 ## Left when a key that goes back has been pressed; playing until then.
-l:s_tatus := { (_, _, _, _, left) -> 0 < left ? md:left; md:playing }
+l:s_tatus := { (_, _, _, _, left, _) -> 0 < left ? md:left; md:playing }
 
 ### The page
 
@@ -121,20 +145,21 @@ h:b_ar := { (lines, top) ->
 }
 ## The hall's page: its name and what it says, the lines in view in a
 ## frame, the scroll bar, and the keys at its foot.
-h:p_icture := { (said, lines, top) ->
+h:p_icture := { (said, lines, top, told) ->
   shown := h:s_hown (lines, top)
   head := "<svg id=\"hall\" data-scrolls=\"1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><rect x=\"40\" y=\"130\" width=\"1120\" height=\"590\" rx=\"14\" fill=\"#15161e\" stroke=\"#c9a66b\" stroke-width=\"2\"/>"
   name := "<text x=\"60\" y=\"72\" font-size=\"44\" fill=\"#f2ead8\">The hall of deeds.</text><text x=\"62\" y=\"110\" font-size=\"22\" fill=\"#c9b98f\">" c_at said c_at "</text>"
   rows := t:j_oin '{ k -> e_nclose shown h:r_ow k } e_ach (r_ange t_ally shown) - 1
-  foot := "<text x=\"60\" y=\"765\" font-size=\"20\" fill=\"#a8a08a\">" c_at (h:f_oot (lines, top)) c_at "</text>"
+  color := d_isclose (1 + 0 < f_irst told) s_elect "#a8a08a" "#f0a060"
+  foot := "<text x=\"60\" y=\"765\" font-size=\"20\" fill=\"" c_at color c_at "\">" c_at (h:f_oot (lines, top, told)) c_at "</text>"
   head c_at name c_at rows c_at (h:b_ar (lines, top)) c_at foot c_at "</svg>"
 }
-# :: (Any a, Any b) => (a, Char, Box Char, Int, b) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num c) => (a, Char, Box Char, Int, b, c) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the hall's page, and as text (the terminal's view) the
 ## head, the lines in view and the foot, a line each.
-l:v_iew := { (stage, said, lines, top, _) ->
-  text := "\n" st:j_oin (e_nclose "The hall of deeds. " c_at said) c_at (h:s_hown (lines, top)) c_at e_nclose h:f_oot (lines, top)
-  vw:d_rawn (stage, h:p_icture (said, lines, top), text)
+l:v_iew := { (stage, said, lines, top, _, told) ->
+  text := "\n" st:j_oin (e_nclose "The hall of deeds. " c_at said) c_at (h:s_hown (lines, top)) c_at e_nclose h:f_oot (lines, top, told)
+  vw:d_rawn (stage, h:p_icture (said, lines, top, told), text)
 }
 # :: Any a => a -> (Int, (Box Char, Int), (Box Char, Int))
 ## The hall changes nothing: it was looked at, and left.

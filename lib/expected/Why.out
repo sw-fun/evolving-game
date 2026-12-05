@@ -1,0 +1,2 @@
+l:t_ries : (Num a, Num b) => (a, b) -> a -> b
+l:l_ine : Num a => Char -> a -> Char

@@ -5,21 +5,11 @@
 # passes is said ("now passes"): remove its line then. An invariant
 # changes only with the user; a fix changes the game, not the check.
 
-# The idle games (D30, D57): the count does not rise after the first
-# thing is bought, and a key that changes nothing says nothing. Step 043.
-keys-treasury                 # 1 again (cannot pay), 2 3 4 (not open): nothing said
-keys-warchest                 # 1 again, 2 3 4 5: nothing said
-
 # Found red by these checks on their first run (2026-12-02), not fixed
 # yet; each is the user's call (an invariant or the game).
 novice-defend-ray-maze        # the second maze's chaser catches a Novice standing still or walking on
 novice-attack-ray-maze        # the same from the attacker's side
 keys-front                    # Left/Right on a line with nothing to change, Enter on an empty name, Backspace at the profiles
-keys-roads-defend             # an arrow with no level that way: nothing said
-keys-roads-attack             # the same on the attacker's map
-keys-hall                     # Up and Home at the top, End again at the end: nothing said
-keys-defense                  # 1, 2 or 3 again for the tower already chosen: nothing said
-keys-siege                    # 1 for the creep already chosen (and 2, 3 again): nothing said
 keys-gate-maze                # S or Down into the wall behind you at the start: nothing said
 keys-second-maze              # S, A or Down again into a wall: nothing said
 monkey-front                  # eleven keys and clicks in a row unanswered (arrows and clicks while typing a name): the page would say "Stuck?"
