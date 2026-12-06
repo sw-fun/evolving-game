@@ -359,7 +359,7 @@ the next. This is the game the others are parts of.
   reached, the picture at the start, midway and full (drawn as text:
   `rd:s_ketch`), the arrows and clicks, the tooltips (escaped for
   SVG), and the files that are wrong.
-- **Game slots.** The first screen is three game slots
+- **Game slots.** The first screen is five game slots
   ([`Slots.xtl`](Slots.xtl)), empty at first. An empty slot begins a
   new game: "Good or evil?" first, each kingdom's story told under the
   choice and its banner drawn, then a typed name, the calling and the
@@ -368,7 +368,7 @@ the next. This is the game the others are parts of.
   the level and the places held) and resumes it. Free a slot lists the
   games; one chosen is asked again in the picture (No chosen), and Yes
   forgets it. A save from before the slots keeps every game: each
-  profile is a slot (more than three if it held more), serving the
+  profile is a slot (more than five if it held more), serving the
   Lowlands, and a save from before the profiles is the game "player"
   ([`slots-check.xtl`](slots-check.xtl), with
   [`fixtures/old-save.txt`](fixtures/old-save.txt) and

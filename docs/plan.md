@@ -1786,7 +1786,7 @@ defaults drawn from the repositories above.
     ("Defend Fordhall", "Attack Skerryhold" for the Lowlands; the other
     way round for the Coast); the home says "For Blue-blood the Pure
     and the Lowlands"; the side's choice names both castles.
-  - The first screen is the slots: three, or as many as the save holds
+  - The first screen is the slots: five (three until the user asked for five), or as many as the save holds
     games if more (a save from before the slots with four profiles
     shows four, none lost). A game is a profile of the save, as
     before; it keeps its slot as `front.slot` (kept on starting over),

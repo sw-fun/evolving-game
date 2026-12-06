@@ -28,6 +28,9 @@ l:k_ey := { key ->
   k := l:keys i_ndexOf e_nclose st:u_pper key
   0 + (k <= t_ally l:keys) * k
 }
+## Leave is grayed out on the first screen (the slots), where it has
+## nowhere to go (the user: "when you are on the top (slots) screen the
+## Leave (Q) should be grayed out"); see Front.xtl.
 ## Where the buttons stand: the first's left edge, the step from one to
 ## the next, a button's width; its top and height.
 h:left := 290

@@ -1,7 +1,7 @@
 ## Slots: the game slots of the first screen (plan D62). A game is a
 ## profile of the one save (its names p.NAME.: a world of worlds, as
 ## Front.xtl keeps them); a slot holds one game or none. There are
-## three slots, or as many as the save holds games when a save from
+## five slots, or as many as the save holds games when a save from
 ## before the slots holds more, so no game is lost. A game keeps its
 ## slot (front.slot in its world); a game with none (a save from before
 ## the slots), or one whose slot another game has, takes the first slot
@@ -17,7 +17,7 @@
 "st:" u_se< "Strings"
 
 ## Slots there are at least.
-h:least := 3
+h:least := 5
 
 # :: Any a => (Box Char, a) -> Box Char
 ## The games a save holds, by name (each has p.NAME.profile), in the
@@ -31,7 +31,7 @@ h:f_ield := { save (name, key) -> save md:g_et "p." c_at name c_at "." c_at key 
 
 # :: (Box Char, Int) -> Box Char
 ## The slots of a save, the name of the game each holds ("" for an
-## empty one): three, or as many as there are games.
+## empty one): five, or as many as there are games.
 l:s_lots := { save ->
   names := l:p_rofiles save
   n := h:least m_ax t_ally names

@@ -507,7 +507,9 @@ h:p_icture := { s ->
   foot := "<text x=\"100\" y=\"765\" font-size=\"22\" fill=\"#a8a08a\">" c_at how c_at "</text>"
   over := mn:o_verlay h:h_elp s
   help := ((0 < 12 s_elect picks) * t_ally over) t_ake over
-  bar := mn:b_ar (1 - h:w_ho s) * 0 1 0 0 0
+  (_, screen, _, _, _, _, _) := s
+  first := 0 + 1 = screen
+  bar := mn:b_ar ((1 - h:w_ho s) * 0 1 0 0 0) + first * 0 0 0 0 1
   back c_at bar c_at words c_at rows c_at (h:b_anners s) c_at (h:f_igure s) c_at foot c_at help c_at "</svg>"
 }
 ## The kingdom chosen on the screen of good or evil, its story and what

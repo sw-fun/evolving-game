@@ -82,12 +82,12 @@ u:s_ays (1 r_eshape e_nclose "key 2", two)
 # chosen asks again, No chosen; No goes back to the list, and Yes
 # frees it (front.go 7, the game named): the castle's program forgets
 # it.
-_ := u:l_ines (1 r_eshape e_nclose "key 4", two)
-u:s_ays ("key 4" "key 2", two)
-u:s_ays ("key 4" "key 2" "key 1", two)
-u:s_ays ("key 4" "key 2" "key backspace", two)
-u:s_ays ("key 4" "key 3", two)
-_ := u:o_ut ("key 4" "key 2" "key 2", two)
+_ := u:l_ines (1 r_eshape e_nclose "key 6", two)
+u:s_ays ("key 6" "key 2", two)
+u:s_ays ("key 6" "key 2" "key 1", two)
+u:s_ays ("key 6" "key 2" "key backspace", two)
+u:s_ays ("key 6" "key 3", two)
+_ := u:o_ut ("key 6" "key 2" "key 2", two)
 # The save with bob's slot freed: ann as she was, bob's world gone, his
 # slot empty again; and a slot freed with a home marked forgets it too.
 freed := two sl:f_ree "bob"
@@ -107,7 +107,7 @@ _ := t_ally t:l_ines md:l_ines old fr:o_ut "ann"
 _ := u:o_ut ("key 1" "key 1" "key 1" "key 3", old)
 # Dee, the fourth, resumes too; Free a slot is the fifth line.
 u:s_ays (1 r_eshape e_nclose "key 4", old)
-u:s_ays (1 r_eshape e_nclose "key 5", old)
+u:s_ays (1 r_eshape e_nclose "key 6", old)
 # A save from before the profiles (a world alone) is the game "player"
 # in the first slot, its progress whole.
 older := fr:m_igrate md:f_rom []N_GET "fixtures/old-world.txt"

@@ -1,0 +1,8 @@
+number = 56
+slug = "new-game-go-back"
+status = "pending"
+description = "The user: 'When a new player chooses a character by mistake, there is no easy..."
+role = "production"
+context_files = []
+created_at = "2026-12-06T14:42:37"
+commits = []

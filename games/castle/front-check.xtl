@@ -157,3 +157,8 @@ u:h_ome (3, 340)
 u:h_ome (5, 800)
 svg := vw:p_icture fr:v_iew u:f_ront (1 r_eshape e_nclose "key 1", ann md:s_et ("p.ann.character.calling", 3))
 ("Level 1 Spy: towers see you 0.5 tiles closer, and miss 20% of shots." st:i_nfix? svg) c_at "Experience 0, gold 0." st:i_nfix? svg
+# Leave is grayed out on the first screen, the slots, where it has
+# nowhere to go (the user: "when you are on the top (slots) screen the
+# Leave (Q) should be grayed out"); on a game's home it is not: 1 0.
+u:l_eave := { (lines, save) -> "data-off=\"Leave\"" st:i_nfix? vw:p_icture fr:v_iew u:f_ront (lines, save) }
+(u:l_eave (none, ann)) c_at u:l_eave (1 r_eshape e_nclose "key 1", ann)
