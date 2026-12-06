@@ -1769,7 +1769,7 @@ defaults drawn from the repositories above.
   for every calling, a Herald of level 5 bringing 21 of 15) and
   `games/castle/front-check.xtl` (the home of a level 3 Soldier, a
   level 4 Spy and a level 9 Warlock).
-- D-NEW-slots. Game slots and the kingdoms as data (D62's first step,
+- D66. Game slots and the kingdoms as data (D62's first step,
   as built):
   - The kingdoms are `games/castle/kingdoms.toml` (Kingdoms.xtl): two,
     one good and one evil, each a name and a short name, a king, two
@@ -1803,6 +1803,35 @@ defaults drawn from the repositories above.
   - At the command line, where nothing is kept, a new game's home is
     opened on a save holding that game alone, so its character is not
     lost on the way home.
+- D-NEW-talks. Why we fight: the talks as data (D62's second step, as
+  built):
+  - The king of the kingdom served, or one of its captains (Marra of
+    the Heron for the Lowlands, Hrafn of the longships for the Coast),
+    speaks at six moments: a new game begins; before the first siege
+    (the first venue of the kind defense or attack); the first place
+    won; a place lost (the first); before the first level of the tier
+    hard; and the eve of the castle (before a venue `talks.toml`
+    names, now the gate maze). Each is said once a game, marked in the
+    world as `rally.MOMENT` (forgotten on starting over, so a game
+    started over hears the war's talks again, but not the new game's).
+    Before a venue the eve comes first, then hard, then siege: one
+    talk at a time.
+  - The talks are `games/castle/talks.toml`, read by `Rally.xtl` (the
+    mode `rally`): a talk is a kingdom, a moment, a side (defend,
+    attack, or any; the side played comes first), who speaks and what
+    is said (at most six lines of 64 characters, `{name}` the player's
+    name, counted as twelve). Every kingdom must have a talk for every
+    moment on either side; anything wrong is a message naming the file
+    and the field. `rally-check.xtl` says every talk, both kingdoms,
+    both sides, and when each is due.
+  - The card is the keep's painting darkened, the kingdom's banner
+    large at the left, who speaks and the lines beside it; any key or a
+    click goes on. Never a dialog. The profile named debug hears none,
+    so the debug tools go straight to the map.
+  - The voices: the Lowlands speak of the oath at the river ford, the
+    tribes heard as equals, the harvest and peace; the Coast of the
+    longships, the cold land behind, the spoils for the strong and the
+    king's word as law. Evil is proud and ruthless, never comic.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

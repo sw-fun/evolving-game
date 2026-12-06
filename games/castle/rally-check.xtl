@@ -1,0 +1,64 @@
+#!/usr/bin/env xetal
+## "Why we fight" (talks.toml, Rally.xtl), scripted: every talk, for
+## both kingdoms, at every moment and on either side: who speaks and
+## what is said, your name put in; the card drawn with the kingdom's
+## banner, a key going on; which moment is due before a venue and
+## after one ends, each once; and a file that is wrong, said by a
+## message naming the file and the field.
+"md:" u_se< "Mode"
+"ry:" u_se< "Rally"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vn:" u_se< "Venues"
+"vw:" u_se< "View"
+
+file := "talks.toml"
+## A world: ann's, serving a kingdom (1 the Lowlands, 2 the Coast) and
+## playing a side (1 defending, 2 attacking).
+u:w_orld := { (k, side) -> ((md:nothing md:s_et ("front.name.ann", 1)) md:s_et ("character.kingdom", k)) md:s_et ("session.side", side) }
+## The talk at the m-th moment, said (its caption).
+u:t_alk := { (k, side, m) -> vw:c_aption ry:v_iew ry:n_ew (file, (u:w_orld (k, side)) md:s_et ("rally.moment", m), 1) }
+kingdoms := "the Lowlands" "the Craggy Coast"
+sides := "defending" "attacking"
+## Every talk: a kingdom's every moment, defending and attacking.
+u:a_ll := { i ->
+  k := 1 + (i - 1) d_iv 12
+  m := 1 + ((i - 1) d_iv 2) m_od 6
+  side := 1 + (i - 1) m_od 2
+  _ := p_rint! (d_isclose k s_elect kingdoms) c_at ", " c_at (d_isclose m s_elect ry:moments) c_at ", " c_at d_isclose side s_elect sides
+  p_rint! "  " c_at u:t_alk (k, side, m)
+}
+_ := '{ i -> e_nclose u:a_ll i } e_ach r_ange 24
+
+# The card: the kingdom's banner (the Coast's), who speaks and each
+# line; any key or a click goes on (won).
+card := ry:n_ew (file, (u:w_orld (2, 1)) md:s_et ("rally.moment", 1), 1)
+svg := vw:p_icture ry:v_iew card
+("data-kingdom=\"2\"" st:i_nfix? svg) c_at ("Crimson the Cruel" st:i_nfix? svg) c_at "So, Ann." st:i_nfix? svg
+md:s_tatusName ry:s_tatus card
+md:s_tatusName ry:s_tatus card ry:s_tep ("key", 0.0, "x")
+
+# Which moment is due before a venue (its number in castle.toml), for
+# ann defending: the first bridge, a siege; the walk on foot, nothing;
+# the dungeon, a hard level; the gate maze, the eve of the castle; and
+# none of them once said.
+castle := "castle.toml"
+u:a_t := { id -> (vn:n_ames castle) i_ndexOf e_nclose id }
+u:d_ue := { (world, id) -> d_isclose (1 + ry:b_efore (file, world, u:a_t id)) s_elect (e_nclose "-") c_at ry:moments }
+fresh := u:w_orld (1, 1)
+said := ((fresh md:s_et (ry:s_aid 2, 1)) md:s_et (ry:s_aid 5, 1)) md:s_et (ry:s_aid 6, 1)
+_ := t_ally t:l_ines '{ id -> e_nclose (d_isclose id) c_at ": " c_at (u:d_ue (fresh, d_isclose id)) c_at ", said: " c_at u:d_ue (said, d_isclose id) } e_ach "bridge-1" "on-foot" "dungeon" "gate-maze" "hill-fort"
+# Attacking, the first siege is the summer siege; the camp, a walk,
+# is none.
+_ := t_ally t:l_ines '{ id -> e_nclose (d_isclose id) c_at ": " c_at u:d_ue (u:w_orld (2, 2), d_isclose id) } e_ach "camp" "bridge-attack-1"
+# After a venue: won, the first place won; lost, a place lost; left,
+# nothing; and nothing once said.
+u:a_fter := { world s -> e_nclose d_isclose (1 + world ry:a_fter s) s_elect (e_nclose "-") c_at ry:moments }
+ends := md:won c_at md:lost c_at md:left
+" " st:j_oin '{ s -> fresh u:a_fter s } e_ach ends
+" " st:j_oin '{ s -> ((fresh md:s_et (ry:s_aid 3, 1)) md:s_et (ry:s_aid 4, 1)) u:a_fter s } e_ach ends
+
+# The file is checked: none wrong here.
+0 = t_ally ry:p_roblem file
+# What is wrong is said, naming the file and the field.
+_ := t:l_ines '{ f -> e_nclose ry:p_roblem "fixtures/" c_at d_isclose f } e_ach "bad-rally-kingdom.toml" "bad-rally-moment.toml" "bad-rally-side.toml" "bad-rally-long.toml" "bad-rally-measure.toml" "bad-rally-missing.toml" "bad-rally-eve.toml" "bad-rally-blank.toml" "bad-rally-sign.toml"

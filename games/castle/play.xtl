@@ -33,6 +33,7 @@
 "md:" u_se< "Mode"
 "mu:" u_se< "Music"
 "rm:" u_se< "Roaming"
+"ry:" u_se< "Rally"
 "sk:" u_se< "Sketch"
 "sl:" u_se< "Slots"
 "sp:" u_se< "Splash"
@@ -143,7 +144,7 @@ u:e_nter := { (save, start) ->
   7 = picks md:g_et "front.go" ? u:d_oor u:f_reed name
   world := u:c_alm u:k_eep (save fr:o_ut name) md:m_erge picks md:m_erge heard
   go := world md:g_et "front.go"
-  go = 6 ? u:b_egun world
+  go = 6 ? u:b_egun world u:s_ay 1
   go = 2 ? u:t_hen (world, 17)
   go = 3 ? u:t_hen (world, 15)
   go = 5 ? u:t_hen (world, 19)
@@ -250,25 +251,41 @@ u:t_old := { world new ->
   (heard, _) := (u:t_une ("roads", world)) 'un:o_utcome 'un:v_iew 'un:l_egal 'un:s_tatus 'un:s_tep mu:p_lay start
   u:k_eep world md:m_erge heard
 }
-## The map, then the venue chosen, then the map again, until the events
-## end.
+## "Why we fight" (talks.toml, Rally.xtl): the m-th moment's talk, in
+## the voice of the kingdom the world serves, with the map's music,
+## until any key or a click goes on; the moment then marked said
+## (rally.MOMENT) and kept, with what the sound's strip changed. No
+## moment (0), or the profile named debug, nothing is said.
+talks := "talks.toml"
+u:s_ay := { world m ->
+  (m = 0) | "debug" m_atch u:n_ame world ? world
+  start := ry:n_ew (talks, world md:s_et ("rally.moment", m), 1)
+  (heard, _) := (u:t_une ("roads", world)) 'ry:o_utcome 'ry:v_iew 'ry:l_egal 'ry:s_tatus 'ry:s_tep mu:p_lay start
+  u:k_eep (world md:m_erge heard) md:s_et (ry:s_aid m, 1)
+}
+## The map, then the venue chosen (its talk first, when one is due:
+## the eve of the castle, a first hard level, a first siege), then the
+## map again, until the events end.
 u:r_ound := { world ->
   chose := u:c_hoose world
   (status, going, _) := chose
   n_ot status = md:won ? u:s_tay (u:k_eep (world md:m_erge going) md:s_et ("menu.go", 0), going md:g_et "menu.go")
   k := going md:g_et "campaign.go"
   there := u:c_alm world md:m_erge going
-  (there, k) u:o_n u:v_isit (there, k)
+  ready := there u:s_ay ry:b_efore (talks, there, k)
+  (ready, k) u:o_n u:v_isit (ready, k)
 }
 ## After a venue: its outcome taken into the world and kept; the reward
 ## said, when the win made an idle game known (plan D27: the treasury,
-## the first bridge held; the war chest, the first bridge stormed); then
+## the first bridge held; the war chest, the first bridge stormed); the
+## king's word on a first place won, or a first place lost; then
 ## the map again, or the profile's home when the settings panel
 ## (lib/Mode) exited to the start menu (menu.go 1, not kept).
 u:o_n := { (world, k) outcome ->
   (status, changes, _) := outcome
   kept := u:k_eep ((((world, k) u:a_fter outcome) md:s_et ("menu.go", 0)) md:s_et ("music.came", k)) md:s_et ("music.ended", status)
-  after := kept u:t_old vn:u_nlocked (file, world, kept)
+  told := kept u:t_old vn:u_nlocked (file, world, kept)
+  after := told u:s_ay told ry:a_fter status
   1 = changes md:g_et "menu.go" ? u:h_ome after
   u:r_ound after
 }

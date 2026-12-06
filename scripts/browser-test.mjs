@@ -894,7 +894,11 @@ check((await caption()).startsWith("Aldra the Witch (he)"), "Left and Right chan
 check(await page("!!document.querySelector('#flat svg g:not(#menu)')"), "the character is drawn beside the look");
 await front("look");
 await page("window.game.feed('key 5'), 1");
-check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1 Witch:"), "Done goes home");
+// Why we fight (talks.toml): a new game begins with the king's word,
+// over his banner, in the picture; a click goes on.
+check((await caption()).startsWith("Blue-blood the Pure Aldra, you stand in Fordhall") && await page("document.querySelector('#flat svg g.banner')?.dataset.kingdom === '1' && !!document.querySelector('#flat svg#rally, #flat svg #rally')"), `Done: the king of the Lowlands speaks, under his banner (${(await caption()).slice(0, 60)})`);
+await click(600, 400);
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1 Witch:"), "a click goes on, home");
 // The idle games are a reward (plan D27): a fresh profile's home does
 // not offer the treasury or the war chest, not even grayed.
 const homeWords = await page("document.querySelector('#flat svg').textContent");
@@ -931,7 +935,10 @@ check(await levelsFit(), "and fits the window: nothing scrolls");
 check(await page("(() => { const t = [...document.querySelectorAll('#flat svg #levels circle > title')].map((x) => x.textContent); return t.length === 3 && t.includes('Defend the Bridge: summer (tutorial)') && t.filter((x) => x.startsWith('Not yet known (')).length === 2; })()"), "each level's circle has a tooltip: the venue's title and tier, an outline's what opens it");
 check(await page("![...document.querySelectorAll('#flat svg #levels text')].some((x) => /^\\s*\\d+\\s*$/.test(x.textContent))"), "and no circle shows a bare number");
 await page("window.game.feed('key enter'), 1");
-check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), "Enter on the first level plays it: Castle Defense in summer");
+// Before the first siege, a captain of the Lowlands speaks (once).
+check((await caption()).startsWith("Marra of the Heron, captain of the ford They come up the road") && await page("document.querySelector('#flat svg g.banner')?.dataset.kingdom === '1'"), `before the first siege the Lowlands' captain speaks, under the banner (${(await caption()).slice(0, 60)})`);
+await page("window.game.feed('key space'), 1");
+check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), "a key goes on, and Enter on the first level plays it: Castle Defense in summer");
 await page("document.getElementById('leave').click(), 1");
 check((await caption()).startsWith("Defend Fordhall"), "Map (Esc) leaves the level for the road");
 {
@@ -1024,6 +1031,8 @@ await page("window.game.feed('key space'), 1");
   await feedKeys(["space"]);
   check((await slotTexts()).startsWith("1. Ann of the Lowlands: Soldier, level 3, 3 places held|2. Empty: begin a new game|3. Empty: begin a new game|4. Free a slot"), `it is in the first slot, serving the Lowlands; the others are empty (${await slotTexts()})`);
   await feedKeys(["2", "2", "v", "a", "l", "enter", "4", "5"]);
+  check((await caption()).startsWith("Crimson the Cruel So, Val.") && (await banners()) === "2", `evil: Crimson the Cruel speaks, proud and ruthless, under his banner (${(await caption()).slice(0, 60)})`);
+  await feedKeys(["space"]);
   check((await caption()).startsWith("Val the Thief (") && (await caption()).includes("For Crimson the Cruel and the Craggy Coast.") && (await banners()) === "2", `evil, in the second slot: Val serves Crimson the Cruel, under his banner (${(await caption()).slice(0, 80)})`);
   check(await page("(() => { const s = localStorage.getItem('evolving-game/castle.save'); return /^p\\.val\\.character\\.kingdom 2$/m.test(s) && /^p\\.val\\.front\\.slot 2$/m.test(s); })()"), "the new game is kept at once, its kingdom and its slot in the save");
   await feedKeys(["q"]);

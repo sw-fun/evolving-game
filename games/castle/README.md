@@ -367,6 +367,19 @@ the next. This is the game the others are parts of.
   Fordhall", "Attack Skerryhold"). A file that is wrong is a message
   naming the file and the field
   ([`kingdoms-check.xtl`](kingdoms-check.xtl)).
+- **Why we fight.** [`talks.toml`](talks.toml), read and checked by
+  [`Rally.xtl`](Rally.xtl) (`rally`): the king of the kingdom you
+  serve, or one of his captains, speaks to you in the kingdom's own
+  voice at six moments, each once a game: a new game begins, before
+  your first siege, your first place won, a place lost, before your
+  first hard level, and on the eve of the castle (before the gate
+  maze). The talk is drawn over the kingdom's banner; any key or a
+  click goes on. A talk is for a kingdom, a moment and a side
+  (defend, attack or any), and `{name}` in it is your name; every
+  kingdom needs a talk for every moment, and a file that is wrong is a
+  message naming the file and the field
+  ([`rally-check.xtl`](rally-check.xtl)). The profile named debug
+  hears none.
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
   `front`, [`front.toml`](front.toml)): the slots, the character (a
   calling, a build, pronouns, a title for a Witch/Warlock, a cloak),

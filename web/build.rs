@@ -36,6 +36,9 @@ const DATA: &[(&str, &str)] = &[
     // the two kingdoms at war (Kingdoms.xtl): the front door and the
     // level maps read them
     ("kingdoms.toml", "games/castle/kingdoms.toml"),
+    // what the king or a captain says at the war's milestones
+    // (Rally.xtl)
+    ("talks.toml", "games/castle/talks.toml"),
     ("music.toml", "games/castle/music.toml"),
     ("levels.toml", "games/castle/levels.toml"),
     ("maze.toml", "games/castle/maze.toml"),
