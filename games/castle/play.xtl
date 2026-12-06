@@ -126,7 +126,7 @@ u:t_une := { (kind, world) ->
 }
 ## The front door (who plays, their character, what to play), over the
 ## whole save; then what was chosen: the castle's map, the hall of
-## deeds, the treasury or the war chest, and back to the profile's
+## deeds, the treasury, the war chest or the market, and back to the profile's
 ## home after; or
 ## starting over, this profile's winnings forgotten (its character and
 ## settings kept, every other profile as it was), and home again; or a
@@ -148,11 +148,12 @@ u:e_nter := { (save, start) ->
   go = 2 ? u:t_hen (world, 17)
   go = 3 ? u:t_hen (world, 15)
   go = 5 ? u:t_hen (world, 19)
+  go = 8 ? u:t_hen (world, (vn:n_ames file) i_ndexOf e_nclose "market")
   go = 4 ? u:h_ome u:k_eep fr:o_ver world
   u:r_ound world
 }
 ## A venue gone to from home (the hall of deeds, 17, the treasury, 15,
-## or the war chest, 19), then home again.
+## the war chest, 19, or the market, 25), then home again.
 u:t_hen := { (world, k) -> u:h_ome u:k_eep (world, k) u:a_fter u:v_isit (world, k) }
 ## The front door again, at the profile's home (straight away: the
 ## front door itself ends the game when the events have ended).
