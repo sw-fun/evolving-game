@@ -57,3 +57,15 @@ turn = ["100"]
 win = ["gate"]
 loss = ["never"]
 reward = ["gold 1"]
+
+# The cast (lib/Cast): each character's cell (a row and a column of
+# the zone's map), its talk's file (from this file's folder) and the piece
+# it is drawn as. Sergeant Grudge stands two tiles west of the way
+# in, off the road.
+characters = ["grudge"]
+character-fields = ["cell", "talk", "model"]
+
+[character.grudge]
+cell = "21 12"
+talk = "guard.toml"
+model = "shield"

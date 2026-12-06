@@ -1,0 +1,112 @@
+0
+0
+talking to: nobody
+status: playing
+  Row 22, column 12, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  Halt. Oh. Another hero. How thrilling.
+  Let me guess: you will take the gate. Alone.
+  In the snow. Before supper.
+  > 1. I serve Blue-blood the Pure, and the tribes.
+    2. Any advice for a newcomer?
+    3. You keep the fire warm. I will keep the glory warm.
+    4. Out of my way, sergeant.
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  Halt. Oh. Another hero. How thrilling.
+  Let me guess: you will take the gate. Alone.
+  In the snow. Before supper.
+  > 1. I serve Blue-blood the Pure, and the tribes.
+    2. Any advice for a newcomer?
+    3. You keep the fire warm. I will keep the glory warm.
+    4. Out of my way, sergeant.
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  You: I serve Blue-blood the Pure, and the tribes.
+  The tribes. Wonderful. Forty tongues,
+  and not one of them can say retreat.
+  Halt. Oh. Another hero. How thrilling.
+  Let me guess: you will take the gate. Alone.
+  In the snow. Before supper.
+  > 1. I serve Blue-blood the Pure, and the tribes.
+    2. Any advice for a newcomer?
+    3. You keep the fire warm. I will keep the glory warm.
+    4. Out of my way, sergeant.
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  You: I serve Crimson the Cruel.
+  Crimson. Lovely man. Shares the spoils with the strong.
+  You look more like spoils.
+  Halt. Oh. Another hero. How thrilling.
+  Let me guess: you will take the gate. Alone.
+  In the snow. Before supper.
+  > 1. I serve Crimson the Cruel.
+    2. Any advice for a newcomer?
+    3. You keep the fire warm. I will keep the glory warm.
+    4. Out of my way, sergeant.
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  You: Out of my way, sergeant.
+  By all means. The towers are that way. Enjoy.
+  You leave the sergeant to his fire and his opinions. Any key: go on.
+outcome: won
+  changes fact.walked-in 1
+  brings resource.gold 1
+  brings resource.xp 15
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  You: Forget it. I will find my own way.
+  That is the spirit. Wrong, but the spirit.
+  You leave the sergeant to his fire and his opinions. Any key: go on.
+outcome: won
+  changes fact.walked-in 1
+  brings resource.gold 1
+  brings resource.xp 15
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  You: Thank you, sergeant.
+  Do not thank me. Thank me by not dying where I sweep.
+  Sergeant Grudge waves you on. That may have been a smile. Any key: go on.
+outcome: won
+  changes fact.camp-hint 1
+  changes fact.guard-heard 1
+  changes fact.walked-in 1
+  brings resource.gold 1
+  brings resource.xp 15
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  You: I did not come here to live forever.
+  Ha! A poet. They write songs about poets.
+  Short songs.
+  Halt. Oh. Another hero. How thrilling.
+  Let me guess: you will take the gate. Alone.
+  In the snow. Before supper.
+  > 1. I serve Crimson the Cruel.
+    2. Any advice for a newcomer?
+    3. You keep the fire warm. I will keep the glory warm.
+    4. Out of my way, sergeant.
+talking to: grudge
+status: playing
+  Sergeant Grudge. You carry no gold.
+  You: I knew that already.
+  Of course you did. Off you go, then, genius.
+  Sergeant Grudge waves you on. That may have been a smile. Any key: go on.
+outcome: won
+  changes fact.camp-hint 1
+  changes fact.guard-heard 1
+  changes fact.walked-in 1
+  brings resource.gold 1
+  brings resource.xp 15
+outcome: won
+  changes fact.walked-in 1
+  brings resource.gold 1
+  brings resource.xp 15

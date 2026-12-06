@@ -258,6 +258,16 @@ the next. This is the game the others are parts of.
   [`jester-check.xtl`](jester-check.xtl) walks to him by a solver and
   plays every ending, each followed by the walk to the way out, won.
 
+- **Sergeant Grudge.** The winter camp's guard, two tiles west of the
+  way in, off the road (the camp's cast in `../walk/camp.toml`; his
+  talk, [`../walk/guard.toml`](../walk/guard.toml)). He has seen a
+  great many heroes go up to that wall, and says so; he serves your
+  kingdom and needles you by it. He never stands in the way. Answer
+  him with some wit (begging only cools him) and he gives one true
+  hint, grudgingly: how the towers rise and the way round them
+  (`fact.camp-hint`). [`guard-check.xtl`](guard-check.xtl) plays every
+  ending, each followed by the camp won.
+
 - **The idle games are a reward.** A new profile sees neither the
   treasury nor the war chest: not on the map, not on a road, not on its
   home. Holding the first bridge (Defend the Bridge: summer) unlocks

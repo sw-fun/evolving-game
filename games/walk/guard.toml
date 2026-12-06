@@ -1,0 +1,143 @@
+# Sergeant Grudge, who keeps the cook fire by the winter camp's way in:
+# a talk (lib/Talk, the mode "talk") with a character met on foot
+# (camp.toml's cast, lib/Cast). He serves the kingdom whose camp it is,
+# yours (character.kingdom: the Lowlands, or the Craggy Coast), and he
+# has seen a great many heroes go up to that wall. Sarcasm and
+# discouragement, but he never stands in the way: walk off whenever you
+# like. Answered with some wit (his measure mood), he gives you one
+# true hint, grudgingly: how the camp's towers rise and the way round
+# them (camp.toml's towers: they rise within four tiles, none stands on
+# the road), learned as fact.camp-hint. Every value is a string, or a
+# list of strings; what is wrong is a message naming this file and the
+# field.
+mode = ["talk"]
+title = ["Sergeant Grudge"]
+
+zones = ["../../world/zones.toml"]
+zone = ["battlefield"]
+
+way = ["fact.guard-heard"]
+reward = ["xp 0"]
+ends = ["Sergeant Grudge waves you on. That may have been a smile.", "Sergeant Grudge turns back to his fire. You are dismissed.", "You leave the sergeant to his fire and his opinions."]
+
+nodes = ["greet", "advice", "hint"]
+node-fields = ["says", "answers"]
+
+answers = ["serve-blue", "serve-red", "greet-advice", "greet-joke", "greet-leave", "advice-beg", "advice-reverse", "advice-brave", "advice-done", "hint-thanks", "hint-sneer"]
+answer-fields = ["says", "reply", "next", "gold", "needs", "learn", "way", "tags", "when"]
+
+# His measure: mood, how far your wit has thawed him (0 to 3). Wit
+# raises it, whining lowers it; at 2 a witty answer earns the hint.
+measures = ["mood"]
+measure-fields = ["start", "least", "most", "deal", "purse"]
+tags = ["say", "wit", "whine"]
+tag-fields = ["moves"]
+rules = ["thawed"]
+rule-fields = ["tag", "when", "next", "reply"]
+
+[measure.mood]
+start = "0"
+least = "0"
+most = "3"
+deal = "0"
+purse = "0"
+
+[tag.say]
+moves = ""
+
+[tag.wit]
+moves = "mood 1"
+
+[tag.whine]
+moves = "mood -1"
+
+# Thawed: a witty answer when his mood has come up to 2.
+[rule.thawed]
+tag = "wit"
+when = "mood >= 2"
+next = "hint"
+reply = "Hm. You have a tongue on you, I will give you that.|Fine. Listen, because I say this once."
+
+[node.greet]
+says = "Halt. Oh. Another hero. How thrilling.|Let me guess: you will take the gate. Alone.|In the snow. Before supper."
+answers = "serve-blue|serve-red greet-advice greet-joke greet-leave"
+
+[node.advice]
+says = "Everyone wants advice. Nobody wants to hear it.|The last hero asked me too. Lovely funeral."
+answers = "advice-beg advice-reverse advice-brave advice-done"
+
+[node.hint]
+says = "The towers sleep in the snow. They rise when you come|within four paces, and none stands on the road itself.|Go up the gap east of the road, then west along the wall."
+answers = "hint-thanks hint-sneer"
+
+# Whom you serve: his remark is the kingdom's (character.kingdom: 2 the
+# Craggy Coast, else the Lowlands).
+[answer.serve-blue]
+says = "I serve Blue-blood the Pure, and the tribes."
+reply = "The tribes. Wonderful. Forty tongues,|and not one of them can say retreat."
+next = "greet"
+needs = "character.kingdom<2"
+tags = "say"
+
+[answer.serve-red]
+says = "I serve Crimson the Cruel."
+reply = "Crimson. Lovely man. Shares the spoils with the strong.|You look more like spoils."
+next = "greet"
+needs = "character.kingdom=2"
+tags = "say"
+
+[answer.greet-advice]
+says = "Any advice for a newcomer?"
+reply = "Advice? Go home. Take up knitting."
+next = "advice"
+tags = "say"
+
+[answer.greet-joke]
+says = "You keep the fire warm. I will keep the glory warm."
+reply = "Ha. Ha. ...Hm. Fine, that one was not bad."
+next = "greet"
+tags = "wit"
+
+[answer.greet-leave]
+says = "Out of my way, sergeant."
+reply = "By all means. The towers are that way. Enjoy."
+next = "left"
+tags = "say"
+
+[answer.advice-beg]
+says = "Please. I really need to get through."
+reply = "Begging. In the snow. Very dignified."
+next = "advice"
+tags = "whine"
+
+[answer.advice-reverse]
+says = "Then give me the advice you gave him, but backward."
+reply = "...Clever. Annoyingly clever."
+next = "advice"
+tags = "wit"
+
+[answer.advice-brave]
+says = "I did not come here to live forever."
+reply = "Ha! A poet. They write songs about poets.|Short songs."
+next = "greet"
+tags = "wit"
+
+[answer.advice-done]
+says = "Forget it. I will find my own way."
+reply = "That is the spirit. Wrong, but the spirit."
+next = "left"
+tags = "say"
+
+[answer.hint-thanks]
+says = "Thank you, sergeant."
+reply = "Do not thank me. Thank me by not dying where I sweep."
+next = "won"
+learn = "fact.camp-hint"
+tags = "say"
+
+[answer.hint-sneer]
+says = "I knew that already."
+reply = "Of course you did. Off you go, then, genius."
+next = "won"
+learn = "fact.camp-hint"
+tags = "say"

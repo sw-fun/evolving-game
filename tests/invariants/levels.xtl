@@ -43,6 +43,7 @@ u:p_lay := { (k, world, lines) ->
   path := vn:s_cenario (file, k)
   kind m_atch "defense" ? 'df:o_utcome 'df:l_egal 'df:s_tatus 'df:s_tep u:g_o (lines, df:n_ew (path, world, k))
   kind m_atch "attack" ? 'ak:o_utcome 'ak:l_egal 'ak:s_tatus 'ak:s_tep u:g_o (lines, ak:n_ew (path, world, k))
+  (kind m_atch "roam") & path md:h_as "characters" ? 'en:r_oamOutcome 'en:r_oamLegal 'en:r_oamStatus 'en:r_oamStep u:g_o (lines, en:r_oamNew (path, world, k))
   kind m_atch "roam" ? 'rm:o_utcome 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:g_o (lines, rm:n_ew (path, world, k))
   kind m_atch "talk" ? 'tk:o_utcome 'tk:l_egal 'tk:s_tatus 'tk:s_tep u:g_o (lines, tk:n_ew (path, world, k))
   kind m_atch "maze" ? 'en:m_azeOutcome 'en:m_azeLegal 'en:m_azeStatus 'en:m_azeStep u:g_o (lines, en:m_azeNew (path, world, k))

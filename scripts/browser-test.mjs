@@ -615,6 +615,21 @@ check(/Health 10 of 10\./.test(await caption()), `it rises slowly: you are out o
 await heldFor(65, 20);
 await heldFor(87, 20);
 check(await until("document.title.endsWith(': ready')", 4000) && (await caption()).includes("1 won"), `running round the towers' reach to the gate wins the camp (${(await caption()).slice(0, 60)})`);
+// Sergeant Grudge stands two tiles west of the camp's way in (its
+// cast): walked into (A, then W), his talk opens in the picture, his
+// sarcasm with it; waved off (4), a key goes on with the walk.
+check(await open("?hold&debug&fresh"), "the map opens for the camp's guard");
+await page("window.game.feed('choose 1 4'), 1");
+check(/piece\('shield'/.test(await campScene()), "the guard stands in the camp's scene");
+await heldFor(65, 16);
+await heldFor(87, 8);
+check((await caption()).includes("Sergeant Grudge") && (await caption()).includes("Another hero. How thrilling."), `walking into him, Sergeant Grudge talks (${(await caption()).slice(0, 70)})`);
+check(await page("!!document.querySelector('#flat svg#talk')"), "his talk is drawn in the picture");
+await page("window.game.feed('key 4'), 1");
+check((await caption()).includes("his fire and his opinions"), `waved off, he lets you go (${(await caption()).slice(0, 80)})`);
+await page("window.game.feed('key space'), 1");
+check(/^Row 21, column 12,/.test(await caption()), `a key goes on with the walk, where he stands (${(await caption()).slice(0, 40)})`);
+await page("document.getElementById('leave').click(), 1");
 // The straight way: W held up the road, the attacker's tutorial. No
 // tower stands on it: a tower beside it rises, the caption warns of
 // it, and it shoots you once (towers rise in 3 s and shoot every 3 s);

@@ -219,6 +219,7 @@ u:v_isit := { (world, k) ->
   kind m_atch "defense" ? 'df:o_utcome u:h_eard tune 'df:o_utcome 'df:v_iew 'df:l_egal 'df:s_tatus 'df:s_tep mu:p_lay df:n_ew (path, world, k)
   kind m_atch "attack" ? 'ak:o_utcome u:h_eard tune 'ak:o_utcome 'ak:v_iew 'ak:l_egal 'ak:s_tatus 'ak:s_tep mu:p_lay ak:n_ew (path, world, k)
   (kind m_atch "roam") & 0 < t_ally ov:a_rt path ? u:c_ross (world, k, path)
+  (kind m_atch "roam") & path md:h_as "characters" ? 'en:r_oamOutcome u:h_eard tune 'en:r_oamOutcome 'en:r_oamView 'en:r_oamLegal 'en:r_oamStatus 'en:r_oamStep mu:p_lay en:r_oamNew (path, world, k)
   kind m_atch "roam" ? 'rm:o_utcome u:h_eard tune 'rm:o_utcome 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep mu:p_lay rm:n_ew (path, world, k)
   kind m_atch "maze" ? 'en:m_azeOutcome u:h_eard tune 'en:m_azeOutcome 'en:m_azeView 'en:m_azeLegal 'en:m_azeStatus 'en:m_azeStep mu:p_lay en:m_azeNew (path, world, k)
   kind m_atch "dungeon" ? u:d_own (world, k, path)

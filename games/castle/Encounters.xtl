@@ -10,9 +10,13 @@
 ## tells a talk which way the first step of the way out goes from where
 ## you stand (wr:t_old), for Tumble the jester to lie about, or own up
 ## to.
+##
+## On foot (Roaming.xtl): a walk whose scenario has a cast (the winter
+## camp, camp.toml: Sergeant Grudge). It tells a talk nothing.
 ## Import: "en:" u_se< "Encounters"
 
 "cs:" u_se< "Cast"
+"rm:" u_se< "Roaming"
 "wr:" u_se< "Warren"
 
 ### The gate maze
@@ -39,3 +43,28 @@ l:m_azeOutcome := { s -> 'wr:o_utcome cs:o_utcome s }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, d, e, f) -> a
 ## The maze's own state, without its cast.
 l:m_aze := { (walk, _, _, _, _, _) -> walk }
+
+### On foot
+
+# :: (Num a, Truthy b, Num c, Num d) => (Char, (Box Char, Int), Int) -> ((Char, ((Char, Int, Int), Float, Box Char, Float, Char, a), Float, (b, Char, (Float, Float))), (Box Char, Int, Box Char, Box Char), (((Char, Int, Int), Float, Box Char, Float, Char, c), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), d, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+## A walk on foot (Roaming.xtl) with its cast, from its scenario, in a
+## world, with a seed.
+l:r_oamNew := { (file, world, seed) -> 'rm:n_ew cs:n_ew (file, world, seed) }
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g, Any h, Any i, Num j) => ((Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))), (h, Int, Box Char, i), (((Char, Int, Int), Float, Box Char, Float, Char, j), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int)) -> (Char, Float, Char) -> ((Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))), (h, Int, Box Char, i), (((Char, Int, Int), Float, Box Char, Float, Char, j), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+## The state after an event.
+l:r_oamStep := { s e -> s 'rm:p_lace 'rm:s_tep cs:s_tep e }
+# :: (Any a, Any b, Any c, Num d, Any e, Any f) => (a, b, c, d, e, f) -> Box Char
+## The events it takes.
+l:r_oamLegal := { s -> 'rm:l_egal cs:l_egal s }
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g, Any h, Any i, Num j, Any k, Any l) => ((Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))), h, i, j, k, l) -> Int
+## How it stands.
+l:r_oamStatus := { s -> 'rm:s_tatus cs:s_tatus s }
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g, Num i, Any j, Eq k, Any l, Any m, Any n, Any o, Any p, Any q, Any r, Any s, Any t, Num u, Any v, Any w) => ((Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))), (h, i, j, Box Char), (((a, Int, b), Float, c, d, e, f), (Box k, Box Char, Box Char, Box Char, l, m, Char, Box Char, (Box Char, n, o, p, q, r, s), t, Int, Char, Box k), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), u, v, w) -> (((a, Int, b), Float, c, d, e, f), Box Char, Box Char, Float, Char)
+## What to show.
+l:r_oamView := { s -> 'rm:v_iew cs:v_iew s }
+# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Any p, Any q, Any r, Any s, Any t, Any u, Any v, Any w, Any x, Num y, Any z) => ((Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))), h, (i, (j, k, l, m, n, Int, o, p, q, r, s, t, u), v, (Box Char, Int), Int, w, x), y, z, (Box Char, Int)) -> (Int, (Box Char, Int), (Box Char, Int))
+## How it ended.
+l:r_oamOutcome := { s -> 'rm:o_utcome cs:o_utcome s }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, d, e, f) -> a
+## The walk's own state, without its cast.
+l:r_oam := { (walk, _, _, _, _, _) -> walk }

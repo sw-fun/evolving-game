@@ -1912,6 +1912,15 @@ defaults drawn from the repositories above.
     false turn, names the true one (`fact.jester-caught` 1); fooled,
     -1. He never touches the maze: `jester-check.xtl` wins it after
     every ending.
+  - The winter camp: Sergeant Grudge (`games/walk/guard.toml`, two
+    tiles west of the way in, off the road, so the straight way up it,
+    the attacker's tutorial, never meets him). Sarcastic and
+    discouraging, never in the way; he serves the kingdom whose camp it
+    is, yours, and needles you by it (`character.kingdom=2` or `<2`).
+    Wit thaws him (his measure mood; begging cools it): at 2 he gives
+    his one true hint, the towers' rising and the way round them, kept
+    as `fact.camp-hint`. `guard-check.xtl` plays every ending, each
+    followed by the camp won round the towers.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

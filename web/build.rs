@@ -58,6 +58,8 @@ const DATA: &[(&str, &str)] = &[
     ("../walk/roam.toml", "games/walk/roam.toml"),
     ("../walk/city.toml", "games/walk/city.toml"),
     ("../walk/camp.toml", "games/walk/camp.toml"),
+    // the camp's cast: Sergeant Grudge's talk
+    ("../walk/guard.toml", "games/walk/guard.toml"),
     ("../walk/crossing.toml", "games/walk/crossing.toml"),
     ("../walk/../../world/crossing.toml", "world/crossing.toml"),
     ("../../world/crossing.toml", "world/crossing.toml"),

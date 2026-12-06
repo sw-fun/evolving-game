@@ -1,0 +1,82 @@
+#!/usr/bin/env xetal
+## Sergeant Grudge, the winter camp's guard (docs/plan.md D31),
+## scripted: the camp on foot with its cast (../walk/camp.toml,
+## lib/Cast, as the castle plays it: Encounters.xtl), walked two tiles
+## west of the way in and a tile north, onto his cell. His talk
+## (../walk/guard.toml, lib/Talk) opens; every way it can end is played:
+## waved off (left), giving up on his advice (left), and wit enough to
+## thaw him (won), when he gives his one true hint, kept as
+## fact.camp-hint through the walk's outcome. His remark on whom you
+## serve is the kingdom's (character.kingdom). He never stands in the
+## way: after any ending the walk goes on, and the camp is still won,
+## round the towers to the gate, at Novice and at Normal.
+"cs:" u_se< "Cast"
+"en:" u_se< "Encounters"
+"md:" u_se< "Mode"
+"rm:" u_se< "Roaming"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"tk:" u_se< "Talk"
+"vw:" u_se< "View"
+
+file := "../walk/camp.toml"
+## The camp with its cast in a world (venue 4, its seed 4).
+u:n_ew := { world -> en:r_oamNew (file, world, 4) }
+## The state after a script of events, from a start.
+u:a_fter := { (lines, start) -> (_, s) := 'en:r_oamLegal 'en:r_oamStatus 'en:r_oamStep md:r_esult (lines, start); s }
+## A key held for n ticks of a twentieth of a second.
+u:h_eld := { (code, n) -> (e_nclose "choose 2 " c_at code) c_at (n r_eshape e_nclose "tick 0.05") c_at e_nclose "choose 3 " c_at code }
+## To him: west two tiles (A), north one (W).
+to := (u:h_eld ("65", 16)) c_at u:h_eld ("87", 8)
+## From him round the towers to the gate, running (Shift): east (D) to
+## the gap, north (W) to the wall, west (A) along it and into the gate.
+on := (e_nclose "choose 2 16") c_at (u:h_eld ("68", 28)) c_at (u:h_eld ("87", 80)) c_at (u:h_eld ("65", 20)) c_at u:h_eld ("87", 20)
+## What is seen after a script: who is talked to, the status, and the
+## caption's lines.
+u:s_een := { (lines, start) ->
+  s := u:a_fter (lines, start)
+  who := cs:t_alking s
+  _ := p_rint! "talking to: " c_at (d_isclose (1 + 0 < t_ally who) s_elect "nobody" "") c_at who
+  _ := p_rint! "status: " c_at md:s_tatusName en:r_oamStatus s
+  said := st:l_ines vw:c_aption en:r_oamView s
+  t_ally t:l_ines '{ l -> e_nclose "  " c_at d_isclose l } e_ach said
+}
+## How a script ends: the status, what it changed, what it brought.
+u:e_nd := { (lines, start) ->
+  (status, changes, rewards) := en:r_oamOutcome u:a_fter (lines, start)
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+  t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
+}
+## A talk with him (answers, then a key to go on), then on to the gate.
+u:t_alk := { (answers, start) ->
+  _ := u:s_een (to c_at answers, start)
+  u:e_nd (to c_at answers c_at (e_nclose "key space") c_at on, start)
+}
+lowlands := u:n_ew md:nothing
+coast := u:n_ew md:nothing md:s_et ("character.kingdom", 2)
+
+# The cast is right, and his talk.
+t_ally cs:p_roblem file
+t_ally tk:p_roblem "../walk/guard.toml"
+# Walking: not yet at him; at him, his talk opens, and the walk waits.
+_ := u:s_een (u:h_eld ("65", 16), lowlands)
+_ := u:s_een (to, lowlands)
+_ := u:s_een (to c_at 20 r_eshape e_nclose "tick 0.05", lowlands)
+# Whom you serve: the Lowlands' remark, and the Coast's.
+_ := u:s_een (to c_at e_nclose "key 1", lowlands)
+_ := u:s_een (to c_at e_nclose "key 1", coast)
+# Waved off: left, nothing learned; the camp still won.
+_ := u:t_alk (1 r_eshape e_nclose "key 4", lowlands)
+# Advice asked, begged for, given up on: left.
+_ := u:t_alk ("key 2" "key 1" "key 4", lowlands)
+# Wit twice (the joke, then a poet's answer to his advice): thawed, he
+# gives the hint; thanked, won, fact.camp-hint kept.
+_ := u:t_alk ("key 3" "key 2" "key 3" "key 1", lowlands)
+# Begging first cools him: the same wit then needs a third try.
+_ := u:s_een (to c_at "key 2" "key 1" "key 3", coast)
+_ := u:t_alk ("key 2" "key 1" "key 3" "key 3" "key 2", coast)
+# Never in the way: walked straight up the road from the way in, he is
+# not met, and the camp is won at Novice as before.
+novice := u:n_ew md:nothing md:s_et ("session.level", 1)
+_ := u:e_nd (u:h_eld ("87", 400), novice)

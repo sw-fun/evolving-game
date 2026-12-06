@@ -92,6 +92,12 @@ walk at every difficulty, Novice never shot down, the held picture
 when shot down, trying again and giving up, and the way round that
 wins.
 
+The camp has a cast (lib/Cast): Sergeant Grudge
+([`guard.toml`](guard.toml)) stands two tiles west of the way in. The
+castle plays the camp with him (`games/castle/Encounters.xtl`); walk
+into him and he talks, sarcastic and discouraging, and answered with
+some wit gives one true hint about the towers.
+
 A character's calling helps on foot, where the scenario names the
 callings file (`callings = ["../../world/callings.toml"]`, read by
 `lib/Calling` through the world's `character.calling`): a Soldier has
