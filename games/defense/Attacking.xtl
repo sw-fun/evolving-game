@@ -56,6 +56,7 @@
 "sm:" u_se< "Sim"
 "st:" u_se< "Strings"
 "vw:" u_se< "View"
+"wy:" u_se< "Why"
 "w:" u_se< "World"
 
 # :: Char
@@ -327,11 +328,13 @@ h:h_eal := { s ->
   foes2 := o_\ (6 c_at t_ally hp) r_eshape (f_irst_2 foes) c_at healed c_at (3 s_elect_2 foes) c_at (4 s_elect_2 foes) c_at (5 s_elect_2 foes) c_at 6 s_elect_2 foes
   (stage, road, level, towers, foes2, (n h:s_etN (10, (10 s_elect n) - 1.0)) h:s_aying 4)
 }
-## A creep chosen: 1, 2 or 3.
+## A creep chosen: 1, 2 or 3; the one chosen already says so (said
+## 100, and one more each time again: lib/Why's tries).
 h:c_hoose := { s kind ->
   (stage, road, level, towers, foes, n) := s
   (_, et, _) := level
   (kind < 1) | kind > t_ally et ? s
+  kind = f_loor 2 s_elect n ? (stage, road, level, towers, foes, n h:s_aying 100 m_ax 1 + f_loor 5 s_elect n)
   (stage, road, level, towers, foes, ((f_irst n) c_at (f_loat kind) c_at 2 d_rop n) h:s_aying 0)
 }
 ## A click: on a creep's button chooses it and sends one at once;
@@ -403,9 +406,11 @@ h:c_aption := { s ->
   spent := " The siege has failed: the gold is spent."
   told := d_isclose (1 + l:s_tatus s) s_elect "" " The gate is yours: enough of them got through." " The siege has failed: the gold is spent." ""
   end := told h:o_r ((told m_atch spent) & empty, " The siege has failed: the cart is empty.")
-  said := d_isclose (1 + f_loor 5 s_elect n) s_elect h:said
+  again := f_loor 5 s_elect n
+  said := d_isclose (1 + again * again < 100) s_elect h:said
   gear := h:g_ear n
   0 < t_ally end ? how c_at gear c_at end
+  again >= 100 ? how c_at gear c_at " " c_at ("The " c_at name c_at " is chosen already: space or a click on it sends one.") wy:l_ine again - 99
   0 < t_ally said ? how c_at gear c_at " " c_at said
   how c_at gear c_at " Click a creep to send it (or 1 2 3 and space)."
 }

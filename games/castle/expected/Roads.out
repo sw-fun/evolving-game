@@ -11,6 +11,6 @@ l:s_ketch : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any 
 l:s_tep : (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any i, Any j, Num k) => (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k)) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k))
 l:l_egal : Any a => a -> Box Char
 l:s_tatus : (Any a, Num b, Any c, Any d) => (a, b, c, d) -> Int
-l:l_ine : (Any a, Any b, Any c, Num d, Num e, Num f, Any g, Num h, Any i, Any j, Any k, Num l) => (a, b, (c, Box Char, Box Char, d, e, f, g, Box Char, h, i), (j, k, l)) -> Int -> Char
+l:l_ine : (Any a, Any b, Num c, Num d, Num e, Any f, Num g, Any h, Any i, Any j, Num k) => (a, Int, (b, Box Char, Box Char, c, d, e, f, Box Char, g, h), (i, j, k)) -> Int -> Char
 l:v_iew : (Any a, Any b, Num c, Num d, Num f, Num g) => (a, Int, (b, Box Char, Box Char, c, Int, d, e, Box Char, f, Box Char), (Int, Int, g)) -> (a, Box Char, Box Char, Float, Char)
 l:o_utcome : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, Int, (b, c, d, e, f, g, Int, h, i, j), k) -> (Int, (Box Char, Int), (Box Char, Int))

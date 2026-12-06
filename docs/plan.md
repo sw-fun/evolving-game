@@ -1804,6 +1804,91 @@ defaults drawn from the repositories above.
     opened on a save holding that game alone, so its character is not
     lost on the way home.
 
+- D67. A key that changes nothing says why, and says it again
+  (D57's rule, made binding for more modes by D58's keys check;
+  maintenance step 055). The check presses each key twice and wants
+  what is seen to differ from a tick alone both times; the second press
+  of a key that changed nothing used to leave the same why line, so it
+  counted as unanswered. That check is right (nothing changed), so the
+  game answers: `lib/Why.xtl` keeps, beside what a mode last said it
+  did not do, how many times in a row (`wy:t_ries`), and the line
+  counts the tries from the second on ("... (tried 2 times)",
+  `wy:l_ine`). Chosen over a line that blinks or alternates: it reads
+  as the game hearing you, and a tick never resets it (only a key that
+  does something, or another why, does). Where:
+  - The level maps (`Roads.xtl`): an arrow with no level that way
+    ("No level lies left of Summer bridge: the arrows follow the
+    paths."), Enter or space on a locked level ("Cannot go there:
+    locked, win a level joined to it first."), any other key that does
+    nothing ("That key does nothing here: arrows move, Enter goes, B
+    goes back."), at the picture's foot in place of the keys, and at
+    the caption's end.
+  - The hall of deeds (`Ledger.xtl`): a way to scroll that moves
+    nothing (Up, Page Up, Home, a wheel notch up at the top; Down, Page
+    Down, End, a notch down at the end; any when the list fits) says
+    "Already at the top of the list ..." or "at the end", or "The whole
+    list is in view", on the foot line.
+  - The treasury and the war chest (`Hoard.xtl`): the same why (too
+    dear, not open, no strike left) counts its tries; a tick between
+    keeps the count.
+  - Castle Defense and a siege (`games/defense`, kept to a few lines
+    beside other work there): the tower or creep chosen already, chosen
+    again, says so ("The archer tower is chosen already: click open
+    ground to build it."; "The runner is chosen already: space or a
+    click on it sends one."), the tries kept in the said number (100
+    and up). Found on the way: the page gives a key's code as
+    `choose 2 CODE` and `choose 3 CODE`, which Castle Defense took as
+    a build at row 2 or 3, column CODE, off the map, so every key there
+    ended saying "Towers stand on open ground."; a `choose` past the
+    map's columns now changes nothing.
+  Golden: `games/castle/why-check.xtl`. Out of `known-red.txt`:
+  keys-roads-defend, keys-roads-attack, keys-hall, keys-treasury,
+  keys-warchest, keys-defense, keys-siege. Still red, in other hands:
+  the front door, the mazes, on foot and the camp.
+
+- D68. The talk machinery is shared, and a walk can be cast
+  (D31's first part; maintenance step 021). `Talk.xtl` and
+  `Strategy.xtl` moved from `games/castle` to `lib/` unchanged (their
+  type goldens moved with them, equal; the troll's `talk-check.xtl`
+  and every castle golden unchanged), as D24 said they would once a
+  second game opens a talk. `lib/Cast.xtl` is that second opener:
+  - Data, in the walk's own scenario: `characters` (ids),
+    `character-fields = ["cell", "talk", "model"]` and a table
+    `character.ID` each: `cell` a row and a column of the zone's map,
+    `talk` the character's talk file (from the scenario's folder),
+    `model` the piece it is drawn as. Checked when read (`cs:r_ead`,
+    `cs:p_roblem`): a cell that is not two whole numbers or is off the
+    map, a talk file missing or wrong (its own message quoted), the
+    fields not the three, a model not one word: a message naming the
+    file and `character.ID.FIELD`. A character's temper (helper,
+    prankster, trader, obstacle) is its talk's lines and strategy, so
+    a new one is a talk file and a line in a walk's cast, no code.
+  - A walk is cast by handing its functions over, as `lib/Mode`'s loop
+    is handed a mode's: `cs:n_ew`, `cs:s_tep` (with the walk's
+    `p_lace`, where its walker stands), `cs:l_egal`, `cs:s_tatus`,
+    `cs:v_iew`, `cs:o_utcome` wrap the walk's own, so the cast walk is
+    itself a mode. A walker that comes onto a character's cell from
+    another opens its talk (in the world as it then stands, the seed
+    and the count of talks as its seed); while it is open the talk
+    takes the events (ticks are not the talk's, so the walk is
+    paused) and is shown; when it ends (its end seen, a key) the walk
+    goes on from where it was, the walker on that cell, and walking
+    off and back opens it again. What the talks changed (gold paid or
+    given, facts, the way, the experience a talk won brings) is kept
+    in the state and reaches the world only through the cast walk's
+    outcome, under the walk's own changes (rule 6); a talk still open
+    when the walk is left keeps what it changed so far, as a talk does.
+    The walk's view has each character as a piece on its cell.
+  - Proven by `games/castle/meet-check.xtl` on
+    `fixtures/bridge-grubb.toml` (the walk to the gate with Grubb on
+    its road, his `troll.toml`): walked into, talked to (his toll
+    paid), walked on to the gate, the outcome carrying the gold paid,
+    the way open, his experience and the walk's own; and four wrong
+    casts. Not yet: no real walk is cast (the mazes, the camps and the
+    city are later steps, in other hands), so there is no browser
+    check yet; a large tick can carry a walker over a cell (the page's
+    ticks are a twentieth of a second, a tile is crossed in more).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

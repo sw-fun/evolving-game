@@ -1,0 +1,28 @@
+# A walk to the gate (games/walk/bridge.toml's) with a cast (lib/Cast,
+# docs/plan.md D31): Grubb, the bridge troll, stands on the road by the
+# bridge, and walking into him opens his talk (troll.toml). For
+# meet-check.xtl; not a level.
+mode = ["walk"]
+title = ["A walk to the gate, past Grubb"]
+
+zones = ["../../../world/zones.toml"]
+zone = ["battlefield"]
+
+time = ["14.5"]
+
+speed = ["2.5"]
+
+win = ["arrive"]
+loss = ["seconds 30"]
+reward = ["gold 5"]
+
+# The cast: each character's cell (a row and a column of the zone's
+# map), its talk's file (from this file's folder) and the piece it is
+# drawn as.
+characters = ["grubb"]
+character-fields = ["cell", "talk", "model"]
+
+[character.grubb]
+cell = "13 14"
+talk = "../troll.toml"
+model = "troll"

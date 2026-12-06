@@ -44,7 +44,8 @@ the next. This is the game the others are parts of.
   so many lines at a time with a scroll bar. Up and Down, Home and End
   (`key up`, `key end` ...), Page Up and Page Down (`choose 7 -1`,
   `choose 7 1`) and the mouse wheel (`choose 6 -1`, `choose 6 1`, a
-  notch) scroll it; B or Space goes back.
+  notch) scroll it; B or Space goes back. A way to scroll that moves
+  nothing (Up at the top, End at the end) says so on the foot line.
 
 - **Music.** Every place plays a set of looping phrases: calm at the
   splash, the front door, the roads, the treasury, the hall and a talk;
@@ -169,7 +170,7 @@ the next. This is the game the others are parts of.
   hill: the road winds to and fro up the hill to the fort's gate (the
   scenario `../defense/hill-fort.toml`, its map
   [`world/hill-fort.toml`](../../world/hill-fort.toml)).
-- **The bridge troll.** A talk ([`Talk.xtl`](Talk.xtl), `talk`,
+- **The bridge troll.** A talk ([`lib/Talk.xtl`](../../lib/Talk.xtl), `talk`,
   [`troll.toml`](troll.toml)) with Grubb, who keeps the long bridge
   and wants ten gold, or the answer to his riddle, before you cross.
   He sizes up your purse: carrying more than forty gold, his toll is a
@@ -198,7 +199,7 @@ the next. This is the game the others are parts of.
   A talk is a state machine. Its state is where the talk is, what has
   been said, and the character's measures; each answer is a step, and
   the character's strategy chooses the reaction among the written
-  ones. Grubb's strategy ([`Strategy.xtl`](Strategy.xtl), its
+  ones. Grubb's strategy ([`lib/Strategy.xtl`](../../lib/Strategy.xtl), its
   measures, tags and rules in `troll.toml`) is greed and pride: flattery
   lowers his toll a gold a time, and haggling by two, never below six
   (his lines say the toll as it stands: "Ten gold" becomes "Eight
@@ -226,6 +227,17 @@ the next. This is the game the others are parts of.
   lost. [`talk-check.xtl`](talk-check.xtl) walks every ending and his
   strategy; [`images/look/troll.png`](../../images/look/troll.png)
   shows the talk.
+
+  A character can also stand on a cell of a walk's map
+  ([`lib/Cast.xtl`](../../lib/Cast.xtl)): the walk's scenario lists
+  its `characters`, each with its `cell`, its `talk` file and the
+  `model` it is drawn as. Walking into one opens its talk, the walk
+  waiting; when the talk ends the walk goes on from where it was, and
+  what the talk changed comes out with the walk's outcome.
+  [`meet-check.xtl`](meet-check.xtl) walks to the gate past Grubb
+  standing on the road (`fixtures/bridge-grubb.toml`), pays him and
+  walks on; a cast that is wrong is a message naming the file and the
+  field.
 
 - **The idle games are a reward.** A new profile sees neither the
   treasury nor the war chest: not on the map, not on a road, not on its
@@ -257,7 +269,8 @@ the next. This is the game the others are parts of.
   and every place won bring more, each opening when you own five of
   the one before. C, or a click, strikes a coin by hand, ten strikes
   for each place won. Every key answers: one that changes nothing (a
-  strike with none left, a thing not open or too dear) says why. Every deed in the hall of deeds is renown (each
+  strike with none left, a thing not open or too dear) says why, and
+  pressed again counts the tries ("(tried 2 times)"). Every deed in the hall of deeds is renown (each
   place won brings more), and relics found in the dungeon, the mazes
   and at the bridge each make one thing better: what things cost, the
   rate, what waits for you, or a strike. Its picture lies over the
@@ -332,7 +345,11 @@ the next. This is the game the others are parts of.
   arrows move to the level joined to the chosen one that lies that
   way; enter, space or a click on its circle goes
   there, if it is open, by setting `campaign.go`; B, backspace or Esc
-  goes back. The file is
+  goes back. A key that does nothing (an arrow with no level that
+  way, Enter on a locked level) says why at the foot, and pressed
+  again counts the tries
+  ([`why-check.xtl`](why-check.xtl), with the hall's, the idle games'
+  and Castle Defense's). The file is
   checked when read: a join to no level of the side, a level no join
   reaches from the tutorial, two levels on one place, a column or row
   that is no digit, each is a message naming the file and the field.

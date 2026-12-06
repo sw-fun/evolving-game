@@ -1,0 +1,76 @@
+#!/usr/bin/env xetal
+## Keys that change nothing say why (docs/plan.md D57, D67): the
+## level maps, the hall of deeds, the treasury and the war chest, and
+## the tower or creep chosen again in Castle Defense and a siege. A key
+## that moves nothing, takes nothing or buys nothing redraws with a line
+## saying why, on the picture's bottom line and in the caption; pressed
+## again, the same line counts the tries (lib/Why), so the second press
+## is answered too. Another key that does something takes the line away.
+"ak:" u_se< "Attacking"
+"df:" u_se< "Defending"
+"hd:" u_se< "Hoard"
+"lg:" u_se< "Ledger"
+"md:" u_se< "Mode"
+"rd:" u_se< "Roads"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+"wc:" u_se< "Warchest"
+
+u:l_ast := { (_, s) -> s }
+won := (md:nothing md:s_et ("stat.won", 1)) md:s_et ("venue.bridge-1.done", 1)
+defender := md:nothing md:s_et ("session.side", 1)
+attacker := md:nothing md:s_et ("session.side", 2)
+
+# The level maps. Left from the tutorial: no level lies that way; again,
+# the tries; right then (the snow bridge's outline) takes the line away;
+# enter on it, locked, says what opens it. Attacking, left from the camp.
+u:r_oad := { (lines, world) -> vw:c_aption rd:v_iew u:l_ast 'rd:l_egal 'rd:s_tatus 'rd:s_tep md:r_esult (lines, rd:n_ew ("levels.toml", world, 1)) }
+u:r_oad (1 r_eshape e_nclose "key left", defender)
+u:r_oad ("key left" "key left", defender)
+u:r_oad ("key left" "key right", defender)
+u:r_oad ("key right" "key enter", defender)
+u:r_oad ("key right" "key enter" "key enter" "key enter", defender)
+u:r_oad (1 r_eshape e_nclose "key left", attacker)
+# The line is drawn on the picture too, in place of the keys at the foot.
+road := u:l_ast 'rd:l_egal 'rd:s_tatus 'rd:s_tep md:r_esult (1 r_eshape e_nclose "key left", rd:n_ew ("levels.toml", defender, 1))
+"No level lies left of Summer bridge" st:i_nfix? vw:p_icture rd:v_iew road
+
+# The hall of deeds: its foot (the caption's last line) after Up and
+# Home at the top, End at the end and End again, a wheel notch up at
+# the top, and Down then (which scrolls, and takes the line away).
+u:f_oot := { ls -> d_isclose (t_ally ls) s_elect ls }
+u:h_all := { lines -> u:f_oot st:l_ines vw:c_aption lg:v_iew u:l_ast 'lg:l_egal 'lg:s_tatus 'lg:s_tep md:r_esult (lines, lg:n_ew ("castle.toml", won, 17)) }
+u:h_all 1 r_eshape e_nclose "key up"
+u:h_all "key up" "key home"
+u:h_all "key up" "key up"
+u:h_all "key end" "key end"
+u:h_all "key end" "key end" "key end"
+u:h_all 1 r_eshape e_nclose "choose 6 -1"
+u:h_all "key up" "key down"
+hall := u:l_ast 'lg:l_egal 'lg:s_tatus 'lg:s_tep md:r_esult (1 r_eshape e_nclose "key up", lg:n_ew ("castle.toml", won, 17))
+"Already at the top of the list" st:i_nfix? vw:p_icture lg:v_iew hall
+
+# The treasury and the war chest: 1 with too few coins says the price,
+# and again counts the tries; a tick between does not take the line
+# away (nothing was done); 2, not open, says what opens it.
+u:i_dle := { (file, lines) -> vw:c_aption hd:v_iew u:l_ast 'hd:l_egal 'hd:s_tatus 'hd:s_tep md:r_esult (lines, hd:n_ew (file, won, 15)) }
+u:i_dle ("treasury.toml", 1 r_eshape e_nclose "key 1")
+u:i_dle ("treasury.toml", "key 1" "key 1")
+u:i_dle ("treasury.toml", "key 1" "tick 0.05" "key 1" "key 1")
+u:i_dle ("treasury.toml", "key 1" "key 2")
+u:c_hest := { lines -> vw:c_aption wc:v_iew u:l_ast 'wc:l_egal 'wc:s_tatus 'wc:s_tep md:r_esult (lines, wc:n_ew ("warchest.toml", won, 19)) }
+u:c_hest "key 1" "key 1"
+u:c_hest "key 5" "key 5"
+
+# Castle Defense and the siege: the tower or the creep chosen already,
+# chosen again, says so, and again counts the tries; another chosen
+# takes the line away.
+u:t_ower := { lines -> vw:c_aption df:v_iew u:l_ast 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (lines, df:n_ew ("../defense/level-1.toml", md:nothing, 1)) }
+u:t_ower "key 2" "key 2"
+u:t_ower "key 2" "key 2" "key 2"
+u:t_ower "key 2" "key 2" "key 3"
+u:c_reep := { lines -> vw:c_aption ak:v_iew u:l_ast 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (lines, ak:n_ew ("../defense/attack-1.toml", md:nothing, 20)) }
+u:c_reep 1 r_eshape e_nclose "key 1"
+u:c_reep "key 1" "key 1"
+u:c_reep "key 1" "key 2"

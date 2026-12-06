@@ -1,0 +1,78 @@
+#!/usr/bin/env xetal
+## Characters met on a walk (lib/Cast, docs/plan.md D31), scripted: the
+## walk to the gate with Grubb, the bridge troll, standing on its road
+## (fixtures/bridge-grubb.toml; his talk is troll.toml, played by
+## lib/Talk as talk-check.xtl plays it). The walker walks into him and
+## his talk opens, the walk paused (time passing does not move it);
+## his toll paid, the talk ends, a key goes on, and the walk goes on
+## from where it was to the gate. What the talk changed (the gold paid,
+## the way open, the experience) reaches the world through the walk's
+## outcome. A cast that is wrong is a message naming the file and the
+## field.
+"cs:" u_se< "Cast"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+"wk:" u_se< "Walking"
+
+file := "fixtures/bridge-grubb.toml"
+## The walk with its cast: the walk's functions handed to the cast's.
+u:n_ew := { world -> 'wk:n_ew cs:n_ew (file, world, 97) }
+u:s_tep := { s e -> s 'wk:p_lace 'wk:s_tep cs:s_tep e }
+u:s_tatus := { s -> 'wk:s_tatus cs:s_tatus s }
+u:l_egal := { s -> 'wk:l_egal cs:l_egal s }
+u:v_iew := { s -> 'wk:v_iew cs:v_iew s }
+u:o_utcome := { s -> 'wk:o_utcome cs:o_utcome s }
+## The state after a script of events.
+u:a_fter := { (lines, world) -> (_, s) := 'u:l_egal 'u:s_tatus 'u:s_tep md:r_esult (lines, u:n_ew world); s }
+## What is seen after a script: who is talked to, the status, and the
+## caption's first line (and its last, when it has more).
+u:s_een := { (lines, world) ->
+  s := u:a_fter (lines, world)
+  who := cs:t_alking s
+  _ := p_rint! "talking to: " c_at (d_isclose (1 + 0 < t_ally who) s_elect "nobody" "") c_at who
+  _ := p_rint! "status: " c_at md:s_tatusName u:s_tatus s
+  said := st:l_ines vw:c_aption u:v_iew s
+  _ := p_rint! d_isclose f_irst said
+  1 = t_ally said ? ""
+  p_rint! "  ... " c_at d_isclose (t_ally said) s_elect said
+}
+## How a script ends: the status, what it changed, what it brought.
+u:e_nd := { (lines, world) ->
+  (status, changes, rewards) := u:o_utcome u:a_fter (lines, world)
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+  t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
+}
+rich := md:nothing md:s_et ("resource.gold", 20)
+## Ticks of a tenth of a second, n of them.
+u:t_icks := { n -> n r_eshape e_nclose "tick 0.1" }
+
+# The cast is right; Grubb is drawn on his cell while the walk goes.
+t_ally cs:p_roblem file
+u:m_odels := { (_, models, _, _, _) -> models }
+(e_nclose "troll") m_ember? u:m_odels u:v_iew u:n_ew rich
+# Walking: not yet at him.
+_ := u:s_een (u:t_icks 30, rich)
+# At him: his talk opens, and the walk waits (more time passes, and
+# his greeting is still what is seen).
+_ := u:s_een (u:t_icks 75, rich)
+_ := u:s_een (u:t_icks 120, rich)
+# His toll paid (the first answer, to one with twenty gold): the talk's
+# end is shown; a key goes on, and the walk goes on to the gate.
+_ := u:s_een ((u:t_icks 75) c_at 1 r_eshape e_nclose "key 1", rich)
+paid := (u:t_icks 75) c_at "key 1" "key space"
+_ := u:s_een (paid, rich)
+_ := u:s_een (paid c_at u:t_icks 100, rich)
+_ := u:e_nd (paid c_at u:t_icks 100, rich)
+# Left while he talks (the script ends there, as Esc would leave): the
+# walk is left, and what the talk changed so far is kept.
+_ := u:e_nd (u:t_icks 75, rich)
+
+# Wrong casts: a cell off the map, a cell that is no row and column,
+# a talk that is not there, the fields wrong.
+cs:p_roblem "fixtures/bad-cast-cell.toml"
+cs:p_roblem "fixtures/bad-cast-words.toml"
+cs:p_roblem "fixtures/bad-cast-talk.toml"
+cs:p_roblem "fixtures/bad-cast-fields.toml"

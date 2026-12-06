@@ -150,7 +150,7 @@ The market: The merchant's stall: your gold buys armor, shields, health kits, an
 ( 1)   .  
   .  (  ) 
 joins: 1-? 1-?
-Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: open, tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Not yet known: locked, win a level joined to it first. Cannot go there: locked, win a level joined to it first.
 playing
   .  (  ) 
 ( 1)*  .  
@@ -264,7 +264,7 @@ Not yet known: locked, win a level joined to it first
 [ 1]   .    .    .  
   .  [ 3] [ 5] (  )*
 joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
-Defend Fordhall. Summer bridge: done. Snow bridge: open, easy. Hill fort: done. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Not yet known: locked, pass the troll first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Summer bridge: done. Snow bridge: open, easy. Hill fort: done. Storm bridge: open, normal. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Not yet known: locked, pass the troll first. Cannot go there: locked, pass the troll first.
 playing
 outcome: won
   changes campaign.go 9

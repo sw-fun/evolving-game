@@ -12,6 +12,13 @@
 ## them that may be given is shown in its place, so a node offers what
 ## fits the world (the toll to one who can pay it, else less).
 ##
+## It is shared (docs/plan.md D24, D31): the castle plays it as a venue
+## (the bridge troll), and lib/Cast opens it from a walk, when the
+## walker walks into a character standing on a cell of the walk's map.
+## A character is its talk's file and nothing more: its lines, its
+## answers and its strategy, so a helper, a prankster, a trader or an
+## obstacle is new data, never new code.
+##
 ## A talk is a finite state machine. Its state is the node, the
 ## character's measures (patience, the toll asked ...) and what has been
 ## said; an answer is a step. The character's strategy (Strategy.xtl,

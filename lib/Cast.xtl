@@ -1,0 +1,188 @@
+## Cast: characters met on a walk (docs/plan.md D31). A character
+## stands on a cell of a walk's map; walking into it opens its talk
+## (lib/Talk, D24), the walk paused; when the talk ends the walk goes
+## on where it was, and the talk's outcome (gold paid or given, a fact
+## learned, its end kept under its way, the experience a talk won
+## brings) reaches the world through this mode's outcome, never a side
+## channel. Every character is data, no code: its lines and its
+## strategy are its talk's file (a helper, a prankster, a trader, an
+## obstacle as the bridge troll is: their tempers are the lines and the
+## strategy's rules).
+##
+## The cast is in the walk's own scenario file: characters, the ids;
+## character-fields = ["cell", "talk", "model"]; and a table
+## character.ID each: cell, its row and column on the zone's map
+## ("12 9"); talk, its talk's file, from the scenario's folder; model,
+## the piece it is drawn as. It is checked when read: a cell that is not
+## two whole numbers or is off the map, a talk file that is missing or
+## wrong (its own message after it), a model that is not one word, each
+## is the error bad-scenario naming the file and the field
+## (character.ID.FIELD).
+##
+## Any walk is cast by handing its functions over, as lib/Mode's loop
+## is handed a mode's: the walk's n_ew, s_tep, l_egal, s_tatus, v_iew
+## and o_utcome, and where its walker stands (a row and a column). A
+## walk that never steps into a character's cell meets no one. The
+## state is (walk, cast, talk, n, world, changes): the walk's own state;
+## the cast read (ids, cells a row each, talk files, models); the talk
+## last opened (at first, the first character's, unopened); the
+## numbers: the character talked to (0 while walking), the seed and how
+## many talks were opened; the world the walk began in; and what the
+## talks have changed so far.
+## Import: "cs:" u_se< "Cast"
+
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"tk:" u_se< "Talk"
+"vw:" u_se< "View"
+"w:" u_se< "World"
+
+h:fields := "cell" "talk" "model"
+h:f_ail := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+## The folder a file is in, with its slash ("" for none).
+h:d_ir := { file -> ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file }
+## A character's field, named as the file's error names it.
+h:w_here := { (ids, k) field -> "character." c_at (d_isclose k s_elect ids) c_at "." c_at field }
+## A cell checked: two whole numbers, on the map (rows, columns).
+h:c_ell := { (file, field, size) text ->
+  words := st:w_ords text
+  whole := '{ w -> 0 = '+ r_/ 0 c_at n_ot (d_isclose w) m_ember? "0123456789" } e_ach words
+  (n_ot 2 = t_ally words) | n_ot '& r_/ whole ? (file, field) h:f_ail "\"" c_at text c_at "\" is not a row and a column (two whole numbers)"
+  rc := f_loor n_umbers text
+  ((f_irst rc) < 1) | ((2 s_elect rc) < 1) | ((f_irst rc) > f_irst size) | (2 s_elect rc) > 2 s_elect size ? (file, field) h:f_ail "row " c_at (f_ormat f_irst rc) c_at ", column " c_at (f_ormat 2 s_elect rc) c_at " is off the map (" c_at (f_ormat f_irst size) c_at " rows, " c_at (f_ormat 2 s_elect size) c_at " columns)"
+  rc
+}
+## A talk's file checked: there, and a good talk (its own message).
+h:t_alk := { (file, field) talk ->
+  wrong := '{ @ -> tk:p_roblem talk } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
+  0 < t_ally wrong ? (file, field) h:f_ail "the talk " c_at talk c_at " is wrong: " c_at wrong
+  0
+}
+## A model checked: one word.
+h:m_odel := { (file, field) text ->
+  n_ot 1 = t_ally st:w_ords text ? (file, field) h:f_ail "\"" c_at text c_at "\" is not a model (one word)"
+  0
+}
+# :: Char -> (Box Char, Int, Box Char, Box Char)
+## The cast of a walk's scenario, read and checked: (ids, cells a row
+## each, talk files as paths from where the program runs, models).
+l:r_ead := { file ->
+  ids := file md:l_ist "characters"
+  0 = t_ally ids ? (file, "characters") h:f_ail "a cast with no characters"
+  n_ot h:fields m_atch file md:l_ist "character-fields" ? (file, "character-fields") h:f_ail "the fields must be " c_at " " st:j_oin h:fields
+  t := '{ @ -> ((e_nclose file) c_at e_nclose "character") []T_ABLE ("characters" "character-fields") } []T_RAP '{ err -> "bad-scenario" []S_IGNAL []E_MESSAGE err }
+  size := w:s_ize md:m_ap file
+  k := r_ange t_ally ids
+  each := '{ j -> (file, (ids, j) h:w_here "cell", size) h:c_ell d_isclose 1 s_elect j s_elect t } m_ap k
+  cells := k '{ j c -> c s_elect d_isclose j s_elect each } t_able 1 2
+  talks := '{ j -> e_nclose (h:d_ir file) c_at d_isclose 2 s_elect j s_elect t } e_ach k
+  _ := '{ j -> (file, (ids, j) h:w_here "talk") h:t_alk d_isclose j s_elect talks } e_ach k
+  _ := '{ j -> (file, (ids, j) h:w_here "model") h:m_odel d_isclose 3 s_elect j s_elect t } e_ach k
+  (ids, cells, talks, '{ j -> e_nclose d_isclose 3 s_elect j s_elect t } e_ach k)
+}
+# :: Char -> Char
+## What is wrong with a walk's cast, as a message, or the empty text.
+l:p_roblem := { file ->
+  '{ @ -> _ := l:r_ead file; "" } []T_RAP '{ err ->
+    n_ot "bad-scenario" m_atch []E_CODE err ? []H_ALT err
+    []R_ECOVER []E_MESSAGE err
+  }
+}
+## The character standing on a cell (a row and a column), or 0.
+h:a_t := { (_, cells, _, _) rc -> f_irst (w_here ((f_irst rc) = f_irst_2 cells) & (2 s_elect rc) = 2 s_elect_2 cells) c_at 0 }
+## The world now: the one the walk began in, with the talks' changes.
+h:n_ow := { (_, _, _, _, world, changes) -> world md:m_erge changes }
+
+# :: (Any a, Num b, Num c) => ((Char, (Box Char, Int), Int) -> a) -> (Char, (Box Char, Int), Int) -> (a, (Box Char, Int, Box Char, Box Char), (((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), c, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+## A walk with its cast, from the scenario's file, in a world, with a
+## seed: new_ the walk's n_ew.
+l:n_ew := { new_ (file, world, seed) ->
+  cast := l:r_ead file
+  (_, _, talks, _) := cast
+  (new_ (file, world, seed), cast, tk:n_ew (d_isclose f_irst talks, world, seed), 0 c_at seed c_at 0, world, md:nothing)
+}
+# :: (Any a, Eq b, Any c, Any d, Num e) => (a -> (Char, Float, Char) -> a) -> (a -> b) -> (a, (c, b, Box Char, d), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int)) -> (Char, Float, Char) -> (a, (c, b, Box Char, d), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+## The state after an event (step_ the walk's s_tep, place_ where its
+## walker stands): while a talk is open, the talk takes it, and when it
+## ends what it changed is kept and the walk goes on; else the walk
+## takes it, and a walker that comes onto a character's cell from
+## another opens that character's talk (in the world as it now stands,
+## its own seed), the walk paused where it is.
+l:s_tep := { step_ place_ s e ->
+  (walk, cast, talk, n, world, changes) := s
+  0 < f_irst n ? s h:t_alked talk tk:s_tep e
+  moved := walk step_ e
+  to := place_ moved
+  k := cast h:a_t to
+  (k = 0) | (place_ walk) m_atch to ? (moved, cast, talk, n, world, changes)
+  (_, _, talks, _) := cast
+  opened := tk:n_ew (d_isclose k s_elect talks, h:n_ow s, (2 s_elect n) + 3 s_elect n)
+  (moved, cast, opened, k c_at (2 s_elect n) c_at 1 + 3 s_elect n, world, changes)
+}
+## The state with the talk moved on: still playing, kept; ended, what
+## it changed (and the experience a talk won brings) kept, and the walk
+## goes on.
+h:t_alked := { s talk ->
+  (walk, cast, _, n, world, changes) := s
+  md:playing = tk:s_tatus talk ? (walk, cast, talk, n, world, changes)
+  (_, done, rewards) := tk:o_utcome talk
+  gained := rewards md:g_et "resource.xp"
+  kept := changes md:m_erge done
+  went := 0 c_at 1 d_rop n
+  0 = gained ? (walk, cast, talk, went, world, kept)
+  (walk, cast, talk, went, world, kept md:s_et ("resource.xp", gained + (h:n_ow s) md:g_et "resource.xp"))
+}
+# :: (Any a, Any b, Any c, Num d, Any e, Any f) => (a -> Box Char) -> (a, b, c, d, e, f) -> Box Char
+## The events it takes: the talk's while one is open, else the walk's.
+l:l_egal := { legal_ s ->
+  (walk, _, talk, n, _, _) := s
+  0 < f_irst n ? tk:l_egal talk
+  legal_ walk
+}
+# :: (Any a, Any b, Any c, Num d, Any e, Any f) => (a -> Int) -> (a, b, c, d, e, f) -> Int
+## How it stands: playing while a talk is open, else as the walk.
+l:s_tatus := { status_ s ->
+  (walk, _, _, n, _, _) := s
+  0 < f_irst n ? md:playing
+  status_ walk
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, (Box Char, b, c, d), e, Int, f, g) -> Char
+## The character talked to (its id), or the empty text while walking.
+l:t_alking := { (_, (ids, _, _, _), _, n, _, _) ->
+  0 = f_irst n ? ""
+  d_isclose (f_irst n) s_elect ids
+}
+# :: (Any a, Any b, Num d, Any e, Eq f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Num p, Any q, Any r) => (a -> (b, Box Char, Box Char, Float, Char)) -> (a, (c, d, e, Box Char), (b, (Box f, Box Char, Box Char, Box Char, g, h, Char, Box Char, (Box Char, i, j, k, l, m, n), o, Int, Char, Box f), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), p, q, r) -> (b, Box Char, Box Char, Float, Char)
+## What to show: the talk while one is open; else the walk's view with
+## every character standing on its cell, a piece of its model.
+l:v_iew := { view_ s ->
+  (walk, cast, talk, n, _, _) := s
+  0 < f_irst n ? tk:v_iew talk
+  (view_ walk) h:s_tand (cast, 1)
+}
+## A view with the characters from the k-th on standing on their cells
+## (x is the column less a half, y the row less a half, facing down the
+## map, idle).
+h:s_tand := { v (cast, k) ->
+  (ids, cells, _, models) := cast
+  k > t_ally ids ? v
+  (r, c) := (f_loat f_irst k s_elect cells, f_loat 2 s_elect k s_elect cells)
+  at := (c - 0.5) c_at (r - 0.5) c_at 0.0 1.0 0.0 c_at (c - 0.5) c_at (r - 0.5) c_at 0.05
+  (vw:w_ith (v, d_isclose k s_elect models, "idle", at)) h:s_tand (cast, k + 1)
+}
+# :: (Any a, Any b, Eq c, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Any p, Any q, Any r, Any s, Any t, Any u, Any v, Num w, Any x) => (a -> (b, (Box c, d), e)) -> (a, f, (g, (h, i, j, k, l, Int, m, n, o, p, q, r, s), t, (Box c, d), Int, u, v), w, x, (Box c, d)) -> (b, (Box c, d), e)
+## How it ended (outcome_ the walk's o_utcome): the walk's end, what the
+## walk changed over what the talks changed (a talk still open, left by
+## Esc, keeps what it changed so far, as a talk does), the walk's
+## rewards.
+l:o_utcome := { outcome_ s ->
+  (walk, _, talk, n, _, changes) := s
+  (status, done, rewards) := outcome_ walk
+  (status, (changes h:o_pen (talk, n)) md:m_erge done, rewards)
+}
+## The changes, with those of a talk still open.
+h:o_pen := { changes (talk, n) ->
+  0 = f_irst n ? changes
+  (_, open, _) := tk:o_utcome talk
+  changes md:m_erge open
+}

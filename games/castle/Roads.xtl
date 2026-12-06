@@ -36,7 +36,10 @@
 ##
 ## The arrows move to the joined level nearest that way; enter, space
 ## or a click on its circle takes it, if it is open
-## (a locked one is only chosen); B or backspace leaves (and Esc, the loop's own). Taken, the campaign goes to it: the
+## (a locked one is only chosen); B or backspace leaves (and Esc, the loop's own). A key that
+## changes nothing says why at the foot (plan D57): an arrow with no
+## level that way, enter on a locked level, a key the map does not use;
+## pressed again, the line counts the tries (lib/Why). Taken, the campaign goes to it: the
 ## outcome sets campaign.go to the venue's number in castle.toml.
 ## The menu bar along the top (Menu.xtl) leaves too, saying where to
 ## (menu.go in the outcome: 2 the hall of deeds, 3 settings, 4 the
@@ -44,8 +47,10 @@
 ##
 ## The state is (stage, numbers, road, mesh): the numbers are the level
 ## chosen, the level taken (0 for none), how it was left (0 not, 1
-## home, 2 the hall, 3 settings, 4 the profiles), the side, and 1 while
-## the help is shown; the
+## home, 2 the hall, 3 settings, 4 the profiles), the side, 1 while
+## the help is shown, what the last key said it did not do (0 nothing,
+## 1 to 4 an arrow with no level that way, 5 a locked level not taken,
+## 6 a key the map does not use) and how many times in a row; the
 ## road is the venues' ids, labels and tiers, and for each 1 or 0: its
 ## attack version is coming, it is done, it is open; its venue's number
 ## in castle.toml, why it is locked, whether its needs are met, and its
@@ -66,6 +71,7 @@
 "t:" u_se< "Text"
 "vn:" u_se< "Venues"
 "vw:" u_se< "View"
+"wy:" u_se< "Why"
 
 # :: Char
 ## The mode's name in scenarios.
@@ -215,7 +221,7 @@ l:n_ew := { (file, world, seed) ->
   idle := w_here ((vn:i_dle castle) | vn:m_arket castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
   about := '{ i -> e_nclose (h:k_ind (castle, i)) c_at vn:a_bout (castle, i) } e_ach idle
   named := '{ i -> e_nclose vn:t_itle (castle, i) } e_ach idle
-  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0, (ids, labels, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (file, world, side)), (places, joins, h:s_hown (joins, open)))
+  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0 0 0, (ids, labels, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (file, world, side)), (places, joins, h:s_hown (joins, open)))
 }
 ## The title of the side's mesh, by the kingdom the world serves
 ## (kingdoms.toml, its path in the file: Kingdoms.xtl): defending holds
@@ -411,7 +417,7 @@ h:c_lick := { s xy ->
 ## profiles).
 h:l_eave := { (stage, n, road, mesh) how -> (stage, (2 t_ake n) c_at how c_at 3 d_rop n, road, mesh) }
 ## The state with the help shown (1) or not (0).
-h:h_elp := { (stage, n, road, mesh) on -> (stage, (4 t_ake n) c_at on, road, mesh) }
+h:h_elp := { (stage, n, road, mesh) on -> (stage, (4 t_ake n) c_at on c_at 5 d_rop n, road, mesh) }
 ## The menu bar's k-th item: home, the hall and settings leave saying
 ## so; help is shown; leave goes to the profiles.
 h:m_enu := { s k ->
@@ -428,14 +434,13 @@ h:c_licked := { s xy ->
 ## The arrows' steps on the grid, by key name.
 h:arrows := "left" "right" "up" "down"
 h:steps := 4 2 r_eshape -1 0 1 0 0 -1 0 1
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any i, Any j, Num k) => (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k)) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k))
 ## The state after an event: with the help shown, a key or a click
 ## closes it; the menu bar's items, by a click or a key; the arrows
 ## move to the joined level that way, enter or space takes the chosen
 ## level, a click takes that one, an idle game's letter or a click on
 ## its coin takes it, B or backspace leaves; a digit does nothing (no
 ## number is shown, plan D51).
-l:s_tep := { s e ->
+h:s_tep := { s e ->
   (stage, n, road, mesh) := s
   felt := (e sm:i_s "click") | e sm:i_s "key"
   (0 < 5 s_elect n) & felt ? s h:h_elp 0
@@ -448,6 +453,54 @@ l:s_tep := { s e ->
   (key m_atch "enter") | key m_atch " " ? s h:t_ake f_irst n
   (key m_atch "b") | key m_atch "backspace" ? s h:l_eave 1
   s h:t_akeIdle s h:i_dleKey key
+}
+## What a key that changed nothing says it did not do (h:w_hyLine):
+## an arrow with no level that way (1 to 4, the arrow), enter or space
+## on a level that cannot be taken (5), another key (6); a key that
+## changed something, or another event, says nothing (0).
+h:w_hy := { (s, after) e ->
+  (_, n, _, _) := s
+  (_, m, _, _) := after
+  n_ot e sm:i_s "key" ? 0
+  n_ot (5 t_ake n) m_atch 5 t_ake m ? 0
+  key := st:l_ower sm:t_ext e
+  arrow := h:arrows i_ndexOf e_nclose key
+  arrow <= 4 ? arrow
+  (key m_atch "enter") | key m_atch " " ? 5
+  6
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any i, Any j, Num k) => (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k)) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k))
+## The state after an event (h:s_tep), with what it says it did not
+## do and how many times in a row.
+l:s_tep := { s e ->
+  (stage, n, road, mesh) := s
+  after := s h:s_tep e
+  (_, m, _, _) := after
+  said := (s, after) h:w_hy e
+  (stage, (5 t_ake m) c_at said c_at (6 s_elect n, 7 s_elect n) wy:t_ries said, road, mesh)
+}
+## The line saying why the last key did nothing (with its tries), or
+## nothing.
+h:w_hyLine := { s ->
+  (_, n, _, _) := s
+  said := 6 s_elect n
+  0 = said ? ""
+  k := f_irst n
+  here := (s h:l_abel k) h:o_r 0 = k s_elect h:n_amed s
+  way := d_isclose (said m_in 4) s_elect "left of " "right of " "above " "below "
+  times := 7 s_elect n
+  said <= 4 ? ("No level lies " c_at way c_at here c_at ": the arrows follow the paths.") wy:l_ine times
+  said = 5 ? ("Cannot go there: " c_at (s h:s_tanding k) c_at ".") wy:l_ine times
+  "That key does nothing here: arrows move, Enter goes, B goes back." wy:l_ine times
+}
+## A level's label, or "this place" for one not named.
+h:o_r := { label unnamed -> unnamed ? "this place"; label }
+## What the foot of the picture says: why the last key did nothing,
+## else the keys.
+h:f_oot := { s ->
+  (_, n, _, _) := s
+  0 < 6 s_elect n ? h:w_hyLine s
+  h:how
 }
 # :: Any a => a -> Box Char
 ## The events it takes: a click, and a key (any: the arrows, enter,
@@ -479,7 +532,7 @@ h:l_abel := { s k ->
   (_, _, (_, labels, _, _, _, _, _, _, _, _), _) := s
   d_isclose k s_elect labels
 }
-# :: (Any a, Any b, Any c, Num d, Num e, Num f, Any g, Num h, Any i, Any j, Any k, Num l) => (a, b, (c, Box Char, Box Char, d, e, f, g, Box Char, h, i), (j, k, l)) -> Int -> Char
+# :: (Any a, Any b, Num c, Num d, Num e, Any f, Num g, Any h, Any i, Any j, Num k) => (a, Int, (b, Box Char, Box Char, c, d, e, f, Box Char, g, h), (i, j, k)) -> Int -> Char
 ## The k-th level's line: its label and how it stands; a level not named (a dim outline, or not shown) is "not yet
 ## known", and says only what opens it.
 l:l_ine := { s k ->
@@ -582,7 +635,8 @@ h:p_icture := { s ->
   roads := "<g id=\"joins\">" c_at (t:j_oin '{ j -> e_nclose s h:p_ath j } e_ach w_here h:d_rawn s) c_at "</g>"
   levels := "<g id=\"levels\">" c_at (t:j_oin '{ k -> e_nclose s h:l_evel k } e_ach w_here h:s_een s) c_at "</g>"
   said := (60, 712, 28, "#f2c14e", 0) h:t_ext s l:l_ine f_irst n
-  how := (60, 756, 22, "#d8d2c4", 0) h:t_ext h:how
+  told := 0 < 6 s_elect n
+  how := (60, 756, 22, d_isclose (1 + told) s_elect "#d8d2c4" "#f0a060", 0) h:t_ext h:f_oot s
   help := (5 s_elect n) h:i_f mn:o_verlay l:help
   idle := "<g id=\"idle\">" c_at (t:j_oin '{ j -> e_nclose s h:i_dleSvg j } e_ach r_ange h:i_dles s) c_at "</g>"
   head c_at mn:bar c_at title c_at roads c_at levels c_at idle c_at said c_at how c_at help c_at "</svg>"
@@ -603,7 +657,7 @@ l:v_iew := { s ->
   (stage, n, _, _) := s
   0 < 5 s_elect n ? vw:d_rawn (stage, h:p_icture s, mn:s_aid l:help)
   lines := t:j_oin '{ k -> e_nclose (s l:l_ine k) c_at ". " } e_ach w_here h:n_amed s
-  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at lines c_at (h:a_head s) c_at (t:j_oin '{ j -> e_nclose s h:i_dleSaid j } e_ach r_ange h:i_dles s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:how)
+  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at lines c_at (h:a_head s) c_at (t:j_oin '{ j -> e_nclose s h:i_dleSaid j } e_ach r_ange h:i_dles s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:f_oot s)
 }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, Int, (b, c, d, e, f, g, Int, h, i, j), k) -> (Int, (Box Char, Int), (Box Char, Int))
 ## A level taken: the campaign goes to its venue (campaign.go, its

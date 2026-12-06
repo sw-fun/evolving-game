@@ -44,8 +44,10 @@
 ## full price), how many relics are held, the places won by now, how
 ## many relics there are, the strikes by hand left, the visit's purse,
 ## the seconds' worth a place won is, the coins come in so far from the
-## places won and from the purse, and what was last said (h:s_aid) and
-## of which thing; owned is how many of each thing you have; the ladder
+## places won and from the purse, and what was last said (h:s_aid), of
+## which thing and how many times in a row (lib/Why: the same key
+## pressed again where it did nothing still answers, the line counting
+## the tries); owned is how many of each thing you have; the ladder
 ## is the things' names, first costs, coins a place won, doubling, how
 ## many of the thing before each needs, and the file's words (h:w_ords).
 ## Import: "hd:" u_se< "Hoard"
@@ -54,6 +56,7 @@
 "sm:" u_se< "Sim"
 "t:" u_se< "Text"
 "vw:" u_se< "View"
+"wy:" u_se< "Why"
 
 # :: Char
 ## The mode's name in scenarios.
@@ -102,7 +105,7 @@ l:n_ew := { (file, world, seed) ->
   since := f_loat 0 m_ax (world md:g_et "stat.won") - world md:g_et keep c_at "seen"
   waiting := (m_ul "away") * since * l:r_ate bare
   hands := since * file md:n_umber "strikes"
-  visit := (file md:n_umber "purse") c_at (file md:n_umber "away") c_at 0.0 0.0 0.0 0.0
+  visit := (file md:n_umber "purse") c_at (file md:n_umber "away") c_at 0.0 0.0 0.0 0.0 0.0
   (md:s_tage file, (f_loat world md:g_et "resource.gold") c_at 0.0 c_at waiting c_at 0.0 c_at more c_at hands c_at visit, owned, ladder)
 }
 # :: Num a => (((Char, Int, Int), Float, Box Char, Float, Char, a), Float, Float, (Box Char, Float, Float, Float, Float, Box Char)) -> Float
@@ -118,8 +121,13 @@ l:o_pen := { (_, _, owned, (_, _, _, _, needs, _)) -> (0.0 c_at -1 d_rop owned) 
 ## Numbers with the i-th set to a value.
 h:p_ut := { n (i, v) -> ((i - 1) t_ake n) c_at v c_at i d_rop n }
 ## What a state says it did not do, and of which thing (h:s_aid): 0
-## nothing, 1 no strike left, 2 too dear, 3 not open yet.
-h:s_ay := { (stage, n, owned, ladder) (what, k) -> (stage, (-2 d_rop n) c_at (f_loat what) c_at f_loat k, owned, ladder) }
+## nothing, 1 no strike left, 2 too dear, 3 not open yet; the same
+## again counts the tries.
+h:s_ay := { (stage, n, owned, ladder) (what, k) ->
+  now := f_loat (10 * what) + k
+  before := (10.0 * 19 s_elect n) + 20 s_elect n
+  (stage, (-3 d_rop n) c_at (f_loat what) c_at (f_loat k) c_at (before, 21 s_elect n) wy:t_ries now, owned, ladder)
+}
 ## This visit's coins, the caps: from the places won, and the purse.
 h:c_aps := { (_, n, _, _) -> (3 s_elect n) c_at 15 s_elect n }
 ## The coins come in so far this visit, from each.
@@ -137,7 +145,7 @@ h:f_ill := { s dt ->
   came := h:c_ame s
   now := (h:c_aps s) m_in came + dt * h:s_peeds s
   m := (2 t_ake n) + ('+ r_/ now - came) c_at dt
-  (stage, m c_at (2 d_rop 16 t_ake n) c_at now c_at -2 t_ake n, owned, ladder)
+  (stage, m c_at (2 d_rop 16 t_ake n) c_at now c_at -3 t_ake n, owned, ladder)
 }
 ## A coin struck by hand (or as many as a strike makes), while strikes
 ## are left; none left, it says so.
@@ -256,14 +264,19 @@ h:t_old := { s ->
   0.0 < 19 s_elect n ? h:s_aid s
   s h:w_ord 7
 }
-## What the last key did not do, and why (what to do, when it did
-## everything): 1 no strike left, 2 a thing too dear, 3 a thing not
-## open yet.
+## What the last key did not do, and why, with its tries (what to do,
+## when it did everything): 1 no strike left, 2 a thing too dear, 3 a
+## thing not open yet.
 h:s_aid := { s ->
-  (_, n, owned, (names, _, _, _, needs, _)) := s
+  (_, n, _, _) := s
   what := f_loor 19 s_elect n
-  k := f_loor 20 s_elect n
   what = 0 ? s h:w_ord 6
+  (s h:w_hy what) wy:l_ine 21 s_elect n
+}
+## Why the last key did nothing, by what it did not do.
+h:w_hy := { s what ->
+  (_, n, owned, (names, _, _, _, needs, _)) := s
+  k := f_loor 20 s_elect n
   what = 1 ? s h:w_ord 15
   name := d_isclose k s_elect names
   what = 2 ? @ f_ormat< "{name} costs {f_loor 0.5 + k s_elect l:c_osts s} {s h:w_ord 4}: you have {f_loor f_irst n}. Wait for more, or win a place."

@@ -1,0 +1,12 @@
+# A cast whose cell is no row and column (lib/Cast): an error.
+mode = ["walk"]
+title = ["A bad cast"]
+zones = ["../../../world/zones.toml"]
+zone = ["battlefield"]
+characters = ["grubb"]
+character-fields = ["cell", "talk", "model"]
+
+[character.grubb]
+cell = "by the bridge"
+talk = "../troll.toml"
+model = "troll"

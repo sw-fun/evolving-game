@@ -38,6 +38,7 @@
 "sm:" u_se< "Sim"
 "st:" u_se< "Strings"
 "vw:" u_se< "View"
+"wy:" u_se< "Why"
 "w:" u_se< "World"
 
 # :: Char
@@ -282,12 +283,23 @@ h:s_end := { s ->
   n2 := ((4 t_ake n) c_at (f_loat sent + 1) c_at 5.0 c_at (3 t_ake 6 d_rop n) c_at (sent t_ake h:w_aves n) c_at (4 s_elect n) c_at (sent + 1) d_rop h:w_aves n)
   (stage, road, level, towers, foes, n2)
 }
-## A tower chosen by its key: 1, 2 or 3.
+## A tower built by a "choose R C" command; one past the map's columns
+## changes nothing (the page gives a key's code as "choose 2 CODE" and
+## "choose 3 CODE", which must not overwrite what the key said).
+h:b_uildOn := { s rk ->
+  (stage, _, _, _, _, _) := s
+  (map, _, _, _, _, _) := stage
+  (2 s_elect rk) > 2 s_elect w:s_ize map ? s
+  s h:b_uildAt rk
+}
+## A tower chosen by its key: 1, 2 or 3; the one chosen already says
+## so (said 100, and one more each time again: lib/Why's tries).
 h:c_hoose := { s name ->
   (stage, road, level, towers, foes, n) := s
   (tt, _, _, _) := level
   kind := "123" i_ndexOf f_irst name c_at " "
   kind > t_ally tt ? s
+  kind = f_loor 3 s_elect n ? (stage, road, level, towers, foes, n h:s_aying 100 m_ax 1 + f_loor 6 s_elect n)
   (stage, road, level, towers, foes, ((2 t_ake n) c_at (f_loat kind) c_at 3 d_rop n) h:s_aying 0)
 }
 # :: (Any a, Num b, Any c, Any d, Any e, Num f, Num g, Any h) => (((a, Int, b), Float, c, d, e, f), (g, Int, Int), (Float, Float, Float, h), Float, Float, Float) -> (Char, Float, Char) -> (((a, Int, b), Float, c, d, e, f), (g, Int, Int), (Float, Float, Float, h), Float, Float, Float)
@@ -298,7 +310,7 @@ h:c_hoose := { s name ->
 l:s_tep := { s e ->
   e sm:i_s "tick" ? s h:t_ick 0.001 * f_loat sm:m_illis e
   e sm:i_s "click" ? s h:b_uild 2 t_ake sm:n_umbers e
-  e sm:i_s "choose" ? s h:b_uildAt f_loor 2 t_ake sm:n_umbers e
+  e sm:i_s "choose" ? s h:b_uildOn f_loor 2 t_ake sm:n_umbers e
   " " m_atch sm:t_ext e ? h:s_end s
   s h:c_hoose sm:t_ext e
 }
@@ -340,8 +352,10 @@ h:c_aption := { s ->
   name := d_isclose kind s_elect "archer" "fire" "ice"
   how := (@ f_ormat< "Gold {f_irst c}, lives {2 s_elect c}, wave {3 s_elect c} of {t_ally h:w_aves n}. Building: {name} ({f_loor f_irst kind s_elect tt} gold).") c_at h:f_ree n
   end := d_isclose (1 + l:s_tatus s) s_elect "" " The castle stands: every wave is beaten." " The gate has fallen." ""
-  said := d_isclose (1 + f_loor 6 s_elect n) s_elect h:said
+  again := f_loor 6 s_elect n
+  said := d_isclose (1 + again * again < 100) s_elect h:said
   0 < t_ally end ? how c_at end
+  again >= 100 ? how c_at " " c_at ("The " c_at name c_at " tower is chosen already: click open ground to build it.") wy:l_ine again - 99
   0 < t_ally said ? how c_at " " c_at said
   how c_at " 1 2 3 choose a tower, a click on open ground builds it, space sends a wave."
 }
