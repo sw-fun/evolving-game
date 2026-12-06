@@ -1640,6 +1640,64 @@ defaults drawn from the repositories above.
     or Esc) the gold left and the goods are the world's; it is never
     won, so a visit is no place won (the treasury counts places won).
 
+- D-NEW-castles. The two kingdoms' castles look different (D62's
+  "the two castles' looks and banners"). Each is a map file of its own,
+  `world/castle-lowlands.toml` and `world/castle-coast.toml`: a map as
+  any (lib/World), and the hour it is shown at, its ground's two
+  textures, the models of its walls and gate, its water's flow and
+  color, and the pieces that stand in it (a model, x z, a heading), all
+  read and checked by `lib/Castles.xtl` (a wrong field is "bad-castle",
+  naming the file and the field). A siege or a title shows one by the
+  kingdom's name: `world cl:p_icture kingdom` (the flat picture, its
+  scene inside), `world cl:s_cene kingdom`, `cl:v_iew` (a view, for a
+  mode to give as its own), `cl:b_anner kingdom` (the banner's model),
+  `cl:kingdoms` ("lowlands" "coast"). Golden:
+  `lib/expected/two-castles.out` (both castles' text, flat pictures and
+  scenes, and a bad file of each kind).
+  - The Lowlands (Blue-blood the Pure): the castle on the flat, its
+    look as it was (gray stone, the keep, watch towers, the village's
+    houses), a ring of wall on the plain, the river and the bridge
+    before it, at 14.5 under a clear sky. Its flags are blue and
+    yellow: the keep's and the watch towers' flags (red before) are
+    blue with a yellow band, and its banner (`banner-lowlands`) is a
+    blue flag with a yellow sun and fringe on a wooden pole with a
+    gold knob. The camp's red banner is the besiegers' and is as it
+    was.
+  - The Craggy Coast (Crimson the Cruel): a fortress of black stone
+    (`fortress`: a battered plinth, a great block, a taller tower,
+    turrets under steep black cones, windows lit from within, the
+    banner over it) on a mountain's top, its walls of black stone on
+    the cliffs (`wall-coast`, `gate-coast`: tall merlons, a portcullis,
+    Crimson's shield), round crag towers at their corners
+    (`crag-tower`); a village of longhouses (`longhouse`: tarred
+    timber, turf roofs, crossed gable boards) on the slope below; the
+    sea to the south and east with longships (`longship`: a striped
+    red and black sail, shields along its sides); the bridge to the
+    mainland and the sands beside it; at 16.5, a low red sun. Its
+    banner (`banner-coast`) hangs from a black crossbar on an iron
+    pole: red, a black band and a black diamond, two tails. The ground
+    is under stone and sand where the Lowlands' is under grass and
+    dirt.
+  - Sand is a tile kind (`,`, `w:kinds`' ninth, "sand"): low ground the
+    sea covers at high tide; no road runs over it yet. Both ways to the
+    coast's fortress are in its map, the bridge (a road) and the sands
+    beside it; the tide's rules (D62) are a later step.
+  - In the flat picture (lib/View) a castle's buildings, ships and
+    banners are drawn as shapes where they stand, not as figures: a
+    keep, a tower under a cone, a house under a gable, a ship under a
+    striped sail, a banner on its pole in its two colors. The banners
+    wave in the scene (their clip `idle`, the cloth swaying).
+  - Pieces made through the blender extension (`assets/Castle.xtl`,
+    D5, D13): `banner-lowlands`, `banner-coast`, `fortress`,
+    `crag-tower`, `wall-coast`, `gate-coast`, `longhouse`, `longship`,
+    18 to 182 KB each; the Coast's textures are black stone, tarred
+    timber and turf. The larger pieces' previews are drawn whole at a
+    scale of their own.
+  - To hook (the kingdoms' step): a siege or title shows
+    `cl:v_iew cl:r_ead world cl:f_ile kingdom`, kingdom the besieged
+    one's name, and a place a kingdom holds may fly `cl:b_anner
+    kingdom`.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

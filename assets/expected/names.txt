@@ -1,1 +1,1 @@
-walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue
+walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship

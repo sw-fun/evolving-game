@@ -25,10 +25,12 @@
 
 # :: Char
 ## A kind's letter in a map file, in the order of w:kinds.
-l:letters := ".~=:#^GS"
+l:letters := ".~=:#^GS,"
 # :: Box Char
-## The kinds of tile, by number.
-l:kinds := "ground" "water" "bridge" "road" "wall" "cliff" "gate" "entrance"
+## The kinds of tile, by number. Sand (,) is a shore's: low ground the
+## sea covers at high tide (docs/plan.md D62, the Craggy Coast's
+## sands); no road runs over it.
+l:kinds := "ground" "water" "bridge" "road" "wall" "cliff" "gate" "entrance" "sand"
 h:gate := 7
 h:entrance := 8
 ## The kinds a road runs over: bridge, road, gate, entrance.

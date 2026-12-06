@@ -9,7 +9,7 @@ units = "meters: one tile is 1 by 1; the origin at the middle of the base, on th
 up = "+Y in glTF (+Z in Blender)"
 front = "+Z in glTF (-Y in Blender)"
 clip-rate = 30
-preview = "PIECE.png: 256 by 256, RGBA, transparent, every piece at one scale"
+preview = "PIECE.png: 256 by 256, RGBA, transparent, every piece at one scale but the large ones (fortress, crag-tower, longship and the kingdoms' banners), shown whole"
 most-bytes = 262144
 
 [pieces.walker]
@@ -119,16 +119,16 @@ clips = []
 
 [pieces.watch]
 glb = "watch.glb"
-glb-sha256 = "6a9593c1263fdb7296cda7465ed3bf5b129f3f6bf32eddc89c84bdd57e252d95"
+glb-sha256 = "ce939ed868df95b900c43699e4e08fe14d5fd4b1485e33908fffaebd93a008d6"
 preview = "watch.png"
-preview-sha256 = "6623daa03095b42dedcc2dcd946280b003cfecc3d987314f5e2cf2eb2fca89c8"
+preview-sha256 = "f42cf3b14bab56e7158a4bc818123dfda9f9801ffa3a10e1b147b46e03ab95aa"
 clips = []
 
 [pieces.keep]
 glb = "keep.glb"
-glb-sha256 = "b312c882b2df7fa2f4eed1f029ab405d9ca281a5b30a0c7244e48f4a5d9605a4"
+glb-sha256 = "de5a726e7b09b8f3a44d0624bd4a11f9dbd7a838982274dccbc497a23b009c62"
 preview = "keep.png"
-preview-sha256 = "4c8b345fdaabb2162c9b689e431f0a70046c68e69b3c952e1b3a9a7559457047"
+preview-sha256 = "394243a253dfe9911c1fae2ee4116973aba91f808f5fccde346a4f50df9dc810"
 clips = []
 
 [pieces.cart]
@@ -177,4 +177,60 @@ glb = "hall-blue.glb"
 glb-sha256 = "aecd06040cb5a40c9a8bb7b19a5de572fc12767db93b211a348425fab7ba1d6b"
 preview = "hall-blue.png"
 preview-sha256 = "26fce9848cad7770cc972f4f8685b5f630d99432a9ba567b9d59659d6eb6124a"
+clips = []
+
+[pieces.banner-lowlands]
+glb = "banner-lowlands.glb"
+glb-sha256 = "c102f402f95bdef5c81835edd015d98232bbb55a0dfa8ff8504078ffdd4b76a3"
+preview = "banner-lowlands.png"
+preview-sha256 = "2512707fa4739ca418bb9d736efdb778dafda63f05176b2a8e0f7cfcb1f60046"
+clips = ["idle 2.0"]
+
+[pieces.banner-coast]
+glb = "banner-coast.glb"
+glb-sha256 = "53dacc26e899d282ecbd40a60fcb0ed10ff3cb29a3c91100493742c396d75034"
+preview = "banner-coast.png"
+preview-sha256 = "dd918a86c0c7d170171522f7c8811db09e983ead479a5621adb297d7ebc9943e"
+clips = ["idle 2.0"]
+
+[pieces.fortress]
+glb = "fortress.glb"
+glb-sha256 = "ca3ffb3fd4678ac9164cc97e8a538ce422aeabb009da1235d117955d59f924d9"
+preview = "fortress.png"
+preview-sha256 = "96c51cd04c802cd42290771868bccbe0c4460888f6332eb43b96e1d75fdb3a57"
+clips = []
+
+[pieces.crag-tower]
+glb = "crag-tower.glb"
+glb-sha256 = "9eb7282960efe2ef07746b3c6dcdd2353c16eccad9f34f766d52577da04a71e4"
+preview = "crag-tower.png"
+preview-sha256 = "264fb075f4c6f1afead4af2b87246c55ebc0378a99ee346c0dacf32d581f7c0d"
+clips = []
+
+[pieces.wall-coast]
+glb = "wall-coast.glb"
+glb-sha256 = "6445fa7869f8c7008e42a79ec2f472ba4508368d6f85461d93ae9996eea75bcf"
+preview = "wall-coast.png"
+preview-sha256 = "81825790a9d64c3307661cb73f3eaa0741d2879eab37a07c9ee9d23418d67dfa"
+clips = []
+
+[pieces.gate-coast]
+glb = "gate-coast.glb"
+glb-sha256 = "55899cfa11c3fba8388bbf09b24666a2a4fde408ad5a3e82787838e36c37c50a"
+preview = "gate-coast.png"
+preview-sha256 = "b630daa86a6aacafcddf9294ee61d81e819bc543d493b0abb9db15cc9845b211"
+clips = []
+
+[pieces.longhouse]
+glb = "longhouse.glb"
+glb-sha256 = "ee6f33b67a0beadcb30f101a8f4819d39e55b2f27eddf72bf3a930cb12f02bdc"
+preview = "longhouse.png"
+preview-sha256 = "fa12377b20607141ecc57c2e213445647d621c2093d6794c5e0e4a34478a7387"
+clips = []
+
+[pieces.longship]
+glb = "longship.glb"
+glb-sha256 = "068dafccbb0eddaf68b33bcaf4d42b8461c223991706436b12246195a7b6f8e1"
+preview = "longship.png"
+preview-sha256 = "a116c19347084adc190acb3592af14912f81f832f836e1d66d9ddde4f3b658ba"
 clips = []

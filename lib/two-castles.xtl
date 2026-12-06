@@ -1,0 +1,61 @@
+#!/usr/bin/env xetal
+## The two kingdoms' castles (lib/Castles, docs/plan.md D62), shown: the
+## castle of the Lowlands on the flat (Blue-blood the Pure's, its flags
+## blue and yellow) and the fortress of the Craggy Coast on its mountain
+## in the sea (Crimson the Cruel's, its flags red and black), each as a
+## siege or a title would show it, chosen by the kingdom's name. Their
+## goldens are this file's output (lib/expected/two-castles.out): each
+## castle's text, its flat picture and, inside it, its scene.
+"cl:" u_se< "Castles"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+# The kingdoms with a castle, and the banner each flies.
+cl:kingdoms
+_ := t:l_ines '{ k -> e_nclose (d_isclose k) c_at ": " c_at cl:b_anner d_isclose k } e_ach cl:kingdoms
+# A kingdom with no castle is an error that names it.
+'{ @ -> cl:b_anner "marsh" } []T_RAP '{ err -> []R_ECOVER []E_CODE err }
+'{ @ -> cl:b_anner "marsh" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
+# Its file, where a game's folder sees the world's maps.
+"../../world" cl:f_ile "coast"
+
+# A castle's file is read and checked; what is wrong with one is a
+# message naming the file and the field.
+(_, hour, ground, built, (flow, color), models, pieces) := cl:r_ead "fixtures/castle-small.toml"
+hour
+" " st:j_oin ground
+" " st:j_oin built
+flow
+color
+" " st:j_oin models
+pieces
+_ := t:l_ines '{ f -> e_nclose cl:p_roblem "fixtures/" c_at (d_isclose f) c_at ".toml" } e_ach "castle-small" "bad-castle-time" "bad-castle-ground" "bad-castle-built" "bad-castle-water" "bad-castle-model" "bad-castle-numbers" "bad-castle-word" "bad-castle-missing" "bad-tile"
+
+# Each castle, as text: its map, a piece as @, its name under it.
+lowlands := cl:v_iew cl:r_ead "../world" cl:f_ile "lowlands"
+coast := cl:v_iew cl:r_ead "../world" cl:f_ile "coast"
+vw:t_ext lowlands
+vw:t_ext coast
+
+# They look different. How many pieces of each model stand in each (a
+# keep, watch towers, houses, halls, stalls, blue and yellow banners;
+# a fortress, crag towers, longhouses, longships, red and black
+# banners), and the smoke.
+u:c_ount := { (_, models, _, _, _) -> t:l_ines '{ m -> e_nclose (d_isclose m) c_at " " c_at f_ormat '+ r_/ '{ n -> (d_isclose m) m_atch d_isclose n } e_ach models } e_ach cl:models }
+_ := u:c_ount lowlands
+_ := u:c_ount coast
+# Their scenes' first words a line: the light (an afternoon's; a low red
+# sun's), the ground under grass and dirt or under stone and sand, the
+# river or the sea, the walls and gate of gray stone or of black
+# (wall-coast, gate-coast), then the pieces, banners waving (idle).
+u:h_eads := { view -> t:l_ines '{ line -> e_nclose 40 t_ake d_isclose line } e_ach st:l_ines vw:s_cene view }
+_ := u:h_eads lowlands
+_ := u:h_eads coast
+
+# Their flat pictures, whole (the scene is in each, its metadata).
+vw:p_icture lowlands
+vw:p_icture coast
+# What a siege or a title calls, by the kingdom's name, is the same.
+("../world" cl:p_icture "coast") m_atch vw:p_icture coast
+("../world" cl:s_cene "lowlands") m_atch vw:s_cene lowlands

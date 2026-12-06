@@ -12,6 +12,7 @@
 ## Import: "cs:" u_se< "Castle"
 
 "bp:" u_se< "Bpy"
+"t:" u_se< "Text"
 
 ### Colors (red green blue, 0 to 1)
 
@@ -29,6 +30,17 @@ skin := 0.95 0.79 0.65
 hair := 0.3 0.2 0.12
 flat := 0.0 0.0 0.0
 one := 1.0 1.0 1.0
+## The two kingdoms' colors (docs/plan.md D62): the Lowlands' blue and
+## yellow; the Craggy Coast's red and black, its black stone, and the
+## fire behind its windows.
+azure := 0.13 0.27 0.68
+gold := 0.95 0.76 0.16
+crimson := 0.62 0.06 0.07
+sable := 0.07 0.06 0.07
+blackstone := 0.14 0.13 0.15
+slatecap := 0.13 0.12 0.15
+tar := 0.12 0.08 0.05
+glow := 1.0 0.55 0.2
 
 ### Materials
 
@@ -55,7 +67,8 @@ h:t_urned := { (part, name) z -> "skin(\"" c_at part c_at "\", \"" c_at name c_a
 ## Python baking the textures the pieces wear: dressed stone in
 ## courses, darker stone for lintels and copings, boards for a deck,
 ## darker timber, a door's planks, plaster (white, ochre, rose and
-## pale blue), roof tiles, slate and thatch.
+## pale blue), roof tiles, slate and thatch; and the Craggy Coast's
+## black stone, tarred timber and turf.
 l:textures := ((("stone", "bricks", stone, 0.52 0.55 0.6, 0.33 0.34 0.36, 4.0, 0.92) h:t_exture 0) c_at
   (("darkstone", "bricks", darkstone, 0.36 0.38 0.42, 0.25 0.26 0.28, 5.0, 0.95) h:t_exture 0) c_at
   (("planks", "boards", plank, 0.52 0.4 0.24, 0.2 0.15 0.09, 5.0, 0.8) h:t_exture 0) c_at
@@ -67,7 +80,10 @@ l:textures := ((("stone", "bricks", stone, 0.52 0.55 0.6, 0.33 0.34 0.36, 4.0, 0
   (("plaster-blue", "grain", 0.6 0.7 0.78, 0.5 0.6 0.68, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
   (("slate", "bricks", 0.36 0.38 0.44, 0.3 0.32 0.38, 0.18 0.19 0.22, 9.0, 0.8) h:t_exture 0) c_at
   (("rooftile", "bricks", 0.6 0.27 0.18, 0.5 0.22 0.15, 0.3 0.14 0.1, 7.0, 0.85) h:t_exture 0) c_at
-  ("thatch", "boards", 0.62 0.52 0.3, 0.52 0.43 0.24, 0.36 0.29 0.15, 14.0, 0.97) h:t_exture 0)
+  (("thatch", "boards", 0.62 0.52 0.3, 0.52 0.43 0.24, 0.36 0.29 0.15, 14.0, 0.97) h:t_exture 0) c_at
+  (("blackstone", "bricks", blackstone, 0.1 0.095 0.11, 0.04 0.035 0.045, 4.0, 0.95) h:t_exture 0) c_at
+  (("tar", "boards", tar, 0.09 0.06 0.04, 0.03 0.02 0.015, 6.0, 0.8) h:t_exture 0) c_at
+  ("turf", "grain", 0.34 0.4 0.2, 0.44 0.37 0.22, 0.5 0.5 0.5, 10.0, 0.97) h:t_exture 0)
 
 ### Keys
 
@@ -271,15 +287,16 @@ h:s_tall := { z ->
     ((("stall awning", 0.0 -0.05 0.84, 1.1 0.85 0.04, 14.0 0.0 0.0, 0.7 0.2 0.16, 0.0) bp:b_ox 0)) c_at
     ((("stall goods 1", -0.25 -0.22 0.44, 0.16 0.14 0.1, flat, 0.75 0.55 0.2, 0.0) bp:b_ox 0) c_at ("stall goods 2", 0.2 -0.22 0.43, 0.2 0.12 0.08, flat, 0.4 0.55 0.3, 0.0) bp:b_ox 0))
 }
-## A watch tower: round, of stone, under a cone of tiles, a flag on it.
+## A watch tower: round, of stone, under a cone of tiles, a flag on it
+## (the Lowlands': blue, a band of yellow across it).
 h:w_atch := { z ->
   ((bp:p_iece "watch") c_at
     ((("watch shaft", 0.0 0.0 1.3, 0.45 0.45 2.6, flat, stone, 0.0) bp:c_ylinder 0) c_at (("watch shaft", "stone") h:s_kin 0)) c_at
     ((("watch ring", 0.0 0.0 2.6, 0.5 0.06, flat, darkstone, 0.0) bp:t_orus 0) c_at (("watch cone", 0.0 0.0 3.05, 0.56 0.0 0.9, flat, 0.55 0.24 0.16, 0.0) bp:c_one 0)) c_at
-    ((("watch pole", 0.0 0.0 3.8, 0.015 0.015 0.7, flat, iron, 0.0) bp:c_ylinder 0) c_at ("watch flag", 0.18 0.0 4.0, 0.34 0.02 0.2, flat, red, 0.0) bp:b_ox 0))
+    ((("watch pole", 0.0 0.0 3.8, 0.015 0.015 0.7, flat, iron, 0.0) bp:c_ylinder 0) c_at (("watch flag", 0.18 0.0 4.0, 0.34 0.02 0.2, flat, azure, 0.0) bp:b_ox 0) c_at ("watch band", 0.18 0.0 4.0, 0.34 0.03 0.05, flat, gold, 0.0) bp:b_ox 0))
 }
 ## The keep: a great square tower of stone with a turret at each corner
-## and a banner over it.
+## and a banner over it (the Lowlands': blue, a band of yellow across it).
 h:k_eep := { z ->
   t_urret := { (n, x, y) z1 ->
     ((("keep turret " c_at n, x c_at y c_at 2.4, 0.42 0.42 4.8, flat, stone, 0.0) bp:c_ylinder 0) c_at (("keep turret " c_at n, "stone") h:s_kin 0) c_at
@@ -290,7 +307,7 @@ h:k_eep := { z ->
     ((("keep course", 0.0 0.0 4.0, 2.76 2.76 0.14, flat, darkstone, 0.0) bp:b_ox 0) c_at (("keep course", "darkstone") h:s_kin 0)) c_at
     ((("keep door", 0.0 -1.31 0.5, 0.5 0.04 1.0, flat, door, 0.0) bp:b_ox 0)) c_at
     (("1", -1.3, -1.3) t_urret 0) c_at (("2", 1.3, -1.3) t_urret 0) c_at (("3", -1.3, 1.3) t_urret 0) c_at (("4", 1.3, 1.3) t_urret 0) c_at
-    ((("keep pole", 0.0 0.0 4.9, 0.03 0.03 1.6, flat, iron, 0.0) bp:c_ylinder 0) c_at ("keep banner", 0.4 0.0 5.3, 0.76 0.03 0.5, flat, red, 0.0) bp:b_ox 0))
+    ((("keep pole", 0.0 0.0 4.9, 0.03 0.03 1.6, flat, iron, 0.0) bp:c_ylinder 0) c_at (("keep banner", 0.4 0.0 5.3, 0.76 0.03 0.5, flat, azure, 0.0) bp:b_ox 0) c_at ("keep band", 0.4 0.0 5.3, 0.76 0.04 0.1, flat, gold, 0.0) bp:b_ox 0))
 }
 
 ### The camp
@@ -376,14 +393,161 @@ h:g_ate := { z ->
     ((("gate doors", "doorwood") h:t_urned 0) c_at ("gate sill", "darkstone") h:s_kin 0))
 }
 
+### The two kingdoms
+
+## Their banners (docs/plan.md D62), each on its own pole, its cloth
+## hung in a group that sways in idle. The Lowlands' (Blue-blood the
+## Pure's) is a flag flown from the pole: blue, a yellow sun in it, a
+## yellow fringe, a gold knob on the pole. The Craggy Coast's (Crimson
+## the Cruel's) hangs from a black crossbar on a taller iron pole with a
+## spike: red, a black band across its head and a black diamond, two
+## tails.
+h:b_annerLowlands := { z ->
+  p := "banner-lowlands"
+  ((bp:p_iece p) c_at
+    ((p c_at " pole", 0.0 0.0 1.2, 0.025 0.025 2.4, flat, beam, 0.0) bp:c_ylinder 0) c_at
+    ((p c_at " knob", 0.0 0.0 2.44, 0.05 0.05 0.05, flat, gold, 0.4) bp:s_phere 0) c_at
+    ((p c_at " flag", 0.0 0.0 2.32, flat) bp:g_roup 0) c_at
+    ((p c_at " field", 0.3 0.0 -0.25, 0.56 0.02 0.48, flat, azure, 0.0) bp:b_ox 0) c_at
+    ((p c_at " sun", 0.3 0.0 -0.23, 0.12 0.12 0.032, 90.0 0.0 0.0, gold, 0.2) bp:c_ylinder 0) c_at
+    ((p c_at " fringe", 0.3 0.0 -0.5, 0.56 0.03 0.04, flat, gold, 0.0) bp:b_ox 0) c_at
+    bp:ungroup c_at
+    (p c_at " flag", "idle", "rotation", flat, 0.0 0.0 18.0, idle, sway) h:k_ey 0)
+}
+h:b_annerCoast := { z ->
+  p := "banner-coast"
+  ((bp:p_iece p) c_at
+    ((p c_at " pole", 0.0 0.0 1.4, 0.03 0.03 2.8, flat, iron, 0.0) bp:c_ylinder 0) c_at
+    ((p c_at " spike", 0.0 0.0 2.9, 0.045 0.0 0.2, flat, iron, 0.0) bp:c_one 0) c_at
+    ((p c_at " flag", 0.0 -0.06 2.6, flat) bp:g_roup 0) c_at
+    ((p c_at " bar", 0.0 0.0 0.0, 0.64 0.04 0.04, flat, sable, 0.0) bp:b_ox 0) c_at
+    ((p c_at " field", 0.0 0.0 -0.46, 0.54 0.02 0.88, flat, crimson, 0.0) bp:b_ox 0) c_at
+    ((p c_at " band", 0.0 0.0 -0.14, 0.54 0.03 0.12, flat, sable, 0.0) bp:b_ox 0) c_at
+    ((p c_at " mark", 0.0 0.0 -0.52, 0.16 0.034 0.22, flat, sable, 0.0) bp:o_ctahedron 0) c_at
+    ((p c_at " tail 1", -0.15 0.0 -1.0, 0.22 0.02 0.22, flat, crimson, 0.0) bp:b_ox 0) c_at
+    ((p c_at " tail 2", 0.15 0.0 -1.0, 0.22 0.02 0.22, flat, crimson, 0.0) bp:b_ox 0) c_at
+    bp:ungroup c_at
+    (p c_at " flag", "idle", "rotation", flat, 0.0 8.0 0.0, idle, sway) h:k_ey 0)
+}
+## The Craggy Coast's fortress, after the keep on its crag
+## (docs/images/block-castle-keep.jpg): black stone on a battered
+## plinth, a great block with merlons on its corbel course, a taller
+## tower rising from it, round turrets under steep black cones at its
+## front corners and one behind, narrow windows with fire behind them,
+## an iron door, and Crimson's banner over the tower. About three tiles
+## square and nine tall, its door toward -y.
+h:f_ortress := { z ->
+  p := "fortress"
+  b_lock := { (n, at, size) z1 -> ((p c_at " " c_at n, at, size, flat, blackstone, 0.0) bp:b_ox 0) c_at (p c_at " " c_at n, "blackstone") h:s_kin 0 }
+  t_ooth := { (n, x, y, h) z1 -> (p c_at " merlon " c_at n, x c_at y c_at h, 0.22 0.22 0.28, flat, blackstone, 0.0) bp:b_ox 0 }
+  t_eeth := { (n, xs, ys, h) z1 -> t:j_oin '{ i -> e_nclose (n c_at f_ormat i, i s_elect xs, i s_elect ys, h) t_ooth 0 } e_ach r_ange t_ally xs }
+  l_it := { (n, at, size) z1 -> (p c_at " window " c_at n, at, size, flat, glow, 2.5) bp:b_ox 0 }
+  t_urret := { (n, x, y, tall) z1 ->
+    (((p c_at " turret " c_at n, x c_at y c_at tall / 2.0, 0.45 0.45 c_at tall, flat, blackstone, 0.0) bp:c_ylinder 0) c_at ((p c_at " turret " c_at n, "blackstone") h:s_kin 0) c_at
+      ((p c_at " ring " c_at n, x c_at y c_at tall, 0.48 0.05, flat, sable, 0.0) bp:t_orus 0) c_at
+      (p c_at " cap " c_at n, x c_at y c_at tall + 0.7, 0.55 0.0 1.4, flat, slatecap, 0.0) bp:c_one 0)
+  }
+  front := -1.25 -0.75 -0.25 0.25 0.75 1.25
+  side := -0.6 0.0 0.6
+  ((bp:p_iece p) c_at (("plinth", 0.0 0.0 0.35, 3.1 2.9 0.7) b_lock 0) c_at (("body", 0.0 0.0 2.3, 2.7 2.4 3.3) b_lock 0) c_at
+    (("course", 0.0 0.0 4.03, 2.9 2.6 0.16) b_lock 0) c_at
+    (("front ", front, 6 r_eshape -1.2, 4.25) t_eeth 0) c_at (("back ", front, 6 r_eshape 1.2, 4.25) t_eeth 0) c_at
+    (("west ", 3 r_eshape -1.35, side, 4.25) t_eeth 0) c_at (("east ", 3 r_eshape 1.35, side, 4.25) t_eeth 0) c_at
+    (("tower", 0.35 0.35 5.5, 1.4 1.4 3.1) b_lock 0) c_at (("tower course", 0.35 0.35 7.1, 1.6 1.6 0.14) b_lock 0) c_at
+    (("top ", -0.27 0.35 0.97 -0.27 0.35 0.97 -0.27 0.97, -0.27 -0.27 -0.27 0.97 0.97 0.97 0.35 0.35, 7.3) t_eeth 0) c_at
+    (("1", -1.35, -1.2, 5.0) t_urret 0) c_at (("2", 1.35, -1.2, 5.0) t_urret 0) c_at (("3", -1.35, 1.2, 4.4) t_urret 0) c_at
+    (("1", -0.6 -1.215 2.2, 0.14 0.04 0.34) l_it 0) c_at (("2", 0.6 -1.215 2.2, 0.14 0.04 0.34) l_it 0) c_at
+    (("3", -0.6 -1.215 3.3, 0.14 0.04 0.34) l_it 0) c_at (("4", 0.6 -1.215 3.3, 0.14 0.04 0.34) l_it 0) c_at
+    (("5", 0.35 -0.365 6.2, 0.16 0.04 0.42) l_it 0) c_at (("6", 1.365 0.0 2.8, 0.04 0.14 0.34) l_it 0) c_at
+    ((p c_at " door", 0.0 -1.22 1.15, 0.6 0.05 1.0, flat, iron, 0.0) bp:b_ox 0) c_at
+    ((p c_at " pole", 0.35 0.35 7.9, 0.03 0.03 1.5, flat, iron, 0.0) bp:c_ylinder 0) c_at
+    ((p c_at " banner", 0.75 0.35 8.3, 0.75 0.03 0.45, flat, crimson, 0.0) bp:b_ox 0) c_at
+    (p c_at " band", 0.75 0.35 8.42, 0.75 0.04 0.1, flat, sable, 0.0) bp:b_ox 0)
+}
+## A round tower of the fortress's black stone, for the corners of its
+## cliff walls: a battered foot, a corbel ring, a steep black cone, two
+## lit slits toward -y.
+h:c_ragTower := { z ->
+  p := "crag-tower"
+  ((bp:p_iece p) c_at
+    ((p c_at " foot", 0.0 0.0 0.2, 0.62 0.5 0.4, flat, blackstone, 0.0) bp:c_one 0) c_at
+    ((p c_at " shaft", 0.0 0.0 1.5, 0.48 0.48 3.0, flat, blackstone, 0.0) bp:c_ylinder 0) c_at ((p c_at " shaft", "blackstone") h:s_kin 0) c_at
+    ((p c_at " ring", 0.0 0.0 3.0, 0.52 0.07, flat, sable, 0.0) bp:t_orus 0) c_at
+    ((p c_at " cone", 0.0 0.0 3.7, 0.6 0.0 1.4, flat, slatecap, 0.0) bp:c_one 0) c_at
+    ((p c_at " slit 1", 0.0 -0.47 1.5, 0.1 0.06 0.3, flat, glow, 2.5) bp:b_ox 0) c_at
+    (p c_at " slit 2", 0.0 -0.47 2.4, 0.1 0.06 0.3, flat, glow, 2.5) bp:b_ox 0)
+}
+## The Craggy Coast's wall and gate, as the realm's (a length of wall
+## two tiles' steps high; two posts, a lintel and doors) but of black
+## stone: tall narrow merlons, a portcullis of black iron before the
+## doors and Crimson's shield over them.
+h:w_allCoast := { z ->
+  p := "wall-coast"
+  m_erlon := { (n, x) z1 -> (p c_at " merlon " c_at n, x c_at -0.38 2.16, 0.2 0.24 0.32, flat, blackstone, 0.0) bp:b_ox 0 }
+  ((bp:p_iece p) c_at ((p c_at " block", 0.0 0.0 1.0, 1.0 1.0 2.0, flat, blackstone, 0.0) bp:b_ox 0) c_at ((p c_at " block", "blackstone") h:s_kin 0) c_at
+    ((p c_at " course", 0.0 0.0 1.96, 1.04 1.04 0.08, flat, sable, 0.0) bp:b_ox 0) c_at
+    (("1", -0.36) m_erlon 0) c_at (("2", 0.0) m_erlon 0) c_at ("3", 0.36) m_erlon 0)
+}
+h:g_ateCoast := { z ->
+  p := "gate-coast"
+  b_ar := { (n, at, size) z1 -> (p c_at " bar " c_at n, at, size, flat, sable, 0.0) bp:b_ox 0 }
+  ((bp:p_iece p) c_at
+    ((p c_at " post 1", -0.4 0.0 1.0, 0.2 1.0 2.0, flat, blackstone, 0.0) bp:b_ox 0) c_at ((p c_at " post 1", "blackstone") h:s_kin 0) c_at
+    ((p c_at " post 2", 0.4 0.0 1.0, 0.2 1.0 2.0, flat, blackstone, 0.0) bp:b_ox 0) c_at ((p c_at " post 2", "blackstone") h:s_kin 0) c_at
+    ((p c_at " lintel", 0.0 0.0 1.8, 0.6 1.0 0.4, flat, blackstone, 0.0) bp:b_ox 0) c_at ((p c_at " lintel", "blackstone") h:s_kin 0) c_at
+    ((p c_at " doors", 0.0 0.1 0.8, 0.6 0.08 1.6, flat, door, 0.0) bp:b_ox 0) c_at ((p c_at " doors", "doorwood") h:t_urned 0) c_at
+    (("1", -0.21 -0.1 0.8, 0.03 0.03 1.6) b_ar 0) c_at (("2", -0.07 -0.1 0.8, 0.03 0.03 1.6) b_ar 0) c_at
+    (("3", 0.07 -0.1 0.8, 0.03 0.03 1.6) b_ar 0) c_at (("4", 0.21 -0.1 0.8, 0.03 0.03 1.6) b_ar 0) c_at
+    (("5", 0.0 -0.1 0.5, 0.6 0.03 0.03) b_ar 0) c_at (("6", 0.0 -0.1 1.1, 0.6 0.03 0.03) b_ar 0) c_at
+    ((p c_at " shield", 0.0 -0.52 1.8, 0.26 0.04 0.3, flat, crimson, 0.0) bp:b_ox 0) c_at
+    (p c_at " mark", 0.0 -0.545 1.8, 0.1 0.03 0.14, flat, sable, 0.0) bp:o_ctahedron 0)
+}
+## The raiders' longhouse, for the village under the fortress: walls of
+## tarred timber on a stone footing, a steep roof of turf, crossed
+## gable boards over its door (toward -y), two shields on its side.
+h:l_onghouse := { z ->
+  p := "longhouse"
+  ((bp:p_iece p) c_at
+    ((p c_at " footing", 0.0 0.0 0.03, 0.86 1.66 0.06, flat, darkstone, 0.0) bp:b_ox 0) c_at
+    ((p c_at " walls", 0.0 0.0 0.29, 0.8 1.6 0.46, flat, tar, 0.0) bp:b_ox 0) c_at ((p c_at " walls", "tar") h:t_urned 0) c_at
+    ((p c_at " roof", 0.52, 0.86, 0.52, 0.62, "turf") h:r_oof 0) c_at
+    ((p c_at " gable 1", -0.08 -0.88 1.18, 0.05 0.04 0.42, 0.0 32.0 0.0, tar, 0.0) bp:b_ox 0) c_at
+    ((p c_at " gable 2", 0.08 -0.88 1.18, 0.05 0.04 0.42, 0.0 -32.0 0.0, tar, 0.0) bp:b_ox 0) c_at
+    ((p c_at " door", 0.0 -0.815 0.24, 0.22 0.03 0.4, flat, door, 0.0) bp:b_ox 0) c_at
+    ((p c_at " shield 1", -0.415 -0.3 0.32, 0.11 0.11 0.03, 0.0 90.0 0.0, crimson, 0.0) bp:c_ylinder 0) c_at
+    (p c_at " shield 2", -0.415 0.3 0.32, 0.11 0.11 0.03, 0.0 90.0 0.0, sable, 0.0) bp:c_ylinder 0)
+}
+## A longship, the raiders' (the sea brings them): a tarred hull pointed
+## at both ends with a curled stem and stern, a mast and yard, a square
+## sail striped red and black, shields along each side. Its bow toward
+## -y; about three tiles long. It floats where it stands on the sea's
+## bed.
+h:l_ongship := { z ->
+  p := "longship"
+  v := 11 3 r_eshape 0.0 -1.6 0.78  0.0 1.6 0.78  -0.38 -1.0 0.45  0.38 -1.0 0.45  0.0 -1.0 0.0  -0.42 0.0 0.42  0.42 0.0 0.42  0.0 0.0 -0.05  -0.38 1.0 0.45  0.38 1.0 0.45  0.0 1.0 0.0
+  f := 18 3 r_eshape 0 2 4  2 5 7  2 7 4  5 8 10  5 10 7  8 1 10  0 4 3  3 7 6  3 4 7  6 10 9  6 7 10  9 10 1  0 3 2  2 3 6  2 6 5  5 6 9  5 9 8  8 9 1
+  y := -0.7 -0.35 0.0 0.35 0.7
+  colors := 5 3 r_eshape crimson c_at sable c_at gold c_at sable c_at crimson
+  s_hield := { (n, x, i) z1 -> (p c_at " shield " c_at n c_at f_ormat i, x c_at (i s_elect y) c_at 0.42, 0.11 0.11 0.03, 0.0 90.0 0.0, i s_elect colors, 0.0) bp:c_ylinder 0 }
+  ((bp:p_iece p) c_at ((p c_at " hull", 0.0 0.0 0.0, v, f, flat, tar, 0.0) bp:m_esh 0) c_at ((p c_at " hull", "tar") h:s_kin 0) c_at
+    ((p c_at " stem", 0.0 -1.7 0.98, 0.05 0.0 0.38, -35.0 0.0 0.0, tar, 0.0) bp:c_one 0) c_at
+    ((p c_at " stern", 0.0 1.7 0.98, 0.05 0.0 0.38, 35.0 0.0 0.0, tar, 0.0) bp:c_one 0) c_at
+    ((p c_at " mast", 0.0 0.0 1.4, 0.035 0.035 2.0, flat, beam, 0.0) bp:c_ylinder 0) c_at
+    ((p c_at " yard", 0.0 0.0 2.25, 1.5 0.05 0.05, flat, beam, 0.0) bp:b_ox 0) c_at
+    ((p c_at " sail", 0.0 0.06 1.65, 1.36 0.03 1.1, flat, crimson, 0.0) bp:b_ox 0) c_at
+    ((p c_at " stripe 1", -0.34 0.06 1.65, 0.22 0.04 1.1, flat, sable, 0.0) bp:b_ox 0) c_at
+    ((p c_at " stripe 2", 0.34 0.06 1.65, 0.22 0.04 1.1, flat, sable, 0.0) bp:b_ox 0) c_at
+    (t:j_oin '{ i -> e_nclose ("west ", -0.43, i) s_hield 0 } e_ach r_ange 5) c_at t:j_oin '{ i -> e_nclose ("east ", 0.43, i) s_hield 0 } e_ach r_ange 5)
+}
+
 ### The pieces
 
 # :: Char
 ## The pieces' names, a space between: the files are NAME.glb.
-l:names := "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue"
+l:names := "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship"
 # :: Box Char
 ## The same, a text each.
-l:list := "walker" "ground" "water" "bridge" "wall" "gate" "archer" "fire" "ice" "runner" "brute" "shield" "house" "hall" "stall" "watch" "keep" "cart" "tent" "campfire" "banner" "house-ochre" "house-rose" "hall-blue"
+l:list := "walker" "ground" "water" "bridge" "wall" "gate" "archer" "fire" "ice" "runner" "brute" "shield" "house" "hall" "stall" "watch" "keep" "cart" "tent" "campfire" "banner" "house-ochre" "house-rose" "hall-blue" "banner-lowlands" "banner-coast" "fortress" "crag-tower" "wall-coast" "gate-coast" "longhouse" "longship"
 # :: Char -> Char
 ## Python making the piece NAME and keying its clips; "" for another
 ## name.
@@ -412,16 +576,26 @@ l:m_odel := { name ->
   name m_atch "house-ochre" ? h:h_ouseOchre 0
   name m_atch "house-rose" ? h:h_ouseRose 0
   name m_atch "hall-blue" ? h:h_allBlue 0
+  name m_atch "banner-lowlands" ? h:b_annerLowlands 0
+  name m_atch "banner-coast" ? h:b_annerCoast 0
+  name m_atch "fortress" ? h:f_ortress 0
+  name m_atch "crag-tower" ? h:c_ragTower 0
+  name m_atch "wall-coast" ? h:w_allCoast 0
+  name m_atch "gate-coast" ? h:g_ateCoast 0
+  name m_atch "longhouse" ? h:l_onghouse 0
+  name m_atch "longship" ? h:l_ongship 0
   ""
 }
 # :: Char -> Box Char
 ## A piece's clips, by name, each a name and its seconds: idle and
 ## walk for the walker, idle and fire for a tower, idle, walk and hit
-## for an enemy, none for a tile.
+## for an enemy, idle for a kingdom's banner (its cloth sways), none
+## for a tile.
 l:c_lips := { name ->
   name m_atch "walker" ? "idle 2.0" "walk 1.0"
   (e_nclose name) m_ember? "archer" "fire" "ice" ? "idle 2.0" "fire 0.4"
   (e_nclose name) m_ember? "runner" "brute" "shield" ? "idle 2.0" "walk 1.0" "hit 0.3"
+  (e_nclose name) m_ember? "banner-lowlands" "banner-coast" ? 1 r_eshape e_nclose "idle 2.0"
   0 t_ake "idle 2.0" "walk 1.0"
 }
 # :: Char -> Char
@@ -433,11 +607,13 @@ l:e_xport := { name -> (l:m_odel name) c_at (bp:e_xportPiece name) c_at bp:c_lip
 ## then writing out/clips.txt:
 ## each piece's name and, under it, its clips as read back from its
 ## file.
-l:all := l:skins c_at l:textures c_at (l:e_xport "walker") c_at (l:e_xport "ground") c_at (l:e_xport "water") c_at (l:e_xport "bridge") c_at (l:e_xport "wall") c_at (l:e_xport "gate") c_at (l:e_xport "archer") c_at (l:e_xport "fire") c_at (l:e_xport "ice") c_at (l:e_xport "runner") c_at (l:e_xport "brute") c_at (l:e_xport "shield") c_at (l:e_xport "house") c_at (l:e_xport "hall") c_at (l:e_xport "stall") c_at (l:e_xport "watch") c_at (l:e_xport "keep") c_at (l:e_xport "cart") c_at (l:e_xport "tent") c_at (l:e_xport "campfire") c_at (l:e_xport "banner") c_at (l:e_xport "house-ochre") c_at (l:e_xport "house-rose") c_at (l:e_xport "hall-blue") c_at "with open(os.path.join(out, \"clips.txt\"), \"w\") as f:\n    for n in \"" c_at l:names c_at "\".split():\n        f.write(n + \"\\n\" + open(os.path.join(out, n + \"-clips.txt\")).read())\n"
+l:all := l:skins c_at l:textures c_at (l:e_xport "walker") c_at (l:e_xport "ground") c_at (l:e_xport "water") c_at (l:e_xport "bridge") c_at (l:e_xport "wall") c_at (l:e_xport "gate") c_at (l:e_xport "archer") c_at (l:e_xport "fire") c_at (l:e_xport "ice") c_at (l:e_xport "runner") c_at (l:e_xport "brute") c_at (l:e_xport "shield") c_at (l:e_xport "house") c_at (l:e_xport "hall") c_at (l:e_xport "stall") c_at (l:e_xport "watch") c_at (l:e_xport "keep") c_at (l:e_xport "cart") c_at (l:e_xport "tent") c_at (l:e_xport "campfire") c_at (l:e_xport "banner") c_at (l:e_xport "house-ochre") c_at (l:e_xport "house-rose") c_at (l:e_xport "hall-blue") c_at (l:e_xport "banner-lowlands") c_at (l:e_xport "banner-coast") c_at (l:e_xport "fortress") c_at (l:e_xport "crag-tower") c_at (l:e_xport "wall-coast") c_at (l:e_xport "gate-coast") c_at (l:e_xport "longhouse") c_at (l:e_xport "longship") c_at "with open(os.path.join(out, \"clips.txt\"), \"w\") as f:\n    for n in \"" c_at l:names c_at "\".split():\n        f.write(n + \"\\n\" + open(os.path.join(out, n + \"-clips.txt\")).read())\n"
 # :: Int -> Char
 ## Python rendering each piece alone as out/NAME.png, size pixels
 ## square on a transparent ground, from the front a little to the right
-## and above, every piece at one scale.
+## and above, every piece at one scale (2.6 m across) but the larger
+## pieces of the Craggy Coast and the kingdoms' banners, each shown
+## whole at a scale of its own.
 l:s_tills := { size ->
-  "cam = bpy.data.cameras.new(\"still\")\ncam.type = \"ORTHO\"\ncam.ortho_scale = 2.6\neye = bpy.data.objects.new(\"still\", cam)\nscene.collection.objects.link(eye)\neye.location = (1.6, -3.2, 2.6)\naim = bpy.data.objects.new(\"aim\", None)\nscene.collection.objects.link(aim)\naim.location = (0.0, 0.0, 0.9)\nlook = eye.constraints.new(\"TRACK_TO\")\nlook.target = aim\nlook.track_axis = \"TRACK_NEGATIVE_Z\"\nlook.up_axis = \"UP_Y\"\nscene.camera = eye\nscene.render.film_transparent = True\nscene.render.resolution_x = scene.render.resolution_y = " c_at (f_ormat size) c_at "\nfor n in \"" c_at l:names c_at "\".split():\n    for m in \"" c_at l:names c_at "\".split():\n        o = bpy.data.objects[m]\n        for p in [o] + list(o.children_recursive):\n            p.hide_render = m != n\n    scene.render.image_settings.file_format = \"PNG\"\n    scene.render.image_settings.color_mode = \"RGBA\"\n    scene.render.filepath = os.path.join(out, n + \".png\")\n    bpy.ops.render.render(write_still=True)\n"
+  "cam = bpy.data.cameras.new(\"still\")\ncam.type = \"ORTHO\"\ncam.ortho_scale = 2.6\neye = bpy.data.objects.new(\"still\", cam)\nscene.collection.objects.link(eye)\neye.location = (1.6, -3.2, 2.6)\naim = bpy.data.objects.new(\"aim\", None)\nscene.collection.objects.link(aim)\naim.location = (0.0, 0.0, 0.9)\nwhole = {\"fortress\": (10.5, 4.3), \"crag-tower\": (5.2, 2.2), \"longship\": (4.4, 1.0), \"banner-lowlands\": (3.4, 1.4), \"banner-coast\": (3.6, 1.5)}\nlook = eye.constraints.new(\"TRACK_TO\")\nlook.target = aim\nlook.track_axis = \"TRACK_NEGATIVE_Z\"\nlook.up_axis = \"UP_Y\"\nscene.camera = eye\nscene.render.film_transparent = True\nscene.render.resolution_x = scene.render.resolution_y = " c_at (f_ormat size) c_at "\nfor n in \"" c_at l:names c_at "\".split():\n    for m in \"" c_at l:names c_at "\".split():\n        o = bpy.data.objects[m]\n        for p in [o] + list(o.children_recursive):\n            p.hide_render = m != n\n    s, h = whole.get(n, (2.6, 0.9))\n    k = s / 2.6\n    cam.ortho_scale = s\n    aim.location = (0.0, 0.0, h)\n    eye.location = (1.6 * k, -3.2 * k, h + 1.7 * k)\n    scene.render.image_settings.file_format = \"PNG\"\n    scene.render.image_settings.color_mode = \"RGBA\"\n    scene.render.filepath = os.path.join(out, n + \".png\")\n    bpy.ops.render.render(write_still=True)\n"
 }

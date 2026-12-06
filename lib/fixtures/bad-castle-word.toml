@@ -1,0 +1,8 @@
+name = ["A small castle"]
+tiles = ["S:~,", ".:=G", "..~^"]
+heights = ["0000", "0011", "0002"]
+time = ["12"]
+ground = ["grass", "sand"]
+built = ["wall", "gate-coast"]
+water = ["0.1 0.0", "#336699"]
+pieces = ["keep 1.5 north 0 1"]

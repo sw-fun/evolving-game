@@ -1,0 +1,103 @@
+# The fortress of the Craggy Coast (Crimson the Cruel; docs/plan.md
+# D62): a fortress of black stone on a mountain's top, its walls on the
+# cliffs, above a village of longhouses on the slope; the mountain
+# stands in the sea, and the road from the mainland (S) reaches it by a
+# bridge at high tide, or on foot across the sands (,) at low tide. The
+# raiders' longships lie in the sea to the east. Its flags are red and
+# black. Read and checked by lib/World.xtl as any map (its letters are
+# in battlefield.toml; , is sand) and by lib/Castles.xtl (the rest).
+name = ["The fortress of the Craggy Coast"]
+tiles = [
+  "^^^^^^^^^^^^^^^^^^^^^^^^~~~~~~",
+  "^^^^^^^^^^^^^^^^^^^^^^^^~~~~~~",
+  "^^^^^##############^^^^^~~~~~~",
+  "^^^^^#............#^^^^^~~~~~~",
+  "^^^^^#............#^^^^^~~~~~~",
+  "^^^^^#............#^^^^^~~~~~~",
+  "^^^^^#............#^^^^^~~~~~~",
+  "^^^^^#######G######^^^^^~~~~~~",
+  "^^^^........:.......^^^^~~~~~~",
+  "^^^.........:........^^^~~~~~~",
+  "^^^.....:::::........^^^~~~~~~",
+  "^^......:............^^^~~~~~~",
+  "^^......:::::::.......^^~~~~~~",
+  "^^............:.......^^~~~~~~",
+  "^...........:::.......^^~~~~~~",
+  "~~,,,,,,,,~~=~~~~~~~~~~~~~~~~~",
+  "~,,,,,,,,,~~=~~~~~~~~~~~~~~~~~",
+  "~~,,,,,,,,,~=~~~~~~~~~~~~~~~~~",
+  "~~~,,,,,,,,~=~~~~~~~~~~~~~~~~~",
+  "............:...........~~~~~~",
+  "............::::::......~~~~~~",
+  ".................:......~~~~~~",
+  ".................:......~~~~~~",
+  ".................S......~~~~~~",
+]
+heights = [
+  "888888888888888888888888000000",
+  "888888888888888888888888000000",
+  "888889999999999999988888000000",
+  "888889555555555555988888000000",
+  "888889555555555555988888000000",
+  "888889555555555555988888000000",
+  "888889555555555555988888000000",
+  "888889999999599999988888000000",
+  "777755555555555555557777000000",
+  "666444444444444444444666000000",
+  "666444444444444444444666000000",
+  "553333333333333333333555000000",
+  "553333333333333333333355000000",
+  "442222222222222222222244000000",
+  "311111111111111111111133000000",
+  "000000000000100000000000000000",
+  "000000000000100000000000000000",
+  "000000000000100000000000000000",
+  "000000000000100000000000000000",
+  "111111111111111111111111000000",
+  "111111111111111111111111000000",
+  "111111111111111111111111000000",
+  "111111111111111111111111000000",
+  "111111111111111111111111000000",
+]
+# The hour it is shown at (lib/Sky): late afternoon, the sun low and red.
+time = ["16.5"]
+# The ground's two textures: bare rock, and sand where the ground is
+# worn (roads, the sea's bed) or sand.
+ground = ["stone", "sand"]
+# Its walls and gate are of black stone (the models for its wall and
+# gate tiles, assets/Castle.xtl).
+built = ["wall-coast", "gate-coast"]
+# Its water: the sea's slow drift (tiles a second east and south) and
+# its color, darker than a river's.
+water = ["0.06 0.03", "#2a5470"]
+# What stands in the fortress, a piece a line: its model (assets/
+# Castle.xtl), where it stands (x east, z south, in tiles from the
+# map's north-west corner) and the way it faces (hx hz). A piece on a
+# wall stands on the wall's walk. Banners wave (their clip idle).
+pieces = [
+  "fortress 12.5 5 0 1",
+  "crag-tower 5.5 2.5 0 1",
+  "crag-tower 18.5 2.5 0 1",
+  "crag-tower 5.5 7.5 0 1",
+  "crag-tower 18.5 7.5 0 1",
+  "banner-coast 10.5 7.5 0 1",
+  "banner-coast 14.5 7.5 0 1",
+  "banner-coast 8.5 2.5 0 1",
+  "banner-coast 16.5 2.5 0 1",
+  "banner-coast 11.4 14.6 0 1",
+  "banner-coast 11.4 19.4 0 1",
+  "longhouse 8 9.5 0 1",
+  "longhouse 16.5 9.4 0 1",
+  "longhouse 5.5 11.5 1 0",
+  "longhouse 14 11.6 1 0",
+  "longhouse 18.6 11.8 0 1",
+  "longhouse 6 13.6 1 0",
+  "longhouse 10.5 13.8 1 0",
+  "longhouse 19 13.7 0 1",
+  "longship 26.5 11 0 1",
+  "longship 20.5 17.5 1 0",
+  "longship 27.5 21 0 1",
+  "*smoke 8.1 9.3 0.35 0.1",
+  "*smoke 14 11.4 0.35 0.1",
+  "*smoke 10.6 13.6 0.35 0.1",
+]

@@ -29,8 +29,8 @@ h:wet := 2 3
 h:built := 5 7
 ## A color a kind, for the ground under it (red green blue, 0 to 1):
 ## ground, the bed, the bed, road, earth under a wall, rock, earth,
-## the road's start.
-h:colors := 8 3 r_eshape 0.37 0.58 0.31  0.3 0.28 0.22  0.3 0.28 0.22  0.72 0.64 0.48  0.45 0.42 0.36  0.48 0.5 0.45  0.45 0.42 0.36  0.79 0.7 0.5
+## the road's start, sand.
+h:colors := 9 3 r_eshape 0.37 0.58 0.31  0.3 0.28 0.22  0.3 0.28 0.22  0.72 0.64 0.48  0.45 0.42 0.36  0.48 0.5 0.45  0.45 0.42 0.36  0.79 0.7 0.5  0.86 0.78 0.58
 ## More than any height.
 h:far := 1000000.0
 ## A number to a thousandth, as a scene writes it.
@@ -177,9 +177,15 @@ l:s_tand := { map xy ->
 ## the middle of a road, an entrance or the river's bed, 0 on grass and
 ## rock, between at a grid corner by the tiles round it. A scene blends
 ## two textures by it (grass and dirt).
-l:w_orn := { map ->
+l:w_orn := { map -> (map, 2 3 4 8) l:c_overed 0 }
+# :: (Any a, Num b, Any c, Num d) => ((a, b, c), b) -> d -> Float
+## How much of the ground at every corner of tr:m_esh's is of some
+## kinds, 0 to 1: (map, kinds) tr:c_overed 0, 1 in the middle of a tile
+## of one of them, between at a grid corner by the tiles round it
+## (tr:w_orn's are the roads' kinds; a coast's sand may be one too).
+l:c_overed := { (map, these) z ->
   kinds := w:t_iles map
-  bare := f_loat kinds m_ember? 2 3 4 8
+  bare := f_loat kinds m_ember? these
   one := 1.0 + 0.0 * bare
   h:f_ine (r_avel (h:g_ather bare) / h:g_ather one) c_at r_avel bare
 }

@@ -37,7 +37,7 @@ u:e_ntry := { name ->
     "clips = " c_at (u:c_lips name) c_at "\n")
 }
 head := ("# The castle's pieces, made by X_eTaL driving Blender (assets/Castle.xtl,\n# assets/castle-assets.xtl; just assets). Do not edit: it is written.\ntitle = \"Evolving Game: the castle's pieces\"\nlibrary = \"assets/Castle.xtl\"\nlicense = \"MIT\"\n" c_at
-  "blender = \"" c_at (bl:v_ersion @) c_at "\"\nformat = \"glTF 2.0, binary (.glb)\"\nunits = \"meters: one tile is 1 by 1; the origin at the middle of the base, on the ground\"\nup = \"+Y in glTF (+Z in Blender)\"\nfront = \"+Z in glTF (-Y in Blender)\"\nclip-rate = 30\npreview = \"PIECE.png: 256 by 256, RGBA, transparent, every piece at one scale\"\nmost-bytes = 262144\n")
+  "blender = \"" c_at (bl:v_ersion @) c_at "\"\nformat = \"glTF 2.0, binary (.glb)\"\nunits = \"meters: one tile is 1 by 1; the origin at the middle of the base, on the ground\"\nup = \"+Y in glTF (+Z in Blender)\"\nfront = \"+Z in glTF (-Y in Blender)\"\nclip-rate = 30\npreview = \"PIECE.png: 256 by 256, RGBA, transparent, every piece at one scale but the large ones (fortress, crag-tower, longship and the kingdoms' banners), shown whole\"\nmost-bytes = 262144\n")
 manifest := head c_at t:j_oin '{ n -> e_nclose u:e_ntry d_isclose n } e_ach cs:list
 _ := (out c_at "/pieces/manifest.toml") bl:w_rite! manifest
 "the files (bytes, path):"

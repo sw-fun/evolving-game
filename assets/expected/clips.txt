@@ -39,3 +39,13 @@ banner
 house-ochre
 house-rose
 hall-blue
+banner-lowlands
+clip idle 0.00-2.00 s: banner-lowlands flag rotation
+banner-coast
+clip idle 0.00-2.00 s: banner-coast flag rotation
+fortress
+crag-tower
+wall-coast
+gate-coast
+longhouse
+longship

@@ -4,6 +4,7 @@ l:m_esh : (Any a, Num b) => (a, Int, b) -> (Float, Int, Float)
 l:h_eight : (Any a, Num b) => (a, Int, b) -> Float -> Float
 l:s_tand : (Any a, Num b) => (a, Int, b) -> Float -> Float
 l:w_orn : (Any a, Num b, Any c) => (a, b, c) -> Float
+l:c_overed : (Any a, Num b, Any c, Num d) => ((a, b, c), b) -> d -> Float
 l:a_round : (Any a, Num b) => ((a, Int, b), Int) -> (Float, Int, Float)
 l:w_ater : (Any a, Num b, Num c) => ((a, Int, b), c) -> (Float, Int)
 l:c_all : (Any a, Num b) => (a, Int, b) -> Char
