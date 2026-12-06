@@ -24,8 +24,9 @@
 ## every level shown.
 ##
 ## An idle game known (plan D27: the treasury once the first bridge is
-## held, the war chest once the first is stormed) is on either side's
-## map too, a gold coin at the top right with its letter and its name
+## held, the war chest once the first is stormed) is on its own side's
+## map too (the treasury the defender's, the war chest the attacker's;
+## the user: "shouldn't I only see one"), a gold coin at the top right with its letter and its name
 ## (and a tooltip saying what it is): no level of the mesh, it opens
 ## nothing and is opened by nothing here; its letter (the first of its
 ## title's second word: T the treasury, W the war chest) or a click on
@@ -218,7 +219,8 @@ l:n_ew := { (file, world, seed) ->
   open := 0 + all | (0 < done) | near & 0 < met
   next := w_here (0 < open) & 0 = done
   castle := (h:d_ir file) c_at file md:f_ield "castle"
-  idle := w_here ((vn:i_dle castle) | vn:m_arket castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
+  mine := (0 + (side = 1) & vn:t_reasury castle) + 0 + (side = 2) & vn:c_hest castle
+  idle := w_here ((0 < mine) | vn:m_arket castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
   about := '{ i -> e_nclose (h:k_ind (castle, i)) c_at vn:a_bout (castle, i) } e_ach idle
   named := '{ i -> e_nclose vn:t_itle (castle, i) } e_ach idle
   (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0 0 0, (ids, labels, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (file, world, side)), (places, joins, h:s_hown (joins, open)))

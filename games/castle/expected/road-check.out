@@ -208,13 +208,13 @@ joins: 1-2 1-3 2-? 2-? 3-? 3-?
 1 0 1
 outcome: won
   changes campaign.go 19
-2 1 1
-2 1 1
-Attack Skerryhold. Winter camp: open, tutorial. Summer siege: done. Snow siege: open, easy. The fields: open, easy. 3 places ahead, not yet known. The treasury, unlocked: press T or click it. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: Winter camp: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+1 0 1
+1 1 0
+Attack Skerryhold. Winter camp: open, tutorial. Summer siege: done. Snow siege: open, easy. The fields: open, easy. 3 places ahead, not yet known. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: Winter camp: open, tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
 outcome: won
   changes campaign.go 19
-outcome: won
-  changes campaign.go 15
+outcome: left
+outcome: left
 1 1 1
 1 1 1
 outcome: won
