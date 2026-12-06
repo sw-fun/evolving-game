@@ -1,9 +1,9 @@
 number = 49
 slug = "kingdoms-look"
-status = "pending"
+status = "completed"
 description = "D62 step 2: the two castles look different: Blue-blood's is the existing cast..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T07:53:03"
-commits = []
-reserved_for = "agent: parallel lane"
+completed_at = "2026-12-06T13:45:48"
+commits = ["fcff45512eb227d88f34bbd3bd12b9821ff153f9"]

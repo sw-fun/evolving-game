@@ -1,0 +1,1 @@
+D70: the Craggy Coast's cliff fortress, village, strait, bridge and sands; both kingdoms' banners; lib/Castles.
