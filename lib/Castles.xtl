@@ -1,0 +1,186 @@
+## Castles: each kingdom's castle (docs/plan.md D62), as a flat picture
+## and a scene a siege or a title can show, chosen by the kingdom's
+## name: "lowlands", the castle on the flat of Blue-blood the Pure, its
+## flags blue and yellow; "coast", the fortress of black stone on a
+## mountain in the sea of Crimson the Cruel, a village of longhouses
+## below its cliff walls, a bridge and the sands to it, longships, its
+## flags red and black.
+##
+## A castle is a file, world/castle-KINGDOM.toml: a map as any (lib/
+## World: its tiles and heights), the hour it is shown at, its ground's
+## two textures, the models its walls and gate are drawn with, its
+## water, and the pieces that stand in it (a model of assets/Castle.xtl,
+## where, the way it faces). Read and checked here: a file that is
+## wrong is the error "bad-castle", naming the file and the field.
+## Scenery and banners only: no rule of any game is here.
+## Import: "cl:" u_se< "Castles"
+
+"sk:" u_se< "Sky"
+"st:" u_se< "Strings"
+"tr:" u_se< "Terrain"
+"vw:" u_se< "View"
+"w:" u_se< "World"
+
+# :: Box Char
+## The kingdoms that have a castle, by the names a kingdom is chosen by.
+l:kingdoms := "lowlands" "coast"
+# :: Box Char
+## Each kingdom's banner, the model a place it holds may fly
+## (assets/Castle.xtl): blue and yellow, red and black.
+l:banners := "banner-lowlands" "banner-coast"
+# :: Box Char
+## The models a castle's pieces may be (assets/Castle.xtl), and a burst
+## of smoke (a chimney's).
+l:models := "keep" "watch" "house" "house-ochre" "house-rose" "hall" "hall-blue" "stall" "fortress" "crag-tower" "longhouse" "longship" "banner-lowlands" "banner-coast" "*smoke"
+## The textures a castle's ground may be (the player's own), the color
+## each is tinted beyond the map, and the models its walls and gate may
+## be.
+h:textures := "grass" "snow" "dirt" "stone" "sand" "mud"
+h:tints := "#5f9550" "#f2f5f9" "#9c7a4d" "#7b8072" "#dbc794" "#5b4630"
+h:walls := "wall" "wall-coast"
+h:gates := "gate" "gate-coast"
+## How far round the map its ground goes (lib/View's band).
+h:far := 24
+
+### Reading a castle
+
+h:f_ail := { (file, field) what -> "bad-castle" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+## A field, a list of texts; missing or not a list is the file's error.
+h:l_ist := { file field ->
+  '{ @ -> file []L_IST field } []T_RAP '{ err -> (file, field) h:f_ail "missing, or not a list of texts" }
+}
+## A field of n texts.
+h:t_exts := { (file, field, n) ->
+  list := file h:l_ist field
+  n_ot n = t_ally list ? (file, field) h:f_ail (f_ormat n) c_at " texts are wanted, there are " c_at f_ormat t_ally list
+  list
+}
+## The numbers in a text, or the field's error naming the entry.
+h:n_umbers := { (file, field, i) text ->
+  '{ @ -> n_umbers text } []T_RAP '{ err -> (file, field) h:f_ail "entry " c_at (f_ormat i) c_at ": \"" c_at text c_at "\" is not numbers" }
+}
+## The hour: one number from 0 to 24.
+h:h_our := { file ->
+  hour := (file, "time", 1) h:n_umbers d_isclose f_irst h:t_exts (file, "time", 1)
+  n_ot 1 = t_ally hour ? (file, "time") h:f_ail "one number, the hour, is wanted"
+  ((f_irst hour) < 0.0) | (f_irst hour) > 24.0 ? (file, "time") h:f_ail "the hour is " c_at (f_ormat f_irst hour) c_at ": from 0 to 24 is wanted"
+  f_irst hour
+}
+## Texts every one of which is one of some names, or the field's error.
+h:o_neOf := { (file, field, names) list ->
+  wrong := n_ot list m_ember? names
+  0 = '+ r_/ 0 c_at wrong ? list
+  (file, field) h:f_ail "\"" c_at (d_isclose f_irst wrong r_eplicate list) c_at "\" is not one of " c_at ", " st:j_oin names
+}
+## The water: its flow (two numbers, tiles a second east and south)
+## and its color.
+h:w_ater := { file ->
+  both := h:t_exts (file, "water", 2)
+  flow := (file, "water", 1) h:n_umbers d_isclose f_irst both
+  n_ot 2 = t_ally flow ? (file, "water") h:f_ail "the flow, two numbers, is wanted first"
+  color := d_isclose 2 s_elect both
+  n_ot (7 = t_ally color) & "#" m_atch 1 t_ake color ? (file, "water") h:f_ail "a color (#rrggbb) is wanted second"
+  (flow, color)
+}
+## The pieces: (models, numbers), a model and x z hx hz a piece.
+h:p_ieces := { file ->
+  list := file h:l_ist "pieces"
+  words := '{ r -> e_nclose st:w_ords d_isclose r } e_ach list
+  models := '{ w -> e_nclose d_isclose f_irst (d_isclose w) c_at e_nclose "" } e_ach words
+  _ := (file, "pieces", l:models) h:o_neOf models
+  i := r_ange t_ally list
+  nums := '{ k -> e_nclose (file, "pieces", k) h:n_umbers " " st:j_oin 1 d_rop d_isclose k s_elect words } e_ach i
+  short := '{ v -> n_ot 4 = t_ally d_isclose v } e_ach nums
+  0 < '+ r_/ 0 c_at short ? (file, "pieces") h:f_ail "entry " c_at (f_ormat f_irst w_here short) c_at ": a model and four numbers (x z hx hz) are wanted"
+  all := n_umbers " " st:j_oin '{ w -> e_nclose " " st:j_oin 1 d_rop d_isclose w } e_ach words
+  (models, ((t_ally list) c_at 4) r_eshape all)
+}
+# :: Char -> ((Char, Int, Int), Float, Box Char, Box Char, (Float, Char), Box Char, Float)
+## A castle's file read and checked: (map, hour, ground, built, water,
+## models, pieces). map is lib/World's; hour the time it is shown at;
+## ground its two textures (where the ground is whole; where it is worn
+## or sand); built the models of its bridge, walls and gate; water its
+## flow and color; models and pieces what stands in it, a model and a
+## row (x z hx hz) a piece.
+l:r_ead := { file ->
+  map := w:r_ead file
+  hour := h:h_our file
+  ground := (file, "ground", h:textures) h:o_neOf h:t_exts (file, "ground", 2)
+  both := h:t_exts (file, "built", 2)
+  _ := (file, "built", h:walls) h:o_neOf 1 t_ake both
+  _ := (file, "built", h:gates) h:o_neOf 1 d_rop both
+  (models, pieces) := h:p_ieces file
+  (map, hour, ground, (e_nclose "bridge") c_at both, h:w_ater file, models, pieces)
+}
+# :: Char -> Char
+## What is wrong with a castle's file, as a message, or the empty text
+## when nothing is (its map's, "bad-map", or the rest's, "bad-castle").
+l:p_roblem := { file ->
+  '{ @ -> _ := l:r_ead file; "" } []T_RAP '{ err ->
+    n_ot (e_nclose []E_CODE err) m_ember? "bad-map" "bad-castle" ? []H_ALT err
+    []R_ECOVER []E_MESSAGE err
+  }
+}
+# :: Char -> Char -> Char
+## The file of a kingdom's castle: world cl:f_ile kingdom, world the
+## folder of the world's maps as a program sees it ("../../world" from
+## a game's folder). A kingdom with no castle is the error "bad-castle".
+l:f_ile := { world kingdom ->
+  n_ot (e_nclose kingdom) m_ember? l:kingdoms ? "bad-castle" []S_IGNAL "no castle for the kingdom \"" c_at kingdom c_at "\" (" c_at (", " st:j_oin l:kingdoms) c_at ")"
+  world c_at "/castle-" c_at kingdom c_at ".toml"
+}
+# :: Char -> Char
+## A kingdom's banner, the model: cl:b_anner "coast" is "banner-coast".
+l:b_anner := { kingdom ->
+  _ := "." l:f_ile kingdom
+  "banner-" c_at kingdom
+}
+
+### Drawing it
+
+## Its ground as a scene's lines: the terrain, under its two textures
+## (the second where the ground is worn or sand), the ground round it
+## and beyond, its water going on past the map's edge, and its built
+## tiles under its own models.
+h:g_round := { (map, ground, built, water) ->
+  rc := w:s_ize map
+  first := d_isclose f_irst ground
+  second := d_isclose 2 s_elect ground
+  tint := d_isclose (h:textures i_ndexOf e_nclose first) s_elect h:tints
+  pair := "', '" c_at first c_at "', '" c_at second c_at "', nums('"
+  land := (tr:c_all map) c_at "ground('ground" c_at pair c_at (f_ormat (map, 2 3 4 8 9) tr:c_overed 0) c_at "', 1))\n"
+  round := (tr:c_allAround (map, h:far)) c_at "ground('around" c_at pair c_at (f_ormat ((3 + f_irst rc) * 3 + 2 s_elect rc) r_eshape 0.0) c_at "', 1))\n"
+  box := (0.0 - f_loat h:far) c_at (0.0 - f_loat h:far) c_at (f_loat h:far + 2 s_elect rc) c_at f_loat h:far + f_irst rc
+  beyond := "beyond(0.0, '" c_at first c_at "', '" c_at tint c_at "', nums('" c_at (f_ormat box) c_at "', 4)[0])\n"
+  (flow, color) := water
+  land c_at round c_at beyond c_at (tr:c_allWater (map, h:far, flow, color)) c_at vw:b_uilt (map, built)
+}
+## The pieces' eight numbers a row (lib/View), from (models, pieces):
+## one standing has its place and heading, t 0, and the same place to
+## go to; a burst of smoke its place, the wind as its heading, five
+## puffs a second and a seed of its own.
+h:e_ight := { (models, pieces) ->
+  n := t_ally models
+  x := f_irst_2 pieces
+  z := 2 s_elect_2 pieces
+  smoke := f_loat '{ m -> "*" m_atch 1 t_ake d_isclose m } e_ach models
+  o_\ (8 c_at n) r_eshape x c_at z c_at (3 s_elect_2 pieces) c_at (4 s_elect_2 pieces) c_at (5.0 * smoke) c_at x c_at z c_at smoke * 400.0 + f_loat r_ange n
+}
+# :: (Any a, Num b, Num c) => ((a, Int, b), Float, Box Char, Box Char, (Float, Char), Box Char, Float) -> (((a, Int, b), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, a)
+## A castle's view (lib/View): its stage (its map's flat picture, its
+## ground and built tiles in the scene, lit by its hour) and every piece
+## standing in it, banners waving (their clip idle); the caption is its
+## name.
+l:v_iew := { castle ->
+  (map, hour, ground, built, water, models, pieces) := castle
+  stage := vw:l_it (vw:g_rounded (vw:s_tage map, h:g_round (map, ground, built, water)), sk:a_t hour)
+  clips := '{ m -> e_nclose d_isclose (1 + m m_ember? l:banners) s_elect "" "idle" } e_ach models
+  vw:m_any (stage, models, clips, h:e_ight (models, pieces), w:n_ame map)
+}
+# :: Char -> Char -> Char
+## A kingdom's castle as its flat picture (an SVG, its scene in it):
+## world cl:p_icture kingdom, world as for cl:f_ile.
+l:p_icture := { world kingdom -> vw:p_icture l:v_iew l:r_ead world l:f_ile kingdom }
+# :: Char -> Char -> Char
+## A kingdom's castle as a scene (the calls of a 3D player).
+l:s_cene := { world kingdom -> vw:s_cene l:v_iew l:r_ead world l:f_ile kingdom }

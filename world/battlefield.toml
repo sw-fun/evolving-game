@@ -7,6 +7,7 @@
 #   :  road            #  wall            ^  cliff
 #   G  the castle gate (exactly one)
 #   S  an entrance, where a road begins (at least one)
+#   ,  sand (a shore the sea covers at high tide)
 # A road is found, not drawn: the shortest way from each entrance to the
 # gate over road, bridge, entrance and gate tiles.
 #

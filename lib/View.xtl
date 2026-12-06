@@ -132,9 +132,9 @@ h:u_nder := { map xy ->
 
 ### A stage
 
-h:tops := "#5f9550" "#3f7fbf" "#9c7a4d" "#b9a37a" "#9aa0aa" "#7b8072" "#5b4630" "#c9b27f"
-h:lefts := "#4b773f" "#326699" "#7c613d" "#948261" "#7b8088" "#62665b" "#483826" "#a08e65"
-h:rights := "#3a5c31" "#274f77" "#604b2f" "#73654b" "#5f636a" "#4c4f46" "#382b1d" "#7c6e4e"
+h:tops := "#5f9550" "#3f7fbf" "#9c7a4d" "#b9a37a" "#9aa0aa" "#7b8072" "#5b4630" "#c9b27f" "#dbc794"
+h:lefts := "#4b773f" "#326699" "#7c613d" "#948261" "#7b8088" "#62665b" "#483826" "#a08e65" "#b8a473"
+h:rights := "#3a5c31" "#274f77" "#604b2f" "#73654b" "#5f636a" "#4c4f46" "#382b1d" "#7c6e4e" "#97865d"
 h:p_oly := { fill pts -> "<polygon points=\"" c_at (f_ormat h:w_hole r_avel pts) c_at "\" fill=\"" c_at fill c_at "\"/>" }
 ## One tile's SVG: its top, and its two sides toward the eye when it
 ## stands above the ground.
@@ -152,20 +152,21 @@ h:t_ileSvg := { frame (r, c, kind, z) ->
 ## ground it is) and how far under the tile's top the model's base is,
 ## in the world's units: a bridge's deck is half a tile up from its
 ## base, a wall two tiles tall, and a gate stands on its tile.
-h:built := "" "" "bridge" "" "wall" "" "gate" ""
-h:drops := 0.0 0.0 0.5 0.0 2.0 0.0 0.0 0.0
+h:built := "" "" "bridge" "" "wall" "" "gate" "" ""
+h:drops := 0.0 0.0 0.5 0.0 2.0 0.0 0.0 0.0 0.0
 ## The scene's tiles of one kind, a line: tiles('kind', 'color',
 ## nums('x z y ...', 3)), the middle of each tile and its top, in the
 ## world's units (a tile is 1 wide, a step of elevation 0.5). A built
 ## kind is drawn with its model: tiles('kind', 'color', nums('x z y
 ## base ...', 4), 'model'), the model's base at base.
-h:t_ilesCall := { (rows, cols, kinds, heights) k ->
+h:t_ilesCall := { (rows, cols, kinds, heights) k -> (rows, cols, kinds, heights, d_isclose k s_elect h:built) h:t_ilesAs k }
+## The same with the model given: (rows, cols, kinds, heights, model).
+h:t_ilesAs := { (rows, cols, kinds, heights, model) k ->
   is := w_here kinds = k
   0 = t_ally is ? ""
   x := (f_loat is s_elect cols) - 0.5
   z := (f_loat is s_elect rows) - 0.5
   y := 0.5 * is s_elect heights
-  model := d_isclose k s_elect h:built
   start := "tiles('" c_at (d_isclose k s_elect w:kinds) c_at "', '" c_at (d_isclose k s_elect h:tops) c_at "', nums('"
   0 = t_ally model ? start c_at (f_ormat h:f_ine r_avel o_\ (3 c_at t_ally is) r_eshape x c_at z c_at y) c_at "', 3))\n"
   start c_at (f_ormat h:f_ine r_avel o_\ (4 c_at t_ally is) r_eshape x c_at z c_at y c_at y - k s_elect h:drops) c_at "', 4), '" c_at model c_at "')\n"
@@ -243,6 +244,29 @@ l:w_inter := { (map, amount) ->
 l:d_ressed := { (stage, lines) ->
   (map, frame, tiles, depths, ground, smooth) := stage
   (map, frame, tiles, depths, ground c_at lines, smooth)
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Num h) => ((a, b, c, d, e, f), g) -> (a, b, c, d, g, h)
+## A stage whose scene's ground is given: (stage, lines), the lines in
+## place of its own (a castle's terrain under its own textures, its own
+## water and its walls of its own stone: lib/Castles), on which pieces
+## stand on the surface (smooth). The flat picture is as it was.
+l:g_rounded := { (stage, lines) ->
+  (map, frame, tiles, depths, _, _) := stage
+  (map, frame, tiles, depths, lines, 1)
+}
+# :: (Any a, Num b) => ((a, Int, b), Box Char) -> Char
+## The scene's lines of a map's built tiles, the bridges', the walls'
+## and the gates', each drawn with a model of its own: (map, models),
+## the bridge's, the wall's and the gate's ("bridge" "wall" "gate", as
+## every stage has them, or a castle's own).
+l:b_uilt := { (map, models) ->
+  rc := w:s_ize map
+  kinds := r_avel w:t_iles map
+  heights := f_loat r_avel w:h_eights map
+  n := t_ally kinds
+  rows := 1 + ((r_ange n) - 1) d_iv 2 s_elect rc
+  cols := 1 + ((r_ange n) - 1) m_od 2 s_elect rc
+  t:j_oin '{ j -> e_nclose (rows, cols, kinds, heights, d_isclose j s_elect models) h:t_ilesAs j s_elect 3 5 7 } e_ach 1 2 3
 }
 # :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Any h, Any i) => (((a, b, c), Float, d, e, f, g), Box Char, h, Float, i) -> Float -> Int
 ## The label under a picture point: view vw:l_abelled (px, py), which
@@ -620,9 +644,82 @@ h:m_iniSvg := { (models, pieces) ->
 
 h:colors := "#c0392b" "#7f8c8d"
 h:models := 1 r_eshape e_nclose "walker"
+## The castles' buildings, ships and banners (lib/Castles) in the flat
+## picture: each a shape where it stands, not a figure. A row a model:
+## how it is drawn (1 a keep: a broad block, a narrower tower over it,
+## merlons on both; 2 a tower under a cone; 3 a house under a gable; 4
+## a ship under a striped sail; 5 a banner on a pole), half its width
+## and its height in the picture's units (a step of elevation is about
+## 12), and two colors: its walls and its roof, a ship's hull and sail,
+## a banner's field and the band across it (blue and yellow for the
+## Lowlands, red and black for the Craggy Coast).
+h:shapes := "keep" "watch" "house" "house-ochre" "house-rose" "hall" "hall-blue" "stall" "fortress" "crag-tower" "longhouse" "longship" "banner-lowlands" "banner-coast"
+h:sizes := 14 3 r_eshape 1 34 118  2 10 64  3 12 15  3 12 15  3 12 15  3 16 24  3 16 24  3 11 18  1 40 172  2 11 74  3 14 13  4 36 54  5 0 58  5 0 68
+h:walls := "#9aa0aa" "#a6abb3" "#dbd1b8" "#d6a861" "#d18f85" "#dbd1b8" "#99b3c7" "#7c613d" "#45424a" "#45424a" "#3a2b1e" "#33261a" "#2245ad" "#a8121a"
+h:roofs := "#6b7078" "#8c3b2a" "#9e8650" "#99452e" "#5c6170" "#99452e" "#5c6170" "#b3332a" "#25232a" "#1d1b1f" "#5e6b38" "#a8121a" "#f2c12e" "#121012"
+## A rectangle: (x, y, width, height, fill).
+h:r_ect := { (x, y, w, tall, fill) -> "<rect x=\"" c_at (f_ormat h:w_hole x) c_at "\" y=\"" c_at (f_ormat h:w_hole y) c_at "\" width=\"" c_at (f_ormat h:w_hole w) c_at "\" height=\"" c_at (f_ormat h:w_hole tall) c_at "\" fill=\"" c_at fill c_at "\"/>" }
+## Merlons along a top: (x, y, width, fill), a tooth every 7 or so.
+h:t_eeth := { (x, y, w, fill) ->
+  n := 2 m_ax f_loor w / 7.0
+  gap := (w - 4.0) / f_loat n - 1
+  t:j_oin '{ i -> e_nclose h:r_ect (x + gap * f_loat i - 1, y - 4.0, 4.0, 4.0, fill) } e_ach r_ange n
+}
+## Each shape from (px, py, half width, height, wall, roof).
+h:k_eepSvg := { (px, py, hw, tall, wall, roof) ->
+  low := 0.6 * tall
+  base := py - low
+  top := 0.45 * hw
+  body := (h:r_ect (px - hw, base, 2.0 * hw, low, wall)) c_at (h:r_ect ((px - hw) - 2.0, base, 4.0 + 2.0 * hw, 4.0, roof)) c_at h:t_eeth (px - hw, base, 2.0 * hw, wall)
+  body c_at (h:r_ect (px - top, py - tall, 2.0 * top, tall - low, wall)) c_at h:t_eeth (px - top, py - tall, 2.0 * top, wall)
+}
+h:c_oneSvg := { (px, py, hw, tall, wall, roof) ->
+  l := (px - hw) - 2.0
+  r := px + hw + 2.0
+  top := py - tall
+  tip := top - 2.4 * hw
+  (h:r_ect (px - hw, top, 2.0 * hw, tall, wall)) c_at roof h:p_oly l c_at top c_at px c_at tip c_at r c_at top
+}
+h:h_ouseSvg := { (px, py, hw, tall, wall, roof) ->
+  l := (px - hw) - 2.0
+  r := px + hw + 2.0
+  top := py - tall
+  tip := top - 0.9 * hw
+  (h:r_ect (px - hw, top, 2.0 * hw, tall, wall)) c_at roof h:p_oly l c_at top c_at px c_at tip c_at r c_at top
+}
+h:s_hipSvg := { (px, py, hw, tall, wall, roof) ->
+  a := px - hw
+  b := px + hw
+  up := py - 8.0
+  down := py + 3.0
+  inset := 0.75 * hw
+  sail := (py - tall) + 6.0
+  hull := wall h:p_oly a c_at up c_at b c_at up c_at (px + inset) c_at down c_at (px - inset) c_at down
+  hull c_at (h:r_ect (px - 1.0, py - tall, 2.0, tall - 8.0, "#3a2b1e")) c_at (h:r_ect (px - 14.0, sail, 28.0, 22.0, roof)) c_at h:r_ect (px - 4.0, sail, 8.0, 22.0, "#121012")
+}
+h:b_annerSvg := { (px, py, hw, tall, wall, roof) ->
+  top := py - tall
+  (h:r_ect (px - 1.0, top, 2.0, tall, "#4a3a28")) c_at (h:r_ect (px + 1.0, top + 1.0, 18.0, 13.0, wall)) c_at h:r_ect (px + 1.0, top + 6.0, 18.0, 3.0, roof)
+}
+## A shape's SVG: its shadow, then the shape, standing at (px, py).
+h:s_hapeSvg := { (px, py) model ->
+  i := h:shapes i_ndexOf e_nclose model
+  row := i s_elect h:sizes
+  kind := f_irst row
+  hw := f_loat 2 s_elect row
+  args := (px, py, hw, f_loat 3 s_elect row, d_isclose i s_elect h:walls, d_isclose i s_elect h:roofs)
+  shadow := "<ellipse cx=\"" c_at (f_ormat h:w_hole px) c_at "\" cy=\"" c_at (f_ormat h:w_hole py) c_at "\" rx=\"" c_at (f_ormat h:w_hole 4.0 + hw) c_at "\" ry=\"" c_at (f_ormat h:w_hole 2.0 + 0.4 * hw) c_at "\" fill=\"#000000\" fill-opacity=\"0.35\"/>"
+  kind = 1 ? shadow c_at h:k_eepSvg args
+  kind = 2 ? shadow c_at h:c_oneSvg args
+  kind = 3 ? shadow c_at h:h_ouseSvg args
+  kind = 4 ? shadow c_at h:s_hipSvg args
+  shadow c_at h:b_annerSvg args
+}
 ## One piece's SVG: a shadow on the ground, a body and a head, where
-## the board point under it is drawn.
+## the board point under it is drawn; a castle's building, ship or
+## banner as its shape (h:shapes).
 h:p_ieceSvg := { (px, py) model ->
+  (e_nclose model) m_ember? h:shapes ? (px, py) h:s_hapeSvg model
   fill := d_isclose (h:models i_ndexOf e_nclose model) s_elect h:colors
   x := f_ormat h:w_hole px
   shadow := "<ellipse cx=\"" c_at x c_at "\" cy=\"" c_at (f_ormat h:w_hole py) c_at "\" rx=\"7\" ry=\"3\" fill=\"#000000\" fill-opacity=\"0.35\"/>"

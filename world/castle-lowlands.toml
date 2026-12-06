@@ -1,0 +1,89 @@
+# The castle of the Lowlands (Blue-blood the Pure; docs/plan.md D62):
+# the castle on the flat, as the realm has always had it. A ring of
+# wall on the plain with its gate to the south, the keep and the
+# village's houses inside, watch towers on the wall's corners; the
+# river before it, the bridge, the road from the south (S). Its flags
+# are blue and yellow. Read and checked by lib/World.xtl as any map (its
+# letters are in battlefield.toml) and by lib/Castles.xtl (the rest).
+name = ["The castle of the Lowlands"]
+tiles = [
+  "..........................",
+  "..........................",
+  "..........................",
+  ".....##################...",
+  ".....#................#...",
+  ".....#................#...",
+  ".....#................#...",
+  ".....#................#...",
+  ".....#................#...",
+  ".....#########G########...",
+  "..............:...........",
+  "..............:...........",
+  "~~~~~~~~~~~~~~=~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~=~~~~~~~~~~~",
+  "..............:...........",
+  "..............::::::......",
+  "...................:......",
+  "...................:......",
+  "...................:......",
+  "...................S......",
+]
+heights = [
+  "00000000000000000000000000",
+  "00000000000000000000000000",
+  "00000000000000000000000000",
+  "00000444444444444444444000",
+  "00000400000000000000004000",
+  "00000400000000000000004000",
+  "00000400000000000000004000",
+  "00000400000000000000004000",
+  "00000400000000000000004000",
+  "00000444444444044444444000",
+  "00000000000000000000000000",
+  "00000000000000000000000000",
+  "00000000000000100000000000",
+  "00000000000000100000000000",
+  "00000000000000000000000000",
+  "00000000000000000000000000",
+  "00000000000000000000000000",
+  "00000000000000000000000000",
+  "00000000000000000000000000",
+  "00000000000000000000000000",
+]
+# The hour it is shown at (lib/Sky): early afternoon, a clear sky.
+time = ["14.5"]
+# The ground's two textures (the player's: grass, snow, dirt, stone,
+# sand, mud): the first where the ground is whole, the second where it
+# is worn (roads, the river's bed) or sand.
+ground = ["grass", "dirt"]
+# Its walls and gate (the models of its wall and gate tiles,
+# assets/Castle.xtl): the realm's gray stone.
+built = ["wall", "gate"]
+# Its water: the river's flow (tiles a second east and south) and color.
+water = ["0.35 0.0", "#3f6f8f"]
+# What stands in the castle, a piece a line: its model (assets/
+# Castle.xtl), where it stands (x east, z south, in tiles from the
+# map's north-west corner) and the way it faces (hx hz). A piece on a
+# wall stands on the wall's walk. Banners wave (their clip idle).
+pieces = [
+  "keep 14.5 6.2 0 1",
+  "watch 5.5 3.5 0 1",
+  "watch 22.5 3.5 0 1",
+  "watch 5.5 9.5 0 1",
+  "watch 22.5 9.5 0 1",
+  "house 8 5.4 0 1",
+  "house-ochre 10 5.4 0 1",
+  "hall 9 7.8 0 1",
+  "stall 11.4 8.6 0 1",
+  "house-rose 19 5.4 0 1",
+  "house 21.1 5.4 0 1",
+  "hall-blue 19.8 7.8 0 1",
+  "stall 17.6 8.6 0 1",
+  "banner-lowlands 13.5 9.5 0 1",
+  "banner-lowlands 15.5 9.5 0 1",
+  "banner-lowlands 10.5 3.5 0 1",
+  "banner-lowlands 18.5 3.5 0 1",
+  "banner-lowlands 13.4 14.6 0 1",
+  "*smoke 8.3 5.2 0.35 0.1",
+  "*smoke 19.3 5.2 0.35 0.1",
+]

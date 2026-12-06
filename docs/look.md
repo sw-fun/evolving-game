@@ -183,6 +183,18 @@ The scene is text, a call a line, that names no renderer
   `images/look/snow-foot.png`. The reference picture is now
   `docs/images/block-bridge-far.jpg`.
 
+- **The two kingdoms' castles** (`docs/plan.md` D62): the Lowlands'
+  castle on the flat, gray stone and white walls on green, a river
+  before it, at 14.5 under a clear sky, its flags blue and yellow; the
+  Craggy Coast's fortress of black stone on a mountain in the sea, its
+  windows lit from within, longhouses with turf roofs on the slope
+  below, longships with red and black sails, the ground under stone
+  and sand, at 16.5 in a low red sun, its flags red and black
+  (`lib/Castles`, `world/castle-lowlands.toml`,
+  `world/castle-coast.toml`). The reference for the fortress is the
+  keep on its crag (`docs/images/block-castle-keep.jpg`). Captures:
+  `images/look/kingdom-lowlands.png`, `images/look/kingdom-coast.png`.
+
 ## What exists to build on
 
 - **The board player** (`board.js`, X_eTaL-extensions): the four calls

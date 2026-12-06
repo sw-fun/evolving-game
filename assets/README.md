@@ -22,7 +22,9 @@ The game's 3D pieces, described in X_eTaL and made by Blender.
 | `archer`, `fire`, `ice` (Castle Defense's towers) | `idle` (2 s), `fire` (0.4 s) |
 | `runner`, `brute`, `shield` (its enemies) | `idle` (2 s), `walk` (1 s), `hit` (0.3 s) |
 | `ground`, `water`, `bridge`, `wall`, `gate` | none |
-| `house`, `house-ochre`, `house-rose`, `hall`, `hall-blue` (the village's, a door and windows on their outer walls), `stall`, `watch`, `keep` | none |
+| `house`, `house-ochre`, `house-rose`, `hall`, `hall-blue` (the village's, a door and windows on their outer walls), `stall`, `watch`, `keep` (their flags the Lowlands' blue and yellow) | none |
+| `banner-lowlands`, `banner-coast` (the two kingdoms' banners: blue and yellow; red and black) | `idle` (2 s, the cloth sways) |
+| `fortress`, `crag-tower`, `wall-coast`, `gate-coast`, `longhouse`, `longship` (the Craggy Coast's: black stone, tarred timber, turf) | none |
 
 ```bash
 just extensions        # once: the blender and digest extensions

@@ -101,7 +101,7 @@ S::5
 0123
 0
 fixtures/bad-ragged.toml: tiles: row 2 is 3 long, row 1 is 4
-fixtures/bad-tile.toml: tiles: row 3, column 3: the letter ? is no tile (.~=:#^GS)
+fixtures/bad-tile.toml: tiles: row 3, column 3: the letter ? is no tile (.~=:#^GS,)
 fixtures/bad-no-gate.toml: tiles: no gate (G)
 fixtures/bad-two-gates.toml: tiles: 2 gates (G), a map has one
 fixtures/bad-no-entrance.toml: tiles: no entrance (S)

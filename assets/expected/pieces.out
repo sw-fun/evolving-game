@@ -1,4 +1,4 @@
-walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue
+walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship
 walker: 2
 ground: 0
 water: 0
@@ -23,6 +23,14 @@ banner: 0
 house-ochre: 0
 house-rose: 0
 hall-blue: 0
+banner-lowlands: 1
+banner-coast: 1
+fortress: 0
+crag-tower: 0
+wall-coast: 0
+gate-coast: 0
+longhouse: 0
+longship: 0
 
 # Skins: surfaces that look like what they are. A texture is a picture
 # baked from Blender's own nodes (courses of stone, boards, a grain)
@@ -160,6 +168,9 @@ texture("plaster-blue", "grain", (0.6, 0.7, 0.78), (0.5, 0.6, 0.68), (0.5, 0.5, 
 texture("slate", "bricks", (0.36, 0.38, 0.44), (0.3, 0.32, 0.38), (0.18, 0.19, 0.22), 9.0, 0.8, 256)
 texture("rooftile", "bricks", (0.6, 0.27, 0.18), (0.5, 0.22, 0.15), (0.3, 0.14, 0.1), 7.0, 0.85, 256)
 texture("thatch", "boards", (0.62, 0.52, 0.3), (0.52, 0.43, 0.24), (0.36, 0.29, 0.15), 14.0, 0.97, 256)
+texture("blackstone", "bricks", (0.14, 0.13, 0.15), (0.1, 0.095, 0.11), (0.04, 0.035, 0.045), 4.0, 0.95, 256)
+texture("tar", "boards", (0.12, 0.08, 0.05), (0.09, 0.06, 0.04), (0.03, 0.02, 0.015), 6.0, 0.8, 256)
+texture("turf", "grain", (0.34, 0.4, 0.2), (0.44, 0.37, 0.22), (0.5, 0.5, 0.5), 10.0, 0.97, 256)
 pc = piece("walker")
 top = pc
 pc = group("walker body", pc, nums("0.0 0.0 0.26", 3)[0], nums("0.0 0.0 0.0", 3)[0])
@@ -855,7 +866,11 @@ attach(o, pc, material("watch pole", nums("0.25 0.25 0.28", 3)[0], 0.0), nums("0
 bpy.ops.mesh.primitive_cube_add(size=1.0)
 o = made("watch flag")
 o.scale = nums("0.34 0.02 0.2", 3)[0]
-attach(o, pc, material("watch flag", nums("0.78 0.14 0.1", 3)[0], 0.0), nums("0.18 0.0 4.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+attach(o, pc, material("watch flag", nums("0.13 0.27 0.68", 3)[0], 0.0), nums("0.18 0.0 4.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("watch band")
+o.scale = nums("0.34 0.03 0.05", 3)[0]
+attach(o, pc, material("watch band", nums("0.95 0.76 0.16", 3)[0], 0.0), nums("0.18 0.0 4.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
 export_piece(bpy.data.objects["watch"], os.path.join(out, "watch.glb"))
 with open(os.path.join(out, "watch-clips.txt"), "w") as f:
     f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "watch.glb"))))
@@ -914,7 +929,11 @@ attach(o, pc, material("keep pole", nums("0.25 0.25 0.28", 3)[0], 0.0), nums("0.
 bpy.ops.mesh.primitive_cube_add(size=1.0)
 o = made("keep banner")
 o.scale = nums("0.76 0.03 0.5", 3)[0]
-attach(o, pc, material("keep banner", nums("0.78 0.14 0.1", 3)[0], 0.0), nums("0.4 0.0 5.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+attach(o, pc, material("keep banner", nums("0.13 0.27 0.68", 3)[0], 0.0), nums("0.4 0.0 5.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("keep band")
+o.scale = nums("0.76 0.04 0.1", 3)[0]
+attach(o, pc, material("keep band", nums("0.95 0.76 0.16", 3)[0], 0.0), nums("0.4 0.0 5.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
 export_piece(bpy.data.objects["keep"], os.path.join(out, "keep.glb"))
 with open(os.path.join(out, "keep-clips.txt"), "w") as f:
     f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "keep.glb"))))
@@ -1203,8 +1222,499 @@ attach(o, pc, material("hall-blue chimney", nums("0.42 0.44 0.48", 3)[0], 0.0), 
 export_piece(bpy.data.objects["hall-blue"], os.path.join(out, "hall-blue.glb"))
 with open(os.path.join(out, "hall-blue-clips.txt"), "w") as f:
     f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "hall-blue.glb"))))
+pc = piece("banner-lowlands")
+top = pc
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("banner-lowlands pole")
+o.scale = nums("0.025 0.025 2.4", 3)[0]
+attach(o, pc, material("banner-lowlands pole", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("0.0 0.0 1.2", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("banner-lowlands knob")
+o.scale = nums("0.05 0.05 0.05", 3)[0]
+attach(o, pc, material("banner-lowlands knob", nums("0.95 0.76 0.16", 3)[0], 0.4), nums("0.0 0.0 2.44", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+pc = group("banner-lowlands flag", pc, nums("0.0 0.0 2.32", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("banner-lowlands field")
+o.scale = nums("0.56 0.02 0.48", 3)[0]
+attach(o, pc, material("banner-lowlands field", nums("0.13 0.27 0.68", 3)[0], 0.0), nums("0.3 0.0 -0.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("banner-lowlands sun")
+o.scale = nums("0.12 0.12 0.032", 3)[0]
+attach(o, pc, material("banner-lowlands sun", nums("0.95 0.76 0.16", 3)[0], 0.2), nums("0.3 0.0 -0.23", 3)[0], nums("90.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("banner-lowlands fringe")
+o.scale = nums("0.56 0.03 0.04", 3)[0]
+attach(o, pc, material("banner-lowlands fringe", nums("0.95 0.76 0.16", 3)[0], 0.0), nums("0.3 0.0 -0.5", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+pc = top
+keys("banner-lowlands flag", "idle", "rotation_euler", nums("0.0 0.5 1.0 1.5 2.0", 5)[0], nums("""0.0 0.0 0.0 0.0 0.0 18.0 0.0 0.0 0.0 0.0 0.0 -18.0 0.0 0.0 0.0""", 3))
+export_piece(bpy.data.objects["banner-lowlands"], os.path.join(out, "banner-lowlands.glb"))
+with open(os.path.join(out, "banner-lowlands-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "banner-lowlands.glb"))))
+pc = piece("banner-coast")
+top = pc
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("banner-coast pole")
+o.scale = nums("0.03 0.03 2.8", 3)[0]
+attach(o, pc, material("banner-coast pole", nums("0.25 0.25 0.28", 3)[0], 0.0), nums("0.0 0.0 1.4", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.045, radius2=0.0, depth=0.2)
+o = made("banner-coast spike")
+attach(o, pc, material("banner-coast spike", nums("0.25 0.25 0.28", 3)[0], 0.0), nums("0.0 0.0 2.9", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+pc = group("banner-coast flag", pc, nums("0.0 -0.06 2.6", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("banner-coast bar")
+o.scale = nums("0.64 0.04 0.04", 3)[0]
+attach(o, pc, material("banner-coast bar", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.0 0.0 0.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("banner-coast field")
+o.scale = nums("0.54 0.02 0.88", 3)[0]
+attach(o, pc, material("banner-coast field", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("0.0 0.0 -0.46", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("banner-coast band")
+o.scale = nums("0.54 0.03 0.12", 3)[0]
+attach(o, pc, material("banner-coast band", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.0 0.0 -0.14", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+o = mesh_object("banner-coast mark", nums("""0.16 0.0 0.0 -0.16 0.0 0.0 0.0 0.034 0.0 0.0 -0.034 0.0 0.0 0.0 0.22 0.0 0.0 -0.22""", 3), [tuple(int(i) for i in f) for f in nums("""0 2 4 2 1 4 1 3 4 3 0 4 2 0 5 1 2 5 3 1 5 0 3 5""", 3)])
+attach(o, pc, material("banner-coast mark", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.0 0.0 -0.52", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("banner-coast tail 1")
+o.scale = nums("0.22 0.02 0.22", 3)[0]
+attach(o, pc, material("banner-coast tail 1", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("-0.15 0.0 -1.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("banner-coast tail 2")
+o.scale = nums("0.22 0.02 0.22", 3)[0]
+attach(o, pc, material("banner-coast tail 2", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("0.15 0.0 -1.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+pc = top
+keys("banner-coast flag", "idle", "rotation_euler", nums("0.0 0.5 1.0 1.5 2.0", 5)[0], nums("""0.0 0.0 0.0 0.0 8.0 0.0 0.0 0.0 0.0 0.0 -8.0 0.0 0.0 0.0 0.0""", 3))
+export_piece(bpy.data.objects["banner-coast"], os.path.join(out, "banner-coast.glb"))
+with open(os.path.join(out, "banner-coast-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "banner-coast.glb"))))
+pc = piece("fortress")
+top = pc
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress plinth")
+o.scale = nums("3.1 2.9 0.7", 3)[0]
+attach(o, pc, material("fortress plinth", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.0 0.0 0.35", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("fortress plinth", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress body")
+o.scale = nums("2.7 2.4 3.3", 3)[0]
+attach(o, pc, material("fortress body", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.0 0.0 2.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("fortress body", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress course")
+o.scale = nums("2.9 2.6 0.16", 3)[0]
+attach(o, pc, material("fortress course", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.0 0.0 4.03", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("fortress course", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon front 1")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon front 1", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-1.25 -1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon front 2")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon front 2", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.75 -1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon front 3")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon front 3", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.25 -1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon front 4")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon front 4", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.25 -1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon front 5")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon front 5", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.75 -1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon front 6")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon front 6", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("1.25 -1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon back 1")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon back 1", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-1.25 1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon back 2")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon back 2", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.75 1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon back 3")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon back 3", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.25 1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon back 4")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon back 4", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.25 1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon back 5")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon back 5", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.75 1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon back 6")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon back 6", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("1.25 1.2 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon west 1")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon west 1", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-1.35 -0.6 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon west 2")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon west 2", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-1.35 0.0 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon west 3")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon west 3", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-1.35 0.6 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon east 1")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon east 1", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("1.35 -0.6 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon east 2")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon east 2", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("1.35 0.0 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon east 3")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon east 3", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("1.35 0.6 4.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress tower")
+o.scale = nums("1.4 1.4 3.1", 3)[0]
+attach(o, pc, material("fortress tower", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.35 0.35 5.5", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("fortress tower", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress tower course")
+o.scale = nums("1.6 1.6 0.14", 3)[0]
+attach(o, pc, material("fortress tower course", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.35 0.35 7.1", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("fortress tower course", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon top 1")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon top 1", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.27 -0.27 7.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon top 2")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon top 2", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.35 -0.27 7.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon top 3")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon top 3", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.97 -0.27 7.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon top 4")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon top 4", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.27 0.97 7.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon top 5")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon top 5", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.35 0.97 7.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon top 6")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon top 6", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.97 0.97 7.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon top 7")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon top 7", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.27 0.35 7.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress merlon top 8")
+o.scale = nums("0.22 0.22 0.28", 3)[0]
+attach(o, pc, material("fortress merlon top 8", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.97 0.35 7.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("fortress turret 1")
+o.scale = nums("0.45 0.45 5.0", 3)[0]
+attach(o, pc, material("fortress turret 1", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-1.35 -1.2 2.5", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("fortress turret 1", "blackstone")
+bpy.ops.mesh.primitive_torus_add(major_segments=16, minor_segments=8, major_radius=0.48, minor_radius=0.05)
+o = made("fortress ring 1")
+attach(o, pc, material("fortress ring 1", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("-1.35 -1.2 5.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.55, radius2=0.0, depth=1.4)
+o = made("fortress cap 1")
+attach(o, pc, material("fortress cap 1", nums("0.13 0.12 0.15", 3)[0], 0.0), nums("-1.35 -1.2 5.7", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("fortress turret 2")
+o.scale = nums("0.45 0.45 5.0", 3)[0]
+attach(o, pc, material("fortress turret 2", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("1.35 -1.2 2.5", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("fortress turret 2", "blackstone")
+bpy.ops.mesh.primitive_torus_add(major_segments=16, minor_segments=8, major_radius=0.48, minor_radius=0.05)
+o = made("fortress ring 2")
+attach(o, pc, material("fortress ring 2", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("1.35 -1.2 5.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.55, radius2=0.0, depth=1.4)
+o = made("fortress cap 2")
+attach(o, pc, material("fortress cap 2", nums("0.13 0.12 0.15", 3)[0], 0.0), nums("1.35 -1.2 5.7", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("fortress turret 3")
+o.scale = nums("0.45 0.45 4.4", 3)[0]
+attach(o, pc, material("fortress turret 3", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-1.35 1.2 2.2", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("fortress turret 3", "blackstone")
+bpy.ops.mesh.primitive_torus_add(major_segments=16, minor_segments=8, major_radius=0.48, minor_radius=0.05)
+o = made("fortress ring 3")
+attach(o, pc, material("fortress ring 3", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("-1.35 1.2 4.4", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.55, radius2=0.0, depth=1.4)
+o = made("fortress cap 3")
+attach(o, pc, material("fortress cap 3", nums("0.13 0.12 0.15", 3)[0], 0.0), nums("-1.35 1.2 5.1000000000000005", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress window 1")
+o.scale = nums("0.14 0.04 0.34", 3)[0]
+attach(o, pc, material("fortress window 1", nums("1.0 0.55 0.2", 3)[0], 2.5), nums("-0.6 -1.215 2.2", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress window 2")
+o.scale = nums("0.14 0.04 0.34", 3)[0]
+attach(o, pc, material("fortress window 2", nums("1.0 0.55 0.2", 3)[0], 2.5), nums("0.6 -1.215 2.2", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress window 3")
+o.scale = nums("0.14 0.04 0.34", 3)[0]
+attach(o, pc, material("fortress window 3", nums("1.0 0.55 0.2", 3)[0], 2.5), nums("-0.6 -1.215 3.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress window 4")
+o.scale = nums("0.14 0.04 0.34", 3)[0]
+attach(o, pc, material("fortress window 4", nums("1.0 0.55 0.2", 3)[0], 2.5), nums("0.6 -1.215 3.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress window 5")
+o.scale = nums("0.16 0.04 0.42", 3)[0]
+attach(o, pc, material("fortress window 5", nums("1.0 0.55 0.2", 3)[0], 2.5), nums("0.35 -0.365 6.2", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress window 6")
+o.scale = nums("0.04 0.14 0.34", 3)[0]
+attach(o, pc, material("fortress window 6", nums("1.0 0.55 0.2", 3)[0], 2.5), nums("1.365 0.0 2.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress door")
+o.scale = nums("0.6 0.05 1.0", 3)[0]
+attach(o, pc, material("fortress door", nums("0.25 0.25 0.28", 3)[0], 0.0), nums("0.0 -1.22 1.15", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("fortress pole")
+o.scale = nums("0.03 0.03 1.5", 3)[0]
+attach(o, pc, material("fortress pole", nums("0.25 0.25 0.28", 3)[0], 0.0), nums("0.35 0.35 7.9", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress banner")
+o.scale = nums("0.75 0.03 0.45", 3)[0]
+attach(o, pc, material("fortress banner", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("0.75 0.35 8.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("fortress band")
+o.scale = nums("0.75 0.04 0.1", 3)[0]
+attach(o, pc, material("fortress band", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.75 0.35 8.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["fortress"], os.path.join(out, "fortress.glb"))
+with open(os.path.join(out, "fortress-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "fortress.glb"))))
+pc = piece("crag-tower")
+top = pc
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.62, radius2=0.5, depth=0.4)
+o = made("crag-tower foot")
+attach(o, pc, material("crag-tower foot", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.0 0.0 0.2", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("crag-tower shaft")
+o.scale = nums("0.48 0.48 3.0", 3)[0]
+attach(o, pc, material("crag-tower shaft", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.0 0.0 1.5", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("crag-tower shaft", "blackstone")
+bpy.ops.mesh.primitive_torus_add(major_segments=16, minor_segments=8, major_radius=0.52, minor_radius=0.07)
+o = made("crag-tower ring")
+attach(o, pc, material("crag-tower ring", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.0 0.0 3.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.6, radius2=0.0, depth=1.4)
+o = made("crag-tower cone")
+attach(o, pc, material("crag-tower cone", nums("0.13 0.12 0.15", 3)[0], 0.0), nums("0.0 0.0 3.7", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("crag-tower slit 1")
+o.scale = nums("0.1 0.06 0.3", 3)[0]
+attach(o, pc, material("crag-tower slit 1", nums("1.0 0.55 0.2", 3)[0], 2.5), nums("0.0 -0.47 1.5", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("crag-tower slit 2")
+o.scale = nums("0.1 0.06 0.3", 3)[0]
+attach(o, pc, material("crag-tower slit 2", nums("1.0 0.55 0.2", 3)[0], 2.5), nums("0.0 -0.47 2.4", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["crag-tower"], os.path.join(out, "crag-tower.glb"))
+with open(os.path.join(out, "crag-tower-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "crag-tower.glb"))))
+pc = piece("wall-coast")
+top = pc
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("wall-coast block")
+o.scale = nums("1.0 1.0 2.0", 3)[0]
+attach(o, pc, material("wall-coast block", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.0 0.0 1.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("wall-coast block", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("wall-coast course")
+o.scale = nums("1.04 1.04 0.08", 3)[0]
+attach(o, pc, material("wall-coast course", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.0 0.0 1.96", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("wall-coast merlon 1")
+o.scale = nums("0.2 0.24 0.32", 3)[0]
+attach(o, pc, material("wall-coast merlon 1", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.36 -0.38 2.16", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("wall-coast merlon 2")
+o.scale = nums("0.2 0.24 0.32", 3)[0]
+attach(o, pc, material("wall-coast merlon 2", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.0 -0.38 2.16", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("wall-coast merlon 3")
+o.scale = nums("0.2 0.24 0.32", 3)[0]
+attach(o, pc, material("wall-coast merlon 3", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.36 -0.38 2.16", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["wall-coast"], os.path.join(out, "wall-coast.glb"))
+with open(os.path.join(out, "wall-coast-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "wall-coast.glb"))))
+pc = piece("gate-coast")
+top = pc
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast post 1")
+o.scale = nums("0.2 1.0 2.0", 3)[0]
+attach(o, pc, material("gate-coast post 1", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("-0.4 0.0 1.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("gate-coast post 1", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast post 2")
+o.scale = nums("0.2 1.0 2.0", 3)[0]
+attach(o, pc, material("gate-coast post 2", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.4 0.0 1.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("gate-coast post 2", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast lintel")
+o.scale = nums("0.6 1.0 0.4", 3)[0]
+attach(o, pc, material("gate-coast lintel", nums("0.14 0.13 0.15", 3)[0], 0.0), nums("0.0 0.0 1.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("gate-coast lintel", "blackstone")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast doors")
+o.scale = nums("0.6 0.08 1.6", 3)[0]
+attach(o, pc, material("gate-coast doors", nums("0.36 0.27 0.19", 3)[0], 0.0), nums("0.0 0.1 0.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("gate-coast doors", "doorwood", True)
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast bar 1")
+o.scale = nums("0.03 0.03 1.6", 3)[0]
+attach(o, pc, material("gate-coast bar 1", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("-0.21 -0.1 0.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast bar 2")
+o.scale = nums("0.03 0.03 1.6", 3)[0]
+attach(o, pc, material("gate-coast bar 2", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("-0.07 -0.1 0.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast bar 3")
+o.scale = nums("0.03 0.03 1.6", 3)[0]
+attach(o, pc, material("gate-coast bar 3", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.07 -0.1 0.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast bar 4")
+o.scale = nums("0.03 0.03 1.6", 3)[0]
+attach(o, pc, material("gate-coast bar 4", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.21 -0.1 0.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast bar 5")
+o.scale = nums("0.6 0.03 0.03", 3)[0]
+attach(o, pc, material("gate-coast bar 5", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.0 -0.1 0.5", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast bar 6")
+o.scale = nums("0.6 0.03 0.03", 3)[0]
+attach(o, pc, material("gate-coast bar 6", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.0 -0.1 1.1", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("gate-coast shield")
+o.scale = nums("0.26 0.04 0.3", 3)[0]
+attach(o, pc, material("gate-coast shield", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("0.0 -0.52 1.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+o = mesh_object("gate-coast mark", nums("""0.1 0.0 0.0 -0.1 0.0 0.0 0.0 0.03 0.0 0.0 -0.03 0.0 0.0 0.0 0.14 0.0 0.0 -0.14""", 3), [tuple(int(i) for i in f) for f in nums("""0 2 4 2 1 4 1 3 4 3 0 4 2 0 5 1 2 5 3 1 5 0 3 5""", 3)])
+attach(o, pc, material("gate-coast mark", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.0 -0.545 1.8", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["gate-coast"], os.path.join(out, "gate-coast.glb"))
+with open(os.path.join(out, "gate-coast-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "gate-coast.glb"))))
+pc = piece("longhouse")
+top = pc
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longhouse footing")
+o.scale = nums("0.86 1.66 0.06", 3)[0]
+attach(o, pc, material("longhouse footing", nums("0.42 0.44 0.48", 3)[0], 0.0), nums("0.0 0.0 0.03", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longhouse walls")
+o.scale = nums("0.8 1.6 0.46", 3)[0]
+attach(o, pc, material("longhouse walls", nums("0.12 0.08 0.05", 3)[0], 0.0), nums("0.0 0.0 0.29", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("longhouse walls", "tar", True)
+o = mesh_object("longhouse roof", nums("""-0.52 -0.86 0.0 0.52 -0.86 0.0 0.52 0.86 0.0 -0.52 0.86 0.0 0.0 -0.86 0.62 0.0 0.86 0.62""", 3), [tuple(int(i) for i in f) for f in nums("""0 4 5 0 5 3 1 2 5 1 5 4 0 1 4 3 5 2""", 3)])
+attach(o, pc, material("longhouse roof", nums("0.6 0.3 0.2", 3)[0], 0.0), nums("0.0 0.0 0.52", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("longhouse roof", "turf")
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longhouse gable 1")
+o.scale = nums("0.05 0.04 0.42", 3)[0]
+attach(o, pc, material("longhouse gable 1", nums("0.12 0.08 0.05", 3)[0], 0.0), nums("-0.08 -0.88 1.18", 3)[0], nums("0.0 32.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longhouse gable 2")
+o.scale = nums("0.05 0.04 0.42", 3)[0]
+attach(o, pc, material("longhouse gable 2", nums("0.12 0.08 0.05", 3)[0], 0.0), nums("0.08 -0.88 1.18", 3)[0], nums("0.0 -32.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longhouse door")
+o.scale = nums("0.22 0.03 0.4", 3)[0]
+attach(o, pc, material("longhouse door", nums("0.36 0.27 0.19", 3)[0], 0.0), nums("0.0 -0.815 0.24", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longhouse shield 1")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longhouse shield 1", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("-0.415 -0.3 0.32", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longhouse shield 2")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longhouse shield 2", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("-0.415 0.3 0.32", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+export_piece(bpy.data.objects["longhouse"], os.path.join(out, "longhouse.glb"))
+with open(os.path.join(out, "longhouse-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "longhouse.glb"))))
+pc = piece("longship")
+top = pc
+o = mesh_object("longship hull", nums("""0.0 -1.6 0.78 0.0 1.6 0.78 -0.38 -1.0 0.45 0.38 -1.0 0.45 0.0 -1.0 0.0 -0.42 0.0 0.42 0.42 0.0 0.42 0.0 0.0 -0.05 -0.38 1.0 0.45 0.38 1.0 0.45 0.0 1.0 0.0""", 3), [tuple(int(i) for i in f) for f in nums("""0 2 4 2 5 7 2 7 4 5 8 10 5 10 7 8 1 10 0 4 3 3 7 6 3 4 7 6 10 9 6 7 10 9 10 1 0 3 2 2 3 6 2 6 5 5 6 9 5 9 8 8 9 1""", 3)])
+attach(o, pc, material("longship hull", nums("0.12 0.08 0.05", 3)[0], 0.0), nums("0.0 0.0 0.0", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+skin("longship hull", "tar")
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.05, radius2=0.0, depth=0.38)
+o = made("longship stem")
+attach(o, pc, material("longship stem", nums("0.12 0.08 0.05", 3)[0], 0.0), nums("0.0 -1.7 0.98", 3)[0], nums("-35.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.05, radius2=0.0, depth=0.38)
+o = made("longship stern")
+attach(o, pc, material("longship stern", nums("0.12 0.08 0.05", 3)[0], 0.0), nums("0.0 1.7 0.98", 3)[0], nums("35.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship mast")
+o.scale = nums("0.035 0.035 2.0", 3)[0]
+attach(o, pc, material("longship mast", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("0.0 0.0 1.4", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longship yard")
+o.scale = nums("1.5 0.05 0.05", 3)[0]
+attach(o, pc, material("longship yard", nums("0.4 0.3 0.18", 3)[0], 0.0), nums("0.0 0.0 2.25", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longship sail")
+o.scale = nums("1.36 0.03 1.1", 3)[0]
+attach(o, pc, material("longship sail", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("0.0 0.06 1.65", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longship stripe 1")
+o.scale = nums("0.22 0.04 1.1", 3)[0]
+attach(o, pc, material("longship stripe 1", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("-0.34 0.06 1.65", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("longship stripe 2")
+o.scale = nums("0.22 0.04 1.1", 3)[0]
+attach(o, pc, material("longship stripe 2", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.34 0.06 1.65", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield west 1")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield west 1", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("-0.43 -0.7 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield west 2")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield west 2", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("-0.43 -0.35 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield west 3")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield west 3", nums("0.95 0.76 0.16", 3)[0], 0.0), nums("-0.43 0.0 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield west 4")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield west 4", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("-0.43 0.35 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield west 5")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield west 5", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("-0.43 0.7 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield east 1")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield east 1", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("0.43 -0.7 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield east 2")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield east 2", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.43 -0.35 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield east 3")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield east 3", nums("0.95 0.76 0.16", 3)[0], 0.0), nums("0.43 0.0 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield east 4")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield east 4", nums("0.07 0.06 0.07", 3)[0], 0.0), nums("0.43 0.35 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("longship shield east 5")
+o.scale = nums("0.11 0.11 0.03", 3)[0]
+attach(o, pc, material("longship shield east 5", nums("0.62 0.06 0.07", 3)[0], 0.0), nums("0.43 0.7 0.42", 3)[0], nums("0.0 90.0 0.0", 3)[0])
+export_piece(bpy.data.objects["longship"], os.path.join(out, "longship.glb"))
+with open(os.path.join(out, "longship-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "longship.glb"))))
 with open(os.path.join(out, "clips.txt"), "w") as f:
-    for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue".split():
+    for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship".split():
         f.write(n + "\n" + open(os.path.join(out, n + "-clips.txt")).read())
 
 cam = bpy.data.cameras.new("still")
@@ -1216,6 +1726,7 @@ eye.location = (1.6, -3.2, 2.6)
 aim = bpy.data.objects.new("aim", None)
 scene.collection.objects.link(aim)
 aim.location = (0.0, 0.0, 0.9)
+whole = {"fortress": (10.5, 4.3), "crag-tower": (5.2, 2.2), "longship": (4.4, 1.0), "banner-lowlands": (3.4, 1.4), "banner-coast": (3.6, 1.5)}
 look = eye.constraints.new("TRACK_TO")
 look.target = aim
 look.track_axis = "TRACK_NEGATIVE_Z"
@@ -1223,11 +1734,16 @@ look.up_axis = "UP_Y"
 scene.camera = eye
 scene.render.film_transparent = True
 scene.render.resolution_x = scene.render.resolution_y = 256
-for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue".split():
-    for m in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue".split():
+for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship".split():
+    for m in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship".split():
         o = bpy.data.objects[m]
         for p in [o] + list(o.children_recursive):
             p.hide_render = m != n
+    s, h = whole.get(n, (2.6, 0.9))
+    k = s / 2.6
+    cam.ortho_scale = s
+    aim.location = (0.0, 0.0, h)
+    eye.location = (1.6 * k, -3.2 * k, h + 1.7 * k)
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.filepath = os.path.join(out, n + ".png")
