@@ -1,0 +1,14 @@
+l:mode : Char
+l:help : Char
+l:moments : Box Char
+l:r_ead : Char -> Box Char
+l:p_roblem : Char -> Char
+l:s_aid : Int -> Char
+l:b_efore : Num a => (Char, (Box Char, Int), Int) -> a
+l:a_fter : (Num a, Num b) => (Box Char, a) -> Int -> b
+l:n_ew : (Any a, Num b, Num c) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Char, Box Char, Char, c)
+l:s_tep : (Any a, Any b, Any c, Any d, Any e, Any f, Num g) => (a, b, c, d, e) -> f -> (a, b, c, d, g)
+l:l_egal : Any a => a -> Box Char
+l:s_tatus : (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> Int
+l:v_iew : (Any a, Any b) => (a, Char, Box Char, Char, b) -> (a, Box Char, Box Char, Float, Char)
+l:o_utcome : (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> (Int, (Box Char, Int), (Box Char, Int))

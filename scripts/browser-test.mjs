@@ -278,7 +278,7 @@ for (const type of ["keyDown", "keyUp"]) await key(type, "[", "BracketLeft", 219
 // Settings is heard with the very key that made it. (Leave the map for
 // the profile's home, Settings, down to the music's volume, Left; then
 // back and on to the map: Back, play, defend, Normal.)
-for (const k of ['choose 0 0', 'key 3', 'key down', 'key down', 'key down', 'key down']) await page(`window.game.feed('${k}'), 1`);
+for (const k of ['choose 0 0', 'key 4', 'key down', 'key down', 'key down', 'key down']) await page(`window.game.feed('${k}'), 1`);
 const loudBefore = await page("window.game.music().volume");
 await page("window.game.feed('key left'), 1");
 check(loudBefore === 0.6 && (await page("window.game.music().volume")) === 0.5 && (await caption()).includes("Music volume: 5 of 10"), `in Settings, Left on the music's volume is heard at once (${loudBefore} to ${await page("window.game.music().volume")})`);
@@ -894,11 +894,19 @@ check((await caption()).startsWith("Aldra the Witch (he)"), "Left and Right chan
 check(await page("!!document.querySelector('#flat svg g:not(#menu)')"), "the character is drawn beside the look");
 await front("look");
 await page("window.game.feed('key 5'), 1");
-check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1 Witch:"), "Done goes home");
+// Why we fight (talks.toml): a new game begins with the king's word,
+// over his banner, in the picture; a click goes on.
+check((await caption()).startsWith("Blue-blood the Pure Aldra, you stand in Fordhall") && await page("document.querySelector('#flat svg g.banner')?.dataset.kingdom === '1' && !!document.querySelector('#flat svg#rally, #flat svg #rally')"), `Done: the king of the Lowlands speaks, under his banner (${(await caption()).slice(0, 60)})`);
+await click(600, 400);
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1 Witch:"), "a click goes on, home");
 // The idle games are a reward (plan D27): a fresh profile's home does
 // not offer the treasury or the war chest, not even grayed.
 const homeWords = await page("document.querySelector('#flat svg').textContent");
-check(!/Treasury|War chest/.test(homeWords) && /3\. Settings/.test(homeWords), "a fresh profile's home has no treasury and no war chest: Settings is third");
+check(!/Treasury|War chest/.test(homeWords) && /3\. Market: gold buys armor/.test(homeWords) && /4\. Settings/.test(homeWords), "a fresh profile's home has no treasury and no war chest: the market is third (known from the start), Settings fourth");
+await page("window.game.feed('key 3'), 1");
+check((await caption()).startsWith("The market"), `the home's Market goes to the market (${(await caption()).slice(0, 40)})`);
+await page("window.game.feed('key b'), 1");
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood"), "and done there, home again");
 await front("home");
 check(await page("!!document.querySelector('#flat svg #menu')"), "the menu bar is drawn along the top");
 // ? is Shift and the slash key: the page gives the game "key ?"
@@ -931,7 +939,10 @@ check(await levelsFit(), "and fits the window: nothing scrolls");
 check(await page("(() => { const t = [...document.querySelectorAll('#flat svg #levels circle > title')].map((x) => x.textContent); return t.length === 3 && t.includes('Defend the Bridge: summer (tutorial)') && t.filter((x) => x.startsWith('Not yet known (')).length === 2; })()"), "each level's circle has a tooltip: the venue's title and tier, an outline's what opens it");
 check(await page("![...document.querySelectorAll('#flat svg #levels text')].some((x) => /^\\s*\\d+\\s*$/.test(x.textContent))"), "and no circle shows a bare number");
 await page("window.game.feed('key enter'), 1");
-check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), "Enter on the first level plays it: Castle Defense in summer");
+// Before the first siege, a captain of the Lowlands speaks (once).
+check((await caption()).startsWith("Marra of the Heron, captain of the ford They come up the road") && await page("document.querySelector('#flat svg g.banner')?.dataset.kingdom === '1'"), `before the first siege the Lowlands' captain speaks, under the banner (${(await caption()).slice(0, 60)})`);
+await page("window.game.feed('key space'), 1");
+check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), "a key goes on, and Enter on the first level plays it: Castle Defense in summer");
 await page("document.getElementById('leave').click(), 1");
 check((await caption()).startsWith("Defend Fordhall"), "Map (Esc) leaves the level for the road");
 {
@@ -961,11 +972,11 @@ await page("localStorage.setItem('evolving-game/castle.save', localStorage.getIt
 check(await open("?hold"), "loaded again, with a second profile stored");
 await page("window.game.feed('choose 0 0'), 1");
 check(/Experience 2\b/.test(await caption()), `the map left, the profile's home (${(await caption()).slice(0, 60)})`);
-await page("window.game.feed('key 5'), 1");
+await page("window.game.feed('key 6'), 1");
 check((await caption()).startsWith("Start over as") && (await caption()).includes("No, keep my progress"), `Start over asks first, No chosen (${(await caption()).slice(0, 60)})`);
 await page("window.game.feed('key 1'), 1");
 check(/Experience 2\b/.test(await caption()), "No goes home, forgetting nothing");
-await page("window.game.feed('key 5'), window.game.feed('key 2'), 1");
+await page("window.game.feed('key 6'), window.game.feed('key 2'), 1");
 check(/Experience 0, gold 0\b/.test(await caption()), `Yes starts over: home again, nothing won (${(await caption()).slice(0, 60)})`);
 check(await page("/p\\.zed\\.resource\\.gold 9/.test(localStorage.getItem('evolving-game/castle.save'))"), "and the other profile is kept as it was");
 check(await open("?hold"), "loaded again");
@@ -1024,6 +1035,8 @@ await page("window.game.feed('key space'), 1");
   await feedKeys(["space"]);
   check((await slotTexts()).startsWith("1. Ann of the Lowlands: Soldier, level 3, 3 places held|2. Empty: begin a new game|3. Empty: begin a new game|4. Free a slot"), `it is in the first slot, serving the Lowlands; the others are empty (${await slotTexts()})`);
   await feedKeys(["2", "2", "v", "a", "l", "enter", "4", "5"]);
+  check((await caption()).startsWith("Crimson the Cruel So, Val.") && (await banners()) === "2", `evil: Crimson the Cruel speaks, proud and ruthless, under his banner (${(await caption()).slice(0, 60)})`);
+  await feedKeys(["space"]);
   check((await caption()).startsWith("Val the Thief (") && (await caption()).includes("For Crimson the Cruel and the Craggy Coast.") && (await banners()) === "2", `evil, in the second slot: Val serves Crimson the Cruel, under his banner (${(await caption()).slice(0, 80)})`);
   check(await page("(() => { const s = localStorage.getItem('evolving-game/castle.save'); return /^p\\.val\\.character\\.kingdom 2$/m.test(s) && /^p\\.val\\.front\\.slot 2$/m.test(s); })()"), "the new game is kept at once, its kingdom and its slot in the save");
   await feedKeys(["q"]);

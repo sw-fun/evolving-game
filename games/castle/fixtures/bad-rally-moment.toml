@@ -1,0 +1,53 @@
+# Talks that are wrong (rally-check.xtl): a moment there is not.
+mode = ["rally"]
+title = ["Bad talks"]
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+kingdoms = ["rally-kingdoms.toml"]
+castle = ["../castle.toml"]
+levels = ["../levels.toml"]
+eve = ["gate-maze"]
+talks = ["new", "siege", "won", "lost", "hard", "eve"]
+talk-fields = ["kingdom", "moment", "side", "speaker", "says"]
+
+[talk.new]
+kingdom = "north"
+moment = "new"
+side = "any"
+speaker = "The king"
+says = "Welcome, {name}."
+
+[talk.siege]
+kingdom = "north"
+moment = "siege"
+side = "any"
+speaker = "The king"
+says = "Hold."
+
+[talk.won]
+kingdom = "north"
+moment = "victory"
+side = "any"
+speaker = "The king"
+says = "Well done."
+
+[talk.lost]
+kingdom = "north"
+moment = "lost"
+side = "any"
+speaker = "The king"
+says = "Again."
+
+[talk.hard]
+kingdom = "north"
+moment = "hard"
+side = "any"
+speaker = "The king"
+says = "Harder now."
+
+[talk.eve]
+kingdom = "north"
+moment = "eve"
+side = "any"
+speaker = "The king"
+says = "Tomorrow."

@@ -1,0 +1,3 @@
+# The kingdoms the bad talks' files name (rally-check.xtl): one, so
+# each file needs only six talks. Only its list of kingdoms is read.
+kingdoms = ["north"]

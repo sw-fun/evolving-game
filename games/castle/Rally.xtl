@@ -1,0 +1,219 @@
+## Rally: "why we fight" (the mode "rally", plan D62): the king of the
+## kingdom you serve, or one of its captains, speaks to you in the
+## kingdom's own voice, over its banner; any key or a click goes on.
+## What is said is data (talks.toml): a talk is for a kingdom, a moment
+## and a side (defend, attack, or any: one for the side played comes
+## first). The moments: new (a new game begins), siege (before your
+## first siege: a venue of the kind defense or attack), won (your first
+## place won), lost (a place lost), hard (before your first level of
+## the tier hard on your side's map, levels.toml) and eve (before a
+## venue the file names the eve of the castle: its gate). Each is said
+## once a game: the castle's program asks l:b_efore and l:a_fter which
+## is due, and marks it said in the world (l:s_aid: rally.MOMENT,
+## forgotten on starting over). {name} in a talk is your name.
+##
+## The state is (stage, speaker, said, banner, gone): who speaks, the
+## lines said, the kingdom's banner drawn, and 1 once gone on.
+## Import: "ry:" u_se< "Rally"
+
+"kg:" u_se< "Kingdoms"
+"md:" u_se< "Mode"
+"rd:" u_se< "Roads"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vn:" u_se< "Venues"
+"vw:" u_se< "View"
+
+# :: Char
+## The mode's name in scenarios.
+l:mode := "rally"
+# :: Char
+## How it is used, a line a thing to know.
+l:help := "Why we fight: your king, or a captain, speaks.\nAny key or a click: go on."
+# :: Box Char
+## The moments a talk is for, in the order of their numbers.
+l:moments := "new" "siege" "won" "lost" "hard" "eve"
+## The sides a talk is for, and the sides played.
+h:sides := "defend" "attack" "any"
+h:played := "defending" "attacking"
+## The fields of a talk, as the file must list them.
+h:fields := "kingdom" "moment" "side" "speaker" "says"
+## What a talk may be: so many lines, each so long (your name counted
+## as the longest a name may be).
+h:tall := 6
+h:wide := 64
+h:name := "{name}"
+h:longest := "MMMMMMMMMMMM"
+h:how := "Any key or a click: go on."
+h:f_ail := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+## The directory part of a path, with its last slash.
+h:d_ir := { file -> ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file }
+## A path the file names (its field), from the file's directory.
+h:p_ath := { (file, field) -> (h:d_ir file) c_at file md:f_ield field }
+## The field talk.ID.NAME of the k-th talk and the j-th field.
+h:n_amed := { (ids, k) j -> "talk." c_at (d_isclose k s_elect ids) c_at "." c_at d_isclose j s_elect h:fields }
+## The field of the i-th cell of the table, raveled (a row a talk).
+h:c_ell := { ids i -> (ids, 1 + (i - 1) d_iv t_ally h:fields) h:n_amed 1 + (i - 1) m_od t_ally h:fields }
+## A text with your name put in for {name}.
+h:p_ut := { name text -> ((e_nclose h:name) c_at e_nclose name) st:r_eplace text }
+## The longest line of a text (a | between lines), your name counted
+## as the longest it may be.
+h:l_ongest := { text -> 'm_ax r_/ 0 c_at '{ l -> t_ally d_isclose l } e_ach "|" st:s_plit h:longest h:p_ut text }
+## The kingdoms' ids, from their file.
+h:k_ingdoms := { file -> (h:p_ath (file, "kingdoms")) md:l_ist "kingdoms" }
+## The talks for a kingdom (its id), a moment and a side played
+## (defend or attack): the side's own first, then those for any side.
+h:r_ows := { (t, realm, moment, side) ->
+  for := ('{ x -> realm m_atch d_isclose x } e_ach 1 s_elect_2 t) & '{ x -> moment m_atch d_isclose x } e_ach 2 s_elect_2 t
+  own := '{ x -> side m_atch d_isclose x } e_ach 3 s_elect_2 t
+  any := '{ x -> "any" m_atch d_isclose x } e_ach 3 s_elect_2 t
+  (w_here for & own) c_at w_here for & any
+}
+## Is there a talk for the i-th of the kingdoms, moments and sides
+## played that every file must have one for (a kingdom's every moment
+## on either side, in turn)? And the i-th said.
+h:c_overs := { (t, realms) i -> 0 < t_ally h:r_ows (t, realms h:r_ealm i, h:m_oment i, d_isclose (h:s_ide i) s_elect h:sides) }
+h:r_ealm := { realms i -> d_isclose (1 + (i - 1) d_iv 2 * t_ally l:moments) s_elect realms }
+h:m_oment := { i -> d_isclose (1 + ((i - 1) d_iv 2) m_od t_ally l:moments) s_elect l:moments }
+h:s_ide := { i -> 1 + (i - 1) m_od 2 }
+h:w_anting := { realms i -> "no talk for " c_at (realms h:r_ealm i) c_at " at " c_at (h:m_oment i) c_at " when " c_at d_isclose (h:s_ide i) s_elect h:played }
+
+# :: Char -> Box Char
+## The talks of a file, read and checked: a row a talk, its fields the
+## columns. Every field is given and none says < > or &; a talk's
+## kingdom is one of the kingdoms' file, its moment one of l:moments,
+## its side defend, attack or any; what it says is at most six lines
+## of 64 characters, with no measure but {name}; every kingdom has a
+## talk for every moment, on either side; and the eve's venues are the
+## castle's.
+l:r_ead := { file ->
+  n_ot file md:h_as "talks" ? (file, "talks") h:f_ail "the list of talks is wanted"
+  n_ot file md:h_as "talk-fields" ? (file, "talk-fields") h:f_ail "the list of a talk's fields is wanted"
+  n_ot h:fields m_atch file md:l_ist "talk-fields" ? (file, "talk-fields") h:f_ail "the fields must be " c_at " " st:j_oin h:fields
+  ids := file md:l_ist "talks"
+  t := '{ @ -> ((e_nclose file) c_at e_nclose "talk") []T_ABLE ("talks" "talk-fields") } []T_RAP '{ err -> "bad-scenario" []S_IGNAL []E_MESSAGE err }
+  blank := w_here r_avel '{ x -> 0 = t_ally d_isclose x } e_ach t
+  0 < t_ally blank ? (file, ids h:c_ell f_irst blank) h:f_ail "it is wanted"
+  odd := w_here r_avel '{ x -> 0 < '+ r_/ 0 c_at (d_isclose x) m_ember? "<>&" } e_ach t
+  0 < t_ally odd ? (file, ids h:c_ell f_irst odd) h:f_ail "the characters < > & cannot be said"
+  realms := h:k_ingdoms file
+  realm := w_here (realms i_ndexOf 1 s_elect_2 t) > t_ally realms
+  0 < t_ally realm ? (file, (ids, f_irst realm) h:n_amed 1) h:f_ail "the kingdom is one of " c_at ", " st:j_oin realms
+  moment := w_here (l:moments i_ndexOf 2 s_elect_2 t) > t_ally l:moments
+  0 < t_ally moment ? (file, (ids, f_irst moment) h:n_amed 2) h:f_ail "the moment is one of " c_at ", " st:j_oin l:moments
+  side := w_here (h:sides i_ndexOf 3 s_elect_2 t) > t_ally h:sides
+  0 < t_ally side ? (file, (ids, f_irst side) h:n_amed 3) h:f_ail "the side is defend, attack or any"
+  says := 5 s_elect_2 t
+  tall := w_here '{ x -> h:tall < t_ally "|" st:s_plit d_isclose x } e_ach says
+  0 < t_ally tall ? (file, (ids, f_irst tall) h:n_amed 5) h:f_ail "at most " c_at (f_ormat h:tall) c_at " lines, a | between"
+  long := w_here '{ x -> h:wide < h:l_ongest d_isclose x } e_ach says
+  0 < t_ally long ? (file, (ids, f_irst long) h:n_amed 5) h:f_ail "a line of more than " c_at (f_ormat h:wide) c_at " characters ({name} counted as 12)"
+  shows := w_here '{ x -> 0 < '+ r_/ 0 c_at (h:longest h:p_ut d_isclose x) m_ember? "{}" } e_ach says
+  0 < t_ally shows ? (file, (ids, f_irst shows) h:n_amed 5) h:f_ail "no measure is shown but {name}"
+  missing := w_here '{ i -> n_ot (t, realms) h:c_overs i } e_ach r_ange 2 * (t_ally l:moments) * t_ally realms
+  0 < t_ally missing ? (file, "talks") h:f_ail realms h:w_anting f_irst missing
+  castle := h:p_ath (file, "castle")
+  eve := file md:l_ist "eve"
+  far := w_here ((vn:n_ames castle) i_ndexOf eve) > t_ally vn:n_ames castle
+  0 < t_ally far ? (file, "eve") h:f_ail "no venue " c_at (d_isclose f_irst far s_elect eve) c_at " in " c_at castle
+  t
+}
+# :: Char -> Char
+## What is wrong with a talks file, as a message naming the file and the
+## field, or the empty text: the mode's checks, then the talks'.
+l:p_roblem := { file ->
+  wrong := l:mode md:p_roblem file
+  0 < t_ally wrong ? wrong
+  '{ @ -> _ := l:r_ead file; "" } []T_RAP '{ err ->
+    n_ot "bad-scenario" m_atch []E_CODE err ? []H_ALT err
+    []R_ECOVER []E_MESSAGE err
+  }
+}
+
+### When a talk is due
+
+# :: Int -> Char
+## The name in the world that marks the m-th moment said.
+l:s_aid := { m -> "rally." c_at d_isclose m s_elect l:moments }
+## Has the world heard the moment named?
+h:h_eard := { world moment -> 0 < world md:g_et "rally." c_at moment }
+# :: Num a => (Char, (Box Char, Int), Int) -> a
+## The moment due before the k-th venue of the castle is played, by the
+## talks' file and the world, or 0: the eve, before a venue the file
+## names the eve of the castle; hard, before a level of the tier hard
+## on the side's map; siege, before a venue of the kind defense or
+## attack; each only if not yet said (the eve first, then hard).
+l:b_efore := { (file, world, k) ->
+  castle := h:p_ath (file, "castle")
+  id := d_isclose k s_elect vn:n_ames castle
+  kind := vn:k_ind (castle, k)
+  eve := (e_nclose id) m_ember? file md:l_ist "eve"
+  (_, _, (_, _, tiers, _, _, _, index, _, _, _), _) := rd:n_ew (h:p_ath (file, "levels"), world, 1)
+  at := (1 + t_ally tiers) m_in index i_ndexOf k
+  hard := "hard" m_atch d_isclose at s_elect tiers c_at e_nclose ""
+  siege := (kind m_atch "defense") | kind m_atch "attack"
+  eve & n_ot world h:h_eard "eve" ? 6
+  hard & n_ot world h:h_eard "hard" ? 5
+  siege & n_ot world h:h_eard "siege" ? 2
+  0
+}
+# :: (Num a, Num b) => (Box Char, a) -> Int -> b
+## The moment due after a venue's end, by the world and how it ended,
+## or 0: won, your first place won; lost, a place lost (the first);
+## left, nothing.
+l:a_fter := { world status ->
+  (status = md:won) & n_ot world h:h_eard "won" ? 3
+  (status = md:lost) & n_ot world h:h_eard "lost" ? 4
+  0
+}
+
+### The mode
+
+## The name a world is played by (its front.name.NAME), its first
+## letter a capital.
+h:w_ho := { (names, values) ->
+  is := '{ x -> "front.name." m_atch 11 t_ake (d_isclose x) c_at "           " } e_ach names
+  0 = '+ r_/ is ? "friend"
+  name := 11 d_rop d_isclose f_irst is r_eplicate names
+  (st:u_pper 1 t_ake name) c_at 1 d_rop name
+}
+# :: (Any a, Num b, Num c) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Char, Box Char, Char, c)
+## The talk due in a world (its rally.moment, a number of l:moments),
+## for the kingdom it serves (kingdoms.toml) and the side it plays
+## (session.side): who speaks, what is said (your name put in), and
+## the kingdom's banner.
+l:n_ew := { (file, world, seed) ->
+  t := l:r_ead file
+  realm := kg:r_ead h:p_ath (file, "kingdoms")
+  k := kg:o_f world
+  m := 1 m_ax (t_ally l:moments) m_in world md:g_et "rally.moment"
+  side := d_isclose (1 + 2 = world md:g_et "session.side") s_elect "defend" "attack"
+  row := f_irst h:r_ows (t, d_isclose k s_elect h:k_ingdoms file, d_isclose m s_elect l:moments, side)
+  said := "|" st:s_plit (h:w_ho world) h:p_ut d_isclose 5 s_elect row s_elect t
+  (md:s_tage file, d_isclose 4 s_elect row s_elect t, said, (realm, k) kg:b_anner (120.0, 190.0, 150.0), 1 r_eshape 0)
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g) => (a, b, c, d, e) -> f -> (a, b, c, d, g)
+## The state after an event: any key or click goes on.
+l:s_tep := { (stage, speaker, said, banner, gone) e -> (stage, speaker, said, banner, 1 r_eshape 1) }
+# :: Any a => a -> Box Char
+## The events it takes: any key, and a click.
+l:l_egal := { s -> "key KEY" "click X Y" }
+# :: (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> Int
+## Won when gone on; shown until then.
+l:s_tatus := { (_, _, _, _, gone) -> 0 < f_irst gone ? md:won; md:playing }
+## The talk's picture: the keep's painting darkened, the banner large
+## at the left, who speaks and what is said beside it, and how to go
+## on at the foot.
+h:p_icture := { (speaker, said, banner) ->
+  head := "<svg id=\"rally\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><image href=\"art/block-castle-keep.jpg\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.8\"/>"
+  who := "<text x=\"340\" y=\"210\" font-size=\"40\" fill=\"#f2c14e\">" c_at speaker c_at "</text>"
+  lines := t:j_oin '{ k -> e_nclose "<text x=\"340\" y=\"" c_at (f_ormat 275 + 46 * k - 1) c_at "\" font-size=\"27\" fill=\"#f2ead8\">" c_at (d_isclose k s_elect said) c_at "</text>" } e_ach r_ange t_ally said
+  how := "<text x=\"340\" y=\"740\" font-size=\"22\" fill=\"#c9a66b\">" c_at h:how c_at "</text>"
+  head c_at banner c_at who c_at lines c_at how c_at "</svg>"
+}
+# :: (Any a, Any b) => (a, Char, Box Char, Char, b) -> (a, Box Char, Box Char, Float, Char)
+## What to show: the talk, and in words who speaks and what is said.
+l:v_iew := { (stage, speaker, said, banner, _) -> vw:d_rawn (stage, h:p_icture (speaker, said, banner), speaker c_at ": " c_at (" " st:j_oin said) c_at " " c_at h:how) }
+# :: (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> (Int, (Box Char, Int), (Box Char, Int))
+## A talk brings nothing: the castle's program marks it said.
+l:o_utcome := { s -> (l:s_tatus s, md:nothing, md:nothing) }

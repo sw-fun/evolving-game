@@ -46,7 +46,7 @@
 ## or chosen, the picks (calling, build, pronoun, title, cloak, side,
 ## difficulty, the default difficulty, what to go to: 1 play, 2 the
 ## hall of deeds, 3 the treasury, 4 start over, 5 the war chest, 6 a
-## new game begun, 7 its slot freed; the music's volume, 0 to 10;
+## new game begun, 7 its slot freed, 8 the market; the music's volume, 0 to 10;
 ## muted, 1 or 0; 1 while the help is shown; the kingdom served; and
 ## the slot), front.toml's lists (and the castle's file, its path, and
 ## the kingdoms read from theirs), and the save.
@@ -204,9 +204,10 @@ l:l_ines := { (_, screen, _, name, picks, data, save) ->
   h:s_ettings (picks, data)
 }
 ## Every line a profile's home may have, in order: play, the hall of
-## deeds, the treasury and the war chest (each once known), settings,
-## the slots again, start over.
-h:home := "Play" "Hall of deeds" "Treasury: earns while you defend elsewhere" "War chest: earns while you attack elsewhere" "Settings" "Back to the slots" "Start over"
+## deeds, the treasury and the war chest (each once known), the market
+## (known from the start, as on the level map), settings, the slots
+## again, start over.
+h:home := "Play" "Hall of deeds" "Treasury: earns while you defend elsewhere" "War chest: earns while you attack elsewhere" "Market: gold buys armor, shields and spells" "Settings" "Back to the slots" "Start over"
 ## The sides, as the kingdom served says them: defending holds its own
 ## castle, attacking besieges the other kingdom's.
 h:s_ides := { (picks, kingdoms) ->
@@ -228,7 +229,7 @@ h:k_nown := { (data, save, name) ->
   0 + 0 < at s_elect 1 s_elect_2 vn:s_tanding (file, save l:o_ut name)
 }
 ## Which of the home's lines (h:home) a profile is shown, 1 or 0 each.
-h:s_hown := { dsn -> 1 1 c_at (h:k_nown dsn) c_at 1 1 1 }
+h:s_hown := { dsn -> 1 1 c_at (h:k_nown dsn) c_at 1 1 1 1 }
 ## The settings' lines: the default difficulty, pronouns, title,
 ## cloak, the music's volume, muted or not, and Back.
 h:s_ettings := { (picks, data) ->
@@ -360,15 +361,15 @@ h:b_ack := { (stage, screen, line, name, picks, data, save) ->
 }
 ## A home's item taken (its place in h:home, whichever lines are
 ## shown): play asks the side; the hall of deeds, the treasury and the
-## war chest are gone to (front.go 2, 3, 5); settings; the slots;
-## start over asks first.
+## war chest and the market are gone to (front.go 2, 3, 5, 8);
+## settings; the slots; start over asks first.
 h:g_o := { s item ->
   (stage, screen, line, name, picks, data, save) := s
   item = 1 ? (stage, 6, 1, name, picks, data, save)
-  item = 5 ? (stage, 8, 1, name, picks, data, save)
-  item = 6 ? (stage, 1, 1, "", picks, data, save)
-  item = 7 ? (stage, 9, 1, name, picks, data, save)
-  (stage, screen, line, name, picks h:s_et (9, item s_elect 0 2 3 5), data, save)
+  item = 6 ? (stage, 8, 1, name, picks, data, save)
+  item = 7 ? (stage, 1, 1, "", picks, data, save)
+  item = 8 ? (stage, 9, 1, name, picks, data, save)
+  (stage, screen, line, name, picks h:s_et (9, item s_elect 0 2 3 5 8), data, save)
 }
 ## A slot taken: a used one resumes its game (its home); an empty one
 ## begins a new game in it, asking good or evil first.
@@ -553,7 +554,7 @@ l:v_iew := { s ->
 ## settings.mute, 1 when muted), the side
 ## and difficulty for this game, where to go (front.go: 1 play, 2 the
 ## hall of deeds, 3 the treasury, 4 start over, 5 the war chest, 6 a
-## new game begun, home, 7 its slot freed), the kingdom served
+## new game begun, home, 7 its slot freed, 8 the market), the kingdom served
 ## (character.kingdom) and the slot (front.slot). Not chosen yet (or
 ## left), the music's settings alone: the loop hears them at once
 ## (lib/Mode).

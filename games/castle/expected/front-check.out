@@ -62,10 +62,11 @@ Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier:
 0
 Play
 Hall of deeds
+Market: gold buys armor, shields and spells
 Settings
 Back to the slots
 Start over
-5
+6
 Start over as Ann?. Your places, deeds, gold and experience are forgotten; your character and settings stay. No, keep my progress
 Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
@@ -96,25 +97,28 @@ p.ann.profile 1
 Play
 Hall of deeds
 Treasury: earns while you defend elsewhere
-Settings
-Back to the slots
-Start over
-6
-Play
-Hall of deeds
-War chest: earns while you attack elsewhere
-Settings
-Back to the slots
-Start over
-6
-Play
-Hall of deeds
-Treasury: earns while you defend elsewhere
-War chest: earns while you attack elsewhere
+Market: gold buys armor, shields and spells
 Settings
 Back to the slots
 Start over
 7
+Play
+Hall of deeds
+War chest: earns while you attack elsewhere
+Market: gold buys armor, shields and spells
+Settings
+Back to the slots
+Start over
+7
+Play
+Hall of deeds
+Treasury: earns while you defend elsewhere
+War chest: earns while you attack elsewhere
+Market: gold buys armor, shields and spells
+Settings
+Back to the slots
+Start over
+8
 outcome: won
   changes character.calling 1
   changes character.build 1
@@ -155,6 +159,21 @@ outcome: won
   changes session.level 3
   changes settings.level 4
   changes front.go 5
+  changes settings.music 6
+  changes settings.mute 0
+  changes character.kingdom 1
+  changes front.slot 1
+  changes front.name.ann 1
+outcome: won
+  changes character.calling 1
+  changes character.build 1
+  changes character.pronoun 1
+  changes character.title 1
+  changes character.cloak 1
+  changes session.side 1
+  changes session.level 3
+  changes settings.level 4
+  changes front.go 8
   changes settings.music 6
   changes settings.mute 0
   changes character.kingdom 1

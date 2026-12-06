@@ -3,7 +3,8 @@
 ## castle's program (games/castle/play.xtl), printed a line each, to be
 ## played by it from a new game: past the splash, the first slot, good
 ## (the Lowlands), a new game
-## named Naive (a Soldier, as offered), Play, the side and the
+## named Naive (a Soldier, as offered), past the king's word (a key),
+## Play, the side and the
 ## difficulty (--cfg attack for the attacker, else the defender; --cfg
 ## novice for Novice, else Normal); then twice: the first open level
 ## taken (Enter on the level map, and Enter again past a card), and
@@ -44,6 +45,6 @@ first := f_irst ids
 won := ((md:nothing md:s_et ("session.side", side)) md:s_et ("session.level", level)) md:s_et (vn:d_one (file, first), 1)
 (_, n, _, _) := rd:n_ew (roads, won, 1)
 second := (f_irst n) s_elect ids
-profile := "key space" "key enter" "key 1" "key n" "key a" "key i" "key v" "key e" "key enter" "key 1" "key 5" "key 1"
+profile := "key space" "key enter" "key 1" "key n" "key a" "key i" "key v" "key e" "key enter" "key 1" "key 5" "key space" "key 1"
 choices := (e_nclose "key " c_at f_ormat side) c_at e_nclose "key " c_at f_ormat level
 _ := t:l_ines profile c_at choices c_at (u:r_ound u:s_pots first) c_at u:r_ound u:s_pots second

@@ -297,7 +297,8 @@ the next. This is the game the others are parts of.
   `market`, [`market.toml`](market.toml)), where that gold buys gear.
   It is known from the start: a coin with M on it at the top right of
   either side's level map, after the idle games unlocked; M or a click
-  on it goes there. The goods, with their prices (each between a
+  on it goes there, as does the Market line of a game's home. The
+  goods, with their prices (each between a
   twentieth and a fifth of what a won battle brings at most): armor
   (50 gold), a shield (40), a potion of strength (35), a health kit
   (30), a potion of agility (35), a scroll of stealth (45) and a scroll
@@ -384,11 +385,24 @@ the next. This is the game the others are parts of.
   Fordhall", "Attack Skerryhold"). A file that is wrong is a message
   naming the file and the field
   ([`kingdoms-check.xtl`](kingdoms-check.xtl)).
+- **Why we fight.** [`talks.toml`](talks.toml), read and checked by
+  [`Rally.xtl`](Rally.xtl) (`rally`): the king of the kingdom you
+  serve, or one of his captains, speaks to you in the kingdom's own
+  voice at six moments, each once a game: a new game begins, before
+  your first siege, your first place won, a place lost, before your
+  first hard level, and on the eve of the castle (before the gate
+  maze). The talk is drawn over the kingdom's banner; any key or a
+  click goes on. A talk is for a kingdom, a moment and a side
+  (defend, attack or any), and `{name}` in it is your name; every
+  kingdom needs a talk for every moment, and a file that is wrong is a
+  message naming the file and the field
+  ([`rally-check.xtl`](rally-check.xtl)). The profile named debug
+  hears none.
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
   `front`, [`front.toml`](front.toml)): the slots, the character (a
   calling, a build, pronouns, a title for a Witch/Warlock, a cloak),
   the game's home (play, the hall of deeds, the treasury and the war
-  chest once each is unlocked, settings, back to the slots, start
+  chest once each is unlocked, the market, settings, back to the slots, start
   over), then the side
   and how hard. What the calling screen says each calling does is what
   it does: the callings file ([`world/callings.toml`](../../world/callings.toml),
