@@ -1,0 +1,1 @@
+Sergeant Grudge, a sarcastic guard at the winter camp (on branch wip/npcs, commit 04eddfe).

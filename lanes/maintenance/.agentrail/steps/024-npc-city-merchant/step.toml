@@ -1,9 +1,8 @@
 number = 24
 slug = "npc-city-merchant"
 status = "pending"
-description = "Plan D31: a merchant in the city who sells and sometimes gives items (the gea..."
+description = "Plan D31: a merchant in the city (on top of branch wip/npcs, see step 025): g..."
 role = "production"
 context_files = []
 created_at = "2026-11-29T13:31:30"
 commits = []
-reserved_for = "agent: NPCs"

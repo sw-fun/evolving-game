@@ -1,9 +1,8 @@
 number = 25
 slug = "npc-dungeon-hinter"
 status = "pending"
-description = "Plan D31: a hint-giver in the dungeon who is sometimes wrong. Lines and a str..."
+description = "Plan D31: a hint-giver in the dungeon who is sometimes wrong. PARTLY DONE on ..."
 role = "production"
 context_files = []
 created_at = "2026-11-29T13:31:30"
 commits = []
-reserved_for = "agent: NPCs"
