@@ -82,6 +82,33 @@ h:b_and := { svg (a, kits, r, t, c) ->
   band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"38\" fill=\"#e9ecef\">Gear for the next siege: armor {a} (A), health kits {kits} (H), revives {r} (R), free towers {t} (T), free creeps {c} (C)</text>"
   (((f_irst at) - 1) t_ake svg) c_at taller c_at (-6 d_rop ((f_irst at) + (t_ally frame) - 1) d_rop svg) c_at band c_at "</svg>"
 }
+### For a cast (lib/Cast: characters met in the dungeon)
+
+## Where you stand and where the way out is, rows and columns from 0.
+h:y_ouAndOut := { (W, g, n, m, lv) ->
+  me := f_irst w_here 0 < h:p_layer W
+  out := f_irst w_here 0 < h:g_oal W
+  (f_loor me s_elect h:p_os W, f_loor out s_elect h:p_os W)
+}
+# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f), g) -> Int
+## Where you stand: a row and a column of the dungeon's map (9 by 25),
+## from 1.
+l:p_lace := { (_, c, _) -> (me, _) := h:y_ouAndOut c; 1 + me }
+## The ways the way out may lie, the farther first: north, south,
+## east, west of you.
+h:ways := "here.out-north" "here.out-south" "here.out-east" "here.out-west"
+# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f), g) -> (Box Char, Int)
+## What can be found out where you stand (for a character met there):
+## which way the way out lies, the way it is farther (north or south
+## when it is as far that way as east or west), as here.out-north,
+## -south, -east or -west set; nothing on the way out.
+l:t_old := { (_, c, _) ->
+  (me, out) := h:y_ouAndOut c
+  d := out - me
+  me m_atch out ? md:nothing
+  (a_bs f_irst d) >= a_bs 2 s_elect d ? md:nothing md:s_et (d_isclose (1 + 0 < f_irst d) s_elect h:ways, 1)
+  md:nothing md:s_et (d_isclose (3 + 0 > 2 s_elect d) s_elect h:ways, 1)
+}
 # :: (Any a, Any b, Any c) => (a, b, c) -> c
 ## The gear carried: armor, health kits, revives, free towers, free
 ## creeps.

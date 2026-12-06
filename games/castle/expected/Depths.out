@@ -2,6 +2,8 @@ l:mode : Char
 l:help : Char
 l:n_ew : (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float)
 l:s_tep : (Any a, Num b, Any c) => (a, (Float, Int, b, Char, Int), Float) -> (Char, c, Char) -> (a, (Float, Int, b, Char, Int), Float)
+l:p_lace : (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f), g) -> Int
+l:t_old : (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f), g) -> (Box Char, Int)
 l:g_ear : (Any a, Any b, Any c) => (a, b, c) -> c
 l:l_egal : Any a => a -> Box Char
 l:s_tatus : (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f), g) -> Int
