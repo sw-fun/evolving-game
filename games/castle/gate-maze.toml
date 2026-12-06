@@ -1,0 +1,27 @@
+# The gate maze's scenario (Warren.xtl, the mode "maze"): the maze itself
+# is made from the seed, its size, colors and finds maze.toml's; this
+# file is its cast (lib/Cast): who stands in it, and where. Read through
+# lib/Mode; every value is a list of strings.
+mode = ["maze"]
+title = ["The gate maze"]
+
+# Where: the castle's zones (a path from this file) and the zone.
+zones = ["../../world/zones.toml"]
+zone = ["realm"]
+
+# The maze is made from the seed, so there is no zone map to stand a
+# character on: every maze is a grid of 17 by 17 blocks (maze.toml's 8
+# by 8 cells, a block between neighbors and a wall all around), and a
+# cell is a block of an even row and column, never a wall.
+size = ["17", "17"]
+
+# The cast: each character's cell (a row and a column of the grid), its
+# talk's file (from this file's folder) and the piece it is drawn as.
+# Tumble the jester stands in the cell in the middle of the maze.
+characters = ["tumble"]
+character-fields = ["cell", "talk", "model"]
+
+[character.tumble]
+cell = "8 8"
+talk = "jester.toml"
+model = "runner"

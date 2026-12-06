@@ -11,4 +11,6 @@ l:v_iew : (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any
 l:l_engths : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i) -> Int
 l:o_ut : (Any a, Any b, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (b, c, c, c, d, e, c), f, g, h, i, j, k) -> c
 l:w_ay : (Any a, Truthy b, Num c, Any d, Any e, Any f, Any g, Any h, Any i) => ((a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i), Int) -> Box Char
+l:p_lace : (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j) => (a, (b, Int, Int, Int, c, d, Int), e, f, g, h, i, j) -> Int
+l:t_old : (Any a, Num b, Any c, Any d, Any e, Any f, Num g, Any h, Any i, Any j, Any k, Any l) => (a, (b, Int, Int, c, d, e, f), g, h, i, j, k, l) -> (Box Char, Int)
 l:o_utcome : (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o) => (a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o)) -> (Int, (Box Char, Int), (Box Char, Int))

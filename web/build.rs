@@ -41,6 +41,9 @@ const DATA: &[(&str, &str)] = &[
     ("maze.toml", "games/castle/maze.toml"),
     // the bridge troll's talk (Talk.xtl), its zones as the castle's
     ("troll.toml", "games/castle/troll.toml"),
+    // the gate maze's cast (Encounters.xtl) and Tumble the jester's talk
+    ("gate-maze.toml", "games/castle/gate-maze.toml"),
+    ("jester.toml", "games/castle/jester.toml"),
     ("dungeon.toml", "games/castle/dungeon.toml"),
     ("undercroft.toml", "games/castle/undercroft.toml"),
     ("effects.toml", "games/defense/effects.toml"),

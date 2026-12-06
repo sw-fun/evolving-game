@@ -237,7 +237,26 @@ the next. This is the game the others are parts of.
   [`meet-check.xtl`](meet-check.xtl) walks to the gate past Grubb
   standing on the road (`fixtures/bridge-grubb.toml`), pays him and
   walks on; a cast that is wrong is a message naming the file and the
-  field.
+  field. The castle plays its walks with their casts through
+  [`Encounters.xtl`](Encounters.xtl). A talk's answer may need a
+  number (`gear.armor<3`, `character.kingdom=2`) and may add to one
+  (`gear.armor+1`), and a walk may tell a talk what can be found out
+  where you stand (`cs:s_tepTold`: names put in the world the talk
+  opens in, never kept).
+
+- **Tumble the jester.** A prankster standing in the middle cell of the
+  gate maze (its cast, [`gate-maze.toml`](gate-maze.toml); his talk,
+  [`jester.toml`](jester.toml)); walk into him and he talks. His tricks
+  cost little and never trap: asked the way out, he names a wrong turn
+  (the maze tells his talk the true first step from where you stand);
+  his "gold coin" is a painted button, sold for two to five of yours,
+  once ever (`fact.jester-pinched`); he warns of a dragon that is not
+  there. His bells and his giggling give him away: call his bluff and
+  he owns up (`fact.jester-caught` 1), and after a false turn he says
+  the true one; fall for it and he cartwheels off (`fact.jester-caught`
+  -1). Nothing he does changes the maze.
+  [`jester-check.xtl`](jester-check.xtl) walks to him by a solver and
+  plays every ending, each followed by the walk to the way out, won.
 
 - **The idle games are a reward.** A new profile sees neither the
   treasury nor the war chest: not on the map, not on a road, not on its

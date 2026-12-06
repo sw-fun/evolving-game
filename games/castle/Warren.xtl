@@ -255,6 +255,33 @@ h:w_alk := { (d, B, at, f, keys) ->
   h:w_alk (d, B, to, k, keys c_at "key a" "key w")
 }
 
+### For a cast (lib/Cast: characters met in the maze)
+
+# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j) => (a, (b, Int, Int, Int, c, d, Int), e, f, g, h, i, j) -> Int
+## Where you stand: your block's row and column on the maze's grid of
+## blocks (17 by 17 for an 8 by 8 maze: a cell is a block of an even
+## row and column).
+l:p_lace := { (_, m, _, _, _, _, _, _) ->
+  at := 3 s_elect mz:y_ou m
+  B := 2 s_elect s_hape mz:g_rid m
+  (1 + (at - 1) d_iv B) c_at 1 + (at - 1) m_od B
+}
+## The ways a first step may go, as you face: ahead, right, back, left.
+h:ways := "here.way-ahead" "here.way-right" "here.way-back" "here.way-left"
+# :: (Any a, Num b, Any c, Any d, Any e, Any f, Num g, Any h, Any i, Any j, Any k, Any l) => (a, (b, Int, Int, c, d, e, f), g, h, i, j, k, l) -> (Box Char, Int)
+## What can be found out where you stand (for a character met there):
+## which way the first step of the shortest way out goes, as you face
+## (here.way-ahead, -right, -back or -left set); nothing on the way out.
+l:t_old := { (_, m, togo, _, _, _, _, _) ->
+  (G, at, f, n, seen, mp, goal) := m
+  B := 2 s_elect s_hape mz:g_rid m
+  here := at s_elect togo
+  here <= 0 ? md:nothing
+  near := at + (n_eg B) c_at 1 c_at B c_at -1
+  k := (f_irst w_here (near s_elect togo) = here - 1) - 1
+  md:nothing md:s_et (d_isclose (1 + (4 + k - f) m_od 4) s_elect h:ways, 1)
+}
+
 ### Out of it
 
 ## The changes and rewards with what was taken of kinds k and on: a

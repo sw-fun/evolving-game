@@ -1,0 +1,210 @@
+# Tumble, the gate maze's jester: a talk (lib/Talk, the mode "talk")
+# with a prankster met in the maze (gate-maze.toml's cast, lib/Cast).
+# He plays small tricks that cost little and never trap: a false turn
+# named (the way out told by the maze, here.way-*, and Tumble names
+# another), a "gold coin" that is a painted button (a few coins, once
+# ever: fact.jester-pinched), a dragon that is not there. His bells and
+# his giggles give him away, and a player who calls his bluff gets the
+# one true thing he knows: the real first turn of the way out. Fooled,
+# the talk is lost (fact.jester-caught -1); calling his bluff wins it
+# (1). Nothing he says or does changes the maze. Every value is a
+# string, or a list of strings; what is wrong is a message naming this
+# file and the field.
+mode = ["talk"]
+title = ["Tumble the jester"]
+
+zones = ["../../world/zones.toml"]
+zone = ["realm"]
+
+way = ["fact.jester-caught"]
+reward = ["xp 0"]
+ends = ["Tumble bows, bells jingling. You know a jester when you see one.", "Tumble cartwheels off into the dark, giggling. Fooled!", "You leave Tumble juggling three rats. They do not look happy."]
+
+nodes = ["greet", "fooled", "swap", "warn"]
+cross = []
+node-fields = ["says", "answers"]
+
+answers = ["way-ahead", "way-right", "way-back", "way-left", "way-here", "greet-swap", "greet-warn", "greet-leave", "fooled-thanks", "true-ahead", "true-right", "true-back", "true-left", "true-here", "swap-pay", "swap-bite", "swap-no", "warn-run", "warn-reason", "warn-fight"]
+answer-fields = ["says", "reply", "next", "gold", "needs", "learn", "way", "tags", "when"]
+
+# His measure: pinch, the coins his "gold coin" costs you, dealt two to
+# five by the seed (and never more: the coins taken are capped).
+measures = ["pinch"]
+measure-fields = ["start", "least", "most", "deal", "purse"]
+tags = ["ask", "pay", "catch", "fall"]
+tag-fields = ["moves"]
+rules = []
+rule-fields = ["tag", "when", "next", "reply"]
+
+[measure.pinch]
+start = "2"
+least = "2"
+most = "5"
+deal = "4"
+purse = "0"
+
+[tag.ask]
+moves = ""
+
+[tag.pay]
+moves = ""
+
+[tag.catch]
+moves = ""
+
+[tag.fall]
+moves = ""
+
+[node.greet]
+says = "Psst! Over here! Tumble, jester of the gate maze.|*jingle* I know every turn of this place.|Ask me anything. Anything at all. Hee hee."
+answers = "way-ahead|way-right|way-back|way-left|way-here greet-swap greet-warn greet-leave"
+
+[node.fooled]
+says = "Off you go, then! Quick, before the walls move.|...Why are you looking at me like that? *jingle*"
+answers = "fooled-thanks true-ahead|true-right|true-back|true-left|true-here"
+
+[node.swap]
+says = "A real gold coin, shiny as a fish! Yours for {pinch}|of your plain old coins. Going once, going twice..."
+answers = "swap-pay swap-bite swap-no"
+
+[node.warn]
+says = "A dragon! Two turns on! Breathes fire, eats boots.|Best run back to the start. All the way back. Now!"
+answers = "warn-run warn-reason warn-fight"
+
+# Which way is out? He names a wrong turn: the maze tells him the true
+# first step (here.way-*), and he says another.
+[answer.way-ahead]
+says = "Which way is out?"
+reply = "Out? Turn round and go back. Definitely back.|Trust me. I am a professional."
+next = "fooled"
+needs = "here.way-ahead"
+tags = "ask"
+
+[answer.way-right]
+says = "Which way is out?"
+reply = "Out? Left. Always left. Left is lucky.|Trust me. I am a professional."
+next = "fooled"
+needs = "here.way-right"
+tags = "ask"
+
+[answer.way-back]
+says = "Which way is out?"
+reply = "Out? Straight ahead, as the crow flies.|Trust me. I am a professional."
+next = "fooled"
+needs = "here.way-back"
+tags = "ask"
+
+[answer.way-left]
+says = "Which way is out?"
+reply = "Out? Right. Right is right, as they say.|Trust me. I am a professional."
+next = "fooled"
+needs = "here.way-left"
+tags = "ask"
+
+[answer.way-here]
+says = "Which way is out?"
+reply = "You are standing in it. Even I cannot get that wrong."
+next = "greet"
+tags = "ask"
+
+[answer.greet-swap]
+says = "What is that shiny thing in your hat?"
+reply = "This? Only the finest gold coin in the maze."
+next = "swap"
+tags = "ask"
+
+[answer.greet-warn]
+says = "Is it safe down here?"
+reply = "Safe? SAFE? Oh, you poor thing. Have you not heard?"
+next = "warn"
+tags = "ask"
+
+[answer.greet-leave]
+says = "No thank you. I know a jester when I hear one."
+reply = "Bah. It is the bells. It is always the bells."
+next = "won"
+tags = "catch"
+
+[answer.fooled-thanks]
+says = "Thank you, kind stranger!"
+reply = "Any time! Hee hee hee. *jingle jingle*"
+next = "lost"
+way = "barred"
+tags = "fall"
+
+# Caught: the one true thing he knows, the real first turn.
+[answer.true-ahead]
+says = "You giggled. That was a joke, wasn't it?"
+reply = "Caught! Fine, fine. The truth: straight ahead.|Do not tell the other jesters."
+next = "won"
+needs = "here.way-ahead"
+tags = "catch"
+
+[answer.true-right]
+says = "You giggled. That was a joke, wasn't it?"
+reply = "Caught! Fine, fine. The truth: turn right.|Do not tell the other jesters."
+next = "won"
+needs = "here.way-right"
+tags = "catch"
+
+[answer.true-back]
+says = "You giggled. That was a joke, wasn't it?"
+reply = "Caught! Fine, fine. The truth: turn round.|Do not tell the other jesters."
+next = "won"
+needs = "here.way-back"
+tags = "catch"
+
+[answer.true-left]
+says = "You giggled. That was a joke, wasn't it?"
+reply = "Caught! Fine, fine. The truth: turn left.|Do not tell the other jesters."
+next = "won"
+needs = "here.way-left"
+tags = "catch"
+
+[answer.true-here]
+says = "You giggled. That was a joke, wasn't it?"
+reply = "Of course it was. I always joke. Look where you stand."
+next = "won"
+tags = "catch"
+
+# The swapped find: a "gold coin" for a few of yours, once ever.
+[answer.swap-pay]
+says = "Deal. Here are {pinch} coins."
+reply = "Pleasure! Here is your gold coin.|...It is a button. Painted. Hee hee hee!"
+next = "lost"
+gold = "pinch"
+needs = "fact.jester-pinched<1"
+learn = "fact.jester-pinched"
+way = "barred"
+tags = "pay"
+
+[answer.swap-bite]
+says = "Let me bite it first."
+reply = "Bite it? It is a very... hard coin. Wooden, almost.|All right! It is a button. You win."
+next = "won"
+tags = "catch"
+
+[answer.swap-no]
+says = "Keep your coin."
+reply = "Your loss. It was a lovely button. Coin! Lovely coin."
+next = "greet"
+tags = "ask"
+
+[answer.warn-run]
+says = "Run back to the start!"
+reply = "Hee hee! Off you go! I will tell the dragon you said hi."
+next = "lost"
+way = "barred"
+tags = "fall"
+
+[answer.warn-reason]
+says = "A dragon would not fit in these corridors."
+reply = "...It would if it breathed in. Fine. No dragon.|Just me, and a rat or two. You are no fun."
+next = "won"
+tags = "catch"
+
+[answer.warn-fight]
+says = "Then I will fight it with my bare hands."
+reply = "Ha! I like you. There is no dragon, hero.|But do mind the rats."
+next = "greet"
+tags = "ask"

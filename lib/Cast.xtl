@@ -13,7 +13,10 @@
 ## character-fields = ["cell", "talk", "model"]; and a table
 ## character.ID each: cell, its row and column on the zone's map
 ## ("12 9"); talk, its talk's file, from the scenario's folder; model,
-## the piece it is drawn as. It is checked when read: a cell that is not
+## the piece it is drawn as. A walk whose map is made from the seed (the
+## gate maze, the dungeon) has no zone map to check a cell against: its
+## scenario gives size, the rows and columns of every map it makes
+## ("17 17"), and a cell is checked against that. It is checked when read: a cell that is not
 ## two whole numbers or is off the map, a talk file that is missing or
 ## wrong (its own message after it), a model that is not one word, each
 ## is the error bad-scenario naming the file and the field
@@ -22,7 +25,9 @@
 ## Any walk is cast by handing its functions over, as lib/Mode's loop
 ## is handed a mode's: the walk's n_ew, s_tep, l_egal, s_tatus, v_iew
 ## and o_utcome, and where its walker stands (a row and a column). A
-## walk that never steps into a character's cell meets no one. The
+## walk that never steps into a character's cell meets no one. A walk
+## may also tell a talk what can be found out where the walker stands
+## (l:s_tepTold): names put in the world the talk opens in, never kept. The
 ## state is (walk, cast, talk, n, world, changes): the walk's own state;
 ## the cast read (ids, cells a row each, talk files, models); the talk
 ## last opened (at first, the first character's, unopened); the
@@ -58,6 +63,16 @@ h:t_alk := { (file, field) talk ->
   0 < t_ally wrong ? (file, field) h:f_ail "the talk " c_at talk c_at " is wrong: " c_at wrong
   0
 }
+## The size of the walk's map, rows and columns: the scenario's size,
+## when it gives one (a walk whose map is made from the seed, as the
+## gate maze's and the dungeon's: the size of every one it makes), else
+## its zone's map.
+h:s_ize := { file ->
+  n_ot file md:h_as "size" ? w:s_ize md:m_ap file
+  rc := '{ @ -> f_loor n_umbers " " st:j_oin file md:l_ist "size" } []T_RAP '{ err -> []R_ECOVER 0 r_eshape 0 }
+  (n_ot 2 = t_ally rc) | n_ot '& r_/ (0 = 0) c_at rc > 0 ? (file, "size") h:f_ail "the map's rows and columns, two whole numbers above 0"
+  rc
+}
 ## A model checked: one word.
 h:m_odel := { (file, field) text ->
   n_ot 1 = t_ally st:w_ords text ? (file, field) h:f_ail "\"" c_at text c_at "\" is not a model (one word)"
@@ -71,7 +86,7 @@ l:r_ead := { file ->
   0 = t_ally ids ? (file, "characters") h:f_ail "a cast with no characters"
   n_ot h:fields m_atch file md:l_ist "character-fields" ? (file, "character-fields") h:f_ail "the fields must be " c_at " " st:j_oin h:fields
   t := '{ @ -> ((e_nclose file) c_at e_nclose "character") []T_ABLE ("characters" "character-fields") } []T_RAP '{ err -> "bad-scenario" []S_IGNAL []E_MESSAGE err }
-  size := w:s_ize md:m_ap file
+  size := h:s_ize file
   k := r_ange t_ally ids
   each := '{ j -> (file, (ids, j) h:w_here "cell", size) h:c_ell d_isclose 1 s_elect j s_elect t } m_ap k
   cells := k '{ j c -> c s_elect d_isclose j s_elect each } t_able 1 2
@@ -108,7 +123,17 @@ l:n_ew := { new_ (file, world, seed) ->
 ## takes it, and a walker that comes onto a character's cell from
 ## another opens that character's talk (in the world as it now stands,
 ## its own seed), the walk paused where it is.
-l:s_tep := { step_ place_ s e ->
+l:s_tep := { step_ place_ s e -> s 'h:n_othing 'place_ 'step_ l:s_tepTold e }
+## Nothing told of a walk.
+h:n_othing := { walk -> md:nothing }
+# :: (Any a, Eq b, Any c, Any d, Num e) => (a -> (Char, Float, Char) -> a) -> (a -> b) -> (a -> (Box Char, Int)) -> (a, (c, b, Box Char, d), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int)) -> (Char, Float, Char) -> (a, (c, b, Box Char, d), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+## The same, with what the walk tells a talk as it opens (tell_: from
+## the walk's state, names of the world, as here.way-left: what the
+## walker could find out where it stands, as the gate maze's way out
+## or the dungeon's), put in the world the talk opens in and nowhere
+## else: a character may say a fact of the walk, true or not, and its
+## answers be shown by it (needs), but the facts are not kept.
+l:s_tepTold := { step_ place_ tell_ s e ->
   (walk, cast, talk, n, world, changes) := s
   0 < f_irst n ? s h:t_alked talk tk:s_tep e
   moved := walk step_ e
@@ -116,7 +141,7 @@ l:s_tep := { step_ place_ s e ->
   k := cast h:a_t to
   (k = 0) | (place_ walk) m_atch to ? (moved, cast, talk, n, world, changes)
   (_, _, talks, _) := cast
-  opened := tk:n_ew (d_isclose k s_elect talks, h:n_ow s, (2 s_elect n) + 3 s_elect n)
+  opened := tk:n_ew (d_isclose k s_elect talks, (h:n_ow s) md:m_erge tell_ moved, (2 s_elect n) + 3 s_elect n)
   (moved, cast, opened, k c_at (2 s_elect n) c_at 1 + 3 s_elect n, world, changes)
 }
 ## The state with the talk moved on: still playing, kept; ended, what

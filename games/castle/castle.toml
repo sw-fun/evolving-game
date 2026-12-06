@@ -168,7 +168,7 @@ about = "The crossing to the castle, over the chasm, under the storm: the way fr
 [venue.gate-maze]
 title = "The gate maze"
 kind = "maze"
-scenario = ""
+scenario = "gate-maze.toml"
 row = "6"
 column = "15"
 from = "city"

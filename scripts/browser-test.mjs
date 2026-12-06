@@ -493,6 +493,36 @@ const dungeonKey = await answer(13, true, "d", "KeyD", 68);
 check(gateKey < 400, `the gate maze answers a key in ${gateKey} ms (at most 400)`);
 check(dungeonKey < 400, `the dungeon answers a key in ${dungeonKey} ms (at most 400), as the gate maze does`);
 
+// Tumble the jester stands in the middle of the gate maze (its cast,
+// gate-maze.toml): walked by a hand on the wall (the left, else the
+// right: whichever passes him before the way out), he is walked into
+// and his talk opens in the picture; waved off (4) he owns up, and a
+// key goes on with the maze.
+const meetJester = async (hand) => {
+  await open("?hold&debug&fresh");
+  await page("window.game.feed('choose 1 10'), 1");
+  const [first, second] = hand === "left" ? ["a", "d"] : ["d", "a"];
+  for (let i = 0; i < 1500; i++) {
+    if ((await caption()).includes("Tumble the jester") || (await caption()).startsWith("The castle and its country")) break;
+    await page(`window.game.feed('key ${first}'), 1`);
+    for (let t = 0; t < 4; t++) {
+      const before = await caption();
+      await page("window.game.feed('key w'), 1");
+      if ((await caption()) !== before) break;
+      await page(`window.game.feed('key ${second}'), 1`);
+    }
+  }
+  return (await caption()).includes("Tumble the jester");
+};
+const metJester = (await meetJester("left")) || (await meetJester("right"));
+check(metJester && (await caption()).includes("Psst! Over here!"), `walking the gate maze, Tumble the jester is met and talks (${(await caption()).slice(0, 60)})`);
+check(await page("!!document.querySelector('#flat svg#talk')"), "his talk is drawn in the picture, its answers to choose");
+await page("window.game.feed('key 4'), 1");
+check((await caption()).includes("Tumble bows"), `waved off, he owns up (${(await caption()).slice(0, 80)})`);
+await page("window.game.feed('key space'), 1");
+check(/^Steps \d+ /.test(await caption()), `a key goes on, back in the maze (${(await caption()).slice(0, 40)})`);
+await page("document.getElementById('leave').click(), 1");
+
 // The city inside the gate: the village walked on foot. W held walks
 // you up the way from the gate; a house stops you.
 check(await open("?debug&fresh"), "the map opens for the city");

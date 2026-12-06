@@ -1,0 +1,41 @@
+## Encounters: the castle's walks with their casts (lib/Cast, docs/plan.md
+## D31, D68), each a mode made of a walk's functions handed to the
+## cast's, so the castle's program, the invariants and the goldens play
+## a walk with its characters one way. A walk's scenario names its cast
+## (characters, a cell, a talk and a model each); walking onto a
+## character's cell opens its talk, and what the talk changed comes out
+## through the walk's outcome.
+##
+## The gate maze (Warren.xtl, its scenario gate-maze.toml): the maze
+## tells a talk which way the first step of the way out goes from where
+## you stand (wr:t_old), for Tumble the jester to lie about, or own up
+## to.
+## Import: "en:" u_se< "Encounters"
+
+"cs:" u_se< "Cast"
+"wr:" u_se< "Warren"
+
+### The gate maze
+
+# :: (Num a, Truthy b, Num c, Num d, Num e, Num f) => (Char, (Box Char, Int), Int) -> ((((Char, Int, Int), Float, Box Char, Float, Char, a), (Int, Int, Int, Int, b, c, Int), Int, Float, Int, d, Char, (Box Char, Box Char, Int, Int, Int, Box Char)), (Box Char, Int, Box Char, Box Char), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), f, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+## The gate maze with its cast, from its scenario, in a world, with a
+## seed.
+l:m_azeNew := { (file, world, seed) -> 'wr:n_ew cs:n_ew (file, world, seed) }
+# :: (Any a, Truthy b, Num c, Num d, Any e, Num f, Truthy f, Any g, Any h, Num i) => ((a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char)), (g, Int, Box Char, h), (((Char, Int, Int), Float, Box Char, Float, Char, i), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int)) -> (Char, Float, Char) -> ((a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char)), (g, Int, Box Char, h), (((Char, Int, Int), Float, Box Char, Float, Char, i), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+## The state after an event.
+l:m_azeStep := { s e -> s 'wr:t_old 'wr:p_lace 'wr:s_tep cs:s_tepTold e }
+# :: (Any a, Any b, Any c, Num d, Any e, Any f) => (a, b, c, d, e, f) -> Box Char
+## The events it takes.
+l:m_azeLegal := { s -> 'wr:l_egal cs:l_egal s }
+# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Num p, Any q, Any r) => ((a, (b, c, d, e, f, g, c), h, i, j, k, l, m), n, o, p, q, r) -> Int
+## How it stands.
+l:m_azeStatus := { s -> 'wr:s_tatus cs:s_tatus s }
+# :: (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any j, Num m, Any n, Eq o, Any p, Any q, Any r, Any s, Any t, Any u, Any v, Any w, Any x, Num y, Any z, Any a1) => ((a, (Int, Int, Int, Int, b, c, Int), d, Float, Int, e, Char, (f, g, h, i, j, Box k)), (l, m, n, Box Char), (a, (Box o, Box Char, Box Char, Box Char, p, q, Char, Box Char, (Box Char, r, s, t, u, v, w), x, Int, Char, Box o), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), y, z, a1) -> (a, Box Char, Box Char, Float, Char)
+## What to show.
+l:m_azeView := { s -> 'wr:v_iew cs:v_iew s }
+# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Any p, Any q, Any r, Any s, Any t, Any u, Any v, Any w, Any x, Any y, Any z, Any a1, Any b1, Any c1, Any d1, Any e1, Any f1, Num g1, Any h1) => ((a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o)), p, (q, (r, s, t, u, v, Int, w, x, y, z, a1, b1, c1), d1, (Box Char, Int), Int, e1, f1), g1, h1, (Box Char, Int)) -> (Int, (Box Char, Int), (Box Char, Int))
+## How it ended.
+l:m_azeOutcome := { s -> 'wr:o_utcome cs:o_utcome s }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, d, e, f) -> a
+## The maze's own state, without its cast.
+l:m_aze := { (walk, _, _, _, _, _) -> walk }

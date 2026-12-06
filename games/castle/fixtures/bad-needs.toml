@@ -1,0 +1,28 @@
+# A talk whose answer needs a name and a mark it may not have (lib/Talk:
+# needs is a name, or NAME<N, NAME>N, NAME=N): for jester-check.xtl.
+mode = ["talk"]
+title = ["A bad talk"]
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+way = ["fact.bad-way"]
+reward = ["xp 0"]
+ends = ["Won.", "Lost.", "Left."]
+nodes = ["greet"]
+node-fields = ["says", "answers"]
+answers = ["yes", "no"]
+answer-fields = ["says", "reply", "next", "gold", "needs", "learn", "way", "tags", "when"]
+
+[node.greet]
+says = "Well?"
+answers = "yes no"
+
+[answer.yes]
+says = "Yes."
+reply = "Good."
+next = "won"
+needs = "gear.armor+1"
+
+[answer.no]
+says = "No."
+reply = "Pity."
+next = "left"

@@ -1889,6 +1889,30 @@ defaults drawn from the repositories above.
     check yet; a large tick can carry a walker over a cell (the page's
     ticks are a twentieth of a second, a tile is crossed in more).
 
+- D-NEW-npcs. Characters met on the castle's walks (D31's second part,
+  cast as D68 says; maintenance steps 022 to 025). Each is a talk file
+  and a line in a walk's cast, played by the castle through
+  `games/castle/Encounters.xtl` (a walk's functions handed to
+  `lib/Cast`'s, one place for the castle's program, the invariants and
+  the goldens). The machinery grew, for every talk: an answer's needs
+  may be a number's test (`gear.armor<3`, `character.kingdom=2`) and
+  its learn an addition (`gear.armor+1`), checked when read; a walk
+  whose map is made from the seed gives its cast's `size` in place of
+  a zone map; and a walk may tell a talk what can be found out where
+  the walker stands (`cs:s_tepTold`: names put in the world the talk
+  opens in, never kept), so a character can say a fact of the walk,
+  true or false.
+  - The gate maze: Tumble the jester (`jester.toml`, in the middle cell
+    of every maze: `gate-maze.toml`, now the venue's scenario). A
+    prankster whose tricks cost little and never trap: a wrong turn
+    named (the maze tells him the true first step, `wr:t_old`), a
+    painted button sold as a gold coin for two to five coins, once
+    ever (`fact.jester-pinched`), a dragon that is not there. His bells
+    and giggles give him away; called out, he owns up and, after a
+    false turn, names the true one (`fact.jester-caught` 1); fooled,
+    -1. He never touches the maze: `jester-check.xtl` wins it after
+    every ending.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

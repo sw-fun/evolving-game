@@ -3,11 +3,14 @@
 ## character says something; you choose one of the answers shown; the
 ## character replies, and the talk goes on at the node the answer leads
 ## to, or ends: won (the way is open), lost (barred, or chased off), or
-## left. An answer may change the world: gold paid, a fact learned, the
-## way opened or barred. Which answers are shown depends on the world
-## and on the character: one that costs gold only to one who has it,
-## one that needs a fact only to one who knows it, one with a condition
-## only when the character's measures meet it. A node's answer may be a
+## left. An answer may change the world: gold paid, a fact learned (or,
+## written NAME+N, N added to it: a thing bought or given, as
+## gear.armor+1), the way opened or barred. Which answers are shown
+## depends on the world and on the character: one that costs gold only
+## to one who has it, one that needs a fact only to one who knows it
+## (or, written NAME<N, NAME>N or NAME=N, to one whose number is so: as
+## gear.armor<3, character.kingdom=2), one with a condition only when
+## the character's measures meet it. A node's answer may be a
 ## slot of alternatives (greet-pay|greet-near|greet-far): the first of
 ## them that may be given is shown in its place, so a node offers what
 ## fits the world (the toll to one who can pay it, else less).
@@ -149,6 +152,40 @@ h:n_ame := { (file, field) text ->
   1 < t_ally st:w_ords text ? (file, field) h:f_ail "\"" c_at text c_at "\" is not a name of the world (one word, as fact.troll-name)"
   0
 }
+## The marks a name of the world may carry (needs: below, above, equal
+## to a number; learn: added).
+h:marks := "<>=+"
+## A name of the world as an answer writes it, in parts: (the name, its
+## mark's number among h:marks, 0 for none, and the number after it).
+h:t_erm := { text ->
+  cut := w_here text m_ember? h:marks
+  0 = t_ally cut ? (text, 0, 0)
+  at := f_irst cut
+  more := at d_rop text
+  n := '{ @ -> f_irst f_loor n_umbers more } []T_RAP '{ err -> []R_ECOVER -1 }
+  ((at - 1) t_ake text, h:marks i_ndexOf at s_elect text, n)
+}
+## A name an answer needs or learns checked: one word, a name; needs may
+## end in <N, >N or =N, learn in +N (a whole number).
+h:t_ermed := { (file, field, marks) text ->
+  _ := (file, field) h:n_ame text
+  cut := w_here text m_ember? h:marks
+  0 = t_ally cut ? 0
+  at := f_irst cut
+  rest := at d_rop text
+  ok := (1 < at) & ((at s_elect text) m_ember? marks) & (0 < t_ally rest) & h:w_hole rest
+  n_ot ok ? (file, field) h:f_ail "\"" c_at text c_at "\" is not a name, nor a name, one of " c_at marks c_at " and a whole number (as " c_at (d_isclose (1 + "+" m_atch marks) s_elect "gear.armor<3" "gear.armor+1") c_at ")"
+  0
+}
+## Whether the world meets what an answer needs: nothing; a name, set
+## (above 0); NAME<N, NAME>N, NAME=N, its number so.
+h:m_eets := { world text ->
+  0 = t_ally text ? 0 = 0
+  (name, mark, n) := h:t_erm text
+  v := world md:g_et name
+  mark = 0 ? 0 < v
+  mark s_elect (v < n) c_at (v > n) c_at (v = n) c_at 0 = 1
+}
 ## The answers of a node, slot by slot: each slot the numbers among
 ## the answers of its alternatives (written with a | between, as
 ## greet-pay|greet-near: the first of them shown takes the slot).
@@ -188,8 +225,8 @@ h:a_nswer := { (file, tree) j ->
   n_ot (e_nclose next) m_ember? ids c_at h:ends ? (file, n_amed "next") h:f_ail "no node \"" c_at next c_at "\" (a node, or won, lost or left)"
   gold := d_isclose 4 s_elect row
   n_ot (h:w_hole gold) | (t_ally names) >= f_irst names h:a_mount gold ? (file, n_amed "gold") h:f_ail "\"" c_at gold c_at "\" is not a whole number of gold, nor a measure (as toll, or toll-2)"
-  _ := (file, n_amed "needs") h:n_ame d_isclose 5 s_elect row
-  _ := (file, n_amed "learn") h:n_ame d_isclose 6 s_elect row
+  _ := (file, n_amed "needs", "<>=") h:t_ermed d_isclose 5 s_elect row
+  _ := (file, n_amed "learn", "+") h:t_ermed d_isclose 6 s_elect row
   way := d_isclose 7 s_elect row
   (0 < t_ally way) & n_ot (e_nclose way) m_ember? "open" "barred" ? (file, n_amed "way") h:f_ail "\"" c_at way c_at "\" is not open or barred"
   0
@@ -283,7 +320,7 @@ h:s_hown := { s ->
   (_, tree, _, _, at, _, mind) := s
   (_, _, _, answers, _, _, _, _, strategy, _, conds, _, _) := tree
   world := h:n_ow s
-  g_iven := { a -> ((0 = t_ally d_isclose 5 s_elect a s_elect answers) | 0 < world md:g_et d_isclose 5 s_elect a s_elect answers) & (((sg:n_ames strategy, mind) h:g_old d_isclose 4 s_elect a s_elect answers) <= world md:g_et "resource.gold") & mind sg:h_olds a s_elect conds }
+  g_iven := { a -> (world h:m_eets d_isclose 5 s_elect a s_elect answers) & (((sg:n_ames strategy, mind) h:g_old d_isclose 4 s_elect a s_elect answers) <= world md:g_et "resource.gold") & mind sg:h_olds a s_elect conds }
   firsts := '{ slot -> h:f_irst (d_isclose slot, '{ a -> g_iven a } e_ach d_isclose slot) } e_ach h:o_f (tree, f_irst at)
   (firsts > 0) r_eplicate firsts
 }
@@ -292,7 +329,7 @@ h:f_irst := { (slot, ok) -> 0 = '+ r_/ 0 c_at ok ? 0; f_irst ok r_eplicate slot 
 ## What an answer does to the changes: the gold paid, the fact
 ## learned, the way opened or barred.
 h:d_oes := { (changes, world, row, way, gold) ->
-  learned := (h:p_ay (changes, world, gold)) h:l_earn d_isclose 6 s_elect row
+  learned := (h:p_ay (changes, world, gold)) h:l_earn (world, d_isclose 6 s_elect row)
   open := d_isclose 7 s_elect row
   "open" m_atch open ? learned md:s_et (way, 1)
   "barred" m_atch open ? learned md:s_et (way, -1)
@@ -303,10 +340,13 @@ h:p_ay := { (changes, world, gold) ->
   0 = gold ? changes
   changes md:s_et ("resource.gold", (world md:g_et "resource.gold") - gold)
 }
-## The changes with a fact learned (set to 1), if any.
-h:l_earn := { changes learn ->
+## The changes with a fact learned (set to 1), or, written NAME+N, N
+## added to what the world (with the changes so far) holds; if any.
+h:l_earn := { changes (world, learn) ->
   0 = t_ally learn ? changes
-  changes md:s_et (learn, 1)
+  (name, mark, n) := h:t_erm learn
+  mark = 0 ? changes md:s_et (learn, 1)
+  changes md:s_et (name, n + (world md:m_erge changes) md:g_et name)
 }
 ## The i-th answer shown said, a step of the machine: the character's
 ## strategy reacts to it (sg:r_eact: the measures moved, the reply and

@@ -22,6 +22,7 @@
 "ak:" u_se< "Attacking"
 "df:" u_se< "Defending"
 "dp:" u_se< "Depths"
+"en:" u_se< "Encounters"
 "md:" u_se< "Mode"
 "pb:" u_se< "Probe"
 "ps:" u_se< "Passage"
@@ -44,7 +45,7 @@ u:p_lay := { (k, world, lines) ->
   kind m_atch "attack" ? 'ak:o_utcome 'ak:l_egal 'ak:s_tatus 'ak:s_tep u:g_o (lines, ak:n_ew (path, world, k))
   kind m_atch "roam" ? 'rm:o_utcome 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:g_o (lines, rm:n_ew (path, world, k))
   kind m_atch "talk" ? 'tk:o_utcome 'tk:l_egal 'tk:s_tatus 'tk:s_tep u:g_o (lines, tk:n_ew (path, world, k))
-  kind m_atch "maze" ? 'wr:o_utcome 'wr:l_egal 'wr:s_tatus 'wr:s_tep u:g_o (lines, wr:n_ew (file, world, k))
+  kind m_atch "maze" ? 'en:m_azeOutcome 'en:m_azeLegal 'en:m_azeStatus 'en:m_azeStep u:g_o (lines, en:m_azeNew (path, world, k))
   kind m_atch "dungeon" ? 'dp:o_utcome 'dp:l_egal 'dp:s_tatus 'dp:s_tep u:g_o (lines, dp:n_ew (file, world, k))
   kind m_atch "raycaster" ? 'ps:o_utcome 'ps:l_egal 'ps:s_tatus 'ps:s_tep u:g_o (lines, ps:n_ew (file, world, k))
   "unplayed" []S_IGNAL "no mode for the kind " c_at kind

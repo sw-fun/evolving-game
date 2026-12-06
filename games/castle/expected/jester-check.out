@@ -1,0 +1,130 @@
+0
+0
+44
+talking to: nobody
+status: playing
+  The gate maze. Steps 37. W S: walk, A D: turn, M: map.
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 20 gold.
+  Psst! Over here! Tumble, jester of the gate maze.
+  *jingle* I know every turn of this place.
+  Ask me anything. Anything at all. Hee hee.
+  > 1. Which way is out?
+    2. What is that shiny thing in your hat?
+    3. Is it safe down here?
+    4. No thank you. I know a jester when I hear one.
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 20 gold.
+  Psst! Over here! Tumble, jester of the gate maze.
+  *jingle* I know every turn of this place.
+  Ask me anything. Anything at all. Hee hee.
+  > 1. Which way is out?
+    2. What is that shiny thing in your hat?
+    3. Is it safe down here?
+    4. No thank you. I know a jester when I hear one.
+┌→───────────────────┐
+│ ┌→───────────────┐ │
+│ │here.way-ahead 1│ │
+│ └────────────────┘ │
+└∊───────────────────┘
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 20 gold.
+  You: Thank you, kind stranger!
+  Any time! Hee hee hee. *jingle jingle*
+  Tumble cartwheels off into the dark, giggling. Fooled! Any key: go on.
+outcome: won
+  changes fact.jester-caught -1
+  changes fact.maze-walked 1
+  brings resource.xp 20
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 20 gold.
+  You: You giggled. That was a joke, wasn't it?
+  Caught! Fine, fine. The truth: straight ahead.
+  Do not tell the other jesters.
+  Tumble bows, bells jingling. You know a jester when you see one. Any key: go on.
+outcome: won
+  changes fact.jester-caught 1
+  changes fact.maze-walked 1
+  brings resource.xp 20
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 16 gold.
+  You: Deal. Here are four coins.
+  Pleasure! Here is your gold coin.
+  ...It is a button. Painted. Hee hee hee!
+  Tumble cartwheels off into the dark, giggling. Fooled! Any key: go on.
+outcome: won
+  changes resource.gold 16
+  changes fact.jester-pinched 1
+  changes fact.jester-caught -1
+  changes fact.maze-walked 1
+  brings resource.xp 20
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 20 gold.
+  You: Let me bite it first.
+  Bite it? It is a very... hard coin. Wooden, almost.
+  All right! It is a button. You win.
+  Tumble bows, bells jingling. You know a jester when you see one. Any key: go on.
+outcome: won
+  changes fact.jester-caught 1
+  changes fact.maze-walked 1
+  brings resource.xp 20
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 20 gold.
+  You: Run back to the start!
+  Hee hee! Off you go! I will tell the dragon you said hi.
+  Tumble cartwheels off into the dark, giggling. Fooled! Any key: go on.
+outcome: won
+  changes fact.jester-caught -1
+  changes fact.maze-walked 1
+  brings resource.xp 20
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 20 gold.
+  You: A dragon would not fit in these corridors.
+  ...It would if it breathed in. Fine. No dragon.
+  Just me, and a rat or two. You are no fun.
+  Tumble bows, bells jingling. You know a jester when you see one. Any key: go on.
+outcome: won
+  changes fact.jester-caught 1
+  changes fact.maze-walked 1
+  brings resource.xp 20
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 20 gold.
+  You: No thank you. I know a jester when I hear one.
+  Bah. It is the bells. It is always the bells.
+  Tumble bows, bells jingling. You know a jester when you see one. Any key: go on.
+outcome: won
+  changes fact.jester-caught 1
+  changes fact.maze-walked 1
+  brings resource.xp 20
+outcome: left
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 16 gold.
+  You: What is that shiny thing in your hat?
+  This? Only the finest gold coin in the maze.
+  A real gold coin, shiny as a fish! Yours for three
+  of your plain old coins. Going once, going twice...
+  > 1. Let me bite it first.
+    2. Keep your coin.
+2 5
+talking to: tumble
+status: playing
+  Tumble the jester. You carry 1 gold.
+  You: What is that shiny thing in your hat?
+  This? Only the finest gold coin in the maze.
+  A real gold coin, shiny as a fish! Yours for three
+  of your plain old coins. Going once, going twice...
+  > 1. Let me bite it first.
+    2. Keep your coin.
+fixtures/bad-needs.toml: answer.yes.needs: "gear.armor+1" is not a name, nor a name, one of <>= and a whole number (as gear.armor<3)
+fixtures/bad-learn.toml: answer.yes.learn: "gear.armor<3" is not a name, nor a name, one of + and a whole number (as gear.armor+1)
+fixtures/bad-number.toml: answer.yes.needs: "gear.armor<few" is not a name, nor a name, one of <>= and a whole number (as gear.armor<3)

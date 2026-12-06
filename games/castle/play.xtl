@@ -21,6 +21,7 @@
 "dd:" u_se< "Deeds"
 "df:" u_se< "Defending"
 "dp:" u_se< "Depths"
+"en:" u_se< "Encounters"
 "fr:" u_se< "Front"
 "hd:" u_se< "Hoard"
 "lg:" u_se< "Ledger"
@@ -219,7 +220,7 @@ u:v_isit := { (world, k) ->
   kind m_atch "attack" ? 'ak:o_utcome u:h_eard tune 'ak:o_utcome 'ak:v_iew 'ak:l_egal 'ak:s_tatus 'ak:s_tep mu:p_lay ak:n_ew (path, world, k)
   (kind m_atch "roam") & 0 < t_ally ov:a_rt path ? u:c_ross (world, k, path)
   kind m_atch "roam" ? 'rm:o_utcome u:h_eard tune 'rm:o_utcome 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep mu:p_lay rm:n_ew (path, world, k)
-  kind m_atch "maze" ? 'wr:o_utcome u:h_eard tune 'wr:o_utcome 'wr:v_iew 'wr:l_egal 'wr:s_tatus 'wr:s_tep mu:p_lay wr:n_ew (file, world, k)
+  kind m_atch "maze" ? 'en:m_azeOutcome u:h_eard tune 'en:m_azeOutcome 'en:m_azeView 'en:m_azeLegal 'en:m_azeStatus 'en:m_azeStep mu:p_lay en:m_azeNew (path, world, k)
   kind m_atch "dungeon" ? u:d_own (world, k, path)
   kind m_atch "raycaster" ? 'ps:o_utcome u:h_eard tune 'ps:o_utcome 'ps:v_iew 'ps:l_egal 'ps:s_tatus 'ps:s_tep mu:p_lay ps:n_ew (file, world, k)
   kind m_atch "idle" ? u:h_oard (world, k, path)

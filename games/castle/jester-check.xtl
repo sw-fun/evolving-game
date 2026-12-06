@@ -1,0 +1,115 @@
+#!/usr/bin/env xetal
+## Tumble the jester, the gate maze's prankster (docs/plan.md D31),
+## scripted: the gate maze with its cast (gate-maze.toml, lib/Cast),
+## played as the castle plays it, walked by a solver (wr:w_ay) to the
+## middle of the maze, where he stands. His talk (jester.toml, lib/Talk)
+## opens; every way it can end is played: a false turn named, then
+## thanked (fooled, lost) or caught (won, and the true first turn said,
+## the maze's own); the painted "gold coin" bought (a few coins, at most
+## five, once ever) or bitten (won); the dragon run from (lost) or
+## reasoned away (won); waved off at once (won); and left while he
+## talks. After any of them the talk ends, the walk goes on, and the
+## maze's way out is still walked to and won: nothing he does changes
+## the maze, and what he did (the coins, his fact) comes out through
+## the maze's outcome.
+"cs:" u_se< "Cast"
+"en:" u_se< "Encounters"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"tk:" u_se< "Talk"
+"vw:" u_se< "View"
+"wr:" u_se< "Warren"
+
+file := "gate-maze.toml"
+## The gate maze with its cast, as the castle plays it (Encounters.xtl;
+## venue 10, its seed 10).
+u:n_ew := { world -> en:m_azeNew (file, world, 10) }
+u:s_tatus := { s -> en:m_azeStatus s }
+u:v_iew := { s -> en:m_azeView s }
+u:o_utcome := { s -> en:m_azeOutcome s }
+## The state after a script of events, from a start (a maze is made
+## once a start: each new one is a new maze, from the program's seed).
+u:a_fter := { (lines, start) -> (_, s) := 'en:m_azeLegal 'en:m_azeStatus 'en:m_azeStep md:r_esult (lines, start); s }
+## The maze's own state in a cast state.
+u:w_alk := { s -> en:m_aze s }
+## Tumble's block: row 8, column 8 of the 17 by 17 grid.
+tumble := 8 + 17 * 7
+purse := md:nothing md:s_et ("resource.gold", 20)
+## The keys from the start to him, and, from a state, on to the way out.
+rich := u:n_ew purse
+to := wr:w_ay (u:w_alk rich, tumble)
+u:o_ut := { s -> wr:w_ay (u:w_alk s, wr:o_ut u:w_alk s) }
+## What is seen after a script: who is talked to, the status, and the
+## caption's lines (the first and, when there are more, the last).
+u:s_een := { (lines, world) ->
+  s := u:a_fter (lines, world)
+  who := cs:t_alking s
+  _ := p_rint! "talking to: " c_at (d_isclose (1 + 0 < t_ally who) s_elect "nobody" "") c_at who
+  _ := p_rint! "status: " c_at md:s_tatusName u:s_tatus s
+  said := st:l_ines vw:c_aption u:v_iew s
+  t_ally t:l_ines '{ l -> e_nclose "  " c_at d_isclose l } e_ach said
+}
+## How a script ends: the status, what it changed, what it brought.
+u:e_nd := { (lines, world) ->
+  (status, changes, rewards) := u:o_utcome u:a_fter (lines, world)
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+  t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
+}
+## A talk with him played after walking to him (answers, then a key to
+## go on), and then the maze walked to its way out: how it ends.
+u:p_rank := { (answers, world) ->
+  met := to c_at answers c_at e_nclose "key space"
+  _ := u:s_een (to c_at answers, world)
+  u:e_nd (met c_at u:o_ut u:a_fter (met, world), world)
+}
+
+# The cast is right, and his talk.
+t_ally cs:p_roblem file
+t_ally tk:p_roblem "jester.toml"
+# The walk to him: so many keys; one short of them, nobody is met.
+t_ally to
+_ := u:s_een (-1 d_rop to, rich)
+# At him: his talk opens, and the maze waits (a key that walks does
+# nothing while he talks).
+_ := u:s_een (to, rich)
+_ := u:s_een (to c_at "key w" "key w", rich)
+# What the maze tells his talk where he stands: the true first turn.
+md:l_ines wr:t_old u:w_alk u:a_fter (to, rich)
+
+# A false turn named: thanked, you are fooled (lost); called a joke, he
+# owns up and says the true turn (won). Either way the maze is won.
+_ := u:p_rank ("key 1" "key 1", rich)
+_ := u:p_rank ("key 1" "key 2", rich)
+# The painted gold coin: bought, his pinch is paid (lost); bitten, he
+# owns up (won).
+_ := u:p_rank ("key 2" "key 1", rich)
+_ := u:p_rank ("key 2" "key 2", rich)
+# The dragon: run from (lost), reasoned away (won).
+_ := u:p_rank ("key 3" "key 1", rich)
+_ := u:p_rank ("key 3" "key 2", rich)
+# Waved off at once (won).
+_ := u:p_rank (1 r_eshape e_nclose "key 4", rich)
+# Left while he talks (the events end there, as Esc leaves): the maze
+# is left, nothing won, his talk's changes so far kept (none).
+_ := u:e_nd (to c_at e_nclose "key 2", rich)
+
+# His coins are capped and taken once: walked off and back after the
+# button is bought, he greets you again, but the swap is no longer
+# offered (fact.jester-pinched), so the coins he takes are his pinch
+# alone, two to five whatever the purse.
+bought := to c_at "key 2" "key 1" "key space" "key s" "key w" "key 2"
+_ := u:s_een (bought, rich)
+u:p_inch := { (seed, gold) -> (_, pinch) := tk:m_ind tk:n_ew ("jester.toml", md:nothing md:s_et ("resource.gold", gold), seed); f_irst pinch }
+pinches := r_avel (r_ange 30) '{ seed gold -> u:p_inch (seed, gold) } t_able 0 5 20 100 1000
+('m_in r_/ pinches) c_at 'm_ax r_/ pinches
+# With fewer coins than his pinch the button is not offered: one gold.
+poor := u:n_ew md:nothing md:s_et ("resource.gold", 1)
+_ := u:s_een ((wr:w_ay (u:w_alk poor, tumble)) c_at e_nclose "key 2", poor)
+
+# A talk's needs and learn are checked: needs is a name, or a name and
+# <N, >N or =N; learn a name, or a name and +N (N a whole number).
+tk:p_roblem "fixtures/bad-needs.toml"
+tk:p_roblem "fixtures/bad-learn.toml"
+tk:p_roblem "fixtures/bad-number.toml"
