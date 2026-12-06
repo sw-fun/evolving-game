@@ -1,9 +1,9 @@
 number = 54
 slug = "kingdoms-story"
-status = "pending"
+status = "completed"
 description = "D62: the two kingdoms' stories and 'why we fight' talks as data: the Kingdom ..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T08:00:25"
-commits = []
-reserved_for = "agent: slots, kingdoms, stories"
+completed_at = "2026-12-06T11:26:38"
+commits = ["7cf54cbc778b94eeca60465b46314ca84db7c823"]

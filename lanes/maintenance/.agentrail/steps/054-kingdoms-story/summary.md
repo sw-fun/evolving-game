@@ -1,0 +1,1 @@
+D69: the kings' and captains' talks as data at six moments, in each kingdom's voice; the home's Market line.
