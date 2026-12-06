@@ -33,7 +33,10 @@ defend = ["bridge-1", "bridge-2", "hill-fort", "bridge-3", "troll", "city", "cro
 attack = ["camp", "bridge-attack-1", "on-foot", "bridge-attack-2", "fields", "troll", "city", "crossing", "gate-maze", "dungeon", "ray-maze"]
 
 # An entry of a side (a table defend-level.ID or attack-level.ID, ID
-# the venue's id): its label (short: it is written under its circle),
+# the venue's id): its label (short: it is written under its circle;
+# or a label for each kingdom's lands, a | between, the Lowlands' first,
+# where a place is named otherwise on the other's: the defend side is
+# the lands of the kingdom you serve, the attack side the other's),
 # its tier (tutorial, easy, normal or hard), and coming: "yes" where the
 # attacker's version is not built yet (the defender's is played then),
 # "no" (or nothing) where it is; needs (may be left out): what else
@@ -74,7 +77,7 @@ row = "0"
 joins = "bridge-3 troll"
 
 [defend-level.hill-fort]
-label = "Hill fort"
+label = "Hill fort|Cliff fort"
 tier = "normal"
 coming = "no"
 column = "1"

@@ -1889,6 +1889,39 @@ defaults drawn from the repositories above.
     check yet; a large tick can carry a walker over a cell (the page's
     ticks are a twentieth of a second, a tile is crossed in more).
 
+- D-NEW-lands. The level graphs are the kingdoms' lands (D62's
+  "the two level graphs become the two kingdoms' lands", as built):
+  - Whose: the defend side's mesh (D40) is the lands of the kingdom
+    the world serves (`character.kingdom`, D66), the attack side's the
+    other kingdom's; so a Lowlands player defends the Lowlands' places
+    and attacks the Craggy Coast's, and a Crimson player the other way
+    round (the titles already said "Defend Skerryhold", "Attack
+    Fordhall").
+  - The holder: a place belongs to the kingdom whose lands it is until
+    you win it, and to the kingdom you serve once you have: a place
+    you hold keeps your banner, a place you storm takes it. There is
+    no losing a place back yet (the war state of D62's later step).
+  - Shown: each place named flies its holder's banner in its circle
+    (Kingdoms.xtl's `kg:b_anner`, the kingdom's colors and device, the
+    pointer passing through to the circle's tooltip); a dim ring
+    flies none. The tooltip ends "held by the Lowlands"; the caption
+    says after the title who holds the places shown ("Every place shown
+    is held by the Lowlands.", or "Places held: 2 by the Craggy Coast,
+    3 by the Lowlands.").
+  - Labels by lands (data): a label may be two, a | between, the
+    Lowlands' lands first (`label = "Hill fort|Cliff fort"`: the hill
+    fort is the Cliff fort on the coast); more than two, or one blank,
+    is a message naming the file and the field.
+  - The hall of deeds is titled by the kingdom served ("The hall of
+    deeds of the Craggy Coast."), its title only (castle.toml names
+    the kingdoms' file for it).
+  - Kings, the troll and the NPCs speaking for a side are left to the
+    stories and talks (step 054) and the NPC library, whose files are
+    theirs.
+  Proven by `games/castle/road-check.xtl` (the banners counted by
+  kingdom, the captions, tooltips and labels of both kingdoms' players
+  on both sides, the bad labels) and `castle.xtl` (the hall's title).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

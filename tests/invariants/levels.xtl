@@ -4,7 +4,9 @@
 ## plays it (play.xtl), headless:
 ## - reach-SIDE: every level of the side can be reached: from a new
 ##   profile, winning every open level (its venue done, and the facts
-##   its scenario says a win sets: won-facts, way) opens them all.
+##   its scenario says a win sets: won-facts, way) opens them all; and
+##   reach-SIDE-crimson, the same for a player serving Crimson the
+##   Cruel (the side's mesh the coast's lands, or the Lowlands').
 ## - second-SIDE-DIFFICULTY: a new player on that side, at Novice and at
 ##   Normal, who plays the tutorial the obvious way (below), opens a
 ##   second level.
@@ -111,13 +113,13 @@ u:w_inAll := { (world, ks) ->
 }
 ## A world with every open level of the side won.
 u:w_inOpen := { (world, ks) -> (u:w_inAll (world, (0 < u:o_pen world) r_eplicate ks), ks) }
-u:r_each := { (name, side) ->
+u:r_each := { (name, side, kingdom, tag) ->
   ks := u:l_evels name
-  (last, _) := (t_ally ks) 'u:w_inOpen p_ower (u:p_rofile (side, 3), ks)
+  (last, _) := (t_ally ks) 'u:w_inOpen p_ower ((u:p_rofile (side, 3)) md:s_et ("character.kingdom", kingdom), ks)
   open := 0 < u:o_pen last
   shut := (n_ot open) r_eplicate u:i_ds name
   said := (f_ormat '+ r_/ 0 c_at open) c_at " of " c_at (f_ormat t_ally ks) c_at " levels opened by winning the open ones"
-  pb:v_erdict ("reach-" c_at name, 0 = t_ally shut, said c_at u:n_ever shut)
+  pb:v_erdict ("reach-" c_at name c_at tag, 0 = t_ally shut, said c_at u:n_ever shut)
 }
 u:n_ever := { shut -> 0 = t_ally shut ? ""; ", never: " c_at u:s_ay shut }
 
@@ -150,8 +152,10 @@ u:n_ovice := { (name, side, k) ->
 u:n_ovices := { (name, side) -> '+ r_/ 0 c_at '{ k -> u:n_ovice (name, side, k) } e_ach u:l_evels name }
 
 fails! := 0
-fails! := fails! + u:r_each ("defend", 1)
-fails! := fails! + u:r_each ("attack", 2)
+fails! := fails! + u:r_each ("defend", 1, 0, "")
+fails! := fails! + u:r_each ("defend", 1, 2, "-crimson")
+fails! := fails! + u:r_each ("attack", 2, 0, "")
+fails! := fails! + u:r_each ("attack", 2, 2, "-crimson")
 fails! := fails! + u:s_econd ("defend", 1, 1, "novice")
 fails! := fails! + u:s_econd ("defend", 1, 3, "normal")
 fails! := fails! + u:s_econd ("attack", 2, 1, "novice")

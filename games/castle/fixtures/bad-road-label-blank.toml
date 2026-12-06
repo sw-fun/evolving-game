@@ -1,0 +1,22 @@
+# A level map that is wrong (road-check.xtl): the summer bridge has an
+# empty label for the coast's lands.
+mode = ["roads"]
+title = ["A bad mesh"]
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+castle = ["../castle.toml"]
+defend = ["bridge-1"]
+attack = ["camp"]
+entry-fields = ["label", "tier", "coming", "needs", "why", "column", "row", "joins"]
+
+[defend-level.bridge-1]
+label = "Summer bridge|"
+tier = "tutorial"
+column = "0"
+row = "0"
+
+[attack-level.camp]
+label = "Winter camp"
+tier = "tutorial"
+column = "0"
+row = "0"

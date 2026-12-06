@@ -109,8 +109,10 @@ h:e_ntries := { (file, name) ->
   labels := 1 s_elect_2 t
   tiers := 2 s_elect_2 t
   said := 3 s_elect_2 t
-  blank := (name, ids, "label") h:f_irstBad '{ x -> 0 = t_ally d_isclose x } e_ach labels
+  blank := (name, ids, "label") h:f_irstBad '{ x -> n_ot '& r_/ (0 = 0) c_at '{ p -> 0 < t_ally d_isclose p } e_ach "|" st:s_plit d_isclose x } e_ach labels
   0 < t_ally blank ? (file, blank) h:f_ail "a label is wanted"
+  many := (name, ids, "label") h:f_irstBad '{ x -> 2 < t_ally "|" st:s_plit d_isclose x } e_ach labels
+  0 < t_ally many ? (file, many) h:f_ail "a label, or one for each kingdom's lands (two, a | between)"
   tier := (name, ids, "tier") h:f_irstBad (h:tiers i_ndexOf tiers) > t_ally h:tiers
   0 < t_ally tier ? (file, tier) h:f_ail "the tier is one of tutorial, easy, normal, hard"
   coming := '{ x -> "yes" m_atch d_isclose x } e_ach said
@@ -198,7 +200,7 @@ h:s_hown := { (joins, open) ->
 ## What kind of coin a venue is, said before what it is about: an idle
 ## game, unlocked (a reward), or the market (known from the start).
 h:k_ind := { (castle, i) -> "market" m_atch vn:k_ind (castle, i) ? ": "; " (an idle game, unlocked): " }
-# :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Int, (Box Char, Box Char, Box Char, c, d, e, Int, Box Char, f, Box Char), (Int, Int, g))
+# :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g) => (Char, (Box Char, Int), a) -> ((((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int)), Int, (Box Char, Box Char, Box Char, c, d, e, Int, Box Char, f, Box Char), (Int, Int, g))
 ## The road of a world, from the file: (stage, numbers, road, mesh),
 ## the next level to play chosen (the first open one not done). The
 ## first level is open; a level joined to one won opens if what it
@@ -223,16 +225,32 @@ l:n_ew := { (file, world, seed) ->
   idle := w_here ((0 < mine) | vn:m_arket castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
   about := '{ i -> e_nclose (h:k_ind (castle, i)) c_at vn:a_bout (castle, i) } e_ach idle
   named := '{ i -> e_nclose vn:t_itle (castle, i) } e_ach idle
-  (md:s_tage file, (f_irst next c_at 1) c_at 0 0 c_at side c_at 0 0 0, (ids, labels, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (file, world, side)), (places, joins, h:s_hown (joins, open)))
+  lands := h:l_ands (file, world, side)
+  (_, _, land) := lands
+  own := '{ x -> e_nclose h:f_or (land, d_isclose x) } e_ach labels
+  ((md:s_tage file, lands), (f_irst next c_at 1) c_at 0 0 c_at side c_at 0 0 0, (ids, own, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (lands, side)), (places, joins, h:s_hown (joins, open)))
 }
-## The title of the side's mesh, by the kingdom the world serves
-## (kingdoms.toml, its path in the file: Kingdoms.xtl): defending holds
-## its own castle, attacking besieges the other kingdom's.
-h:h_eading := { (file, world, side) ->
+## The kingdoms at war (kingdoms.toml, its path in the file:
+## Kingdoms.xtl), the one the world serves, and the one whose lands the
+## side's mesh is: defending, your own kingdom's places; attacking, the
+## other kingdom's (plan D62).
+h:l_ands := { (file, world, side) ->
   kingdoms := kg:r_ead (h:d_ir file) c_at file md:f_ield "kingdoms"
   k := kg:o_f world
-  castle := kg:f_ield (kingdoms, side s_elect k c_at kg:f_oe k, "castle")
-  (d_isclose side s_elect "Defend " "Attack ") c_at castle
+  (kingdoms, k, side s_elect k c_at kg:f_oe k)
+}
+## A label for the lands of the k-th kingdom: a label may be one for
+## each kingdom's lands, a | between (the first the Lowlands'); one
+## label is both.
+h:f_or := { (k, label) ->
+  parts := "|" st:s_plit label
+  d_isclose (k m_in t_ally parts) s_elect parts
+}
+## The title of the side's mesh, by the kingdom the world serves:
+## defending holds its own castle, attacking besieges the other
+## kingdom's (the castle of the lands the mesh is).
+h:h_eading := { ((kingdoms, _, land), side) ->
+  (d_isclose side s_elect "Defend " "Attack ") c_at kg:f_ield (kingdoms, land, "castle")
 }
 # :: Char -> Char
 ## What is wrong with a road file, as a message naming the file and the
@@ -565,7 +583,38 @@ h:t_ip := { s k ->
   tier := " (" c_at (d_isclose k s_elect tiers) c_at ")"
   1 = k s_elect shown ? "Not yet known" c_at tier c_at ": " c_at s h:s_tanding k
   won := (k s_elect done) h:i_f ", won"
-  (d_isclose k s_elect titles) c_at tier c_at won c_at s h:c_oming k
+  (d_isclose k s_elect titles) c_at tier c_at won c_at (s h:c_oming k) c_at ", held by " c_at s h:s_hort s h:h_older k
+}
+## The kingdom holding the k-th level, its number: the kingdom whose
+## lands the mesh is, until it is won, and the kingdom you serve once it
+## is (a place you storm takes your banner; a place you hold keeps it).
+h:h_older := { s k ->
+  ((_, (_, served, land)), _, (_, _, _, _, done, _, _, _, _, _), _) := s
+  0 < k s_elect done ? served
+  land
+}
+## The k-th kingdom's short name ("the Lowlands").
+h:s_hort := { s k ->
+  ((_, (kingdoms, _, _)), _, _, _) := s
+  kg:f_ield (kingdoms, k, "short")
+}
+## The banner of the kingdom holding the k-th level, drawn in its disc
+## (Kingdoms.xtl's banner: its colors and device); the pointer passes
+## through it to the disc's tooltip.
+h:f_lag := { s (k, x, y) ->
+  ((_, (kingdoms, _, _)), _, _, _) := s
+  "<g pointer-events=\"none\">" c_at ((kingdoms, s h:h_older k) kg:b_anner (f_loat x - 12, f_loat y - 20, 24.0)) c_at "</g>"
+}
+## Who holds the levels named (whose banners fly over them), said: one
+## kingdom all of them, or how many each.
+h:h_eld := { s ->
+  ((_, (_, served, land)), _, _, _) := s
+  shown := w_here h:n_amed s
+  mine := '+ r_/ 0 c_at served = '{ k -> s h:h_older k } e_ach shown
+  theirs := (t_ally shown) - mine
+  0 = theirs ? "Every place shown is held by " c_at (s h:s_hort served) c_at ". "
+  0 = mine ? "Every place shown is held by " c_at (s h:s_hort land) c_at ". "
+  "Places held: " c_at (f_ormat mine) c_at " by " c_at (s h:s_hort served) c_at ", " c_at (f_ormat theirs) c_at " by " c_at (s h:s_hort land) c_at ". "
 }
 ## A circle: center, radius, fill, stroke, its width, and what more.
 h:c_ircle := { (x, y, r, fill, stroke, width) more ->
@@ -592,7 +641,7 @@ h:l_evel := { s k ->
   later := (x, y + 98, 12, "#9fc3e8", 1) h:t_ext "attack version coming"
   note := (k s_elect coming) h:i_f later
   halo := "<g stroke=\"#0e0f15\" stroke-width=\"5\" stroke-linejoin=\"round\" paint-order=\"stroke\">"
-  chosen c_at disc c_at check c_at halo c_at label c_at stands c_at note c_at "</g>"
+  chosen c_at disc c_at (s h:f_lag (k, x, y)) c_at check c_at halo c_at label c_at stands c_at note c_at "</g>"
 }
 ## The j-th idle game drawn at the top right, off the mesh: a gold coin
 ## with its letter on it and a tooltip (its name, and what it is), its
@@ -650,17 +699,16 @@ h:a_head := { s ->
   1 = ahead ? "1 place ahead, not yet known. "
   (f_ormat ahead) c_at " places ahead, not yet known. "
 }
-# :: (Any a, Any b, Num c, Num d, Num f, Num g) => (a, Int, (b, Box Char, Box Char, c, Int, d, e, Box Char, f, Box Char), (Int, Int, g)) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num c, Num d, Num f, Num g) => ((a, (Box Char, Int, Int)), Int, (b, Box Char, Box Char, c, Int, d, e, Box Char, f, Box Char), (Int, Int, g)) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the mesh's picture, and in words its title, the line
 ## of every level named, how many are outlines ahead, each idle game
 ## known and how to go there, the chosen one and what to do (or the
 ## help, when it is shown).
 l:v_iew := { s ->
-  (stage, n, _, _) := s
+  ((stage, _), n, _, _) := s
   0 < 5 s_elect n ? vw:d_rawn (stage, h:p_icture s, mn:s_aid l:help)
   lines := t:j_oin '{ k -> e_nclose (s l:l_ine k) c_at ". " } e_ach w_here h:n_amed s
-  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at lines c_at (h:a_head s) c_at (t:j_oin '{ j -> e_nclose s h:i_dleSaid j } e_ach r_ange h:i_dles s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:f_oot s)
-}
+  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at (h:h_eld s) c_at lines c_at (h:a_head s) c_at (t:j_oin '{ j -> e_nclose s h:i_dleSaid j } e_ach r_ange h:i_dles s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:f_oot s)}
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, Int, (b, c, d, e, f, g, Int, h, i, j), k) -> (Int, (Box Char, Int), (Box Char, Int))
 ## A level taken: the campaign goes to its venue (campaign.go, its
 ## number in castle.toml); left, nothing changes, but where the menu
