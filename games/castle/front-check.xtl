@@ -34,14 +34,14 @@ none := 0 t_ake e_nclose "x"
 u:d_rawn (none, ann)
 u:d_rawn ("key 2" "key 1", ann)
 u:d_rawn (1 r_eshape e_nclose "key 1", ann)
-u:d_rawn ("key 1" "key 4", ann)
+u:d_rawn ("key 1" "key 5", ann)
 
 # Its keys, small or capital: h home, S settings, d the hall (won,
 # going to it), q leave to the profiles.
-u:s_ays ("key 1" "key 4" "key h", ann)
+u:s_ays ("key 1" "key 5" "key h", ann)
 u:s_ays ("key 1" "key S", ann)
 md:s_tatusName fr:s_tatus u:f_ront ("key 1" "key d", ann)
-u:s_ays ("key 1" "key 4" "key q", ann)
+u:s_ays ("key 1" "key 5" "key q", ann)
 # With no profile chosen, home is the profiles and the hall nothing.
 u:s_ays ("key 5" "key h", ann)
 md:s_tatusName fr:s_tatus u:f_ront ("key 5" "key d", ann)
@@ -56,7 +56,7 @@ u:s_ays ("key 2" "key 1" "key a" "click 1010 27", ann)
 # Clicks on the bar, its buttons 170 wide every 180 from 290: Home
 # (300 27) from the settings, Settings (735 27) from home, Hall (555
 # 20) from home; between two buttons (465 27) nothing.
-u:s_ays ("key 1" "key 4" "click 300 27", ann)
+u:s_ays ("key 1" "key 5" "click 300 27", ann)
 u:s_ays ("key 1" "click 735 27", ann)
 md:s_tatusName fr:s_tatus u:f_ront ("key 1" "click 555 20", ann)
 u:s_ays ("key 1" "click 465 27", ann)
@@ -71,8 +71,8 @@ u:d_rawn ("key 1" "key ?" "click 300 300", ann)
 # The settings: a list, ann's own (Hard, he, no title for a Soldier,
 # crimson, the music at 6 of 10, not muted), each changed by Left and
 # Right or taken.
-t:l_ines fr:l_ines u:f_ront ("key 1" "key 4", ann)
-set := "key 1" "key 4" "key RIGHT" "key DOWN" "key LEFT" "key DOWN" "key ENTER" "key DOWN" "key RIGHT" "key RIGHT" "key DOWN" "key LEFT" "key LEFT" "key LEFT" "key DOWN" "key ENTER"
+t:l_ines fr:l_ines u:f_ront ("key 1" "key 5", ann)
+set := "key 1" "key 5" "key RIGHT" "key DOWN" "key LEFT" "key DOWN" "key ENTER" "key DOWN" "key RIGHT" "key RIGHT" "key DOWN" "key LEFT" "key LEFT" "key LEFT" "key DOWN" "key ENTER"
 t:l_ines fr:l_ines u:f_ront (set, ann)
 # Back home (7) and on to play: the outcome carries every setting
 # (settings.level 5, the pronoun they, title Warlock, cloak forest,
@@ -80,13 +80,13 @@ t:l_ines fr:l_ines u:f_ront (set, ann)
 _ := u:s_ay fr:o_utcome u:f_ront (set c_at "key 7" "key 1" "key 1" "key 3", ann)
 # The music's volume stops at 10 with Right and at 0 with Left; taken
 # (Enter, its number 5, or a click on its row) it goes round, 10 then 0.
-vol := "key 1" "key 4" "key 5"
+vol := "key 1" "key 5" "key 5"
 d_isclose 5 s_elect fr:l_ines u:f_ront (vol c_at "key RIGHT" "key RIGHT" "key RIGHT" "key RIGHT" "key RIGHT", ann)
 d_isclose 5 s_elect fr:l_ines u:f_ront (vol c_at "key RIGHT" "key RIGHT" "key RIGHT" "key RIGHT" "key ENTER", ann)
 d_isclose 5 s_elect fr:l_ines u:f_ront (vol c_at "key LEFT" "key LEFT" "key LEFT" "key LEFT" "key LEFT" "key LEFT" "key LEFT", ann)
-d_isclose 5 s_elect fr:l_ines u:f_ront ("key 1" "key 4" "click 300 470" "click 300 530", ann)
+d_isclose 5 s_elect fr:l_ines u:f_ront ("key 1" "key 5" "click 300 470" "click 300 530", ann)
 # A volume of 0 kept in the save stays 0 (6 is only for one never set).
-d_isclose 5 s_elect fr:l_ines u:f_ront ("key 1" "key 4", ann md:s_et ("p.ann.settings.music", 0))
+d_isclose 5 s_elect fr:l_ines u:f_ront ("key 1" "key 5", ann md:s_et ("p.ann.settings.music", 0))
 # A save that says front.home.ann 2 opens at ann's settings.
 u:s_ays (none, ann md:s_et ("front.home.ann", 2))
 u:s_ays (none, ann md:s_et ("front.home.ann", 1))
@@ -104,11 +104,11 @@ u:o_ff (1 r_eshape e_nclose "key 1", ann)
 # Backspace, goes home and forgets nothing; Yes is going to start over
 # (front.go 4), which the castle's program does to this profile alone.
 t:l_ines fr:l_ines u:f_ront (1 r_eshape e_nclose "key 1", ann)
-u:s_ays ("key 1" "key 6", ann)
-u:s_ays ("key 1" "key 6" "key 1", ann)
-u:s_ays ("key 1" "key 6" "key backspace", ann)
-md:s_tatusName fr:s_tatus u:f_ront ("key 1" "key 6" "key 1", ann)
-_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 6" "key 2", ann)
+u:s_ays ("key 1" "key 7", ann)
+u:s_ays ("key 1" "key 7" "key 1", ann)
+u:s_ays ("key 1" "key 7" "key backspace", ann)
+md:s_tatusName fr:s_tatus u:f_ront ("key 1" "key 7" "key 1", ann)
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 7" "key 2", ann)
 # What starting over keeps, in a save of two profiles: ann's character,
 # settings and name stay, her gold, experience, places and deeds go;
 # bob's world is as it was.
@@ -119,7 +119,7 @@ t:l_ines md:l_ines (two, "ann") fr:i_n fr:o_ver two fr:o_ut "ann"
 # The idle games are a reward (plan D27, feedback F19). Ann, who has won
 # nothing, has no Treasury and no War chest at home (not even grayed),
 # and the help says nothing of them. With the first bridge held, the
-# Treasury is there (third), saying what it is; with the first bridge
+# Treasury is there (fourth, after the scoreboard), saying what it is; with the first bridge
 # stormed (and not held), the War chest; with both, both, and the lines
 # after them move down.
 held := ann md:s_et ("p.ann.venue.bridge-1.done", 1)
@@ -130,13 +130,16 @@ t:l_ines fr:l_ines u:f_ront (1 r_eshape e_nclose "key 1", stormed)
 t:l_ines fr:l_ines u:f_ront (1 r_eshape e_nclose "key 1", both)
 # Taken, each is gone to (front.go 3 the treasury, 5 the war chest),
 # and the market after them (front.go 8, known from the start); the
-# lines after it are taken as they say (Settings, Start over).
-_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 3", held)
-_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 3", stormed)
-_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 4", both)
+# lines after it are taken as they say (Settings, Start over). The
+# scoreboard, the third line in every game, is gone to (front.go 9).
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 4", held)
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 4", stormed)
 _ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 5", both)
-u:s_ays ("key 1" "key 6", both)
-u:s_ays ("key 1" "key 8", both)
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 6", both)
+u:s_ays ("key 1" "key 7", both)
+u:s_ays ("key 1" "key 9", both)
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 3", ann)
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 3", both)
 # The help says what each known idle game is, and only those.
 u:i_dle := { save -> '{ w -> (d_isclose w) st:i_nfix? vw:c_aption fr:v_iew u:f_ront ("key 1" "key ?", save) } e_ach "Treasury (home)" "War chest (home)" }
 u:i_dle ann
@@ -175,14 +178,14 @@ u:s_ays ("key 1" "key b", md:nothing)
 # steps back (from good or evil, home again, nothing changed); Done
 # keeps the new choices in the game (front.go 6). Choosing Play marks
 # the game played (front.played), and the line is gone.
-u:s_ays ("key 1" "key 7", ann)
-u:s_ays ("key 1" "key 7" "key 2", ann)
-u:s_ays ("key 1" "key 7" "key 2" "key b", ann)
-u:s_ays ("key 1" "key 7" "key b", ann)
-_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 7" "key 2" "key 3" "key 5", ann)
+u:s_ays ("key 1" "key 8", ann)
+u:s_ays ("key 1" "key 8" "key 2", ann)
+u:s_ays ("key 1" "key 8" "key 2" "key b", ann)
+u:s_ays ("key 1" "key 8" "key b", ann)
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 8" "key 2" "key 3" "key 5", ann)
 _ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 1" "key 1" "key 3", ann)
 u:s_ays (1 r_eshape e_nclose "key 1", ann md:s_et ("p.ann.front.played", 1))
 # Played (or, for a game from before, with places won or experience),
-# there is no seventh line: 7 does nothing at home.
-u:s_ays ("key 1" "key 7", ann md:s_et ("p.ann.front.played", 1))
-u:s_ays ("key 1" "key 7", ann md:s_et ("p.ann.resource.xp", 10))
+# there is no eighth line: 8 does nothing at home.
+u:s_ays ("key 1" "key 8", ann md:s_et ("p.ann.front.played", 1))
+u:s_ays ("key 1" "key 8", ann md:s_et ("p.ann.resource.xp", 10))

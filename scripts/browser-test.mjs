@@ -239,9 +239,9 @@ if (capture) {
 // done, which is then counted; ?debug shows every place.
 check(await open("?hold&fresh"), "the page starts with the castle");
 check((await page("document.title")) === "Evolving Game: The castle: ready", "its title is the castle's");
-check((await caption()).startsWith("The castle and its country: 5 of 25 places known, 0 won. Gold 0, experience 0."), "the map shows five places to begin with, and your gold and experience");
+check((await caption()).startsWith("The castle and its country: 6 of 26 places known, 0 won. Gold 0, experience 0."), "the map shows six places to begin with, and your gold and experience");
 await sleep(300);
-check((await page("window.game.player().count().pieces")) === 5, "each a marker on the map");
+check((await page("window.game.player().count().pieces")) === 6, "each a marker on the map");
 check((await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).join('|')")).includes("2 The battlefield on foot"), "with its number and name written over it");
 // The music: the picture names it (lib/Music); the page serves and
 // decodes its phrases at the length the program gives (headless Chrome
@@ -278,7 +278,7 @@ for (const type of ["keyDown", "keyUp"]) await key(type, "[", "BracketLeft", 219
 // Settings is heard with the very key that made it. (Leave the map for
 // the profile's home, Settings, down to the music's volume, Left; then
 // back and on to the map: Back, play, defend, Normal.)
-for (const k of ['choose 0 0', 'key 4', 'key down', 'key down', 'key down', 'key down']) await page(`window.game.feed('${k}'), 1`);
+for (const k of ['choose 0 0', 'key 5', 'key down', 'key down', 'key down', 'key down']) await page(`window.game.feed('${k}'), 1`);
 const loudBefore = await page("window.game.music().volume");
 await page("window.game.feed('key left'), 1");
 check(loudBefore === 0.6 && (await page("window.game.music().volume")) === 0.5 && (await caption()).includes("Music volume: 5 of 10"), `in Settings, Left on the music's volume is heard at once (${loudBefore} to ${await page("window.game.music().volume")})`);
@@ -295,7 +295,7 @@ check(/mode +roam/.test(shownDebug) && /place +on-foot/.test(shownDebug) && /pro
 for (const type of ["keyDown", "keyUp"]) await key(type, "`", "Backquote", 192);
 check(await page("document.getElementById('debug').hidden") && (await caption()).includes("W A S D walk"), "and hides it, the game not given the key");
 await page("document.getElementById('leave').click(), 1");
-check((await caption()).startsWith("The castle and its country: 5 of 25"), "the Map button comes back to the map");
+check((await caption()).startsWith("The castle and its country: 6 of 26"), "the Map button comes back to the map");
 // Leaving a battle changes the music fast: once the battle's set is
 // playing, the map's lines name a bridge (left: release), and the page
 // fades the battle out at its next bar line and plays the bridge
@@ -337,7 +337,7 @@ const fadeAt = await page("window.game.music().bridgeAt");
 check(fadeAt - walkLeftAt < walkLeft - 4, `at the walk's next bar line, not its phrase's end (${(fadeAt - walkLeftAt).toFixed(2)} s after leaving, ${walkLeft.toFixed(1)} s before the phrase's end)`);
 check(await until("window.game.music().playing === 'calm' && window.game.music().phrase.name.startsWith('calm-')", 8000), "and the map's calm plan comes in with it");
 check(await open("?hold&debug&fresh"), "the page starts with ?debug");
-check((await caption()).startsWith("The castle and its country: 25 of 25 places known"), "and every place is shown");
+check((await caption()).startsWith("The castle and its country: 26 of 26 places known"), "and every place is shown");
 await page("window.game.feed('choose 1 7'), 1");
 check((await caption()).startsWith("Siege Engineer (not built yet)."), "a place not built yet says what it will be");
 check((await page("document.querySelectorAll('#flat svg text:not([text-anchor])').length")) === 3, "in three lines under the map");
@@ -345,7 +345,7 @@ await space();
 check((await caption()).includes("1 won"), "called done, it is counted on the map");
 check(/Gold 1, experience 2\./.test(await caption()), "and it brought a coin and some experience");
 await page("window.game.feed('choose 1 17'), 1");
-check((await caption()).startsWith("The hall of deeds. Experience 2, gold 1. Quests 0 of 7; achievements 0 of 11."), "the hall of deeds shows experience, gold, quests and achievements");
+check((await caption()).startsWith("The hall of deeds of the Lowlands. Experience 2, gold 1. Quests 0 of 7; achievements 0 of 11."), "the hall of deeds shows experience, gold, quests and achievements");
 check((await caption()).includes("[ ] Hold the bridge in summer") && (await caption()).includes("? ? ?"), "quests to do are named, achievements not earned are hidden");
 // The hall is a page X_eTaL draws (D41): one long list in sections,
 // so many lines in view, its own scroll bar; real keys and the wheel
@@ -905,8 +905,14 @@ check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure
 // The idle games are a reward (plan D27): a fresh profile's home does
 // not offer the treasury or the war chest, not even grayed.
 const homeWords = await page("document.querySelector('#flat svg').textContent");
-check(!/Treasury|War chest/.test(homeWords) && /3\. Market: gold buys armor/.test(homeWords) && /4\. Settings/.test(homeWords), "a fresh profile's home has no treasury and no war chest: the market is third (known from the start), Settings fourth");
+check(!/Treasury|War chest/.test(homeWords) && /3\. Scoreboard: the war/.test(homeWords) && /4\. Market: gold buys armor/.test(homeWords) && /5\. Settings/.test(homeWords), "a fresh profile's home has no treasury and no war chest: the scoreboard is third, the market fourth (known from the start), Settings fifth");
+// The scoreboard (plan D73): the war, each kingdom's banner and numbers,
+// your kingdom framed; B goes home.
 await page("window.game.feed('key 3'), 1");
+check((await caption()).startsWith("The scoreboard.") && (await caption()).includes("The Lowlands, your kingdom") && (await caption()).includes("Blue-blood the Pure") && await page("document.querySelectorAll('#flat svg#scoreboard g.banner, #flat svg #scoreboard g.banner').length === 2"), `the home's Scoreboard shows the war, a banner for each kingdom (${(await caption()).slice(0, 60)})`);
+await page("window.game.feed('key b'), 1");
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood"), "and B goes home again");
+await page("window.game.feed('key 4'), 1");
 check((await caption()).startsWith("The market"), `the home's Market goes to the market (${(await caption()).slice(0, 40)})`);
 await page("window.game.feed('key b'), 1");
 check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood"), "and done there, home again");
@@ -939,7 +945,7 @@ check(await page("document.querySelectorAll('#flat svg #levels circle[stroke-das
 check(await levelsFit(), "and fits the window: nothing scrolls");
 // No numbers (plan D51): each circle has a tooltip X_eTaL draws (an SVG
 // <title>), and no text of the levels is a bare number.
-check(await page("(() => { const t = [...document.querySelectorAll('#flat svg #levels circle > title')].map((x) => x.textContent); return t.length === 3 && t.includes('Defend the Bridge: summer (tutorial)') && t.filter((x) => x.startsWith('Not yet known (')).length === 2; })()"), "each level's circle has a tooltip: the venue's title and tier, an outline's what opens it");
+check(await page("(() => { const t = [...document.querySelectorAll('#flat svg #levels circle > title')].map((x) => x.textContent); return t.length === 3 && t.includes('Defend the Bridge: summer (tutorial), held by the Lowlands') && t.filter((x) => x.startsWith('Not yet known (')).length === 2; })()"), "each level's circle has a tooltip: the venue's title and tier, an outline's what opens it");
 check(await page("![...document.querySelectorAll('#flat svg #levels text')].some((x) => /^\\s*\\d+\\s*$/.test(x.textContent))"), "and no circle shows a bare number");
 await page("window.game.feed('key enter'), 1");
 // Before the first siege, a captain of the Lowlands speaks (once).
@@ -975,11 +981,11 @@ await page("localStorage.setItem('evolving-game/castle.save', localStorage.getIt
 check(await open("?hold"), "loaded again, with a second profile stored");
 await page("window.game.feed('choose 0 0'), 1");
 check(/Experience 2\b/.test(await caption()), `the map left, the profile's home (${(await caption()).slice(0, 60)})`);
-await page("window.game.feed('key 6'), 1");
+await page("window.game.feed('key 7'), 1");
 check((await caption()).startsWith("Start over as") && (await caption()).includes("No, keep my progress"), `Start over asks first, No chosen (${(await caption()).slice(0, 60)})`);
 await page("window.game.feed('key 1'), 1");
 check(/Experience 2\b/.test(await caption()), "No goes home, forgetting nothing");
-await page("window.game.feed('key 6'), window.game.feed('key 2'), 1");
+await page("window.game.feed('key 7'), window.game.feed('key 2'), 1");
 check(/Experience 0, gold 0\b/.test(await caption()), `Yes starts over: home again, nothing won (${(await caption()).slice(0, 60)})`);
 check(await page("/p\\.zed\\.resource\\.gold 9/.test(localStorage.getItem('evolving-game/castle.save'))"), "and the other profile is kept as it was");
 check(await open("?hold"), "loaded again");
@@ -991,8 +997,8 @@ check(await open("?hold"), "loaded again, the other profile having held the firs
 await page("window.game.feed('choose 0 0'), window.game.feed('key q'), 1");
 const zed = await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).find((t) => /^\\d+\\. Zed of /.test(t)) || ''");
 await page(`window.game.feed('key ${zed.slice(0, 1)}'), 1`);
-check(/3\. Treasury: earns while you defend elsewhere/.test(await page("document.querySelector('#flat svg').textContent")) && !/War chest/.test(await page("document.querySelector('#flat svg').textContent")), `its home offers the treasury, third, and not the war chest (${zed})`);
-await page("window.game.feed('key 3'), 1");
+check(/4\. Treasury: earns while you defend elsewhere/.test(await page("document.querySelector('#flat svg').textContent")) && !/War chest/.test(await page("document.querySelector('#flat svg').textContent")), `its home offers the treasury, fourth (after the scoreboard), and not the war chest (${zed})`);
+await page("window.game.feed('key 4'), 1");
 check(/^The treasury/.test(await page("document.querySelector('#flat svg').textContent")), "taken, it is the treasury");
 // It is on the level map too (F36): left, home, Play, the side and how
 // hard show the defender's map, with the treasury's coin at the top
@@ -1009,7 +1015,7 @@ check(await until("/^The treasury/.test(document.querySelector('#flat svg').text
 // is the hall of deeds), and the save left as it was.
 const stored = await page("localStorage.getItem('evolving-game/castle.save')");
 check(await open("?hold&debug"), "loaded with ?debug, profiles stored");
-check((await caption()).includes("25 of 25 places known"), `?debug opens the map of every place though profiles are stored (${(await caption()).slice(0, 60)})`);
+check((await caption()).includes("26 of 26 places known"), `?debug opens the map of every place though profiles are stored (${(await caption()).slice(0, 60)})`);
 check(await page("localStorage.getItem('evolving-game/castle.save')") === stored, "and the stored save is untouched");
 // Every level shown (campaign.all, the key D of the realm's map, here
 // stored in a profile): the attacker's whole graph, eleven levels over

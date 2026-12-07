@@ -1,0 +1,100 @@
+## War: the war between the two kingdoms, as one state in the world
+## (plan D62, D73). Each kingdom has its lands, the places of a side's
+## level map (levels.toml, the file the castle's file names): the
+## kingdom a world serves the defender's levels, the other kingdom the
+## attacker's (plan D72). Who holds each place is the world's:
+## war.held.K.ID, the kingdom holding the place ID of the K-th
+## kingdom's lands (none written: the kingdom whose lands they are, or,
+## in a game from before the war state, the kingdom served once the
+## place is won). How many sieges each kingdom has won and lost is the
+## world's too: war.won.K and war.lost.K. The castle's program records
+## every game played (l:r_ecord); the level maps fly the holders'
+## banners, and the scoreboard (Scoreboard.xtl) shows the score.
+##
+## A place won is taken by the kingdom served; no place is lost back
+## yet (the AI's moves will, plan D62's PvAI). Starting over forgets
+## the war with the rest of what a game has won.
+## Import: "wa:" u_se< "War"
+
+"dd:" u_se< "Deeds"
+"kg:" u_se< "Kingdoms"
+"md:" u_se< "Mode"
+"vn:" u_se< "Venues"
+
+## The world's names of the war: who holds the place id of the k-th
+## kingdom's lands; how many sieges the k-th kingdom has won, and lost.
+h:h_eld := { (k, id) -> "war.held." c_at (f_ormat k) c_at "." c_at id }
+h:w_on := { k -> "war.won." c_at f_ormat k }
+h:l_ost := { k -> "war.lost." c_at f_ormat k }
+## The folder a file is in, with its last /, to read the paths it names.
+h:d_ir := { file -> ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file }
+
+# :: Char -> Box Char
+## The kingdoms at war, read from the file the castle's file names
+## (Kingdoms.xtl).
+l:k_ingdoms := { file -> kg:r_ead (h:d_ir file) c_at file md:f_ield "kingdoms" }
+# :: Num a => (Char, (Box Char, a)) -> Box (Box Char)
+## Each kingdom's lands, the ids of their places, the kingdoms in their
+## file's order: the kingdom the world serves has the defender's levels
+## (levels.toml's defend), the other the attacker's (attack).
+l:l_ands := { (file, world) ->
+  levels := (h:d_ir file) c_at file md:f_ield "levels"
+  own := e_nclose levels md:l_ist "defend"
+  foe := e_nclose levels md:l_ist "attack"
+  1 = kg:o_f world ? own c_at foe
+  foe c_at own
+}
+# :: Num a => (Box Char, a) -> (a, Char) -> a
+## Who holds the place id of the k-th kingdom's lands, a kingdom's
+## number: as the war says, else the kingdom served when the place is
+## won (a game from before the war state), else the kingdom whose lands
+## they are.
+l:h_older := { world (k, id) ->
+  held := world md:g_et h:h_eld (k, id)
+  0 < held ? held
+  0 < world md:g_et "venue." c_at id c_at ".done" ? kg:o_f world
+  k
+}
+# :: (Char, (Box Char, Int)) -> Int -> Int
+## Who holds each place of the k-th kingdom's lands.
+l:h_olders := { (file, world) k -> '{ id -> world l:h_older (k, d_isclose id) } e_ach d_isclose k s_elect l:l_ands (file, world) }
+## A world with a name set when yes, else as it was.
+h:w_hen := { world (yes, name, value) ->
+  yes ? world md:s_et (name, value)
+  world
+}
+# :: (Char, (Box Char, Int)) -> (Int, Int) -> (Box Char, Int)
+## A world after a game at the k-th place of the castle's file, ended
+## so (won, lost or left), chosen from a side's level map (the world's
+## session.side: 2 attacking, else defending). Won, the place is held
+## by the kingdom served, if it is one of the lands that side plays
+## (its own defending, the other kingdom's attacking). A siege (a venue
+## of the kind defense or attack) won or lost is counted: won by one
+## kingdom and lost by the other.
+l:r_ecord := { (file, world) (k, status) ->
+  served := kg:o_f world
+  foe := kg:f_oe served
+  land := (1 + 2 = world md:g_et "session.side") s_elect served c_at foe
+  id := d_isclose k s_elect vn:n_ames file
+  mine := (e_nclose id) m_ember? d_isclose land s_elect l:l_ands (file, world)
+  won := status = md:won
+  held := world h:w_hen (won & mine, h:h_eld (land, id), served)
+  kind := vn:k_ind (file, k)
+  siege := ("defense" m_atch kind) | "attack" m_atch kind
+  n_ot siege & won | status = md:lost ? held
+  winner := (1 + won) s_elect foe c_at served
+  (held md:a_dd (h:w_on winner, 1)) md:a_dd (h:l_ost kg:f_oe winner, 1)
+}
+# :: (Char, (Box Char, Int)) -> Int
+## The war's score, four numbers a kingdom, the kingdoms in their
+## file's order: the places of both kingdoms' lands it holds, the
+## sieges it has won and lost, and its deeds achieved (the kingdom the
+## world serves has the world's deeds; the other none until it is
+## played).
+l:s_core := { (file, world) ->
+  holders := ((file, world) l:h_olders 1) c_at (file, world) l:h_olders 2
+  served := kg:o_f world
+  deeds := '+ r_/ 0 c_at dd:d_one (file, world)
+  r_ow := { k -> ('+ r_/ 0 c_at holders = k) c_at (world md:g_et h:w_on k) c_at (world md:g_et h:l_ost k) c_at deeds * k = served }
+  (r_ow 1) c_at r_ow 2
+}

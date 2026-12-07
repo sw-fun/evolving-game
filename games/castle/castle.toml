@@ -20,6 +20,10 @@ callings = ["../../world/callings.toml"]
 # hall of deeds is titled by the kingdom served (plan D62).
 kingdoms = ["kingdoms.toml"]
 
+# The level maps (a path from this file, Roads.xtl): their sides are the
+# two kingdoms' lands, whose places the war counts (War.xtl, plan D73).
+levels = ["levels.toml"]
+
 # The venues stand three tiles apart each way (rows 6, 9 and 12), so a
 # click within a tile of one is that one and no other; the middle row
 # is a tile to the east of the others, so no two names lie on one line
@@ -35,7 +39,7 @@ village = ["seed 7", "wide 35", "deep 21"]
 time = ["10.5"]
 
 # The venues, in the order of their numbers on the map.
-venues = ["bridge-1", "on-foot", "bridge-2", "camp", "town", "bridge-3", "engineer", "commander", "crossing", "gate-maze", "rune-keep", "tactics", "dungeon", "ray-maze", "treasury", "automata", "hall", "city", "warchest", "bridge-attack-1", "bridge-attack-2", "fields", "hill-fort", "troll", "market"]
+venues = ["bridge-1", "on-foot", "bridge-2", "camp", "town", "bridge-3", "engineer", "commander", "crossing", "gate-maze", "rune-keep", "tactics", "dungeon", "ray-maze", "treasury", "automata", "hall", "city", "warchest", "bridge-attack-1", "bridge-attack-2", "fields", "hill-fort", "troll", "market", "scoreboard"]
 venue-fields = ["title", "kind", "scenario", "row", "column", "from", "needs", "marker", "about"]
 
 # Deeds: quests (known from the start, so you know what to try) and
@@ -50,7 +54,8 @@ deed-fields = ["title", "kind", "side", "needs", "least", "xp", "about"]
 
 # A venue: its title; its kind (the mode that plays it: defense, attack
 # (Castle Defense as the besieger), roam, idle for the treasury, chest
-# for the war chest, board for the hall of deeds, talk for a talk with
+# for the war chest, board for the hall of deeds,
+# scoreboard for the war's scoreboard (Scoreboard.xtl), talk for a talk with
 # a character (Talk.xtl), market for the market (Market.xtl), or
 # placeholder for
 # one not built yet) and
@@ -514,3 +519,14 @@ from = ""
 needs = ""
 marker = "shield"
 about = "The merchant's stall: your gold buys armor, shields, health kits, and potions and scrolls of strength, agility, stealth and smoke."
+
+[venue.scoreboard]
+title = "The scoreboard"
+kind = "scoreboard"
+scenario = ""
+row = "10"
+column = "24"
+from = ""
+needs = ""
+marker = "shield"
+about = "The war: the places each kingdom holds, the sieges each has won and lost, and its deeds."

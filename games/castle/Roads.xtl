@@ -72,6 +72,7 @@
 "t:" u_se< "Text"
 "vn:" u_se< "Venues"
 "vw:" u_se< "View"
+"wa:" u_se< "War"
 "wy:" u_se< "Why"
 
 # :: Char
@@ -200,7 +201,7 @@ h:s_hown := { (joins, open) ->
 ## What kind of coin a venue is, said before what it is about: an idle
 ## game, unlocked (a reward), or the market (known from the start).
 h:k_ind := { (castle, i) -> "market" m_atch vn:k_ind (castle, i) ? ": "; " (an idle game, unlocked): " }
-# :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g) => (Char, (Box Char, Int), a) -> ((((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int)), Int, (Box Char, Box Char, Box Char, c, d, e, Int, Box Char, f, Box Char), (Int, Int, g))
+# :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g) => (Char, (Box Char, Int), a) -> ((((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int, Int)), Int, (Box Char, Box Char, Box Char, c, d, e, Int, Box Char, f, Box Char), (Int, Int, g))
 ## The road of a world, from the file: (stage, numbers, road, mesh),
 ## the next level to play chosen (the first open one not done). The
 ## first level is open; a level joined to one won opens if what it
@@ -225,19 +226,21 @@ l:n_ew := { (file, world, seed) ->
   idle := w_here ((0 < mine) | vn:m_arket castle) & 0 < 1 s_elect_2 vn:s_tanding (castle, world)
   about := '{ i -> e_nclose (h:k_ind (castle, i)) c_at vn:a_bout (castle, i) } e_ach idle
   named := '{ i -> e_nclose vn:t_itle (castle, i) } e_ach idle
-  lands := h:l_ands (file, world, side)
-  (_, _, land) := lands
+  lands := h:l_ands (file, world, side, ids)
+  (_, _, land, _) := lands
   own := '{ x -> e_nclose h:f_or (land, d_isclose x) } e_ach labels
   ((md:s_tage file, lands), (f_irst next c_at 1) c_at 0 0 c_at side c_at 0 0 0, (ids, own, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (lands, side)), (places, joins, h:s_hown (joins, open)))
 }
 ## The kingdoms at war (kingdoms.toml, its path in the file:
-## Kingdoms.xtl), the one the world serves, and the one whose lands the
-## side's mesh is: defending, your own kingdom's places; attacking, the
-## other kingdom's (plan D62).
-h:l_ands := { (file, world, side) ->
+## Kingdoms.xtl), the one the world serves, the one whose lands the
+## side's mesh is (defending, your own kingdom's places; attacking, the
+## other kingdom's: plan D62), and who holds each of its levels, as the
+## war in the world says (War.xtl, plan D73).
+h:l_ands := { (file, world, side, ids) ->
   kingdoms := kg:r_ead (h:d_ir file) c_at file md:f_ield "kingdoms"
   k := kg:o_f world
-  (kingdoms, k, side s_elect k c_at kg:f_oe k)
+  land := side s_elect k c_at kg:f_oe k
+  (kingdoms, k, land, '{ id -> world wa:h_older (land, d_isclose id) } e_ach ids)
 }
 ## A label for the lands of the k-th kingdom: a label may be one for
 ## each kingdom's lands, a | between (the first the Lowlands'); one
@@ -249,7 +252,7 @@ h:f_or := { (k, label) ->
 ## The title of the side's mesh, by the kingdom the world serves:
 ## defending holds its own castle, attacking besieges the other
 ## kingdom's (the castle of the lands the mesh is).
-h:h_eading := { ((kingdoms, _, land), side) ->
+h:h_eading := { ((kingdoms, _, land, _), side) ->
   (d_isclose side s_elect "Defend " "Attack ") c_at kg:f_ield (kingdoms, land, "castle")
 }
 # :: Char -> Char
@@ -585,30 +588,30 @@ h:t_ip := { s k ->
   won := (k s_elect done) h:i_f ", won"
   (d_isclose k s_elect titles) c_at tier c_at won c_at (s h:c_oming k) c_at ", held by " c_at s h:s_hort s h:h_older k
 }
-## The kingdom holding the k-th level, its number: the kingdom whose
-## lands the mesh is, until it is won, and the kingdom you serve once it
-## is (a place you storm takes your banner; a place you hold keeps it).
+## The kingdom holding the k-th level, its number, as the war says
+## (War.xtl): the kingdom whose lands the mesh is, until you win it,
+## then the kingdom you serve (a place you storm takes your banner; a
+## place you hold keeps it).
 h:h_older := { s k ->
-  ((_, (_, served, land)), _, (_, _, _, _, done, _, _, _, _, _), _) := s
-  0 < k s_elect done ? served
-  land
+  ((_, (_, _, _, held)), _, _, _) := s
+  k s_elect held
 }
 ## The k-th kingdom's short name ("the Lowlands").
 h:s_hort := { s k ->
-  ((_, (kingdoms, _, _)), _, _, _) := s
+  ((_, (kingdoms, _, _, _)), _, _, _) := s
   kg:f_ield (kingdoms, k, "short")
 }
 ## The banner of the kingdom holding the k-th level, drawn in its disc
 ## (Kingdoms.xtl's banner: its colors and device); the pointer passes
 ## through it to the disc's tooltip.
 h:f_lag := { s (k, x, y) ->
-  ((_, (kingdoms, _, _)), _, _, _) := s
+  ((_, (kingdoms, _, _, _)), _, _, _) := s
   "<g pointer-events=\"none\">" c_at ((kingdoms, s h:h_older k) kg:b_anner (f_loat x - 12, f_loat y - 20, 24.0)) c_at "</g>"
 }
 ## Who holds the levels named (whose banners fly over them), said: one
 ## kingdom all of them, or how many each.
 h:h_eld := { s ->
-  ((_, (_, served, land)), _, _, _) := s
+  ((_, (_, served, land, _)), _, _, _) := s
   shown := w_here h:n_amed s
   mine := '+ r_/ 0 c_at served = '{ k -> s h:h_older k } e_ach shown
   theirs := (t_ally shown) - mine
@@ -699,7 +702,7 @@ h:a_head := { s ->
   1 = ahead ? "1 place ahead, not yet known. "
   (f_ormat ahead) c_at " places ahead, not yet known. "
 }
-# :: (Any a, Any b, Num c, Num d, Num f, Num g) => ((a, (Box Char, Int, Int)), Int, (b, Box Char, Box Char, c, Int, d, e, Box Char, f, Box Char), (Int, Int, g)) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num c, Num d, Num f, Num g) => ((a, (Box Char, Int, Int, Int)), Int, (b, Box Char, Box Char, c, Int, d, e, Box Char, f, Box Char), (Int, Int, g)) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the mesh's picture, and in words its title, the line
 ## of every level named, how many are outlines ahead, each idle game
 ## known and how to go there, the chosen one and what to do (or the

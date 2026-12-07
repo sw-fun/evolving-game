@@ -63,12 +63,13 @@ Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier:
 0
 Play
 Hall of deeds
+Scoreboard: the war, kingdom against kingdom
 Market: gold buys armor, shields and spells
 Settings
 Back to the slots
 Start over
 Change character
-7
+8
 Start over as Ann?. Your places, deeds, gold and experience are forgotten; your character and settings stay. No, keep my progress
 Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
 Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
@@ -98,25 +99,17 @@ p.ann.profile 1
 7
 Play
 Hall of deeds
+Scoreboard: the war, kingdom against kingdom
 Treasury: earns while you defend elsewhere
 Market: gold buys armor, shields and spells
 Settings
 Back to the slots
 Start over
 Change character
-8
+9
 Play
 Hall of deeds
-War chest: earns while you attack elsewhere
-Market: gold buys armor, shields and spells
-Settings
-Back to the slots
-Start over
-Change character
-8
-Play
-Hall of deeds
-Treasury: earns while you defend elsewhere
+Scoreboard: the war, kingdom against kingdom
 War chest: earns while you attack elsewhere
 Market: gold buys armor, shields and spells
 Settings
@@ -124,6 +117,17 @@ Back to the slots
 Start over
 Change character
 9
+Play
+Hall of deeds
+Scoreboard: the war, kingdom against kingdom
+Treasury: earns while you defend elsewhere
+War chest: earns while you attack elsewhere
+Market: gold buys armor, shields and spells
+Settings
+Back to the slots
+Start over
+Change character
+10
 outcome: won
   changes character.calling 1
   changes character.build 1
@@ -186,6 +190,36 @@ outcome: won
   changes front.name.ann 1
 Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Hard
 Start over as Ann?. Your places, deeds, gold and experience are forgotten; your character and settings stay. No, keep my progress
+outcome: won
+  changes character.calling 1
+  changes character.build 1
+  changes character.pronoun 1
+  changes character.title 1
+  changes character.cloak 1
+  changes session.side 1
+  changes session.level 3
+  changes settings.level 4
+  changes front.go 9
+  changes settings.music 6
+  changes settings.mute 0
+  changes character.kingdom 1
+  changes front.slot 1
+  changes front.name.ann 1
+outcome: won
+  changes character.calling 1
+  changes character.build 1
+  changes character.pronoun 1
+  changes character.title 1
+  changes character.cloak 1
+  changes session.side 1
+  changes session.level 3
+  changes settings.level 4
+  changes front.go 9
+  changes settings.music 6
+  changes settings.mute 0
+  changes character.kingdom 1
+  changes front.slot 1
+  changes front.name.ann 1
 0 0
 1 0
 1 1

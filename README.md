@@ -60,7 +60,9 @@ what they will be and can be called done, so the whole castle can be
 gone round. One world is carried through: the gold kept at the bridge
 is the next level's to spend, and a place won shows where it leads.
 Winning brings experience; quests and achievements are awarded as you
-earn them, and the hall of deeds shows them. What you have won is
+earn them, and the hall of deeds shows them. The scoreboard, on your
+game's home, shows the war: the places each kingdom holds, the sieges
+each has won and lost, and its deeds. What you have won is
 kept in your browser between visits, in five game slots. An empty
 slot begins a new game, which asks first: good or evil? Serve
 Blue-blood the Pure and the Kingdom of the Lowlands, or Crimson the

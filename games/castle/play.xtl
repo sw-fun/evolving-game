@@ -34,6 +34,7 @@
 "mu:" u_se< "Music"
 "rm:" u_se< "Roaming"
 "ry:" u_se< "Rally"
+"sb:" u_se< "Scoreboard"
 "sk:" u_se< "Sketch"
 "sl:" u_se< "Slots"
 "sp:" u_se< "Splash"
@@ -42,6 +43,7 @@
 "tk:" u_se< "Talk"
 "un:" u_se< "Unlock"
 "vn:" u_se< "Venues"
+"wa:" u_se< "War"
 
 file := "castle.toml"
 ## The music (music.toml, lib/Music): every mode is played with its
@@ -126,7 +128,7 @@ u:t_une := { (kind, world) ->
 }
 ## The front door (who plays, their character, what to play), over the
 ## whole save; then what was chosen: the castle's map, the hall of
-## deeds, the treasury, the war chest or the market, and back to the profile's
+## deeds, the scoreboard, the treasury, the war chest or the market, and back to the profile's
 ## home after; or
 ## starting over, this profile's winnings forgotten (its character and
 ## settings kept, every other profile as it was), and home again; or a
@@ -149,11 +151,13 @@ u:e_nter := { (save, start) ->
   go = 3 ? u:t_hen (world, 15)
   go = 5 ? u:t_hen (world, 19)
   go = 8 ? u:t_hen (world, (vn:n_ames file) i_ndexOf e_nclose "market")
+  go = 9 ? u:t_hen (world, (vn:n_ames file) i_ndexOf e_nclose "scoreboard")
   go = 4 ? u:h_ome u:k_eep fr:o_ver world
   u:r_ound world
 }
 ## A venue gone to from home (the hall of deeds, 17, the treasury, 15,
-## the war chest, 19, or the market, 25), then home again.
+## the war chest, 19, the market, 25, or the scoreboard, 26), then home
+## again.
 u:t_hen := { (world, k) -> u:h_ome u:k_eep (world, k) u:a_fter u:v_isit (world, k) }
 ## The front door again, at the profile's home (straight away: the
 ## front door itself ends the game when the events have ended).
@@ -228,16 +232,19 @@ u:v_isit := { (world, k) ->
   kind m_atch "chest" ? 'wc:o_utcome u:h_eard tune 'wc:o_utcome 'wc:v_iew 'wc:l_egal 'wc:s_tatus 'wc:s_tep mu:p_lay wc:n_ew (path, world, k)
   kind m_atch "market" ? 'mk:o_utcome u:h_eard tune 'mk:o_utcome 'mk:v_iew 'mk:l_egal 'mk:s_tatus 'mk:s_tep mu:p_lay mk:n_ew (path, world, k)
   kind m_atch "talk" ?'tk:o_utcome u:h_eard tune 'tk:o_utcome 'tk:v_iew 'tk:l_egal 'tk:s_tatus 'tk:s_tep mu:p_lay tk:n_ew (path, world, k)
+  kind m_atch "scoreboard" ? 'sb:o_utcome u:h_eard tune 'sb:o_utcome 'sb:v_iew 'sb:l_egal 'sb:s_tatus 'sb:s_tep mu:p_lay sb:n_ew (file, world, k)
   kind m_atch "board" ? 'lg:o_utcome u:h_eard tune 'lg:o_utcome 'lg:v_iew 'lg:l_egal 'lg:s_tatus 'lg:s_tep mu:p_lay lg:n_ew (file, world, k)
   'sk:o_utcome u:h_eard tune 'sk:o_utcome 'sk:v_iew 'sk:l_egal 'sk:s_tatus 'sk:s_tep mu:p_lay sk:n_ew (file, world, k)
 }
 ## The world after a venue's outcome: what it changed and brought (a
 ## Herald's reward the more: lib/Calling, the callings file castle.toml
-## names); won, the venue marked done and counted (stat.won); and every
-## deed it has now earned awarded (Deeds.xtl).
+## names); the war's state after it (War.xtl: a place won taken by the
+## kingdom served, a siege won or lost counted); won, the venue marked
+## done and counted (stat.won); and every deed it has now earned awarded
+## (Deeds.xtl).
 u:a_fter := { (world, k) outcome ->
   (status, changes, rewards) := outcome
-  next := world md:a_fter (status, changes, (file, world) cl:r_ewarded rewards)
+  next := (file, world md:a_fter (status, changes, (file, world) cl:r_ewarded rewards)) wa:r_ecord (k, status)
   n_ot status = md:won ? dd:a_ward (file, next)
   done := next md:s_et (vn:d_one (file, k), 1)
   dd:a_ward (file, done md:s_et ("stat.won", '+ r_/ 3 s_elect_2 vn:s_tanding (file, done)))

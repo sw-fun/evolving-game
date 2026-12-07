@@ -1,0 +1,86 @@
+#!/usr/bin/env xetal
+## The war as one state in the world, proved (plan D62, D73). Each
+## kingdom has its lands (the kingdom a world serves the defender's
+## levels, the other the attacker's); who holds each place is the
+## world's (war.held.K.ID), a place won taking the banner of the kingdom
+## served; a siege won or lost is counted for both kingdoms
+## (war.won.K, war.lost.K). The score is, for each kingdom, the places
+## it holds, the sieges it has won and lost, and its deeds. The
+## scoreboard (Scoreboard.xtl, the mode "scoreboard") shows it.
+"fr:" u_se< "Front"
+"md:" u_se< "Mode"
+"rd:" u_se< "Roads"
+"sb:" u_se< "Scoreboard"
+"st:" u_se< "Strings"
+"vn:" u_se< "Venues"
+"vw:" u_se< "View"
+"wa:" u_se< "War"
+
+file := "castle.toml"
+
+## The place's number in the castle's file, by its name.
+u:a_t := { id -> f_irst (vn:n_ames file) i_ndexOf e_nclose id }
+## A world serving the k-th kingdom, on a side (1 defending, 2
+## attacking).
+u:s_erving := { (k, side) -> (md:nothing md:s_et ("character.kingdom", k)) md:s_et ("session.side", side) }
+## A world after a game at a place (by name), ended so.
+u:p_layed := { world (id, status) -> (file, world) wa:r_ecord (u:a_t id, status) }
+## A world now on a side.
+u:o_n := { world side -> world md:s_et ("session.side", side) }
+
+# How many places each kingdom's lands have (the Lowlands, the Craggy
+# Coast), serving the Lowlands, then the Coast: your own lands are the
+# defender's levels.
+'{ x -> t_ally d_isclose x } e_ach wa:l_ands (file, u:s_erving (1, 1))
+'{ x -> t_ally d_isclose x } e_ach wa:l_ands (file, u:s_erving (2, 1))
+# The score (places held, sieges won, sieges lost, deeds; the
+# Lowlands, then the Coast) of a new game of the Lowlands: each holds
+# its own lands.
+wa:s_core (file, u:s_erving (1, 1))
+# The Lowlands storm the summer bridge: it takes their banner, a siege
+# won for them and lost for the Coast.
+stormed := (u:s_erving (1, 2)) u:p_layed ("bridge-attack-1", md:won)
+wa:s_core (file, stormed)
+(file, stormed) wa:h_olders 2
+# The summer bridge defended and lost: the Coast has won a siege; the
+# place is still the Lowlands' (no place is lost back yet).
+held := (stormed u:o_n 1) u:p_layed ("bridge-1", md:lost)
+wa:s_core (file, held)
+# The troll's talk won attacking: a place taken, no siege.
+talked := (held u:o_n 2) u:p_layed ("troll", md:won)
+wa:s_core (file, talked)
+# A siege left (Esc) is neither won nor lost; a venue on no side's
+# lands (the hall of deeds) changes nothing.
+left := talked u:p_layed ("bridge-attack-2", md:left)
+wa:s_core (file, left)
+wa:s_core (file, left u:p_layed ("hall", md:won))
+# A game from before the war state: a place won is held by the kingdom
+# served.
+wa:s_core (file, (u:s_erving (1, 1)) md:s_et ("venue.fields.done", 1))
+# Serving the Coast, the summer bridge stormed takes the Coast's
+# banner; the Coast's deeds are its own.
+coast := (u:s_erving (2, 2)) u:p_layed ("bridge-attack-1", md:won)
+wa:s_core (file, coast)
+wa:s_core (file, coast md:s_et ("deed.first-win", 1))
+# The attacker's level map flies the banners the war says: the camp
+# (the tutorial, open) is the Coast's, until the war gives it to the
+# Lowlands, though it was never won.
+## Which kingdom the attacker's map says holds every place shown: the
+## Coast, the Lowlands (1 or 0 each).
+u:h_eld := { world ->
+  said := vw:c_aption rd:v_iew rd:n_ew ("levels.toml", world, 1)
+  '{ w -> (d_isclose w) st:i_nfix? said } e_ach "Every place shown is held by the Craggy Coast." "Every place shown is held by the Lowlands."
+}
+u:h_eld u:s_erving (1, 2)
+u:h_eld (u:s_erving (1, 2)) md:s_et ("war.held.2.camp", 1)
+# Starting over forgets the war.
+wa:s_core (file, fr:o_ver left)
+
+# The scoreboard: its caption, a banner for each kingdom, and B leaves.
+board := sb:n_ew (file, left, u:a_t "scoreboard")
+vw:c_aption sb:v_iew board
+'{ k -> ("data-kingdom=\"" c_at (f_ormat k) c_at "\"") st:i_nfix? vw:p_icture sb:v_iew board } e_ach 1 2
+md:s_tatusName sb:s_tatus board
+(_, gone) := 'sb:l_egal 'sb:s_tatus 'sb:s_tep md:r_esult (1 r_eshape e_nclose "key b", board)
+md:s_tatusName sb:s_tatus gone
+vw:c_aption sb:v_iew sb:n_ew (file, coast, u:a_t "scoreboard")

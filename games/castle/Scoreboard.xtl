@@ -1,0 +1,124 @@
+## Scoreboard: the war's scoreboard (the mode "scoreboard", plan D62,
+## D73): for each kingdom, its banner, its name and king, the places
+## of both kingdoms' lands it holds, the sieges it has won and lost,
+## and its deeds, as the world says (War.xtl); the kingdom served is
+## marked yours. It shows what the world says, as a page it draws
+## itself, and changes nothing. B or the space bar goes back.
+##
+## The state is (stage, war, left): the war is the kingdoms (their
+## file, read), the one served and the score (War.xtl's, four numbers
+## a kingdom); left is 1 once it is left.
+## Import: "sb:" u_se< "Scoreboard"
+
+"kg:" u_se< "Kingdoms"
+"md:" u_se< "Mode"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+"wa:" u_se< "War"
+
+# :: Char
+## The mode's name in scenarios.
+l:mode := "scoreboard"
+# :: Char
+## How it is used, a line a thing to know.
+l:help := "The scoreboard: the war of the two kingdoms. For each, the places it holds\n(of both kingdoms' lands), the sieges it has won and lost, and its deeds.\nB, or the space bar: back."
+
+## What the score's four numbers are, as the page heads them.
+h:heads := "Places held" "Sieges won" "Sieges lost" "Deeds"
+## A name with its first letter a capital.
+h:c_ap := { name -> (st:u_pper 1 t_ake name) c_at 1 d_rop name }
+## The k-th kingdom's numbers in the score.
+h:n_umbers := { k -> (4 * k - 1) + r_ange 4 }
+h:o_f := { score k -> (h:n_umbers k) s_elect score }
+## The k-th kingdom named, as the page and the caption say it: its
+## short name, a capital first; "your kingdom" when it is the one
+## served.
+h:n_ame := { (kingdoms, served, _) k ->
+  mine := d_isclose (1 + k = served) s_elect "" ", your kingdom"
+  (h:c_ap kg:f_ield (kingdoms, k, "short")) c_at mine
+}
+## The k-th kingdom in a line of the caption: its name, its king, its
+## numbers.
+h:l_ine := { war k ->
+  (kingdoms, _, score) := war
+  n := score h:o_f k
+  (war h:n_ame k) c_at " (" c_at (kg:f_ield (kingdoms, k, "king")) c_at @ f_ormat< "): places held {f_irst n}, sieges won {2 s_elect n}, sieges lost {3 s_elect n}, deeds {4 s_elect n}."
+}
+## What the foot says.
+h:foot := "B or Space: back."
+## The caption: the war, each kingdom's line, the keys.
+h:c_aption := { war -> " " st:j_oin (e_nclose "The war of the two kingdoms.") c_at (e_nclose war h:l_ine 1) c_at (e_nclose war h:l_ine 2) c_at e_nclose h:foot }
+
+# :: (Any a, Num b, Num c) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int), c)
+## The scoreboard for a world, the castle's file naming the kingdoms
+## and the level maps.
+l:n_ew := { (file, world, seed) -> (md:s_tage file, (wa:k_ingdoms file, kg:o_f world, wa:s_core (file, world)), 0) }
+# :: (Any a, Any b, Num c, Any d, Any e) => (a, b, c) -> (Char, d, e) -> (a, b, c)
+## The state after an event: a key it takes goes back; anything else
+## changes nothing.
+l:s_tep := { (stage, war, left) e ->
+  e sm:i_s "key" ? (stage, war, 1)
+  (stage, war, left)
+}
+# :: Any a => a -> Box Char
+## The events it takes: B and the space bar.
+l:l_egal := { s -> "key b" "key B" "key space" }
+# :: (Any a, Any b, Num c) => (a, b, c) -> Int
+## Left once a key that goes back has been pressed; playing until then.
+l:s_tatus := { (_, _, left) -> 0 < left ? md:left; md:playing }
+
+### The page
+
+## A text drawn: x, y, its size, its color, how it is anchored ("start"
+## is said by no anchor at all: the page's caption is the texts that
+## have none).
+h:t_ext := { (x, y, size, color, anchor) words ->
+  "<text x=\"" c_at (f_ormat x) c_at "\" y=\"" c_at (f_ormat y) c_at "\" font-size=\"" c_at (f_ormat size) c_at "\" fill=\"" c_at color c_at "\"" c_at (h:a_nchor anchor) c_at ">" c_at words c_at "</text>"
+}
+## The anchor's attribute: none for "start".
+h:a_nchor := { anchor ->
+  "start" m_atch anchor ? ""
+  " text-anchor=\"" c_at anchor c_at "\""
+}
+## Words when yes, else none.
+h:i_f := { yes words ->
+  yes ? words
+  ""
+}
+## Where the numbers' columns stand.
+h:columns := 640 790 940 1080
+## The heads of the columns.
+h:h_eads := { k -> (k s_elect h:columns, 200, 20, "#c9b98f", "middle") h:t_ext d_isclose k s_elect h:heads }
+## The k-th kingdom's row: its banner, its name and king, its numbers;
+## the kingdom served framed.
+h:r_ow := { war k ->
+  (kingdoms, served, score) := war
+  y := 300 + 190 * k - 1
+  frame := (k = served) h:i_f "<rect x=\"60\" y=\"" c_at (f_ormat y - 85) c_at "\" width=\"1080\" height=\"160\" rx=\"12\" fill=\"none\" stroke=\"#c9a66b\" stroke-width=\"2\"/>"
+  banner := (kingdoms, k) kg:b_anner (90.0, f_loat y - 60, 64.0)
+  name := (190, y - 10, 30, "#f2ead8", "start") h:t_ext war h:n_ame k
+  king := (190, y + 26, 20, "#c9b98f", "start") h:t_ext kg:f_ield (kingdoms, k, "king")
+  n := score h:o_f k
+  numbers := t:j_oin '{ j -> e_nclose (j s_elect h:columns, y + 10, 40, "#f2d79a", "middle") h:t_ext f_ormat j s_elect n } e_ach r_ange 4
+  frame c_at banner c_at name c_at king c_at numbers
+}
+## The scoreboard's page: its name, the heads, a row a kingdom, the
+## keys at its foot.
+h:p_icture := { war ->
+  head := "<svg id=\"scoreboard\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><rect x=\"40\" y=\"130\" width=\"1120\" height=\"590\" rx=\"14\" fill=\"#15161e\" stroke=\"#c9a66b\" stroke-width=\"2\"/>"
+  name := (60, 72, 44, "#f2ead8", "start") h:t_ext "The scoreboard."
+  said := (62, 110, 22, "#c9b98f", "start") h:t_ext "The war of the two kingdoms: the places each holds, its sieges and its deeds."
+  heads := t:j_oin '{ k -> e_nclose h:h_eads k } e_ach r_ange 4
+  rows := (war h:r_ow 1) c_at war h:r_ow 2
+  foot := (60, 765, 20, "#a8a08a", "start") h:t_ext h:foot
+  head c_at name c_at said c_at heads c_at rows c_at foot c_at "</svg>"
+}
+# :: (Any a, Any c) => (a, (Box Char, Int, b), c) -> (a, Box Char, Box Char, Float, Char)
+## What to show: the scoreboard's page, and its caption (the terminal's
+## view): the war, each kingdom's line, the keys.
+l:v_iew := { (stage, war, _) -> vw:d_rawn (stage, h:p_icture war, h:c_aption war) }
+# :: Any a => a -> (Int, (Box Char, Int), (Box Char, Int))
+## The scoreboard changes nothing: it was looked at, and left.
+l:o_utcome := { s -> (md:left, md:nothing, md:nothing) }

@@ -29,6 +29,7 @@
 "rd:" u_se< "Roads"
 "rg:" u_se< "Rng"
 "rm:" u_se< "Roaming"
+"sb:" u_se< "Scoreboard"
 "sk:" u_se< "Sketch"
 "sm:" u_se< "Sim"
 "sp:" u_se< "Splash"
@@ -109,6 +110,7 @@ fails! := fails! + 'un:v_iew 'un:l_egal 'un:s_tatus 'un:s_tep u:m_onkey ("unlock
 fails! := fails! + 'sk:v_iew 'sk:l_egal 'sk:s_tatus 'sk:s_tep u:m_onkey ("placeholder", sk:help, 6, sk:n_ew (file, md:nothing md:s_et ("campaign.go", 5), 1))
 fails! := fails! + 'ov:v_iew 'ov:l_egal 'ov:s_tatus 'ov:s_tep u:m_onkey ("card", ov:help, 7, ov:n_ew (file, md:nothing md:s_et ("campaign.go", 4), 1))
 fails! := fails! + 'lg:v_iew 'lg:l_egal 'lg:s_tatus 'lg:s_tep u:m_onkey ("hall", lg:help, 8, lg:n_ew (file, won, 17))
+fails! := fails! + 'sb:v_iew 'sb:l_egal 'sb:s_tatus 'sb:s_tep u:m_onkey ("scoreboard", sb:help, 20, sb:n_ew (file, won, 26))
 fails! := fails! + 'hd:v_iew 'hd:l_egal 'hd:s_tatus 'hd:s_tep u:m_onkey ("treasury", hd:help, 9, hd:n_ew ("treasury.toml", won, 15))
 fails! := fails! + 'wc:v_iew 'wc:l_egal 'wc:s_tatus 'wc:s_tep u:m_onkey ("warchest", wc:help, 10, wc:n_ew ("warchest.toml", won, 19))
 fails! := fails! + 'tk:v_iew 'tk:l_egal 'tk:s_tatus 'tk:s_tep u:m_onkey ("troll", tk:help, 11, tk:n_ew ("troll.toml", won, 24))

@@ -405,19 +405,32 @@ the next. This is the game the others are parts of.
   hears none.
 - **The kingdoms' lands.** The level maps are the kingdoms' lands:
   the defender's mesh is the places of the kingdom you serve, the
-  attacker's the other kingdom's (a Crimson player defends the coast's places and attacks the
-  Lowlands'). Each place named flies its holder's banner in its
+  attacker's the other kingdom's (a Crimson player defends the
+  coast's places and attacks the Lowlands'). Each place named flies its holder's banner in its
   circle, and its tooltip and the caption say who holds it: a place you
   hold keeps your banner, a place you storm takes it. A label may
   differ by whose lands a place is (`label = "Hill fort|Cliff fort"`,
   the Lowlands' first). The hall of deeds is titled by the kingdom
   served ("The hall of deeds of the Lowlands")
   ([`road-check.xtl`](road-check.xtl), [`castle.xtl`](castle.xtl)).
+- **The war and the scoreboard.** The war is one state in the world
+  ([`War.xtl`](War.xtl)): who holds each place of either kingdom's
+  lands (`war.held.K.ID`), and how many sieges each kingdom has won
+  and lost (`war.won.K`, `war.lost.K`). After every game the castle's
+  program records it: a place won is taken by the kingdom you serve,
+  and a siege (a defense or an attack) won or lost counts for both
+  kingdoms, won by one and lost by the other. The level maps fly the
+  banners the war says. The scoreboard
+  ([`Scoreboard.xtl`](Scoreboard.xtl), `scoreboard`), the third line of
+  a game's home, shows each kingdom's banner, name and king, the
+  places it holds, its sieges won and lost and its deeds, your kingdom
+  framed; B or the space bar goes back. Starting over forgets the war
+  ([`war-check.xtl`](war-check.xtl)).
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
   `front`, [`front.toml`](front.toml)): the slots, the character (a
   calling, a build, pronouns, a title for a Witch/Warlock, a cloak),
-  the game's home (play, the hall of deeds, the treasury and the war
-  chest once each is unlocked, the market, settings, back to the slots, start
+  the game's home (play, the hall of deeds, the scoreboard, the
+  treasury and the war chest once each is unlocked, the market, settings, back to the slots, start
   over), then the side
   and how hard. What the calling screen says each calling does is what
   it does: the callings file ([`world/callings.toml`](../../world/callings.toml),

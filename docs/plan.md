@@ -2024,6 +2024,52 @@ defaults drawn from the repositories above.
   kingdom, the captions, tooltips and labels of both kingdoms' players
   on both sides, the bad labels) and `castle.xtl` (the hall's title).
 
+- D73. The war as one state, and the scoreboard (D62's "the war is
+  one state, the places each kingdom holds, in the world (rule 6)
+  ... a scoreboard keeps places held, sieges won and lost and deeds by
+  kingdom"; maintenance step 051, as built):
+  - The state (`games/castle/War.xtl`): `war.held.K.ID` is the kingdom
+    holding the place ID of the K-th kingdom's lands, and
+    `war.won.K`, `war.lost.K` count the sieges the K-th kingdom has won
+    and lost. A place with no `war.held` is the kingdom's whose lands
+    it is, or, in a game from before the war state, the kingdom served
+    once its venue is done: old saves need no migration.
+  - Each kingdom's lands are a side's levels in `levels.toml` (D72):
+    the kingdom served has the defend list, the other the attack list,
+    so each place is a level of one map (a venue on both maps, such as
+    the troll, is two places, one in each kingdom's lands).
+    `castle.toml` names `levels.toml` for it.
+  - Recorded by the castle's program after every game (`play.xtl`'s
+    `u:a_fter`, `wa:r_ecord`): won on a side's map (the world's
+    `session.side`), the place is taken by the kingdom served if it is
+    a place of that map; a siege (a venue of the kind defense or
+    attack) won or lost counts for both kingdoms, won by one and lost
+    by the other. A game left (Esc) counts for nothing. No place is
+    lost back yet: losing a defense counts a siege lost, and the place
+    keeps your banner (the AI's moves will take places back, PvAI).
+  - The level maps (`Roads.xtl`) fly the banners `war.held` says, the
+    rule for old saves the same as D72's.
+  - The score: for each kingdom, the places of both kingdoms' lands it
+    holds, its sieges won and lost, and its deeds. Deeds are a
+    profile's; the kingdom served has them and the other none, until
+    the other kingdom is played (PvAI, PvP).
+  - The scoreboard (`games/castle/Scoreboard.xtl`, the mode
+    `scoreboard`, the venue `scoreboard`): the third line of a game's
+    home ("Scoreboard: the war, kingdom against kingdom", `front.go`
+    9), right under the hall of deeds; the lines after it move down
+    one. A page like the hall's: each kingdom's banner, name and king
+    and its four numbers in columns, the kingdom served framed and
+    named "your kingdom"; B or the space bar goes back. It changes
+    nothing.
+  - Starting over forgets the war, as everything else a game has won
+    (`war.` is not among the names that outlast it).
+  Proven by `games/castle/war-check.xtl` (both kingdoms' lands, every
+  way a game ends, an old save, a Coast player, the map's banners from
+  the war alone, starting over, and the scoreboard's caption, banners
+  and B), `front-check.xtl` (the home's line and `front.go` 9) and the
+  castle's `play.in` (the scoreboard visited from home); the keys check
+  and the monkey cover the mode.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
