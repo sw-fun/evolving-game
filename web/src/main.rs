@@ -23,9 +23,21 @@ fn with<T: Default>(f: impl FnOnce(&mut Game) -> T) -> T {
 pub fn start(program: &str, kept: &str) {
     // a panic's message kept for the page (in WebAssembly a panic ends
     // in a trap whose own message, "unreachable", says nothing)
+    // The first panic is the one kept: a panic inside the program
+    // leaves the game borrowed, so every later call panics too ("RefCell
+    // already borrowed"), and that must not hide the first.
+    sources::FAULT.with(|f| f.try_borrow_mut().map(|mut f| f.clear()).ok());
     std::panic::set_hook(Box::new(|p| {
         let said = p.to_string();
-        sources::FAULT.with(|f| f.try_borrow_mut().map(|mut f| *f = said).ok());
+        sources::FAULT.with(|f| {
+            f.try_borrow_mut()
+                .map(|mut f| {
+                    if f.is_empty() {
+                        *f = said;
+                    }
+                })
+                .ok()
+        });
     }));
     let known = PROGRAMS.iter().any(|(p, _, _)| *p == program);
     let program = if known { program } else { PROGRAM };
@@ -63,11 +75,23 @@ pub fn picture() -> String {
     with(|g| g.session().picture())
 }
 
-/// Everything the program has printed, and the error it stopped on.
+/// The end of what the program has printed (its last 64 KB: the page
+/// asks for it every tick, so the whole would be copied each time as
+/// it grows), and the error it stopped on.
 #[wasm_bindgen]
 #[must_use]
 pub fn printed() -> String {
-    with(|g| format!("{}{}", g.session().printed(), g.error()))
+    with(|g| {
+        let all = g.session().printed();
+        let mut from = all.len().saturating_sub(TAIL);
+        while !all.is_char_boundary(from) {
+            from += 1;
+        }
+        format!("{}{}", &all[from..], g.error())
+    })
 }
+
+/// How much of what was printed the page is given.
+const TAIL: usize = 64 * 1024;
 
 fn main() {}
