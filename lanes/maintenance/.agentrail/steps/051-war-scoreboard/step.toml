@@ -1,8 +1,9 @@
 number = 51
 slug = "war-scoreboard"
-status = "in-progress"
+status = "completed"
 description = "D62 step 4: the war as one state in the world (places each kingdom holds); a ..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T07:53:03"
-commits = []
+completed_at = "2026-12-07T13:56:46"
+commits = ["40117a3b36a4bff6694e3c7732be2cdb5e9882f8"]
