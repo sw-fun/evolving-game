@@ -162,3 +162,27 @@ svg := vw:p_icture fr:v_iew u:f_ront (1 r_eshape e_nclose "key 1", ann md:s_et (
 # Leave (Q) should be grayed out"); on a game's home it is not: 1 0.
 u:l_eave := { (lines, save) -> "data-off=\"Leave\"" st:i_nfix? vw:p_icture fr:v_iew u:f_ront (lines, save) }
 (u:l_eave (none, ann)) c_at u:l_eave (1 r_eshape e_nclose "key 1", ann)
+# A new game is made with B stepping back as Backspace does (the user:
+# "When a new player chooses a character by mistake, there is no easy
+# way to cancel out and choose a different character"): good or evil,
+# the name, the calling, the look; B on good or evil goes back to the
+# slots; on the name screen B is a letter.
+u:s_ays ("key 1" "key 1" "key a" "key b" "key enter" "key b", md:nothing)
+u:s_ays ("key 1" "key 1" "key a" "key enter" "key 2" "key b", md:nothing)
+u:s_ays ("key 1" "key b", md:nothing)
+# Until a level of the game is played, its home has Change character:
+# good or evil and the calling and the look again, the name kept; B
+# steps back (from good or evil, home again, nothing changed); Done
+# keeps the new choices in the game (front.go 6). Choosing Play marks
+# the game played (front.played), and the line is gone.
+u:s_ays ("key 1" "key 7", ann)
+u:s_ays ("key 1" "key 7" "key 2", ann)
+u:s_ays ("key 1" "key 7" "key 2" "key b", ann)
+u:s_ays ("key 1" "key 7" "key b", ann)
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 7" "key 2" "key 3" "key 5", ann)
+_ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 1" "key 1" "key 3", ann)
+u:s_ays (1 r_eshape e_nclose "key 1", ann md:s_et ("p.ann.front.played", 1))
+# Played (or, for a game from before, with places won or experience),
+# there is no seventh line: 7 does nothing at home.
+u:s_ays ("key 1" "key 7", ann md:s_et ("p.ann.front.played", 1))
+u:s_ays ("key 1" "key 7", ann md:s_et ("p.ann.resource.xp", 10))

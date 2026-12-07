@@ -65,7 +65,9 @@ kept in your browser between visits, in five game slots. An empty
 slot begins a new game, which asks first: good or evil? Serve
 Blue-blood the Pure and the Kingdom of the Lowlands, or Crimson the
 Cruel and the Kingdom of the Craggy Coast; each kingdom's story is
-told as you choose. A used slot resumes its game, and **Free a slot**
+told as you choose. Chose wrong? B steps back while you make the game,
+and until you play a level, **Change character** on its home asks
+again. A used slot resumes its game, and **Free a slot**
 forgets one (it asks first). To start over, choose **Start over** on
 your game's home: it asks first, then forgets what that game has won
 (its character, kingdom and settings stay, and every other game is

@@ -206,8 +206,9 @@ l:l_ines := { (_, screen, _, name, picks, data, save) ->
 ## Every line a profile's home may have, in order: play, the hall of
 ## deeds, the treasury and the war chest (each once known), the market
 ## (known from the start, as on the level map), settings, the slots
-## again, start over.
-h:home := "Play" "Hall of deeds" "Treasury: earns while you defend elsewhere" "War chest: earns while you attack elsewhere" "Market: gold buys armor, shields and spells" "Settings" "Back to the slots" "Start over"
+## again, start over, and, until a level of the game is played (its
+## front.played), change character.
+h:home := "Play" "Hall of deeds" "Treasury: earns while you defend elsewhere" "War chest: earns while you attack elsewhere" "Market: gold buys armor, shields and spells" "Settings" "Back to the slots" "Start over" "Change character"
 ## The sides, as the kingdom served says them: defending holds its own
 ## castle, attacking besieges the other kingdom's.
 h:s_ides := { (picks, kingdoms) ->
@@ -229,7 +230,18 @@ h:k_nown := { (data, save, name) ->
   0 + 0 < at s_elect 1 s_elect_2 vn:s_tanding (file, save l:o_ut name)
 }
 ## Which of the home's lines (h:home) a profile is shown, 1 or 0 each.
-h:s_hown := { dsn -> 1 1 c_at (h:k_nown dsn) c_at 1 1 1 1 }
+h:s_hown := { dsn ->
+  (_, save, name) := dsn
+  marks := '{ k -> save l:f_ield (name, d_isclose k) } e_ach "front.played" "stat.won" "resource.xp"
+  fresh := 0 = '+ r_/ 0 < marks
+  1 1 c_at (h:k_nown dsn) c_at 1 1 1 1 c_at fresh
+}
+## Is the character being changed: the game is in the save already
+## (a new game's is not, until Done keeps it).
+h:c_hanging := { s ->
+  (_, _, _, name, _, _, save) := s
+  (0 < t_ally name) & (e_nclose name) m_ember? l:p_rofiles save
+}
 ## The settings' lines: the default difficulty, pronouns, title,
 ## cloak, the music's volume, muted or not, and Back.
 h:s_ettings := { (picks, data) ->
@@ -283,6 +295,7 @@ l:s_tep := { s e ->
   key m_atch "LEFT" ? s h:c_hange -1
   key m_atch "RIGHT" ? s h:c_hange 1
   key m_atch "BACKSPACE" ? h:b_ack s
+  (screen m_ember? 3 4 10) & ("b" m_atch key) | "B" m_atch key ? h:b_ack s
   digit := ("1" "2" "3" "4" "5" "6" "7" "8" "9") i_ndexOf e_nclose key
   digit <= n ? h:t_ake (stage, screen, digit, name, picks, data, save)
   (key m_atch "ENTER") | key m_atch " " ? h:t_ake s
@@ -352,7 +365,11 @@ h:s_etting := { s by ->
   (stage, screen, line, name, picks h:s_et (i, 1 + ((i s_elect picks) + by - 1) m_od size), data, save)
 }
 ## Back a screen (and, typing a name, erase a letter).
-h:b_ack := { (stage, screen, line, name, picks, data, save) ->
+h:b_ack := { s ->
+  (stage, screen, line, name, picks, data, save) := s
+  changing := h:c_hanging s
+  (screen = 3) & changing ? (stage, 10, 13 s_elect picks, name, picks, data, save)
+  (screen = 10) & changing ? (stage, 5, 1, name, h:p_icks (save, name), data, save)
   (screen = 2) & 0 < t_ally name ? (stage, screen, line, -1 d_rop name, picks, data, save)
   (screen = 8) & 0 < t_ally name ? (stage, 5, 1, name, picks, data, save)
   to := screen s_elect 1 10 2 3 1 5 6 1 5 1 1 11
@@ -369,6 +386,7 @@ h:g_o := { s item ->
   item = 6 ? (stage, 8, 1, name, picks, data, save)
   item = 7 ? (stage, 1, 1, "", picks, data, save)
   item = 8 ? (stage, 9, 1, name, picks, data, save)
+  item = 9 ? (stage, 10, 13 s_elect picks, name, picks, data, save)
   (stage, screen, line, name, picks h:s_et (9, item s_elect 0 2 3 5 8), data, save)
 }
 ## A slot taken: a used one resumes its game (its home); an empty one
@@ -388,6 +406,7 @@ h:t_ake := { s ->
   (screen = 1) & line <= ns ? s h:o_pen line
   (screen = 1) & (0 < t_ally used) & line = ns + 1 ? (stage, 11, 1, "", picks, data, save)
   screen = 1 ? (stage, 8, 1, name, picks, data, save)
+  (screen = 10) & h:c_hanging s ? (stage, 3, f_irst picks, name, picks h:s_et (13, line), data, save)
   screen = 10 ? (stage, 2, 1, "", picks h:s_et (13, line), data, save)
   (screen = 11) & line <= t_ally used ? (stage, 12, 1, d_isclose line s_elect used, picks, data, save)
   screen = 11 ? (stage, 1, 1, "", picks, data, save)
@@ -483,7 +502,7 @@ h:r_ow := { (lines, line) k ->
   mark c_at "<text x=\"130\" y=\"" c_at (f_ormat y) c_at "\" font-size=\"30\" fill=\"" c_at (d_isclose (1 + k = line) s_elect "#e9e2d0" "#f2c14e") c_at "\">" c_at (f_ormat k) c_at ". " c_at (d_isclose k s_elect lines) c_at "</text>"
 }
 ## How to choose, said at the foot.
-h:h_ow := { screen -> screen = 2 ? "Type the name. Backspace: erase. Enter: go on."; "Up Down: choose. Enter, a click or its number: take it. Backspace: back." }
+h:h_ow := { screen -> screen = 2 ? "Type the name. Backspace: erase. Enter: go on."; screen m_ember? 3 4 10 ? "Up Down: choose. Enter, a click or its number: take it. Backspace or B: back. Esc: leave."; "Up Down: choose. Enter, a click or its number: take it. Backspace: back." }
 ## The highlight behind the chosen line.
 h:m_ark := { (on, y) -> n_ot on ? ""; "<rect x=\"100\" y=\"" c_at (f_ormat y - 40) c_at "\" width=\"760\" height=\"54\" rx=\"10\" fill=\"#c9a66b\" opacity=\"0.28\" stroke=\"#f2c14e\" stroke-width=\"2\"/>" }
 ## The character standing at the right, on the look and home screens,
@@ -565,5 +584,8 @@ l:o_utcome := { s ->
   n_ot md:won = l:s_tatus s ? (md:left, h:s_ound picks, md:nothing)
   keys := "character.calling" "character.build" "character.pronoun" "character.title" "character.cloak" "session.side" "session.level" "settings.level" "front.go" "settings.music" "settings.mute" "character.kingdom" "front.slot"
   set := '{ k -> e_nclose d_isclose k s_elect keys } e_ach r_ange t_ally keys
-  (md:won, ((set, (11 t_ake picks) c_at 12 d_rop picks) md:m_erge md:nothing) md:s_et ("front.name." c_at name, 1), md:nothing)
+  world := ((set, (11 t_ake picks) c_at 12 d_rop picks) md:m_erge md:nothing) md:s_et ("front.name." c_at name, 1)
+  played := 1 = 9 s_elect picks
+  played ? (md:won, world md:s_et ("front.played", 1), md:nothing)
+  (md:won, world, md:nothing)
 }

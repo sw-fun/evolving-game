@@ -875,6 +875,9 @@ check((await page("[...document.querySelectorAll('#flat svg text')].map((x) => x
 await page("window.game.feed('key enter'), 1");
 check((await caption()).startsWith("Good or evil?") && (await caption()).includes("Good: Blue-blood the Pure, the Lowlands") && (await caption()).includes("swore one oath") && (await caption()).includes("They fight for peace, stability and fairness."), "an empty slot begins a new game: good or evil, the Lowlands' story told");
 check((await page("[...document.querySelectorAll('#flat svg g.banner')].map((g) => g.dataset.kingdom).join(' ')")) === "1 2 1", "both kingdoms' banners are drawn, the one chosen large");
+await page("window.game.feed('key b'), 1");
+check((await caption()).startsWith("Choose a game"), "B on good or evil goes back to the slots, keeping no game");
+await page("window.game.feed('key enter'), 1");
 await page("window.game.feed('key down'), 1");
 check((await caption()).includes("Evil: Crimson the Cruel, the Craggy Coast") && (await caption()).includes("longships") && (await caption()).includes("They fight for conquest, expansion and absolute control."), "Down tells the Craggy Coast's story");
 await page("window.game.feed('key up'), window.game.feed('key enter'), 1");

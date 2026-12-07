@@ -1976,6 +1976,22 @@ defaults drawn from the repositories above.
     one's name, and a place a kingdom holds may fly `cl:b_anner
     kingdom`.
 
+- D71. A new game can be undone before it is played (the user: "When
+  a new player chooses a character by mistake, there is no easy way to
+  cancel out and choose a different character. This would be before
+  playing with that character (after that, you need to go to the game
+  slot and start over)"). On good or evil, the calling and the look, B
+  steps back as Backspace does (on the name screen B is a letter); from
+  good or evil, back to the slots, the game not kept. Until a level of
+  the game is played, its home has Change character (the last line):
+  good or evil (the kingdom chosen), the calling and the look again,
+  the name kept; B steps back, and from good or evil goes home with
+  nothing changed; Done keeps the choices (front.go 6). Choosing Play
+  marks the game played (front.played 1); a game from before the mark
+  counts as played once it has places won or experience. Changing is
+  told from a new game by the game being in the save already.
+  front-check proves each step, slots-check the mark.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
