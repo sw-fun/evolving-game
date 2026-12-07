@@ -1,0 +1,1 @@
+D71: B steps back while making a new game; Change character on the home until a level is played; front.played marks it.
