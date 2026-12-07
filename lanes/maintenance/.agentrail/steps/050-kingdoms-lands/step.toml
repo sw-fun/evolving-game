@@ -1,8 +1,12 @@
 number = 50
 slug = "kingdoms-lands"
-status = "pending"
+status = "completed"
 description = "D62 step 3, PARTLY DONE on branch wip/kingdoms-lands (commit d826912, not mer..."
 role = "production"
 context_files = []
 created_at = "2026-12-02T07:53:03"
-commits = []
+completed_at = "2026-12-07T12:39:27"
+commits = [
+    "d826912ee1c3de5b96f0bd6a7bbe27842b4be75f",
+    "a1df744351702b2b095c368914bffbd8dfea69f3",
+]

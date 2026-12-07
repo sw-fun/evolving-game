@@ -1,6 +1,6 @@
 number = 51
 slug = "war-scoreboard"
-status = "pending"
+status = "in-progress"
 description = "D62 step 4: the war as one state in the world (places each kingdom holds); a ..."
 role = "production"
 context_files = []
