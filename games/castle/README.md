@@ -403,6 +403,16 @@ the next. This is the game the others are parts of.
   message naming the file and the field
   ([`rally-check.xtl`](rally-check.xtl)). The profile named debug
   hears none.
+- **The kingdoms' lands.** The level maps are the kingdoms' lands:
+  the defender's mesh is the places of the kingdom you serve, the
+  attacker's the other kingdom's (a Crimson player defends the coast's places and attacks the
+  Lowlands'). Each place named flies its holder's banner in its
+  circle, and its tooltip and the caption say who holds it: a place you
+  hold keeps your banner, a place you storm takes it. A label may
+  differ by whose lands a place is (`label = "Hill fort|Cliff fort"`,
+  the Lowlands' first). The hall of deeds is titled by the kingdom
+  served ("The hall of deeds of the Lowlands")
+  ([`road-check.xtl`](road-check.xtl), [`castle.xtl`](castle.xtl)).
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
   `front`, [`front.toml`](front.toml)): the slots, the character (a
   calling, a build, pronouns, a title for a Witch/Warlock, a cloak),

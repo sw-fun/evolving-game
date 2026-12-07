@@ -137,6 +137,11 @@ hall := lg:n_ew (file, earned, 1)
 "<g id=\"scroll\"><rect x=\"1128\" y=\"145\" width=\"10\" height=\"560\" rx=\"5\" fill=\"#2a2418\"/><rect x=\"1128\" y=\"145\"" st:i_nfix? vw:p_icture lg:v_iew hall
 (_, ended) := 'lg:l_egal 'lg:s_tatus 'lg:s_tep md:r_esult (1 r_eshape e_nclose "key end", hall)
 "<rect x=\"1128\" y=\"267\" width=\"10\" height=\"438\"" st:i_nfix? vw:p_icture lg:v_iew ended
+# The hall's title names the kingdom served (plan D62), in the picture
+# too: the Lowlands for that world (and any from before the kingdoms),
+# the Craggy Coast for one serving Crimson the Cruel.
+d_isclose f_irst "\n" st:s_plit vw:c_aption lg:v_iew lg:n_ew (file, earned md:s_et ("character.kingdom", 2), 1)
+">The hall of deeds of the Craggy Coast.</text>" st:i_nfix? vw:p_icture lg:v_iew lg:n_ew (file, earned md:s_et ("character.kingdom", 2), 1)
 # The map then says the gold, the experience, and that there are new
 # deeds.
 vw:c_aption at:v_iew at:n_ew (file, earned, 1)

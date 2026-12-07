@@ -14,8 +14,9 @@
 ## end) says why at the foot (plan D57); again, the line counts the
 ## tries (lib/Why).
 ##
-## The state is (stage, said, lines, top, left, told): what the head
-## says after the hall's name (experience, gold, the counts), the
+## The state is (stage, said, lines, top, left, told): said is the
+## hall's title (naming the kingdom served: "The hall of deeds of the
+## Lowlands.") and what the head says after it (experience, gold, the counts); the
 ## list's lines, the first line in view (from 0), 1 once it is left,
 ## and what the last way to scroll said it did not do (0 nothing, 1 at
 ## the top, 2 at the end, 3 the whole list in view) with how many
@@ -23,6 +24,7 @@
 ## Import: "lg:" u_se< "Ledger"
 
 "dd:" u_se< "Deeds"
+"kg:" u_se< "Kingdoms"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
 "st:" u_se< "Strings"
@@ -73,13 +75,16 @@ h:f_oot := { (lines, top, told) ->
   @ f_ormat< "Lines {1 + top} to {top + t_ally h:s_hown (lines, top)} of {n}. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map."
 }
 
-# :: (Num a, Any b, Num c, Num d, Num e, Num f) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Char, Box Char, d, e, f)
-## The hall for a world: what it has earned, from the castle's file, its
-## first line in view.
+# :: (Any a, Num b, Num c, Num d, Num e) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Char, Char), Box Char, c, d, e)
+## The hall for a world: its title, naming the kingdom it serves (the
+## castle's file names the kingdoms' file: Kingdoms.xtl, plan D62),
+## what it has earned, from the castle's file, its first line in view.
 l:n_ew := { (file, world, seed) ->
   c := dd:t_ally (file, world)
   said := @ f_ormat< "Experience {world md:g_et \"resource.xp\"}, gold {world md:g_et \"resource.gold\"}. Quests {f_irst c} of {2 s_elect c}; achievements {3 s_elect c} of {4 s_elect c}."
-  (md:s_tage file, said, dd:l_ines (file, world), 0, 0, 0 0)
+  kingdoms := kg:r_ead (('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file) c_at file md:f_ield "kingdoms"
+  title := "The hall of deeds of " c_at (kg:f_ield (kingdoms, kg:o_f world, "short")) c_at "."
+  (md:s_tage file, (title, said), dd:l_ines (file, world), 0, 0, 0 0)
 }
 # :: (Any a, Any b, Num d, Num e) => (a, b, c, Int, d, e) -> (Char, Float, Char) -> (a, b, c, Int, d, e)
 ## The state after an event: a way to scroll moves the list, kept
@@ -145,21 +150,21 @@ h:b_ar := { (lines, top) ->
 }
 ## The hall's page: its name and what it says, the lines in view in a
 ## frame, the scroll bar, and the keys at its foot.
-h:p_icture := { (said, lines, top, told) ->
+h:p_icture := { ((title, said), lines, top, told) ->
   shown := h:s_hown (lines, top)
   head := "<svg id=\"hall\" data-scrolls=\"1\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><rect x=\"40\" y=\"130\" width=\"1120\" height=\"590\" rx=\"14\" fill=\"#15161e\" stroke=\"#c9a66b\" stroke-width=\"2\"/>"
-  name := "<text x=\"60\" y=\"72\" font-size=\"44\" fill=\"#f2ead8\">The hall of deeds.</text><text x=\"62\" y=\"110\" font-size=\"22\" fill=\"#c9b98f\">" c_at said c_at "</text>"
+  name := "<text x=\"60\" y=\"72\" font-size=\"44\" fill=\"#f2ead8\">" c_at title c_at "</text><text x=\"62\" y=\"110\" font-size=\"22\" fill=\"#c9b98f\">" c_at said c_at "</text>"
   rows := t:j_oin '{ k -> e_nclose shown h:r_ow k } e_ach (r_ange t_ally shown) - 1
   color := d_isclose (1 + 0 < f_irst told) s_elect "#a8a08a" "#f0a060"
   foot := "<text x=\"60\" y=\"765\" font-size=\"20\" fill=\"" c_at color c_at "\">" c_at (h:f_oot (lines, top, told)) c_at "</text>"
   head c_at name c_at rows c_at (h:b_ar (lines, top)) c_at foot c_at "</svg>"
 }
-# :: (Any a, Any b, Num c) => (a, Char, Box Char, Int, b, c) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num c) => (a, (Char, Char), Box Char, Int, b, c) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the hall's page, and as text (the terminal's view) the
 ## head, the lines in view and the foot, a line each.
-l:v_iew := { (stage, said, lines, top, _, told) ->
-  text := "\n" st:j_oin (e_nclose "The hall of deeds. " c_at said) c_at (h:s_hown (lines, top)) c_at e_nclose h:f_oot (lines, top, told)
-  vw:d_rawn (stage, h:p_icture (said, lines, top, told), text)
+l:v_iew := { (stage, (title, said), lines, top, _, told) ->
+  text := "\n" st:j_oin (e_nclose title c_at " " c_at said) c_at (h:s_hown (lines, top)) c_at e_nclose h:f_oot (lines, top, told)
+  vw:d_rawn (stage, h:p_icture ((title, said), lines, top, told), text)
 }
 # :: Any a => a -> (Int, (Box Char, Int), (Box Char, Int))
 ## The hall changes nothing: it was looked at, and left.

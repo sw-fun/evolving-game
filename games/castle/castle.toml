@@ -15,6 +15,11 @@ zone = ["realm"]
 # What a character's calling gives over the whole campaign (a path from
 # this file; lib/Calling): a Herald's more experience from a place won.
 callings = ["../../world/callings.toml"]
+
+# The two kingdoms at war (a path from this file, Kingdoms.xtl): the
+# hall of deeds is titled by the kingdom served (plan D62).
+kingdoms = ["kingdoms.toml"]
+
 # The venues stand three tiles apart each way (rows 6, 9 and 12), so a
 # click within a tile of one is that one and no other; the middle row
 # is a tile to the east of the others, so no two names lie on one line

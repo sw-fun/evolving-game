@@ -109,7 +109,7 @@ _ := u:p_icture attacker u:w_on "camp" "on-foot" "fields" "troll"
 # The picture's parts: the joins drawn as roads (two at the start, dim
 # to the outlines), the levels (one named circle, two dashed rings).
 svg := vw:p_icture rd:v_iew rd:n_ew (file, defender, 1)
-'{ part -> (d_isclose part) st:o_ccurrences svg } e_ach "<path d=\"M " "stroke-dasharray=\"7 6\"" "opacity=\"0.3\"" ">Summer bridge<" ">Snow bridge<"
+'{ part -> (d_isclose part) st:o_ccurrences svg } e_ach "stroke=\"#6e5530\"" "stroke-dasharray=\"7 6\"" "opacity=\"0.3\"" ">Summer bridge<" ">Snow bridge<"
 # No number is drawn on or under a circle (plan D51): no text of the
 # picture is a bare digit. Each circle shown has a tooltip, a <title>
 # the browser shows on hover: a named level's venue title (castle.toml)
@@ -253,7 +253,37 @@ fields := (attacker u:w_on "camp" "on-foot" "fields" "troll") md:s_et ("fact.tro
 _ := u:s_ay rd:o_utcome u:r_oad (1 r_eshape e_nclose "click 754 559", fields)
 vw:c_aption rd:v_iew rd:n_ew (file, fields md:s_et ("fact.troll-way", -1), 1)
 
-# Level files that are wrong: a level needing what is neither a level
+# The lands (plan D62): the defend side's mesh is the lands of the
+# kingdom you serve, the attack side's the other kingdom's. Each place
+# named flies its holder's banner in its disc (Kingdoms.xtl's, its
+# group's data-kingdom the kingdom's number), none on an outline; a
+# place you hold keeps your banner, a place you storm takes it. The
+# caption says whose banners fly, and a tooltip who holds the place. A
+# Lowlands player defends the Lowlands' places (two named: the summer
+# bridge won, two open) and attacks the Craggy Coast's (the camp and
+# the summer siege stormed: two of the four named are theirs); a
+# Crimson player the other way round, and the hill fort, on the coast,
+# is the Cliff fort (a label for each kingdom's lands).
+u:f_lags := { world -> svg := vw:p_icture rd:v_iew rd:n_ew (file, world, 1); '{ k -> ("data-kingdom=\"" c_at (f_ormat k) c_at "\"") st:o_ccurrences svg } e_ach 1 2 }
+crimson := md:nothing md:s_et ("character.kingdom", 2)
+held := e_nclose "bridge-1"
+taken := "camp" "bridge-attack-1"
+u:f_lags defender u:w_on held
+u:f_lags attacker u:w_on taken
+u:f_lags (crimson md:s_et ("session.side", 1)) u:w_on held
+u:f_lags (crimson md:s_et ("session.side", 2)) u:w_on taken
+vw:c_aption rd:v_iew rd:n_ew (file, defender u:w_on held, 1)
+vw:c_aption rd:v_iew rd:n_ew (file, attacker u:w_on taken, 1)
+vw:c_aption rd:v_iew rd:n_ew (file, (crimson md:s_et ("session.side", 1)) u:w_on held, 1)
+vw:c_aption rd:v_iew rd:n_ew (file, (crimson md:s_et ("session.side", 2)) u:w_on taken, 1)
+_ := u:t_ips vw:p_icture rd:v_iew rd:n_ew (file, (crimson md:s_et ("session.side", 2)) u:w_on taken, 1)
+_ := u:l_ines rd:n_ew (file, (crimson md:s_et ("session.side", 1)) u:w_on held, 1)
+
+# Level files that are wrong: a label for more lands than there are
+# kingdoms, and a blank one for the coast's;
+rd:p_roblem "fixtures/bad-road-label.toml"
+rd:p_roblem "fixtures/bad-road-label-blank.toml"
+# a level needing what is neither a level
 # nor a name of the world; a level needing something with no word of
 # why; a join to no level of the side; a level no join reaches; two
 # levels on one place; a row that is no digit.

@@ -213,7 +213,7 @@ resource.xp 105
 campaign.new 4
 1 7 3 11
 1
-The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+The hall of deeds of the Lowlands. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
 Common. Quests 0 of 1; achievements 2 of 4.
 [ ] Find the way in: Walk the battlefield on foot to the castle gate.
  *  A full purse: Held 150 gold at once.
@@ -234,7 +234,7 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 Lines 1 to 18 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
 outcome: left
-The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+The hall of deeds of the Lowlands. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
 Common. Quests 0 of 1; achievements 2 of 4.
 [ ] Find the way in: Walk the battlefield on foot to the castle gate.
  *  A full purse: Held 150 gold at once.
@@ -254,7 +254,7 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 Lines 1 to 18 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
-The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+The hall of deeds of the Lowlands. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
  ?  ? ? ?
 
 Defender. Quests 1 of 3; achievements 1 of 3.
@@ -274,7 +274,7 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
  ?  ? ? ?
  ?  ? ? ?
 Lines 6 to 23 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
-The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+The hall of deeds of the Lowlands. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
 Common. Quests 0 of 1; achievements 2 of 4.
 [ ] Find the way in: Walk the battlefield on foot to the castle gate.
  *  A full purse: Held 150 gold at once.
@@ -294,7 +294,7 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 Lines 1 to 18 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
-The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+The hall of deeds of the Lowlands. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
 [ ] Find the way in: Walk the battlefield on foot to the castle gate.
  *  A full purse: Held 150 gold at once.
  *  Veteran: Earned 100 experience.
@@ -314,7 +314,7 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 [ ] Walk the besiegers' camp: Walk the winter camp to its gate.
 Lines 2 to 19 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
-The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+The hall of deeds of the Lowlands. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
 Common. Quests 0 of 1; achievements 2 of 4.
 [ ] Find the way in: Walk the battlefield on foot to the castle gate.
  *  A full purse: Held 150 gold at once.
@@ -334,7 +334,7 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 Lines 1 to 18 of 23. Up, Down, Page Up, Page Down, Home, End or the wheel: scroll. B or Space: back to the map.
-The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+The hall of deeds of the Lowlands. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
 Common. Quests 0 of 1; achievements 2 of 4.
 [ ] Find the way in: Walk the battlefield on foot to the castle gate.
  *  A full purse: Held 150 gold at once.
@@ -354,7 +354,7 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 [ ] Storm the bridge in summer: Win the first siege of Storm the Bridge.
 [ ] Storm the bridge in every season: Win both sieges of the bridge: summer and snow.
 Already at the top of the list: Down, Page Down, End or the wheel scroll it. B or Space: back to the map.
-The hall of deeds. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
+The hall of deeds of the Lowlands. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
 Common. Quests 0 of 1; achievements 2 of 4.
 [ ] Find the way in: Walk the battlefield on foot to the castle gate.
  *  A full purse: Held 150 gold at once.
@@ -376,6 +376,8 @@ Attacker. Quests 0 of 3; achievements 0 of 4.
 Already at the top of the list: Down, Page Down, End or the wheel scroll it. B or Space: back to the map. (tried 2 times)
 outcome: left
 1
+1
+The hall of deeds of the Craggy Coast. Experience 105, gold 160. Quests 1 of 7; achievements 3 of 11.
 1
 The castle and its country: 9 of 25 places known, 1 won. Gold 160, experience 105. New deeds: see the hall of deeds.
 To do: 2 The battlefield on foot, 3 Defend the Bridge: snow, 4 The winter camp, 5 The town, 15 The treasury, 17 The hall of deeds, 20 Storm the Bridge: summer, 25 The market. Click one.

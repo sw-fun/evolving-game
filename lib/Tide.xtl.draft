@@ -1,0 +1,118 @@
+## Tide: the tide of the Craggy Coast (docs/plan.md D62, D-NEW-tide),
+## in the sieges of its castle, defended or stormed. Its castle stands
+## on a crag above tidal sands: at high water the way in is the bridge
+## (narrow, and the defender's towers near it), at low water the sands
+## lie bare and the way crosses them (wide and open). The tide is the
+## rules': a fixed cycle in seconds of the siege's own clock (its tick
+## events summed: time enters only as ticks, D6), high first, then low,
+## and round again; so an attacker chooses a way by choosing a time,
+## and the defender's enemies' paths change with it.
+##
+## A scenario says it (Castle Defense's levels at the castle gate,
+## defended and stormed): tide = ["kingdom 2", "high 30", "low 30",
+## "wide 2"], the kingdom whose castle has the tide (its number in the
+## kingdoms' file, games/castle/kingdoms.toml: the Craggy Coast is the
+## second), the seconds of high water and of low, and how far either
+## side of the way the sands lie bare; and sands = ["13 14, 7 14, 7
+## 11"], the way over the sands, corners as a branch's (lib/Mode). The
+## tide runs where the castle besieged is that kingdom's: defending,
+## your own kingdom's castle; attacking, the other's (the world's
+## character.kingdom; the first, the Lowlands, when none is set, as
+## games/castle/Kingdoms.xtl has it). Elsewhere it is always high
+## water and the scenario is played as it was.
+##
+## A walker takes the way open when it comes onto the road (the
+## bridge's routes at high water, each its own as the seed chose; the
+## sands' at low), and keeps it.
+## Import: "td:" u_se< "Tide"
+
+"md:" u_se< "Mode"
+
+h:f_ail := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+h:what := "the kingdom whose castle has it, the seconds of high water and of low, and how far either side of the way the sands lie bare: \"kingdom 2\", \"high 30\", \"low 30\", \"wide 2\""
+
+## A scenario's tide in a world, as numbers (on, high, low, wide): on
+## 1 where the scenario has a tide and the castle besieged is that
+## kingdom's (attacking 1 when the world besieges the other kingdom's
+## castle, 0 when it defends its own), else 0; the seconds of high
+## water and of low; how far either side of the way the sands lie
+## bare. A tide that is wrong (a kingdom not 1 or 2, seconds not above
+## 0, a width not a whole number, 0 or more, no sands) is the
+## scenario's error, naming the field.
+l:r_ead := { (file, world) attacking ->
+  n_ot file md:h_as "tide" ? 0.0 1.0 1.0 0.0
+  k := file md:r_ule ("tide", "kingdom")
+  high := file md:r_ule ("tide", "high")
+  low := file md:r_ule ("tide", "low")
+  wide := file md:r_ule ("tide", "wide")
+  bad := ((k != 1.0) & k != 2.0) | (high <= 0.0) | (low <= 0.0) | (wide < 0.0) | wide != f_loat f_loor wide
+  bad ? (file, "tide") h:f_ail h:what
+  n_ot file md:h_as "sands" ? (file, "sands") h:f_ail "the way over the sands at low tide is wanted (\"13 14, 7 14, 7 11\")"
+  served := 1 m_ax 2 m_in world md:g_et "character.kingdom"
+  besieged := (attacking * 3 - 2 * served) + served
+  (f_loat k = f_loat besieged) c_at high c_at low c_at wide
+}
+## The seconds of a whole cycle, and how far into one a second is.
+h:p_hase := { cycle now ->
+  period := (2 s_elect cycle) + 3 s_elect cycle
+  now - period * f_loat f_loor now / period
+}
+## Is it high water at a second of the siege? Always, where the tide
+## does not run (h_igh of l:r_ead's numbers); else high for the cycle's
+## first seconds, then low, and round again.
+l:h_igh := { cycle now ->
+  0.0 = f_irst cycle ? 0 = 0
+  (cycle h:p_hase now) < 2 s_elect cycle
+}
+## The seconds till the tide turns, at a second of the siege.
+l:t_urn := { cycle now ->
+  phase := cycle h:p_hase now
+  phase < 2 s_elect cycle ? (2 s_elect cycle) - phase
+  ((2 s_elect cycle) + 3 s_elect cycle) - phase
+}
+## A siege's start without a tide: the scenario's stage, its roads as
+## they are, and a tide that never turns.
+h:s_till := { (file, cycle, road) ->
+  (_, starts, ends) := road
+  stage := md:s_tage file
+  (stage, road, (cycle, (starts, ends, 0, 0), stage))
+}
+## A siege's stage, roads and tide, from its scenario in a world (and
+## whether it is played attacking, 1, or defending, 0) and the roads its
+## walkers take (md:r_oads): (stage, road, tide). Where the tide runs,
+## the stage is the map at high water with the track to the sands on
+## it, the roads have the sands' route stacked last, and the tide is
+## (its numbers, (each walker's start and end on the bridge's routes,
+## the sands' start and end), the stage at low water, the sands bare);
+## elsewhere the scenario's stage and roads as they are.
+l:n_ew := { (file, world, attacking) road ->
+  cycle := (file, world) l:r_ead attacking
+  0.0 = f_irst cycle ? h:s_till (file, cycle, road)
+  (tiles, starts, ends) := road
+  (route, high, low) := file md:s_ands f_loor 4 s_elect cycle
+  (file md:s_tageOn high, (tiles c_at route, starts, ends), (cycle, (starts, ends, t_ally tiles, (t_ally route) - 1), file md:s_tageOn low))
+}
+## The roads with the walkers still to come (waiting, 1 or 0 each) set
+## on the way open at a second: the bridge's routes at high water, the
+## sands' at low; a walker on the road keeps the way it took.
+l:w_ay := { (road, tide) (now, waiting) ->
+  (cycle, (bs, be, ss, se), _) := tide
+  0.0 = f_irst cycle ? road
+  (tiles, starts, ends) := road
+  wet := 0 + cycle l:h_igh now
+  come := 0 + waiting
+  s := (wet * bs) + (1 - wet) * ss
+  e := (wet * be) + (1 - wet) * se
+  (tiles, (come * s) + (1 - come) * starts, (come * e) + (1 - come) * ends)
+}
+## The stage as the tide stands at a second: at high water as it was
+## made, at low water with the sands bare.
+l:s_tage := { (stage, (cycle, _, low)) now -> cycle l:h_igh now ? stage; low }
+## The tide said at a second, for a caption (nothing where it does not
+## run): which way is open, and how soon it turns.
+l:s_aid := { (cycle, _, _) now ->
+  0.0 = f_irst cycle ? ""
+  t := f_ormat f_loor 0.999 + cycle l:t_urn now
+  cycle l:h_igh now ? " High tide: the way is the bridge, the sands are under water (low tide in " c_at t c_at " s)."
+  " Low tide: the sands are bare, a wide way (high tide in " c_at t c_at " s)."
+}
