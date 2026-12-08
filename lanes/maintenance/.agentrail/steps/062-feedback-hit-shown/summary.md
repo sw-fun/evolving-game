@@ -1,0 +1,1 @@
+F48: lib/View's hurt (a model beginning with =) frames the picture's edges in red over the 3D view and reds the caption's health words; Roaming shows it for 0.6 s after a hit, fading once (D76). Goldens in lib/test and walk/camp; browser check in the camp section (passed in a cut-down run). Gate ok. Not published: the full browser test is still blocked by headless Chrome.
