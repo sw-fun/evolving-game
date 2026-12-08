@@ -64,15 +64,22 @@ u:t_ime := { s ->
   (_, _, _, _, _, n) := s
   f_loor 3 s_elect n
 }
-## One kind alone, sent at once: how many and the gold that win, or
-## that sixty do not.
+## The creeps the last wave's goal asks for.
+u:n_eed := { s ->
+  (_, _, _, _, _, n) := s
+  f_loor 7 s_elect n
+}
+## One kind alone, sent at once: how many and the gold that win (the
+## creep, in the order sent, that meets the last wave's goal: those
+## sent after it are not needed), or that sixty do not.
 u:a_tOnce := { (file, kind) ->
   cost := u:c_ost (file, kind)
   events := (e_nclose "key " c_at f_ormat kind) c_at (60 r_eshape e_nclose "key space") c_at 3000 r_eshape e_nclose "tick 0.1"
   s := u:p_lay (events, u:s_tart (file, 60 * cost))
   through := w_here u:t_hrough s
   name := d_isclose kind s_elect kinds
-  md:won = ak:s_tatus s ? @ f_ormat< "  {name} ({cost} gold), sent at once: {'m_ax r_/ through} win it, {cost * 'm_ax r_/ through} gold"
+  last := (u:n_eed s) s_elect through
+  md:won = ak:s_tatus s ? @ f_ormat< "  {name} ({cost} gold), sent at once: {last} win it, {cost * last} gold"
   @ f_ormat< "  {name} ({cost} gold), sent at once: sixty do not win it ({t_ally through} through)"
 }
 ## One kind alone, sent every so many seconds (a whole number) as a new

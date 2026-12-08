@@ -4,9 +4,14 @@
 ## from a purse of gold. The defender builds towers by a written plan
 ## (the level says which tower, on which tile, at what second), and they
 ## shoot as Defending's do: the creep furthest along within reach,
-## whenever their time between shots is up. Won when enough creeps
-## reach the gate (the level's win = ["through N"]); lost when the
-## purse cannot pay for another creep and none is left on the road.
+## whenever their time between shots is up. Each wave has a goal, the
+## creeps through the gate by its end (the level's goals = ["1 2 3 4
+## 5"], one a wave, counted from the start): a goal met as its wave
+## ends pays a bonus (bonus = ["gold 10", "more 2"]: so much, and more
+## for each creep through beyond it), a goal missed is a warning; the
+## siege is won when the last wave has come and its goal is met (feedback
+## F46, docs/plan.md D75). Lost when the purse cannot pay for another
+## creep, none is left on the road and too few are through.
 ## A creep on the road picks up a little gold as it walks (the level's
 ## loot), more as the waves rise, up to its own cost: the wave counts
 ## up with the time, from 1 to the level's last (docs/plan.md,
@@ -48,7 +53,11 @@
 ##            creep picks up a tile it walks in the first wave, the
 ##            seconds a wave lasts, and the last wave; then the free
 ##            creeps left and those brought (the world's
-##            gear.free-creep, found in the dungeon and the gate maze)
+##            gear.free-creep, found in the dungeon and the gate maze);
+##            then the waves judged so far, the bonus the last one judged
+##            paid (-1 none judged yet, -2 its goal missed), the bonus a
+##            goal met pays and the more for each creep beyond it, the
+##            creeps already paid the more for, and each wave's goal
 ## Import: "ak:" u_se< "Attacking"
 
 "cl:" u_se< "Calling"
@@ -65,7 +74,7 @@
 l:mode := "attack"
 # :: Char
 ## How it is played, a line a thing to know.
-l:help := "You besiege the castle: send creeps out of the siege cart, up the road and over the bridge, to the gate. The defender builds towers as the fight goes on.\nA click on a creep's button sends one at once, if your gold pays for it: runner (quick, frail), brute (slow, strong), shield bearer (armored).\nOr the keys: 1, 2, 3 choose a creep; space sends one of the kind chosen.\nA creep on the road picks up a little gold as it walks, up to what it cost; the wave rises as time goes on, and each wave's loot is more.\nGet enough of them to the gate to win; when your gold is spent and none is left on the road, the siege has failed."
+l:help := "You besiege the castle: send creeps out of the siege cart, up the road and over the bridge, to the gate. The defender builds towers as the fight goes on.\nA click on a creep's button sends one at once, if your gold pays for it: runner (quick, frail), brute (slow, strong), shield bearer (armored).\nOr the keys: 1, 2, 3 choose a creep; space sends one of the kind chosen.\nA creep on the road picks up a little gold as it walks, up to what it cost; the wave rises as time goes on, and each wave's loot is more.\nEach wave has a goal: so many through the gate by its end. A goal met pays a bonus; a goal missed is a warning. The last wave's goal met wins the siege.\nWhen your gold is spent, none is left on the road and too few are through, the siege has failed."
 
 ## What the game last said, by number (the first is nothing).
 h:said := "" "Sent." "Not enough gold." "The cart is empty: every creep in it is sent." "A health kit: every creep on the road is whole again." "No creep is on the road to heal." "Sent free: a recruiter's token is spent." "Sent free: that was the last free creep."
@@ -128,6 +137,32 @@ h:l_oot := { file ->
   g c_at e c_at w
 }
 
+## The level's goals = ["1 2 3 4 5"]: a goal a wave, the creeps through
+## by its end, counted from the start: as many as the waves (W), whole,
+## none less than the one before, the last at least 1; anything else is
+## the scenario's error naming the file and the field.
+h:g_oals := { (file, w) ->
+  what := "a goal a wave, the creeps through by its end: as many whole numbers as waves, none less than the one before, the last at least 1 (\"1 2 3 4 5\")"
+  n_ot file md:h_as "goals" ? (file, "goals") h:f_ail what
+  words := st:w_ords " " st:j_oin file md:l_ist "goals"
+  g := f_loat '{ x -> (file, "goals") h:n_umber d_isclose x } e_ach words
+  n_ot (f_loor w) = t_ally g ? (file, "goals") h:f_ail what
+  bad := (0 < '+ r_/ 0 c_at g != f_loat f_loor g) | (0 < '+ r_/ 0 c_at (1 d_rop g) < -1 d_rop g) | (f_irst g) < 0.0
+  bad | 1.0 > f_irst -1 t_ake g ? (file, "goals") h:f_ail what
+  g
+}
+## The level's bonus = ["gold G", "more M"], as (G, M): what a wave's
+## goal met pays, and the more for each creep through beyond it; each
+## there and at least 0, or the scenario's error.
+h:b_onus := { file ->
+  what := "what a wave's goal met pays, and more a creep beyond it: \"gold G\", \"more M\""
+  n_ot file md:h_as "bonus" ? (file, "bonus") h:f_ail what
+  g := file md:r_ule ("bonus", "gold")
+  m := file md:r_ule ("bonus", "more")
+  (g < 0.0) | m < 0.0 ? (file, "bonus") h:f_ail what
+  g c_at m
+}
+
 ### The parts of a state
 
 ## Where creeps so far along a road are on the board, a row each: x,
@@ -149,6 +184,28 @@ h:o_ne := { (tiles, _, _) -> (tiles, 1 r_eshape 0, 1 r_eshape 1) }
 ## The wave at a time (numbers): 1, rising by one every so many
 ## seconds, to the last.
 h:w_ave := { n now -> (16 s_elect n) m_in 1.0 + f_loat f_loor now / 15 s_elect n }
+## The numbers once the waves due are judged (one a tick): a wave whose
+## end has come (every wave but the last), or the last once it has come
+## and its goal is met (the siege won), is judged by the creeps through
+## so far against its goal; met, it pays the bonus, and the more for
+## each creep beyond the goal not paid for already (a creep is paid the
+## more once, not again in every later wave), into the purse; missed,
+## nothing.
+h:j_udge := { (road, foes) n ->
+  judged := 19 s_elect n
+  w := 16 s_elect n
+  now := 3 s_elect n
+  ended := (w - 1.0) m_in f_loat f_loor now / 15 s_elect n
+  through := f_loat '+ r_/ h:t_hrough (road, foes)
+  goal := (1 + f_loor judged) s_elect 23 d_rop n
+  won := (judged = w - 1.0) & (w <= n h:w_ave now) & through >= goal
+  n_ot (judged < ended) | won ? n
+  met := f_loat through >= goal
+  counted := goal m_ax 23 s_elect n
+  paid := met * (21 s_elect n) + (22 s_elect n) * 0.0 m_ax through - counted
+  said := (met * paid) - 2.0 * 1.0 - met
+  (((f_irst n) + 0.0 m_ax paid) c_at 17 t_ake 1 d_rop n) c_at (judged + 1.0) c_at said c_at (2 t_ake 20 d_rop n) c_at ((met * through m_ax counted) + (1.0 - met) * 23 s_elect n) c_at 23 d_rop n
+}
 ## The creeps through the gate.
 h:t_hrough := { (road, foes) -> ((f_irst_2 foes) > 0.0) & (3 s_elect_2 foes) >= h:e_nd road }
 ## The defender's towers standing at a time.
@@ -174,8 +231,6 @@ l:n_ew := { (file, world, seed) ->
   stage := md:s_tage file
   towers := file h:t_able ("tower", "towers", "tower-fields", 2 3 4 5 6 7)
   enemies := (file, world) h:p_riced file h:t_able ("enemy", "enemies", "enemy-fields", 2 3 4 5 7)
-  need := file md:r_ule ("win", "through")
-  need < 1.0 ? (file, "win") h:f_ail "how many must get through: \"through N\", N at least 1"
   gold := (file md:r_ule ("start", "gold")) m_ax f_loat world md:g_et "resource.gold"
   cart := file md:r_ule ("start", "cart")
   cart < 1.0 ? (file, "start") h:f_ail "how many creeps the siege cart holds: \"cart N\", N at least 1"
@@ -184,11 +239,13 @@ l:n_ew := { (file, world, seed) ->
   road := (file, seed) md:r_oads slots
   plan := (map, road, towers, world) h:d_efender h:p_lan (file, map)
   loot := h:l_oot file
+  goals := h:g_oals (file, 3 s_elect loot)
+  need := f_irst -1 t_ake goals
   foes := o_\ (6 c_at slots) r_eshape (slots r_eshape 0.0) c_at (slots r_eshape 0.0) c_at (slots r_eshape -1.0) c_at (slots r_eshape 0.0) c_at (slots r_eshape 0.0) c_at slots r_eshape 0.0
   made := o_\ (7 c_at t_ally plan) r_eshape (f_irst_2 plan) c_at (2 s_elect_2 plan) c_at (3 s_elect_2 plan) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at (t_ally plan) r_eshape 9.0
   gear := f_loat '{ k -> world md:g_et d_isclose k } e_ach "gear.armor" "gear.healthkit" "gear.revive"
   free := f_loat world md:g_et "gear.free-creep"
-  n := gold c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at need c_at cheap c_at gear c_at (1 d_rop gear) c_at loot c_at free c_at free
+  n := gold c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at need c_at cheap c_at gear c_at (1 d_rop gear) c_at loot c_at free c_at free c_at 0.0 -1.0 c_at (h:b_onus file) c_at 0.0 c_at goals
   (stage, road, (towers, enemies, plan), made, foes, n)
 }
 
@@ -297,7 +354,7 @@ h:t_ick := { s dt ->
   (towers2, struck, slow2) := (road, tt, worn, towers, h:s_tanding (plan, now), kind, hp, prog, 0.0 m_ax slow - dt) h:s_hoot dt
   (hp2, left) := h:r_evive (struck, out, (1 m_ax kind) s_elect 1 s_elect_2 et, 11 s_elect n)
   foes2 := o_\ (6 c_at t_ally hp) r_eshape (f_irst_2 foes) c_at hp2 c_at prog c_at slow2 c_at (5 s_elect_2 foes) c_at got + pick
-  (stage, road, level, towers2, foes2, ((n h:s_etN (1, gold)) h:s_etN (3, now)) h:s_etN (11, left))
+  (stage, road, level, towers2, foes2, (road, foes2) h:j_udge ((n h:s_etN (1, gold)) h:s_etN (3, now)) h:s_etN (11, left))
 }
 
 ### What a player does
@@ -349,10 +406,10 @@ h:c_hoose := { s kind ->
   (stage, road, level, towers, foes, ((f_irst n) c_at (f_loat kind) c_at 2 d_rop n) h:s_aying 0)
 }
 ## A click: on a creep's button chooses it and sends one at once;
-## anywhere else does nothing.
+## anywhere else (the wave's goal on the board too) does nothing.
 h:c_lick := { s p ->
   j := (l:v_iew s) vw:l_abelled p
-  j = 0 ? s
+  (j = 0) | j > t_ally h:names ? s
   h:s_end s h:c_hoose j
 }
 # :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (Char, Float, Char) -> (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float)
@@ -375,15 +432,17 @@ l:l_egal := { s ->
   "tick S" "key 1" "key 2" "key 3" "key space" "click X Y" "key h"
 }
 # :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> Int
-## Won when enough creeps are through; lost when the gold cannot pay
-## for the cheapest and no free creep is left, or the cart is empty,
-## and none sent is still to come or on the road; playing until then.
+## Won when every wave is judged (the last wave's goal met); lost when
+## the gold cannot pay for the cheapest and no free creep is left, or
+## the cart is empty, none sent is still to come or on the road, and
+## fewer are through than the last wave's goal (with that many through,
+## the siege waits for the last wave); playing until then.
 l:s_tatus := { s ->
   (_, road, _, _, foes, n) := s
+  (19 s_elect n) >= 16 s_elect n ? md:won
   through := '+ r_/ h:t_hrough (road, foes)
-  through >= f_loor 7 s_elect n ? md:won
   waiting := ((f_irst_2 foes) > 0.0) & ((3 s_elect_2 foes) < 0.0) | h:o_ut (road, 2 s_elect_2 foes, 3 s_elect_2 foes)
-  ((((f_irst n) < 8 s_elect n) & (17 s_elect n) < 1.0) | (4 s_elect n) >= f_loat t_ally f_irst_2 foes) & 0 = '+ r_/ waiting ? md:lost
+  ((((f_irst n) < 8 s_elect n) & (17 s_elect n) < 1.0) | (4 s_elect n) >= f_loat t_ally f_irst_2 foes) & (0 = '+ r_/ waiting) & through < f_loor 7 s_elect n ? md:lost
   md:playing
 }
 
@@ -402,9 +461,18 @@ l:c_ount := { s ->
   fell := sent & (prog >= 0.0) & (hp <= 0.0) & n_ot through
   (f_loor f_irst n) c_at (f_loor 4 s_elect n) c_at ('+ r_/ h:o_ut (road, hp, prog)) c_at ('+ r_/ fell) c_at ('+ r_/ through) c_at '+ r_/ h:s_tanding (plan, 3 s_elect n)
 }
-## The line under the picture: how it stands, the wave and its loot,
-## the creep chosen and its cost, and what was last said.
+## The line under the picture: how it stands, the wave, its loot and
+## its goal, the creep chosen and its cost, what was last said, and,
+## while the siege goes on, what the last wave judged came to.
 h:c_aption := { s ->
+  (_, _, _, _, _, n) := s
+  going := md:playing = l:s_tatus s
+  (h:s_aid s) c_at (f_loat going) h:i_f (h:j_udged n, "")
+}
+## One of two texts, by a flag (1 the first).
+h:i_f := { flag (a, b) -> flag > 0.0 ? a; b }
+## The line under the picture without the wave judged.
+h:s_aid := { s ->
   (_, _, level, _, _, n) := s
   (_, et, _) := level
   c := l:c_ount s
@@ -412,7 +480,7 @@ h:c_aption := { s ->
   name := d_isclose kind s_elect h:names
   w := n h:w_ave 3 s_elect n
   price := h:p_rice ((f_loor kind s_elect 5 s_elect_2 et), 17 s_elect n)
-  how := @ f_ormat< "Gold {f_irst c}, through {5 s_elect c} of {f_loor 7 s_elect n}, sent {2 s_elect c}, towers {6 s_elect c}, wave {f_loor w} of {f_loor 16 s_elect n} ({w * 14 s_elect n} gold a tile). Sending: {name} ({price})."
+  how := @ f_ormat< "Gold {f_irst c}, through {5 s_elect c} of {f_loor 7 s_elect n}, sent {2 s_elect c}, towers {6 s_elect c}, wave {f_loor w} of {f_loor 16 s_elect n} ({w * 14 s_elect n} gold a tile), its goal {f_loor (f_loor w) s_elect 23 d_rop n} through. Sending: {name} ({price})."
   empty := (f_irst c) >= f_loor 8 s_elect n
   spent := " The siege has failed: the gold is spent."
   told := d_isclose (1 + l:s_tatus s) s_elect "" " The gate is yours: enough of them got through." " The siege has failed: the gold is spent." ""
@@ -424,6 +492,17 @@ h:c_aption := { s ->
   again >= 100 ? how c_at gear c_at " " c_at ("The " c_at name c_at " is chosen already: space or a click on it sends one.") wy:l_ine again - 99
   0 < t_ally said ? how c_at gear c_at " " c_at said
   how c_at gear c_at " Click a creep to send it (or 1 2 3 and space)."
+}
+## What the last wave judged came to, while the siege goes on: its
+## goal met and the bonus paid, or missed (a warning: the siege goes
+## on); nothing before the first is judged, or once all are.
+h:j_udged := { n ->
+  judged := f_loor 19 s_elect n
+  (judged = 0) | judged >= f_loor 16 s_elect n ? ""
+  goal := f_loor judged s_elect 23 d_rop n
+  paid := 20 s_elect n
+  paid < -1.0 ? @ f_ormat< " Wave {judged}'s goal of {goal} through was missed: more must get through."
+  @ f_ormat< " Wave {judged}'s goal of {goal} through was met: a bonus of {f_loor paid} gold."
 }
 ## What sending a creep costs: its gold, or free (and how many free
 ## are left) while a free creep is carried.
@@ -444,6 +523,16 @@ h:f_ree := { n ->
   0.0 = 17 s_elect n ? " Free creeps: none left."
   @ f_ormat< " Free creeps: {f_loor 17 s_elect n} (the next creep sent costs nothing)."
 }
+## The wave's goal on the board, a label at the near edge's left: the
+## wave, its goal and the creeps through.
+h:g_oal := { (map, n, through) ->
+  rc := f_loat w:s_ize map
+  w := n h:w_ave 3 s_elect n
+  word := @ f_ormat< "#Wave {f_loor w} of {f_loor 16 s_elect n}: goal {f_loor (f_loor w) s_elect 23 d_rop n} through, {through} so far"
+  x := 3.5
+  y := (f_irst rc) - 0.5
+  (e_nclose word, 1 8 r_eshape x c_at y c_at 0.0 1.0 0.0 c_at x c_at y c_at 0.05)
+}
 ## The buttons: a label each, on the board's near edge, a creep's name
 ## and cost, or free and how many free are left (a click sends one);
 ## the one chosen is marked.
@@ -459,7 +548,7 @@ h:b_uttons := { (map, et, kind, free) ->
 # :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (((a, b, c), Float, d, e, f, g), Box Char, Box Char, Float, Char)
 ## What to show (lib/View): the battlefield seen from the camp, every
 ## creep sent and every tower of the plan a piece, the siege cart, the
-## buttons, and the line under it. A creep keeps its piece from when it
+## buttons, the wave's goal, and the line under it. A creep keeps its piece from when it
 ## is sent (pieces are only ever added, at the end); one not on the
 ## road (not yet come, fallen, or through the gate) waits far off the
 ## map, out of sight, and so does a tower that does not stand yet. A
@@ -501,7 +590,8 @@ l:v_iew := { s ->
   cy := (2 s_elect_2 from) - 0.7 * 4 s_elect_2 from
   cart := 1 8 r_eshape cx c_at cy c_at (3 s_elect_2 from) c_at (4 s_elect_2 from) c_at 0.0 c_at cx c_at cy c_at 0.05
   (words, buttons) := h:b_uttons (map, et, f_loor 2 s_elect n, 17 s_elect n)
-  vw:m_any (stage, models c_at (e_nclose "cart") c_at words, clips c_at (e_nclose "") c_at 3 r_eshape e_nclose "", walk c_at stand c_at burst c_at cart c_at buttons, h:c_aption s)
+  (goal, marked) := h:g_oal (map, n, 5 s_elect l:c_ount s)
+  vw:m_any (stage, models c_at (e_nclose "cart") c_at words c_at goal, clips c_at (e_nclose "") c_at 4 r_eshape e_nclose "", walk c_at stand c_at burst c_at cart c_at buttons c_at marked, h:c_aption s)
 }
 # :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left while playing, and nothing changes; lost, and
@@ -509,7 +599,8 @@ l:v_iew := { s ->
 ## (the gold was never spent there) and the siege's marks; won, and the
 ## bridge is stormed and the world's gold is what was left at the end
 ## (it was spent here, so it is set, not added to), and it brings
-## experience: 5 a creep through, and 10 more. The gear went into the
+## experience: 5 a creep through, up to the last wave's goal (the
+## bonus gold pays for the rest), and 10 more. The gear went into the
 ## siege, so played to its end it is what is left of it, set: the armor
 ## worn out, the kits and revives not used (a gear none of which was
 ## brought is not named). The marks are what the hall of deeds reads
@@ -529,7 +620,7 @@ l:o_utcome := { s ->
   marks := says r_eplicate "fact.creep-through" "fact.siege-failed" "fact.storm-geared"
   gear := (some s_elect "gear.armor" "gear.healthkit" "gear.revive" "gear.free-creep", f_loor some s_elect 0.0 c_at 10 11 17 s_elect n) md:m_erge (marks, (t_ally marks) r_eshape 1)
   status = md:lost ? (md:lost, gear, md:nothing)
-  xp := 10 + 5 * through
+  xp := 10 + 5 * through m_in f_loor 7 s_elect n
   (md:won, (gear md:s_et ("fact.bridge-stormed", 1)) md:s_et ("resource.gold", f_loor f_irst n), md:nothing md:s_et ("resource.xp", xp))
 }
 ## A text, or another in its place when the flag is set.

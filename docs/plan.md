@@ -2114,6 +2114,44 @@ defaults drawn from the repositories above.
   the place taken, a match won with the defense golden's builds and
   the place retaken) and the castle's `play.in` (a match from the
   scoreboard).
+- D75. A goal a wave in the attack, and a bonus (feedback F46, the
+  user's choice of 2026-12-07; amends D48). Before, the attack's wave
+  was a timer only and the siege was won as soon as `win = ["through
+  N"]` creeps were through, whatever the wave: the summer could be won
+  in the second. Now a level says `goals = ["1 2 3 4 5"]`, one a wave,
+  the creeps through by its end counted from the start (as many as
+  `loot`'s waves, whole, none less than the one before, the last at
+  least 1), and `bonus = ["gold 10", "more 2"]`; both are checked (a
+  message naming the file and the field) and `win` is gone from the
+  attack's levels. As a wave ends, its goal is judged: met, it pays
+  the bonus, and `more` for each creep through beyond the goal not
+  paid for already (a creep earns it once, not again in every later
+  wave: counted again, a summer siege played well ended with 608 gold
+  from 200); missed, the caption says so, a warning, and the siege
+  goes on. The siege is won when the last wave has come and its goal
+  is met; with that many through before, it waits for the last wave
+  and cannot be lost meanwhile (lost stays: the purse spent, none on
+  the road, too few through). The caption and a label on the board's
+  near edge say the wave, its goal and the creeps through; a click on
+  the label sends nothing. Experience is 10 and 5 a creep through up
+  to the last goal (the bonus pays for the rest: counted whole, a
+  siege played well brought 150). `more` was 5 at first; measured, a
+  march of runners with armor ended with 330 and 360 gold from 150,
+  so it is 2. Measured (`games/defense/attack-check.xtl`): played
+  well (a creep a second), every kind alone wins both levels at the
+  last wave, two minutes in, runners and brutes with 193 to 217 gold
+  left from 150 and 200, shield bearers with 52 (summer) and 148
+  (snow); sent at once, the creep that meets the last goal is the
+  sixth shield bearer in both, the seventh brute in summer and the
+  tenth in snow; careless (a creep every four
+  seconds), lost but for shield bearers in the snow (won at 120 s).
+  A well-played siege now ends with more gold than it began with, as
+  a defense does; the hall's "A full purse" (150 gold held) follows
+  from it. Proven by `games/defense/attack.xtl` (the summer's five
+  through by 55 s not yet a win, won at the last wave with its bonus;
+  a first goal missed said; falling goals a message; a click on the
+  goal's label), `attack-check.xtl`, the scripts of `attack.in` and
+  the browser test.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

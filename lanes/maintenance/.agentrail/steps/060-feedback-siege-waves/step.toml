@@ -1,6 +1,6 @@
 number = 60
 slug = "feedback-siege-waves"
-status = "pending"
+status = "in-progress"
 description = "F46 (feedback of 2026-12-03): in the summer and snow sieges as the attacker t..."
 role = "production"
 context_files = []

@@ -1,20 +1,20 @@
 level attack-1.toml: a new profile's purse 150
   runner (10 gold), sent at once: 20 win it, 200 gold
   brute (20 gold), sent at once: 7 win it, 140 gold
-  shield bearer (25 gold), sent at once: 7 win it, 175 gold
-  runner, every 1 s as the gold pays: won at 35 s, 5 through, 36 sent, 112 gold left
-  brute, every 1 s as the gold pays: won at 43 s, 5 through, 20 sent, 6 gold left
-  shield bearer, every 1 s as the gold pays: won at 39 s, 5 through, 13 sent, 21 gold left
+  shield bearer (25 gold), sent at once: 6 win it, 150 gold
+  runner, every 1 s as the gold pays: won at 120 s, 8 through, 60 sent, 195 gold left
+  brute, every 1 s as the gold pays: won at 120 s, 26 through, 60 sent, 203 gold left
+  shield bearer, every 1 s as the gold pays: won at 120 s, 15 through, 59 sent, 52 gold left
   runner, every 4 s as the gold pays: lost at 238 s, 0 through, 60 sent, 80 gold left
   brute, every 4 s as the gold pays: lost at 265 s, 0 through, 60 sent, 93 gold left
   shield bearer, every 4 s as the gold pays: lost at 272 s, 0 through, 60 sent, 101 gold left
 level attack-2.toml: a new profile's purse 200
   runner (10 gold), sent at once: 15 win it, 150 gold
   brute (20 gold), sent at once: 10 win it, 200 gold
-  shield bearer (25 gold), sent at once: 7 win it, 175 gold
-  runner, every 1 s as the gold pays: won at 23 s, 5 through, 24 sent, 138 gold left
-  brute, every 1 s as the gold pays: won at 32 s, 5 through, 17 sent, 22 gold left
-  shield bearer, every 1 s as the gold pays: won at 27 s, 5 through, 12 sent, 14 gold left
+  shield bearer (25 gold), sent at once: 6 win it, 150 gold
+  runner, every 1 s as the gold pays: won at 120 s, 9 through, 60 sent, 217 gold left
+  brute, every 1 s as the gold pays: won at 120 s, 25 through, 60 sent, 193 gold left
+  shield bearer, every 1 s as the gold pays: won at 120 s, 29 through, 60 sent, 148 gold left
   runner, every 4 s as the gold pays: lost at 238 s, 0 through, 60 sent, 130 gold left
-  brute, every 4 s as the gold pays: lost at 253 s, 2 through, 60 sent, 111 gold left
-  shield bearer, every 4 s as the gold pays: won at 83 s, 5 through, 21 sent, 72 gold left
+  brute, every 4 s as the gold pays: lost at 253 s, 2 through, 60 sent, 131 gold left
+  shield bearer, every 4 s as the gold pays: won at 120 s, 5 through, 31 sent, 121 gold left

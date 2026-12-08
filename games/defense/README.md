@@ -149,13 +149,24 @@ the defender's towers do.
   pay themselves back sooner, but the defender's towers stand by then.
   [`attack-check.xtl`](attack-check.xtl) measures what each level costs
   to win from a new profile's purse: any one kind alone wins either
-  level when sent as fast as the cart lets them out, and a careless
-  siege (a creep every four seconds, met by the towers one at a time)
-  is lost, but for shield bearers in the snow.
-- Won when the level's number of creeps (`win = ["through N"]`) reach
-  the gate: the bridge is stormed and the gold left is yours. Lost
-  when your gold cannot pay for another creep, or the cart is empty,
-  and none is left on the road.
+  level when sent as fast as the cart lets them out (at the last wave,
+  two minutes in, with more gold than it began with but for shield
+  bearers in the summer), and a careless siege (a creep every four
+  seconds, met by the towers one at a time) is lost, but for shield
+  bearers in the snow.
+- Each wave has a goal: so many creeps through the gate by its end,
+  counted from the start (`goals = ["1 2 3 4 5"]`, one a wave). The
+  line under the picture and a label on the board's near edge say the
+  wave, its goal and how many are through. A goal met as its wave ends
+  pays a bonus into the purse (`bonus = ["gold 10", "more 2"]`: so
+  much, and more for each creep through beyond the goal, once a
+  creep); a goal missed is said, as a warning, and the siege goes on.
+- Won when the last wave has come and its goal is met: the bridge is
+  stormed, the gold left is yours, and experience is 10 and 5 a creep
+  through, up to the last goal. With that many through before the last
+  wave, the siege waits for it. Lost when your gold cannot pay for
+  another creep, or the cart is empty, none is left on the road, and
+  too few are through.
 - Gear brought out of the castle's dungeon (the world's `gear.armor`,
   `gear.healthkit` and `gear.revive`) goes into the next siege: each
   piece of armor takes one more off every hit on every creep; `key h`

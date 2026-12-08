@@ -121,7 +121,8 @@ ak:c_ount clicked
 keyed := u:a_t ("key 2" "key space" "key 1" "key space", start)
 vw:c_aption ak:v_iew keyed
 ak:c_ount keyed
-# The buttons drawn on the board: the three creeps, no Send.
+# The labels drawn on the board: the three creeps, no Send; and the
+# wave's goal (D75), which a click does nothing on.
 u:l_abels := { v ->
   (_, models, _, _, _) := v
   t_ally t:l_ines ('{ m -> (f_irst "#") = f_irst d_isclose m } e_ach models) r_eplicate models
@@ -148,3 +149,32 @@ u:w_ays ak:n_ew ("attack-2.toml", md:nothing, 1)
 # as the cart lets them out, runners win: attack-check.xtl).
 (_, first) := u:g_ather 0 t_ake e_nclose ""
 u:p_rove first
+
+# A goal a wave (goals = ["1 2 3 4 5"], feedback F46, D75): the creeps
+# through the gate by each wave's end, counted from the start. Seven
+# shield bearers sent at once are five through in the second wave
+# (55 seconds in): that is not yet the gate won, as it was before the
+# goals (the summer won in wave 2); the first wave's goal was missed
+# (none through in its 30 seconds), a warning only.
+rush := u:a_t ((e_nclose "key 3") c_at (7 r_eshape e_nclose "key space") c_at 550 r_eshape e_nclose "tick 0.1", ak:n_ew ("attack-1.toml", md:nothing md:s_et ("resource.gold", 175), 1))
+vw:c_aption ak:v_iew rush
+md:s_tatusName ak:s_tatus rush
+# Five through, the siege waits for the last wave (it cannot be lost
+# now, though the purse is spent), and is won as it comes, the goals
+# of the waves between met, each paying the bonus (bonus = ["gold 10",
+# "more 2"]: 10, and 2 for each creep through beyond the goal, paid
+# once a creep). The experience counts the creeps up to the goal.
+waited := u:a_t (700 r_eshape e_nclose "tick 0.1", rush)
+md:s_tatusName ak:s_tatus waited
+vw:c_aption ak:v_iew waited
+_ := u:s_ay ak:o_utcome waited
+# Nothing through when the first wave ends: its goal missed, a warning,
+# and the siege goes on.
+vw:c_aption ak:v_iew u:a_t (310 r_eshape e_nclose "tick 0.1", start)
+md:s_tatusName ak:s_tatus u:a_t (310 r_eshape e_nclose "tick 0.1", start)
+# Goals that fall (fixtures/bad-attack-goals.toml: "1 3 2 4 5") are a
+# message naming the file and the field.
+'{ @ -> _ := ak:n_ew ("fixtures/bad-attack-goals.toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
+# A click on the wave's goal sends nothing.
+ak:c_ount u:a_t (e_nclose "click 104 266", start)
+vw:c_aption ak:v_iew u:a_t (e_nclose "click 104 266", start)

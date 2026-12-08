@@ -57,12 +57,14 @@ u:s_iege := { (level, world) events ->
 u:g_eared := { (a, k, r) -> ((md:nothing md:s_et ("gear.armor", a)) md:s_et ("gear.healthkit", k)) md:s_et ("gear.revive", r) }
 
 ## The summer siege's events (games/defense/gear.xtl): five runners,
-## three brutes, a runner, then the march, a kit used twelve seconds in.
+## three brutes, a runner, then the march, a kit used twelve seconds in,
+## to the last wave (two minutes: D75, won when the last wave's goal is
+## met).
 sends := ("key 1" "key space" "key space" "key space" "key space" "key space" "key 2" "key space" "key space" "key space" "key 1" "key space")
-march := sends c_at (120 r_eshape e_nclose "tick 0.1") c_at (e_nclose "key h") c_at 480 r_eshape e_nclose "tick 0.1"
+march := sends c_at (120 r_eshape e_nclose "tick 0.1") c_at (e_nclose "key h") c_at 1180 r_eshape e_nclose "tick 0.1"
 ## The snow siege won (games/defense/expected/attack.in): shield
-## bearers and runners, then forty-five seconds of the march.
-snow := ("key 3" "key space" "key space" "key space" "key 1" "key space" "key 3" "key space" "key space" "key space" "key 1" "key space" "key 3" "key space") c_at 900 r_eshape e_nclose "tick 0.05"
+## bearers and runners, then the march to the last wave.
+snow := ("key 3" "key space" "key space" "key space" "key 1" "key space" "key 3" "key space" "key space" "key space" "key 1" "key space" "key 3" "key space") c_at 2500 r_eshape e_nclose "tick 0.05"
 summer := u:a_t "bridge-attack-1"
 
 # A new attacker's first siege, without gear: none of the nine creeps

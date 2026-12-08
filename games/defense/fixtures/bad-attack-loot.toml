@@ -22,8 +22,12 @@ start = ["gold 150", "cart 60"]
 
 loot = ["gold 0.5", "every 0", "waves 5"]
 
-# Won when so many creeps reach the gate.
-win = ["through 5"]
+# A goal a wave: the creeps through the gate by its end, counted from
+# the start; a goal met as its wave ends pays the bonus (gold, and more
+# for each creep through beyond it); won when the last wave has come
+# and its goal is met.
+goals = ["1 2 3 4 5"]
+bonus = ["gold 10", "more 2"]
 
 # The seconds between two creeps coming out of the cart.
 gap = ["1.0"]

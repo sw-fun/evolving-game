@@ -16,28 +16,30 @@ outcome: left
 60 10 0 1 0 0 0
 Gold 60, lives 10, wave 0 of 5. Building: archer (40 gold). Built.
 150 0 0 0 0 2
-Gold 150, through 0 of 5, sent 0, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (free, 2 left). Free creeps: 2 (the next creep sent costs nothing). Click a creep to send it (or 1 2 3 and space).
+Gold 150, through 0 of 5, sent 0, towers 2, wave 1 of 5 (0.5 gold a tile), its goal 1 through. Sending: runner (free, 2 left). Free creeps: 2 (the next creep sent costs nothing). Click a creep to send it (or 1 2 3 and space).
 #> 1 runner (free, 2 left)
 #2 brute (free, 2 left)
 #3 shield bearer (free, 2 left)
+#Wave 1 of 5: goal 1 through, 0 so far
 150 1 0 0 0 2
-Gold 150, through 0 of 5, sent 1, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: brute (free, 1 left). Free creeps: 1 (the next creep sent costs nothing). Sent free: a recruiter's token is spent.
+Gold 150, through 0 of 5, sent 1, towers 2, wave 1 of 5 (0.5 gold a tile), its goal 1 through. Sending: brute (free, 1 left). Free creeps: 1 (the next creep sent costs nothing). Sent free: a recruiter's token is spent.
 150 2 0 0 0 2
-Gold 150, through 0 of 5, sent 2, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: brute (20 gold). Free creeps: none left. Sent free: that was the last free creep.
+Gold 150, through 0 of 5, sent 2, towers 2, wave 1 of 5 (0.5 gold a tile), its goal 1 through. Sending: brute (20 gold). Free creeps: none left. Sent free: that was the last free creep.
 #1 runner (10 gold)
 #> 2 brute (20 gold)
 #3 shield bearer (25 gold)
+#Wave 1 of 5: goal 1 through, 0 so far
 130 3 0 0 0 2
-Gold 130, through 0 of 5, sent 3, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: brute (20 gold). Free creeps: none left. Sent.
+Gold 130, through 0 of 5, sent 3, towers 2, wave 1 of 5 (0.5 gold a tile), its goal 1 through. Sending: brute (20 gold). Free creeps: none left. Sent.
 0 17 0 0 0 2
-Gold 0, through 0 of 5, sent 17, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: runner (10 gold). Free creeps: none left. Sent.
+Gold 0, through 0 of 5, sent 17, towers 2, wave 1 of 5 (0.5 gold a tile), its goal 1 through. Sending: runner (10 gold). Free creeps: none left. Sent.
 outcome: won
 gear.free-creep 0
 fact.creep-through 1
 fact.storm-geared 1
 fact.bridge-stormed 1
-resource.gold 171
+resource.gold 224
 resource.xp 35
 outcome: left
 130 1 0 0 0 2
-Gold 130, through 0 of 5, sent 1, towers 2, wave 1 of 5 (0.5 gold a tile). Sending: brute (20 gold). Sent.
+Gold 130, through 0 of 5, sent 1, towers 2, wave 1 of 5 (0.5 gold a tile), its goal 1 through. Sending: brute (20 gold). Sent.
