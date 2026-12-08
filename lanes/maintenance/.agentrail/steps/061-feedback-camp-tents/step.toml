@@ -1,8 +1,9 @@
 number = 61
 slug = "feedback-camp-tents"
-status = "pending"
+status = "completed"
 description = "F47 (feedback of 2026-12-03): in the winter camp you can walk off the path in..."
 role = "production"
 context_files = []
 created_at = "2026-12-07T19:43:43"
-commits = []
+completed_at = "2026-12-08T13:44:10"
+commits = ["fca9d27d39d20343812838f570d3b047c18e8542"]
