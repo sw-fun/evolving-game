@@ -1,0 +1,1 @@
+F50 (feedback of 2026-12-03): in the winter siege as the attacker the creeps can be sent down either way at a fork, but this was found only by accident. Show faint arrows at each fork of the road (pulsing slowly, no strobe) at the start of the siege, fading after the first creep is sent, and say in the caption and help how a way is chosen. Goldens and a browser check. Mark F50.

@@ -1,0 +1,1 @@
+F56 (feedback of 2026-12-03): in the dungeon the items (letters since D37 and D64) are hard to tell from the enemies (letters too). Draw items as symbols (or enemies, decide), the same in the picture and the terminal view, the legend in the caption or help; goldens re-blessed after review. Mark F56.

@@ -1,0 +1,8 @@
+number = 62
+slug = "feedback-hit-shown"
+status = "pending"
+description = "F48 (feedback of 2026-12-03): on foot, being hit is easy to miss (the health ..."
+role = "production"
+context_files = []
+created_at = "2026-12-07T19:43:43"
+commits = []

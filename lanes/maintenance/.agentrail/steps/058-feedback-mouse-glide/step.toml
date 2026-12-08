@@ -1,0 +1,8 @@
+number = 58
+slug = "feedback-mouse-glide"
+status = "pending"
+description = "F45 (feedback of 2026-12-03, an older build): in every walk seen through your..."
+role = "production"
+context_files = []
+created_at = "2026-12-07T19:43:43"
+commits = []

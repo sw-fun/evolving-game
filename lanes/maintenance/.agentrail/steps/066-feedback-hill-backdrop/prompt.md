@@ -1,0 +1,1 @@
+F58 (feedback of 2026-12-03): the hill front's path ends at a wall with nothing behind it (F27 said the city behind the wall cannot be seen either). Give the hill fort a backdrop behind its wall (the village or the fort's buildings, lib/Village as the bridges have), lit as the scenario's hour; goldens of the stage. Mark F58.

@@ -1,0 +1,1 @@
+F53 (feedback of 2026-12-03): the gate maze's finds (gold, gear, rats) are colored dots; draw them as shapes (a coin, a shield, a rat), and give each kind its own sound if the page's sound allows it (else an ask in docs/xetal-extensions-asks.md). Goldens of the picture. Mark F53.

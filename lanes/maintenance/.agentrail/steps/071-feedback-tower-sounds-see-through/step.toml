@@ -1,0 +1,8 @@
+number = 71
+slug = "feedback-tower-sounds-see-through"
+status = "pending"
+description = "F49 and F59 (feedback of 2026-12-03): towers' shots have no sound, and tall t..."
+role = "production"
+context_files = []
+created_at = "2026-12-07T19:43:43"
+commits = []
