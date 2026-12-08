@@ -198,6 +198,14 @@ h:k_ey := { n (code, down) ->
   m := ((3 + slot) t_ake n) c_at down c_at (4 + slot) d_rop n
   (15 t_ake m) c_at ((16 s_elect m) * f_loat (slot = 7) | down = 0.0) c_at 16 d_rop m
 }
+## The numbers after a click on the eye's view (u, v): walking by
+## yourself, the click stops you where you are (F45: with the pointer
+## locked every click is straight ahead); standing, you walk to where
+## its line of sight meets the ground.
+h:p_ressed := { n uv ->
+  0.0 < 16 s_elect n ? (15 t_ake n) c_at 0.0 c_at 16 d_rop n
+  n h:t_oward n h:s_ight uv
+}
 ## The numbers going by themselves to a place (x, y), or as they were
 ## when there is none (a click off the board).
 h:t_oward := { n xy ->
@@ -230,10 +238,14 @@ h:a_im := { d ->
   a > 0.0 ? t
   t + sign * p_i @
 }
-## The numbers after the pointer has gone dx, dy pixels: the head turns.
+## The numbers after the pointer has gone dx, dy pixels: the head
+## turns. Turning more than the mouse's shake (h:shake pixels) ends a
+## walk a click began, so the head is yours again (F45).
+h:shake := 2.0
 h:l_ook := { n d ->
   pitch := -60.0 m_ax 60.0 m_in (4 s_elect n) - 0.15 * 2 s_elect d
-  (2 t_ake n) c_at ((3 s_elect n) + 0.003 * f_irst d) c_at pitch c_at 4 d_rop n
+  going := (16 s_elect n) * f_loat h:shake >= a_bs f_irst d
+  (2 t_ake n) c_at ((3 s_elect n) + 0.003 * f_irst d) c_at pitch c_at (11 t_ake 4 d_rop n) c_at going c_at 16 d_rop n
 }
 ## The numbers after s seconds: turned and moved by what is held. A
 ## run is twice a walk, and a Thief's (run, its share more) faster.
@@ -535,7 +547,7 @@ l:s_tep := { (zone, stage, n, kept) e ->
   e sm:i_s "tick" ? (zone, stage, n, kept) h:t_ick 0.001 * f_loat sm:m_illis e
   e sm:i_s "move" ? (zone, stage, n h:l_ook at, kept)
   e sm:i_s "click" ? (zone, stage, n h:t_oward h:m_iddle stage vw:t_ile 2 t_ake at, kept)
-  e sm:i_s "down" ? (zone, stage, n h:t_oward n h:s_ight 2 t_ake at, kept)
+  e sm:i_s "down" ? (zone, stage, n h:p_ressed 2 t_ake at, kept)
   (f_irst at) = 2.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 1.0), kept)
   (f_irst at) = 3.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 0.0), kept)
   (zone, stage, n, kept)

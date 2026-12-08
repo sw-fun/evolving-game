@@ -744,6 +744,36 @@ if (capture) {
   const img = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(root, "images/look/bridge-walk.png"), Buffer.from(img.data, "base64"));
 }
+// F45: the pointer held, a click is "down 0 0", straight ahead, and the
+// walker goes; a second click stops it. The pointer free and the
+// browser granting it, the click that takes it is only that: no walk.
+{
+  const rowOf = "Number((/^Row (\\d+)/.exec([...document.querySelectorAll('#flat svg text:not([text-anchor])')].map((x) => x.textContent).join(' ')) || [0, 0])[1])";
+  const downs = "window.game.said().filter((l) => l.startsWith('down ')).length";
+  const at = await page("(() => { const r = document.getElementById('view').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * 0.3]; })()");
+  const click = async () => { for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: at[0], y: at[1], button: "left", clickCount: 1 }); };
+  // the walk the click above began over first (a click during it would stop it)
+  for (let last = -1, row = await page(rowOf), i = 0; row !== last && i < 20; i++) { last = row; await sleep(700); row = await page(rowOf); }
+  const n = await page(downs);
+  await click();
+  check(await page(`window.game.said().filter((l) => l.startsWith('down ')).slice(${n}).join('|') === 'down 0.000 0.000'`), "the pointer held, a click on the view is told as its middle, the way you look");
+  const before = await page(rowOf);
+  check(await until(`${rowOf} > 0 && ${rowOf} < ${before}`, 5000), `and walks you on (row ${before} to ${await page(rowOf)})`);
+  await click();
+  await sleep(400);
+  const stopped = await page(rowOf);
+  await sleep(1200);
+  check(await page(rowOf) === stopped, `a second click stops the walk (row ${stopped}, then ${await page(rowOf)})`);
+  await page(`(() => {
+    window.held.by = null;
+    document.getElementById('stage').requestPointerLock = () => { window.held.by = document.getElementById('stage'); document.dispatchEvent(new Event('pointerlockchange')); return Promise.resolve(); };
+    return 1;
+  })()`);
+  const m = await page(downs);
+  await click();
+  await sleep(300);
+  check(await page(`${downs} === ${m} && window.held.by === document.getElementById('stage')`), "the pointer free, the click that takes it walks nowhere");
+}
 // Back on the map (the loop's leave, as the Map button and Esc give
 // it), the pointer is free: the map is not a view through your eyes, so
 // a real click on it acts with no Esc first (F26). Here the speaker on

@@ -37,14 +37,15 @@ what is the game's to say, not a page's. `roam.xtl` is it scripted and
 `explore.xtl` played.
 
 A click on the ground walks you there by yourself: you face it and
-walk until you are there, a wall or the river stops you, or a key
-walks or turns you. On the flat picture the click is `click X Y` (a
+walk until you are there, a wall or the river stops you, a key walks
+or turns you, you turn with the mouse, or you click again. On the flat picture the click is `click X Y` (a
 point of the picture: the tile under it); on the 3D view, seen through
 your eyes, it is `down U V`, where on the view from its middle (U
 right, V down, in the view's heights), and you walk to where that line
-of sight meets the ground. The first click there also takes the
-pointer, so the mouse looks round (Esc lets it go); a click then is
-`down 0 0`, the way you look. Whatever is shown next that is not seen
+of sight meets the ground. The first click there only takes the
+pointer, so the mouse looks round (Esc lets it go; where the browser
+refuses the pointer, that click walks); a click then is `down 0 0`,
+the way you look. Whatever is shown next that is not seen
 through your eyes (a map, a menu, a card) lets the pointer go, so the
 mouse works there at once. `pointer.xtl` shows it on the long bridge.
 

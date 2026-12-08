@@ -55,3 +55,20 @@ rm:p_lace u:e_nd (e_nclose "down -0.5 0.1") c_at u:t_icks 200
 # A walking key takes over: W down after the click walks you straight
 # on as long as it is held, and the click is forgotten.
 rm:p_lace u:e_nd "down 0 0.05" "choose 2 87" c_at (u:t_icks 10) c_at (e_nclose "choose 3 87") c_at u:t_icks 100
+
+# Stopping a walk a click began (F45): any click on the view while you
+# walk by yourself stops you where you are (the pointer locked, every
+# click is "down 0 0", straight ahead; a second click is the way to
+# stop).
+rm:p_lace u:e_nd (e_nclose "down 0 0") c_at (u:t_icks 20) c_at (e_nclose "down 0 0") c_at u:t_icks 100
+# Turning with the mouse stops it too, and you face the way you turned
+# (the walk no longer holds your head to its way)...
+turned := u:e_nd (e_nclose "down 0 0") c_at (u:t_icks 20) c_at (e_nclose "move 300 0") c_at u:t_icks 100
+rm:p_lace turned
+vw:c_aption rm:v_iew turned
+# ... but the mouse's little shake (a pixel or two) does not.
+rm:p_lace u:e_nd (e_nclose "down 0 0") c_at (u:t_icks 20) c_at (e_nclose "move 1 0") c_at u:t_icks 300
+# A turning key stops it (Left, here, tapped); Shift, running, does
+# not.
+rm:p_lace u:e_nd (e_nclose "down 0 0") c_at (u:t_icks 20) c_at "choose 2 37" "choose 3 37" c_at u:t_icks 100
+rm:p_lace u:e_nd (e_nclose "down 0 0") c_at (u:t_icks 20) c_at (e_nclose "choose 2 16") c_at u:t_icks 300

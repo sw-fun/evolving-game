@@ -358,14 +358,22 @@ window.addEventListener('blur', () => [...held].forEach(release));
 // game as "down U V", where on the view it was from its middle (U right,
 // V down, in the view's heights; 0 0 with the pointer locked, the middle);
 // the first takes the pointer (Esc gives it back), and its movement is
-// told to the game.
+// told to the game. The click that takes the pointer is only that (F45:
+// it used to walk you too); where the browser refuses the pointer, that
+// click is told after all, so a click with the pointer free still walks.
+let refused = '';
+const refuse = () => { if (refused) feed(refused); refused = ''; };
+document.addEventListener('pointerlockchange', () => { refused = ''; });
+document.addEventListener('pointerlockerror', refuse);
 el('stage').addEventListener('click', (e) => {
   if (!eyed || !solid || e.target.closest?.('.sound')) return;
   const r = view.getBoundingClientRect(), locked = !!document.pointerLockElement;
   const u = locked ? 0 : (e.clientX - r.left - r.width / 2) / r.height;
   const v = locked ? 0 : (e.clientY - r.top - r.height / 2) / r.height;
-  feed(`down ${u.toFixed(3)} ${v.toFixed(3)}`);
-  if (!locked) el('stage').requestPointerLock?.();
+  const told = `down ${u.toFixed(3)} ${v.toFixed(3)}`;
+  if (locked || !el('stage').requestPointerLock) { feed(told); return; }
+  refused = told;
+  el('stage').requestPointerLock()?.catch?.(refuse);
 });
 document.addEventListener('mousemove', (e) => {
   if (document.pointerLockElement !== el('stage')) return;

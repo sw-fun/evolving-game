@@ -626,10 +626,15 @@ defaults drawn from the repositories above.
   on, at most 40 tiles away; on the flat picture a click is the usual
   `click X Y`, the tile under it. You face the place and walk at your
   speed (Shift runs) until you are there, a wall or the river stops
-  you, or a walking or turning key goes down. The first click on the
-  3D view also takes the pointer (look round, Esc lets it go), so the
-  next click walks the way you look. Every walk on foot (`roam`) has
-  it. Proven by `games/walk/pointer.xtl` and the browser test.
+  you, a walking or turning key goes down, the mouse turns you (more
+  than its shake, 2 pixels), or a second click comes (feedback F45:
+  with the pointer locked every click is straight ahead, so the walk
+  had no end but a key, and it held your head to its way). The first
+  click on the 3D view only takes the pointer (look round, Esc lets it
+  go; F45: it used to walk you too); where the browser refuses the
+  pointer, that click walks after all. The next click walks the way
+  you look. Every walk on foot (`roam`) has it. Proven by
+  `games/walk/pointer.xtl` and the browser test.
 
 - D34. Attacking on foot keeps to the road (feedback F20:
   in the winter camp and on the battlefield on foot you could walk
@@ -977,7 +982,8 @@ defaults drawn from the repositories above.
   new: what is shown is still the program's. Headless Chrome refuses a
   pointer lock, so the browser test stands in for the browser's lock
   and checks the page keeps it through the walk's ticks and lets it go
-  on the map.
+  on the map; and, granting it, that the click that takes the pointer
+  walks nowhere (F45).
 - D46. A dark place's light may be lifted, as scenario data
   (feedback F27, F9 again: the hill fort too dark, its path barely
   seen; the storm bridge darker than the snow one). A scenario says
