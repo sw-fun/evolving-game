@@ -1,8 +1,9 @@
 number = 59
 slug = "feedback-troll-grandpa"
-status = "in-progress"
+status = "completed"
 description = "F60 (feedback of 2026-12-03): in the bridge troll's talk, after asking whethe..."
 role = "production"
 context_files = []
 created_at = "2026-12-07T19:43:43"
-commits = []
+completed_at = "2026-12-08T09:23:26"
+commits = ["95cb96a4b89bd390bc13b2318dd54c41cb80ee76"]

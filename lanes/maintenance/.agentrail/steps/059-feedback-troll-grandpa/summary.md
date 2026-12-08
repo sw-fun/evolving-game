@@ -1,0 +1,1 @@
+F60 fixed in data: name-grandpa leads to a new node 'grandpa' offering the poem and the toll, not the question again. Red golden first in talk-check.xtl; other self-looping answers checked and kept (strategy retries). Gate ok. Not published (held with 052 and 058: headless Chrome blocks the full browser test).
