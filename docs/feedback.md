@@ -70,7 +70,7 @@ commit), won't fix (why), duplicate (of which).
 | F57 | 2026-12-03 | The storm bridge seems to have lost its storm: it looks like the summer bridge with another path. | triaged: a regression, or F9 (step 003) | 065 |
 | F58 | 2026-12-03 | The hill front's path ends at a wall with nothing behind it. | triaged | 066 |
 | F59 | 2026-12-03 | Tall towers hide the creeps behind them: towers drawn see-through on a key, or a zoom. | triaged | 071 |
-| F60 | 2026-12-03 | In the troll's talk, the answer about his grandpa stays offered on the next sets of answers, where it does nothing. | triaged | 059 |
+| F60 | 2026-12-03 | In the troll's talk, the answer about his grandpa stays offered on the next sets of answers, where it does nothing. | fixed (059): the question leads to a node of its own (troll.toml, node.grandpa: "Grubb would rather talk about Grubb."), offering the poem and the toll, not the question again. The talk's other answers that come back to their node (fewer coins, an insult, flattery, a bad poem) are retries his strategy answers, and stay. | 059 |
 | F61 | 2026-12-03 | The gate maze has no mouse support (the reporter does not expect it). | won't fix: holding a key to move (F52) answers the need | |
 | F62 | 2026-12-03 | The tents and the city's buildings have insides no one sees: doors, and chests inside some. | won't fix: the walker is kept out of them (F47, F12); the city's finds are F55 | |
 | F63 | 2026-12-03 | Praise: the summer siege plays well, close to finished; the gold picked up on the road makes it playable; the troll's four ways; the second maze's look and its chaser. | no action | |

@@ -105,9 +105,13 @@ _ := u:m_ind ("key 1" "key 1" "key 2" "key 2" "key 2" "key 2", poor)
 # Through, by flattery: not knowing his name, the poem of it is not an
 # answer...
 _ := u:s_ays ("key 2" "key 2", poor)
-# ...asked his name (and about Grandpa, which comes back to it), it is.
-_ := u:s_ays ("key 2" "key 1" "key 1" "key 2", poor)
-_ := u:e_nd ("key 2" "key 1" "key 1" "key 2" "key 1" "key space", poor)
+# ...asked his name, it is.
+_ := u:s_ays ("key 2" "key 1" "key 2", poor)
+# Asked about Grandpa, he would rather talk about Grubb: the question is
+# not offered again (F60: it came back to his name, the question still
+# there, leading nowhere), and the poem is still an answer.
+_ := u:s_ays ("key 2" "key 1" "key 1", poor)
+_ := u:e_nd ("key 2" "key 1" "key 1" "key 1" "key 1" "key space", poor)
 # Asked about the toll, he says it as it stands (nine: praising his
 # bridge lowered it).
 _ := u:s_ays ("key 2" "key 1" "key 3", poor)

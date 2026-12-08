@@ -36,7 +36,7 @@ ends = ["Grubb waves you over his bridge. The way is open.", "You climb out of t
 # a few coins if you have any). A line may show a measure of his:
 # {toll} is the toll in words, {Toll} the same capitalized, {toll-2}
 # two less.
-nodes = ["greet", "riddle", "riddle-2", "riddle-3", "riddle-4", "hard-1", "hard-2", "hard-3", "hard-4", "again", "haggle", "praise", "name", "poem", "angry"]
+nodes = ["greet", "riddle", "riddle-2", "riddle-3", "riddle-4", "hard-1", "hard-2", "hard-3", "hard-4", "again", "haggle", "praise", "name", "grandpa", "poem", "angry"]
 # His portrait (art/NAME, served from docs/images: the user's own
 # painting docs/images/bridge-troll.webp), and the nodes where he is
 # shown cross (tinted red, as when you have lost).
@@ -284,6 +284,12 @@ answers = "praise-who praise-poem praise-damp praise-sneak"
 [node.name]
 says = "The Stonebellies keep bridges. Grandpa kept a ford,|but nobody talks about Grandpa."
 answers = "name-grandpa name-poem name-toll"
+
+# Asked about Grandpa once, he would rather talk about Grubb: the
+# question is not offered again (a node of its own, not back to name).
+[node.grandpa]
+says = "Grubb would rather talk about Grubb."
+answers = "name-poem name-toll"
 
 [node.poem]
 says = "Grubb is listening. Make it rhyme. Grubb likes a rhyme."
@@ -575,7 +581,7 @@ tags = "sneak"
 [answer.name-grandpa]
 says = "What happened to Grandpa?"
 reply = "He slipped. Fords are slippery. That is why bridges."
-next = "name"
+next = "grandpa"
 tags = "ask"
 
 [answer.name-poem]

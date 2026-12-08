@@ -132,6 +132,12 @@ Grubb is listening. Make it rhyme. Grubb likes a rhyme.
   2. Oh bridge of stone, so fine, so wide, I'd pay to see the other side.
   3. Roses are red, the river is gray, please let me cross, I'm on my way.
   4. I am no poet. Ask me your riddle.
+The bridge troll. You carry no gold.
+You: What happened to Grandpa?
+He slipped. Fords are slippery. That is why bridges.
+Grubb would rather talk about Grubb.
+> 1. Grubb Stonebelly deserves a poem.
+  2. So, about this toll.
 outcome: won
   changes fact.troll-name 1
   changes fact.troll-way 1
