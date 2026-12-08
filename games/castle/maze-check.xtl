@@ -37,6 +37,27 @@ keys := wr:w_ay (maze, wr:o_ut maze)
 t_ally keys
 _ := u:s_ay wr:o_utcome u:p_lay (keys, maze)
 
+# A key held walks on (feedback F52, lib/Held): the page tells W as a
+# step ("key w") and as held ("choose 2 87") until it is let go
+# ("choose 3 87"). Nine keys along the way, a straight run of seven
+# steps lies ahead. From there: the steps to the way out and the
+# longest walk; after a tap (let go after 0.1 s), one step nearer; held
+# 1 s, five (the first, then one at 0.3 s and every 0.2 s after), as
+# five taps are; and a second after it is let go no step has come.
+u:w_alk := { (events, s) ->
+  0 = t_ally events ? s
+  e := sm:p_arse d_isclose f_irst events
+  u:w_alk (1 d_rop events, s wr:s_tep e)
+}
+u:h_eld := { ticks -> (e_nclose "key w") c_at (e_nclose "choose 2 87") c_at (ticks r_eshape e_nclose "tick 0.05") c_at e_nclose "choose 3 87" }
+run := u:w_alk (9 t_ake keys, maze)
+wr:l_engths run
+wr:l_engths u:w_alk (u:h_eld 2, run)
+held := u:w_alk (u:h_eld 20, run)
+wr:l_engths held
+(wr:l_engths held) m_atch wr:l_engths u:w_alk (5 r_eshape e_nclose "key w", run)
+(wr:l_engths held) m_atch wr:l_engths u:w_alk (20 r_eshape e_nclose "tick 0.05", held)
+
 # A light grows as you near the way out (feedback F15): a steady glow
 # over the view (never a flash), brighter the fewer steps from it, and
 # none farther than maze.toml's glow. Its opacity, and whether the

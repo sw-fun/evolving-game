@@ -1,0 +1,54 @@
+## Held: a walking key held down walks on (feedback F52). The page tells
+## a key as it goes down and comes up ("choose 2 CODE", "choose 3 CODE",
+## the key's number) besides the key itself ("key up"), which is the
+## first step; held, the key is taken again at a fixed pace through the
+## ticks (D6, D7): none for the first 0.3 s, so a tap is one step, then
+## one every 0.2 s until it is let go. A mode keeps a hold in its state,
+## gives it every event (hd:t_ake) and, when one more step has come due
+## (hd:d_ue), takes the held key's event (hd:k_ey) as it takes a key.
+## A hold is three numbers: the key's number (-1 none held), how long it
+## has been held in ms, and how many steps have come due since.
+## Import: "hd:" u_se< "Held"
+
+"sm:" u_se< "Sim"
+
+## The walking keys' numbers (the arrows, then W S A D) and their names
+## as the page tells them.
+h:codes := 38 40 37 39 87 83 65 68
+h:names := "up" "down" "left" "right" "w" "s" "a" "d"
+## How long a key is held before it walks on, and the time between its
+## steps after that, in ms.
+h:delay := 300.0
+h:pace := 200.0
+# :: Float
+## No key held.
+l:n_one := -1.0 0.0 0.0
+# :: Any a => Float -> (Char, Float, a) -> Float
+## A hold after an event: a walking key down is held from now; that key
+## up, none; a tick, held that much longer, and the steps due by then.
+l:t_ake := { h e ->
+  e sm:i_s "tick" ? h h:l_onger f_loat sm:m_illis e
+  n_ot e sm:i_s "choose" ? h
+  at := sm:n_umbers e
+  2 > t_ally at ? h
+  k := f_loor 2 s_elect at
+  ((f_irst at) = 2.0) & k m_ember? h:codes ? (f_loat k) c_at 0.0 0.0
+  ((f_irst at) = 3.0) & k = f_loor f_irst h ? l:n_one
+  h
+}
+## A hold held ms longer, with the steps due by then.
+h:l_onger := { h ms ->
+  (f_irst h) < 0.0 ? h
+  t := ms + 2 s_elect h
+  (f_irst h) c_at t c_at f_loat f_loor 0.0 m_ax 1.0 + (t - h:delay) / h:pace
+}
+# :: Float -> Float -> Int
+## How many steps came due between a hold and the next: before d_ue after.
+l:d_ue := { before after ->
+  was := 3 s_elect before
+  (f_irst before) != f_irst after ? f_loor 0.0 m_ax 3 s_elect after
+  f_loor 0.0 m_ax (3 s_elect after) - was
+}
+# :: Num a => a -> (Char, Float, Char)
+## The held key's event, to be taken again ("key up").
+l:k_ey := { h -> sm:p_arse "key " c_at d_isclose (1 m_ax h:codes i_ndexOf f_loor f_irst h) s_elect h:names }

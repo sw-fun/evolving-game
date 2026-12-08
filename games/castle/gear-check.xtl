@@ -26,7 +26,7 @@ u:o_f := { W name -> w_here (ec:a_live W) & (f_loor u:k_ind W) = f_irst kinds i_
 ## You.
 u:m_e := { W -> f_irst w_here 0 < u:p_layer W }
 ## A state with you set down at a point (row, column).
-u:p_ut := { (stage, (W, g, n, m, lv), gear) p -> (stage, (W u:s_etPos (u:m_e W, p), g, n, m, lv), gear) }
+u:p_ut := { (stage, (W, g, n, m, lv), gear, held) p -> (stage, (W u:s_etPos (u:m_e W, p), g, n, m, lv), gear, held) }
 ## The state after keys.
 u:k_eys := { s keys -> 'dp:l_egal 'dp:s_tatus 'dp:s_tep md:r_esult (keys, s) }
 ## How an outcome ended, and the world after it, a line a name.
@@ -39,7 +39,7 @@ u:a_fter := { outcome ->
 # A new dungeon: the gear of its map lies on its floor, a letter each
 # (how many of each kind: armor, kits, revives), and you carry none.
 start := dp:n_ew ("castle.toml", md:nothing, 1)
-(_, (W, _, _, _, _), _) := start
+(_, (W, _, _, _, _), _, _) := start
 '{ k -> t_ally W u:o_f d_isclose k } e_ach "armor" "kit" "revive"
 dp:g_ear start
 vw:c_aption dp:v_iew start
@@ -49,7 +49,7 @@ vw:c_aption dp:v_iew start
 armor := f_irst W u:o_f "armor"
 at := armor s_elect u:p_os W
 (_, took) := (start u:p_ut at - 0.0 1.0) u:k_eys 1 r_eshape e_nclose "key d"
-(_, (W2, _, _, _, _), _) := took
+(_, (W2, _, _, _, _), _, _) := took
 t_ally W2 u:o_f "armor"
 dp:g_ear took
 vw:c_aption dp:v_iew took
@@ -59,7 +59,7 @@ vw:c_aption dp:v_iew took
 # And a health kit and a revive the same way: one of each carried.
 kit := f_irst W2 u:o_f "kit"
 (_, kitted) := (took u:p_ut (kit s_elect u:p_os W2) - 0.0 1.0) u:k_eys 1 r_eshape e_nclose "key d"
-(_, (W3, _, _, _, _), _) := kitted
+(_, (W3, _, _, _, _), _, _) := kitted
 revive := f_irst W3 u:o_f "revive"
 (_, all) := (kitted u:p_ut (revive s_elect u:p_os W3) - 0.0 1.0) u:k_eys 1 r_eshape e_nclose "key d"
 dp:g_ear all
@@ -69,7 +69,7 @@ _ := u:a_fter dp:o_utcome all
 
 # Set down beside the way out, the step onto it wins: the gear comes
 # out with the gold and the experience, into the world.
-(_, (W4, _, _, _, _), _) := all
+(_, (W4, _, _, _, _), _, _) := all
 goal := f_irst w_here 0 < u:g_oal W4
 (_, out) := (all u:p_ut (goal s_elect u:p_os W4) - 0.0 1.0) u:k_eys 1 r_eshape e_nclose "key d"
 _ := u:a_fter dp:o_utcome out

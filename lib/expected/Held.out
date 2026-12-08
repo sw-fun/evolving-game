@@ -1,0 +1,4 @@
+l:n_one : Float
+l:t_ake : Any a => Float -> (Char, Float, a) -> Float
+l:d_ue : Float -> Float -> Int
+l:k_ey : Num a => a -> (Char, Float, Char)

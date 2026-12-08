@@ -104,7 +104,10 @@ the next. This is the game the others are parts of.
   seed among the open blocks at least half the longest walk from the
   start, so a maze is not always as long as it can be, and a steady
   light grows over the view as you near it (from `glow` steps away in
-  `maze.toml`). The ends of its dead ends hold gold, gear, or a giant
+  `maze.toml`). In it and in the dungeon a key held goes on: a tap is
+  one step or turn, and held, the key is taken again after 0.3 s and
+  every 0.2 s until it is let go (`lib/Held.xtl`). The ends of its
+  dead ends hold gold, gear, or a giant
   rat that drives you a step back, or a token (a tower-wright's: a
   free tower in your next Castle Defense; a recruiter's: a free creep
   in your next siege), dealt from the deck in `maze.toml`;

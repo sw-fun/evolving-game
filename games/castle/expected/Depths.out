@@ -1,9 +1,9 @@
 l:mode : Char
 l:help : Char
-l:n_ew : (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float)
-l:s_tep : (Any a, Num b, Any c) => (a, (Float, Int, b, Char, Int), Float) -> (Char, c, Char) -> (a, (Float, Int, b, Char, Int), Float)
-l:g_ear : (Any a, Any b, Any c) => (a, b, c) -> c
+l:n_ew : (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float, Float)
+l:s_tep : (Any a, Num b) => (a, (Float, Int, b, Char, Int), Float, Float) -> (Char, Float, Char) -> (a, (Float, Int, b, Char, Int), Float, Float)
+l:g_ear : (Any a, Any b, Any c, Any d) => (a, b, c, d) -> c
 l:l_egal : Any a => a -> Box Char
-l:s_tatus : (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f), g) -> Int
-l:v_iew : (Any a, Num b) => (a, (Float, Int, Int, Char, Int), b) -> (a, Box Char, Box Char, Float, Char)
-l:o_utcome : (Any a, Num b, Any c, Any d) => (a, (b, Int, Int, c, d), Float) -> (Int, (Box Char, Int), (Box Char, Int))
+l:s_tatus : (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h) => (a, (b, c, d, e, f), g, h) -> Int
+l:v_iew : (Any a, Num b, Any c) => (a, (Float, Int, Int, Char, Int), b, c) -> (a, Box Char, Box Char, Float, Char)
+l:o_utcome : (Any a, Num b, Any c, Any d, Any e) => (a, (b, Int, Int, c, d), Float, e) -> (Int, (Box Char, Int), (Box Char, Int))

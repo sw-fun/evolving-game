@@ -626,3 +626,19 @@ w:g_ate turned
 (w:d_raw w:t_urned turned) m_atch w:d_raw plain
 round := vg:b_ehind (turned, 7, 35.0, 21.0, -1.0)
 0.000001 > 'm_ax r_/ a_bs r_avel ((2 t_ake_2 round) + 2 t_ake_2 here) - (s_hape 2 t_ake_2 here) r_eshape 20.0 20.0
+
+# Held: a walking key held down (its "choose 2 CODE", let go at "choose
+# 3 CODE") walks on at a fixed pace through the ticks: none due for
+# 0.3 s (a tap is the key's own one step), then one every 0.2 s; let go,
+# none held. A key that does not walk (Enter, 13) is not held, and
+# another key let go keeps it held. hd:k_ey is the step to take again.
+"hd:" u_se< "Held"
+none := hd:n_one
+up := none hd:t_ake sm:p_arse "choose 2 38"
+up
+u:a_fter := { (h, n) -> h hd:t_ake sm:t_ick 0.05 * f_loat n }
+'{ n -> 3 s_elect u:a_fter (up, n) } e_ach 1 5 6 9 10 14
+sm:l_ine hd:k_ey up
+none hd:t_ake sm:p_arse "choose 2 13"
+(u:a_fter (up, 7)) hd:t_ake sm:p_arse "choose 3 38"
+(u:a_fter (up, 7)) hd:t_ake sm:p_arse "choose 3 87"

@@ -2172,6 +2172,19 @@ defaults drawn from the repositories above.
   show it. Proven by `lib/test.xtl` (the frame, the red words, nothing
   at 0), `games/walk/camp.xtl` (a tick after the hit, and 12 ticks on)
   and the browser test.
+- D77. A key held goes on in the gate maze and the dungeon (feedback
+  F52: every step was a key pressed again). The page already tells a
+  key going down and up ("choose 2 CODE", "choose 3 CODE") besides the
+  key itself, the first step. lib/Held keeps the walking key held (its
+  number, how long, how many steps have come due) and, through the
+  tick events (D6, D7: never the clock), takes it again after 0.3 s
+  and every 0.2 s until it is let go, so a tap is still one step and
+  1 s held is five. Each mode keeps a hold in its state and takes
+  "tick S" and "choose A N". The gate maze's mouse (F61) is not added:
+  holding a key answers the need. Proven by `lib/test.xtl`,
+  `games/castle/maze-check.xtl` (a tap, 1 s held as five taps, none
+  after it is let go), `finds-check.xtl` (the dungeon's turns) and the
+  browser test (a real arrow held while ticks are fed).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

@@ -13,6 +13,7 @@
 "ec:" u_se< "Ecs"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
+"st:" u_se< "Strings"
 "t:" u_se< "Text"
 "vw:" u_se< "View"
 "wr:" u_se< "Warren"
@@ -27,11 +28,11 @@ u:o_f := { W name -> w_here (ec:a_live W) & (f_loor u:k_ind W) = f_irst kinds i_
 ## You.
 u:m_e := { W -> f_irst w_here 0 < u:p_layer W }
 ## A dungeon with you set down at a point (row, column).
-u:p_ut := { (stage, (W, g, n, m, lv), gear) p -> (stage, (W u:s_etPos (u:m_e W, p), g, n, m, lv), gear) }
+u:p_ut := { (stage, (W, g, n, m, lv), gear, held) p -> (stage, (W u:s_etPos (u:m_e W, p), g, n, m, lv), gear, held) }
 ## A dungeon after keys.
 u:k_eys := { s keys -> 'dp:l_egal 'dp:s_tatus 'dp:s_tep md:r_esult (keys, s) }
 ## The dungeon's world.
-u:e_nts := { (_, (W, _, _, _, _), _) -> W }
+u:e_nts := { (_, (W, _, _, _, _), _, _) -> W }
 ## How many tokens of a tower and of a creep lie on a dungeon's floor.
 u:t_okens := { s -> (t_ally (u:e_nts s) u:o_f "tower") c_at t_ally (u:e_nts s) u:o_f "creep" }
 ## A dungeon with you set beside the first of a kind and stepped onto
@@ -80,7 +81,7 @@ both := tower u:o_nto "creep"
 dp:g_ear both
 vw:c_aption dp:v_iew both
 # Out by the way out: both come into the world, as gear.
-(_, (W, _, _, _, _), _) := both
+(_, (W, _, _, _, _), _, _) := both
 goal := f_irst w_here 0 < u:g_oal W
 (_, out) := (both u:p_ut (goal s_elect u:p_os W) - 0.0 1.0) u:k_eys 1 r_eshape e_nclose "key d"
 dungeon := dp:o_utcome out
@@ -123,3 +124,25 @@ vw:c_aption df:v_iew built
 # world's.
 (_, ended) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (("key 1" "choose 6 16" "key space" "key space" "key space" "key space" "key space") c_at 1600 r_eshape e_nclose "tick 0.05", start)
 (world md:a_fter df:o_utcome ended) md:g_et "gear.free-tower"
+
+# In the dungeon a key held walks on too (feedback F52, lib/Held): a
+# tap (let go after 0.1 s) is one turn; D held 1 s, five turns (the
+# first, then one at 0.3 s and every 0.2 s after), as five taps are; a
+# second after it is let go, no more.
+u:c_rawl := { (events, s) ->
+  0 = t_ally events ? s
+  e := sm:p_arse d_isclose f_irst events
+  u:c_rawl (1 d_rop events, s dp:s_tep e)
+}
+u:h_eld := { ticks -> (e_nclose "key d") c_at (e_nclose "choose 2 68") c_at (ticks r_eshape e_nclose "tick 0.05") c_at e_nclose "choose 3 68" }
+u:t_urns := { s ->
+  c := vw:c_aption dp:v_iew s
+  q := (-1 + f_irst "turns" st:f_ind c) d_rop c
+  (f_irst "." st:f_ind q) t_ake q
+}
+cave := dp:n_ew (file, md:nothing, 1)
+u:t_urns u:c_rawl (u:h_eld 2, cave)
+long := u:c_rawl (u:h_eld 20, cave)
+u:t_urns long
+(dp:v_iew long) m_atch dp:v_iew u:c_rawl (5 r_eshape e_nclose "key d", cave)
+(u:t_urns long) m_atch u:t_urns u:c_rawl (20 r_eshape e_nclose "tick 0.05", long)

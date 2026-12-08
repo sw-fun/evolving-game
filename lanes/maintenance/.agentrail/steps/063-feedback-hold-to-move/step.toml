@@ -1,6 +1,6 @@
 number = 63
 slug = "feedback-hold-to-move"
-status = "pending"
+status = "in-progress"
 description = "F52 (feedback of 2026-12-03): in the gate maze and the dungeon an arrow key m..."
 role = "production"
 context_files = []

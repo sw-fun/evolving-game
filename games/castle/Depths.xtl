@@ -13,11 +13,13 @@
 ## spends it) and a free creep in the next siege (gear.free-creep).
 ##
 ## The state is (stage, the dungeon's own state, the gear carried:
-## armor, health kits, revives, free towers, free creeps).
+## armor, health kits, revives, free towers, free creeps; the walking
+## key held: lib/Held).
 ## Import: "dp:" u_se< "Depths"
 
 "cr:" u_se< "Crawl"
 "ec:" u_se< "Ecs"
+"hd:" u_se< "Held"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
 "t:" u_se< "Text"
@@ -38,25 +40,33 @@ h:found := "You pick up armor, worn in the next siege. " "You pick up a health k
 l:mode := "dungeon"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nA is armor, H a health kit, R a revive: gear for the next siege, brought out when you find the way out.\nT is a free tower in your next defense, C a free creep in your next siege.\nEsc or the Map button leaves it."
+l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step; held, you walk on. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nA is armor, H a health kit, R a revive: gear for the next siege, brought out when you find the way out.\nT is a free tower in your next defense, C a free creep in your next siege.\nEsc or the Map button leaves it."
 
-# :: (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float)
+# :: (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float, Float)
 ## A new dungeon, from the program's seed, no gear carried.
-l:n_ew := { (file, world, seed) -> (md:s_tage file, cr:n_ew seed, 0.0 0.0 0.0 0.0 0.0) }
+l:n_ew := { (file, world, seed) -> (md:s_tage file, cr:n_ew seed, 0.0 0.0 0.0 0.0 0.0, hd:n_one) }
 ## The step a key asks for (row, column), or none.
 h:w_ay := { e ->
   k := ("UP" "DOWN" "LEFT" "RIGHT" "w" "s" "a" "d") i_ndexOf e_nclose sm:o_ld e
   f_loat ((1 + (k - 1) m_od 4) s_elect 4 2 r_eshape -1 0 1 0 0 -1 0 1) * k <= 8
 }
-# :: (Any a, Num b, Any c) => (a, (Float, Int, b, Char, Int), Float) -> (Char, c, Char) -> (a, (Float, Int, b, Char, Int), Float)
+# :: (Any a, Num b) => (a, (Float, Int, b, Char, Int), Float, Float) -> (Char, Float, Char) -> (a, (Float, Int, b, Char, Int), Float, Float)
 ## The state after an event: a key is a turn (you, then the monsters),
 ## then the gear where you stand is picked up.
-l:s_tep := { (stage, c, carried) e ->
-  n_ot e sm:i_s "key" ? (stage, c, carried)
-  0 < cr:s_tatus c ? (stage, c, carried)
-  0.0 = '+ r_/ a_bs h:w_ay e ? (stage, c, carried)
+l:s_tep := { (stage, c, carried, held) e ->
+  e sm:i_s "key" ? (stage, c, carried, held) h:w_alk e
+  now := held hd:t_ake e
+  0 = held hd:d_ue now ? (stage, c, carried, now)
+  (stage, c, carried, now) h:w_alk hd:k_ey now
+}
+## The state after a key: a step a turn, the gear where you stand
+## picked up; not once the dungeon is over, nor for a key that is no
+## step.
+h:w_alk := { (stage, c, carried, held) e ->
+  0 < cr:s_tatus c ? (stage, c, carried, held)
+  0.0 = '+ r_/ a_bs h:w_ay e ? (stage, c, carried, held)
   (moved, got) := h:p_ickUp c cr:t_urn h:w_ay e
-  (stage, moved, carried + got)
+  (stage, moved, carried + got, held)
 }
 ## The gear where you stand picked up: (the dungeon's state with it gone
 ## and what was found said, how many of each kind were picked up).
@@ -82,31 +92,31 @@ h:b_and := { svg (a, kits, r, t, c) ->
   band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"38\" fill=\"#e9ecef\">Gear for the next siege: armor {a} (A), health kits {kits} (H), revives {r} (R), free towers {t} (T), free creeps {c} (C)</text>"
   (((f_irst at) - 1) t_ake svg) c_at taller c_at (-6 d_rop ((f_irst at) + (t_ally frame) - 1) d_rop svg) c_at band c_at "</svg>"
 }
-# :: (Any a, Any b, Any c) => (a, b, c) -> c
+# :: (Any a, Any b, Any c, Any d) => (a, b, c, d) -> c
 ## The gear carried: armor, health kits, revives, free towers, free
 ## creeps.
-l:g_ear := { (_, _, carried) -> carried }
+l:g_ear := { (_, _, carried, _) -> carried }
 # :: Any a => a -> Box Char
 ## The events it takes.
-l:l_egal := { s -> "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" }
-# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g) => (a, (b, c, d, e, f), g) -> Int
+l:l_egal := { s -> "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "tick S" "choose A N" }
+# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h) => (a, (b, c, d, e, f), g, h) -> Int
 ## Won on the way out; lost when beaten; playing until then.
-l:s_tatus := { (_, c, _) -> 1 = cr:s_tatus c ? md:won; 2 = cr:s_tatus c ? md:lost; md:playing }
-# :: (Any a, Num b) => (a, (Float, Int, Int, Char, Int), b) -> (a, Box Char, Box Char, Float, Char)
+l:s_tatus := { (_, c, _, _) -> 1 = cr:s_tatus c ? md:won; 2 = cr:s_tatus c ? md:lost; md:playing }
+# :: (Any a, Num b, Any c) => (a, (Float, Int, Int, Char, Int), b, c) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the dungeon's own picture, and how you stand, the gear
 ## carried and what just happened.
-l:v_iew := { (stage, c, carried) ->
+l:v_iew := { (stage, c, carried, _) ->
   (_, _, _, said, _) := c
   y := cr:y_ou c
   (a, kits, r, t, k) := (f_loor f_irst carried, f_loor 2 s_elect carried, f_loor 3 s_elect carried, f_loor 4 s_elect carried, f_loor 5 s_elect carried)
   vw:d_ark vw:d_rawn (stage, (cr:d_raw c) h:b_and (a, kits, r, t, k), (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. Gear: armor {a}, health kits {kits}, revives {r}, free towers {t}, free creeps {k}. ") c_at said)
 }
-# :: (Any a, Num b, Any c, Any d) => (a, (b, Int, Int, c, d), Float) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num b, Any c, Any d, Any e) => (a, (b, Int, Int, c, d), Float, e) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: the gold found comes with you, and experience, and the
 ## gear picked up (added to what the world holds; a kind none of which
 ## was found is not named); beaten, nothing does.
 l:o_utcome := { s ->
-  (_, c, carried) := s
+  (_, c, carried, _) := s
   n_ot md:won = l:s_tatus s ? (l:s_tatus s, md:nothing, md:nothing)
   some := w_here carried > 0.0
   rewards := ((some s_elect h:names, f_loor some s_elect carried) md:m_erge md:nothing) md:s_et ("resource.gold", 2 s_elect cr:y_ou c)

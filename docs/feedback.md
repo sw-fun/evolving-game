@@ -62,7 +62,7 @@ commit), won't fix (why), duplicate (of which).
 | F49 | 2026-12-03 | The towers' shots have no sound. | triaged | 071 |
 | F50 | 2026-12-03 | In the winter siege the creeps can be sent either way at a fork, but this was found only by accident: arrows at the forks, or carts on both sides. | triaged | 067 |
 | F51 | 2026-12-03 | The long bridge seems longer again. | as designed (058): the map (30 rows by 21) and the speed (2.5 tiles a second) are the same as when the bridge was made; the drift of F45 made it feel longer. | 058 |
-| F52 | 2026-12-03 | In the gate maze and the dungeon an arrow key must be pressed for every step; holding it should keep moving. | triaged | 063 |
+| F52 | 2026-12-03 | In the gate maze and the dungeon an arrow key must be pressed for every step; holding it should keep moving. | fixed (063, D77): a key held is taken again after 0.3 s and every 0.2 s through the ticks (lib/Held); a tap is still one step | 063 |
 | F53 | 2026-12-03 | The gate maze's finds are colored dots: shapes instead, and sounds of their own. | triaged | 070 |
 | F54 | 2026-12-03 | The fields are still dark: a lantern lighting the near walls, and a key to call the lightning a few times. | triaged | 068 |
 | F55 | 2026-12-03 | The city is always the same map: a new one each game, shortcuts, hidden finds, dogs and rats. | triaged | 069 |
@@ -71,6 +71,6 @@ commit), won't fix (why), duplicate (of which).
 | F58 | 2026-12-03 | The hill front's path ends at a wall with nothing behind it. | triaged | 066 |
 | F59 | 2026-12-03 | Tall towers hide the creeps behind them: towers drawn see-through on a key, or a zoom. | triaged | 071 |
 | F60 | 2026-12-03 | In the troll's talk, the answer about his grandpa stays offered on the next sets of answers, where it does nothing. | fixed (059): the question leads to a node of its own (troll.toml, node.grandpa: "Grubb would rather talk about Grubb."), offering the poem and the toll, not the question again. The talk's other answers that come back to their node (fewer coins, an insult, flattery, a bad poem) are retries his strategy answers, and stay. | 059 |
-| F61 | 2026-12-03 | The gate maze has no mouse support (the reporter does not expect it). | won't fix: holding a key to move (F52) answers the need | |
+| F61 | 2026-12-03 | The gate maze has no mouse support (the reporter does not expect it). | won't fix: holding a key to move (F52) answers the need | 063 |
 | F62 | 2026-12-03 | The tents and the city's buildings have insides no one sees: doors, and chests inside some. | won't fix: the walker is kept out of them (F47, F12); the city's finds are F55 | 061 |
 | F63 | 2026-12-03 | Praise: the summer siege plays well, close to finished; the gold picked up on the road makes it playable; the troll's four ways; the second maze's look and its chaser. | no action | |
