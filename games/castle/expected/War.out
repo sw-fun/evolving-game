@@ -4,3 +4,5 @@ l:h_older : Num a => (Box Char, a) -> (a, Char) -> a
 l:h_olders : (Char, (Box Char, Int)) -> Int -> Int
 l:r_ecord : (Char, (Box Char, Int)) -> (Int, Int) -> (Box Char, Int)
 l:s_core : (Char, (Box Char, Int)) -> Int
+l:t_arget : (Char, (Box Char, Int)) -> Int
+l:a_rmed : (Any a, Num b) => (a, (Box Char, b)) -> b -> (Box Char, b)

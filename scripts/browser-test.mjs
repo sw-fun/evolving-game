@@ -912,6 +912,15 @@ await page("window.game.feed('key 3'), 1");
 check((await caption()).startsWith("The scoreboard.") && (await caption()).includes("The Lowlands, your kingdom") && (await caption()).includes("Blue-blood the Pure") && await page("document.querySelectorAll('#flat svg#scoreboard g.banner, #flat svg #scoreboard g.banner').length === 2"), `the home's Scoreboard shows the war, a banner for each kingdom (${(await caption()).slice(0, 60)})`);
 await page("window.game.feed('key b'), 1");
 check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood"), "and B goes home again");
+// A match against the AI (plan D74): the scoreboard's M is the Craggy
+// Coast's turn, a siege of the summer bridge against its waves; left,
+// home again.
+await page("window.game.feed('key 3'), 1");
+check((await caption()).includes("M: a match, the AI's turn."), `the scoreboard offers a match (${(await caption()).slice(-60)})`);
+await page("window.game.feed('key m'), 1");
+check((await caption()).includes("wave 0 of 5"), `M: the AI besieges the summer bridge, you defend (${(await caption()).slice(0, 60)})`);
+await page("window.game.feed('choose 0 0'), 1");
+check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood"), "and left, home again");
 await page("window.game.feed('key 4'), 1");
 check((await caption()).startsWith("The market"), `the home's Market goes to the market (${(await caption()).slice(0, 40)})`);
 await page("window.game.feed('key b'), 1");

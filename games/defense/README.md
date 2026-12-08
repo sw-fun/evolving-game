@@ -109,6 +109,17 @@ and the creeps' costs and damage for each calling, the first level of
 each side won by every calling, and Castle Defense with nothing built
 lost by every calling, at level 1 and at the cap.
 
+## Against the AI
+
+In a match against the AI (the castle's scoreboard, M), the other side
+of a siege is the AI's plan instead of the written one
+([`Opponent.xtl`](Opponent.xtl)), written from a seed as the level
+begins (the world's `match.ai`), with the written side's means: when
+you defend, as many waves as written, each worth the same bounties,
+of the kinds it chooses; when you attack, the written defender's
+towers, in its order, each on the open ground that reaches the most of
+the road. The rules are the same.
+
 ## The other side: Storm the Bridge
 
 The same battlefield played as the besieger, the mode `attack`

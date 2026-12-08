@@ -1,8 +1,8 @@
 l:mode : Char
 l:help : Char
 l:n_ew : (Any a, Num b, Num c) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int), c)
-l:s_tep : (Any a, Any b, Num c, Any d, Any e) => (a, b, c) -> (Char, d, e) -> (a, b, c)
+l:s_tep : (Any a, Any b, Num c, Any d) => (a, b, c) -> (Char, d, Char) -> (a, b, c)
 l:l_egal : Any a => a -> Box Char
 l:s_tatus : (Any a, Any b, Num c) => (a, b, c) -> Int
 l:v_iew : (Any a, Any c) => (a, (Box Char, Int, b), c) -> (a, Box Char, Box Char, Float, Char)
-l:o_utcome : Any a => a -> (Int, (Box Char, Int), (Box Char, Int))
+l:o_utcome : (Any a, Any b, Num c) => (a, b, c) -> (Int, (Box Char, Int), (Box Char, Int))

@@ -151,7 +151,7 @@ u:e_nter := { (save, start) ->
   go = 3 ? u:t_hen (world, 15)
   go = 5 ? u:t_hen (world, 19)
   go = 8 ? u:t_hen (world, (vn:n_ames file) i_ndexOf e_nclose "market")
-  go = 9 ? u:t_hen (world, (vn:n_ames file) i_ndexOf e_nclose "scoreboard")
+  go = 9 ? u:w_ar world
   go = 4 ? u:h_ome u:k_eep fr:o_ver world
   u:r_ound world
 }
@@ -159,6 +159,25 @@ u:e_nter := { (save, start) ->
 ## the war chest, 19, the market, 25, or the scoreboard, 26), then home
 ## again.
 u:t_hen := { (world, k) -> u:h_ome u:k_eep (world, k) u:a_fter u:v_isit (world, k) }
+## The scoreboard gone to from home, then home again; left for a match
+## (its outcome's match.go), the other kingdom's turn first.
+u:w_ar := { world ->
+  k := f_irst (vn:n_ames file) i_ndexOf e_nclose "scoreboard"
+  after := u:k_eep (world, k) u:a_fter u:v_isit (world, k)
+  1 > after md:g_et "match.go" ? u:h_ome after
+  u:h_ome u:k_eep u:t_urn after md:s_et ("match.go", 0)
+}
+## The other kingdom's turn of a match against the AI (War.xtl, plan
+## D74): the turns counted, and the place it besieges (wa:t_arget)
+## defended against its plan, played on the defender's side, the side
+## chosen kept; then the world after it, as any siege's.
+u:t_urn := { world ->
+  side := world md:g_et "session.side"
+  turn := (world md:s_et ("match.turn", 1 + world md:g_et "match.turn")) md:s_et ("session.side", 1)
+  k := wa:t_arget (file, turn)
+  k < 1 ? world
+  ((turn, k) u:a_fter u:v_isit (turn, k)) md:s_et ("session.side", side)
+}
 ## The front door again, at the profile's home (straight away: the
 ## front door itself ends the game when the events have ended).
 u:h_ome := { world -> u:d_oor (fr:m_igrate u:k_ept @) md:s_et ("front.home." c_at u:n_ame world, 1) }
@@ -216,13 +235,14 @@ u:d_own := { (world, k, path) ->
   heard u:a_lso 'dp:o_utcome u:h_eard (u:t_une ("dungeon", there)) 'dp:o_utcome 'dp:v_iew 'dp:l_egal 'dp:s_tatus 'dp:s_tep mu:p_lay dp:n_ew (file, there, k)
 }
 ## A venue played to its end in a world: its mode chosen by its kind;
-## every mode's outcome is the same kind of thing.
+## every mode's outcome is the same kind of thing. A siege in a match
+## is played against the AI's plan (wa:a_rmed).
 u:v_isit := { (world, k) ->
   kind := vn:k_ind (file, k)
   tune := u:t_une (kind, world)
   path := vn:s_cenario (file, k)
-  kind m_atch "defense" ? 'df:o_utcome u:h_eard tune 'df:o_utcome 'df:v_iew 'df:l_egal 'df:s_tatus 'df:s_tep mu:p_lay df:n_ew (path, world, k)
-  kind m_atch "attack" ? 'ak:o_utcome u:h_eard tune 'ak:o_utcome 'ak:v_iew 'ak:l_egal 'ak:s_tatus 'ak:s_tep mu:p_lay ak:n_ew (path, world, k)
+  kind m_atch "defense" ? 'df:o_utcome u:h_eard tune 'df:o_utcome 'df:v_iew 'df:l_egal 'df:s_tatus 'df:s_tep mu:p_lay df:n_ew (path, (file, world) wa:a_rmed k, k)
+  kind m_atch "attack" ? 'ak:o_utcome u:h_eard tune 'ak:o_utcome 'ak:v_iew 'ak:l_egal 'ak:s_tatus 'ak:s_tep mu:p_lay ak:n_ew (path, (file, world) wa:a_rmed k, k)
   (kind m_atch "roam") & 0 < t_ally ov:a_rt path ? u:c_ross (world, k, path)
   kind m_atch "roam" ? 'rm:o_utcome u:h_eard tune 'rm:o_utcome 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep mu:p_lay rm:n_ew (path, world, k)
   kind m_atch "maze" ? 'wr:o_utcome u:h_eard tune 'wr:o_utcome 'wr:v_iew 'wr:l_egal 'wr:s_tatus 'wr:s_tep mu:p_lay wr:n_ew (file, world, k)

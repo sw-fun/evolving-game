@@ -1,0 +1,80 @@
+## Opponent: the other kingdom's AI, as the plan it writes for a siege
+## of a match (plan D62, D74). In a match the other side of a siege is
+## the AI's, not the scenario's: you defending, the creeps it sends;
+## you attacking, the towers it builds. It writes its plan as the siege
+## begins, from a seed (lib/Rng), with the means the written side has,
+## and the siege is then played by the same rules as ever.
+## - Its towers (l:b_uilds): the written defender's towers, the same
+##   kinds (so the same gold), raised in an order the seed shuffles, at
+##   the written seconds; each on the open ground that reaches the most
+##   of the road (every open tile against every tile of the road: one
+##   table), one of the best three that the seed chooses, never where
+##   another stands.
+## - Its waves (l:w_aves): as many waves as written, each worth what the
+##   written wave is (the bounties of its enemies); each wave is of one
+##   kind the seed chooses, as many as its worth buys, at least one.
+## Import: "op:" u_se< "Opponent"
+
+"rg:" u_se< "Rng"
+"w:" u_se< "World"
+
+## The streams of chance (lib/Rng): the towers' order, the tiles chosen,
+## the waves' kinds.
+h:order := 1
+h:tiles := 2
+h:kinds := 3
+
+## The open ground of a map: a row a tile, its row and column.
+h:o_pen := { map ->
+  kinds := w:t_iles map
+  cols := 2 s_elect s_hape kinds
+  at := w_here 1 = r_avel kinds
+  o_\ (2 c_at t_ally at) r_eshape (1 + (at - 1) d_iv cols) c_at 1 + (at - 1) m_od cols
+}
+## How far every open tile is from every tile of the road: a row an
+## open tile, a column a tile of the road.
+h:f_ar := { (open, tiles) ->
+  dr := (f_loat f_irst_2 open) '- t_able f_loat f_irst_2 tiles
+  dc := (f_loat 2 s_elect_2 open) '- t_able f_loat 2 s_elect_2 tiles
+  ((dr * dr) + dc * dc) ^ 0.5
+}
+## The open tiles chosen, one a tower, in order: the next tower's on
+## one of the three tiles not yet chosen that reach the most of the
+## road within its range (the seed's choice; the first of equals first).
+h:p_lace := { (far, ranges, seed) chosen ->
+  i := 1 + t_ally chosen
+  i > t_ally ranges ? chosen
+  reach := '+ r_/_2 f_loat far <= i s_elect ranges
+  free := n_ot (r_ange t_ally reach) m_ember? chosen
+  best := g_rade -1.0 * (reach + 1.0) * f_loat free
+  pick := ((seed, h:tiles) rg:w_ords i) rg:b_elow 3 m_in '+ r_/ free
+  (far, ranges, seed) h:p_lace chosen c_at f_irst pick s_elect best
+}
+
+# :: (Any a, Num b, Any c, Num d) => ((a, b, c), d, Float, Float) -> Int -> Float
+## The AI's towers on a map whose road is the tiles given (a row a tile,
+## its row and column), each kind's range, and the written plan (a row
+## a tower: kind, row, column, second): its plan, the same rows.
+l:b_uilds := { (map, tiles, ranges, plan) seed ->
+  n := t_ally plan
+  kinds := (rg:o_rder (seed, h:order) rg:w_ords r_ange n) s_elect f_loor f_irst_2 plan
+  seconds := 4 s_elect_2 plan
+  open := h:o_pen map
+  at := (h:f_ar (open, tiles), kinds s_elect ranges, seed) h:p_lace 0 t_ake 0
+  o_\ (4 c_at n) r_eshape (f_loat kinds) c_at (f_loat at s_elect f_irst_2 open) c_at (f_loat at s_elect 2 s_elect_2 open) c_at (g_rade seconds) s_elect seconds
+}
+# :: Num a => (Float, a) -> Int -> Float
+## The AI's waves, from each kind's bounty and the written cast (a row
+## an enemy: kind, wave, place in the wave): its cast, the same rows.
+l:w_aves := { (bounty, cast) seed ->
+  kind := f_loor f_irst_2 cast
+  wave := f_loor 2 s_elect_2 cast
+  n := 'm_ax r_/ wave
+  worth := '{ v -> '+ r_/ 0.0 c_at (v = wave) r_eplicate kind s_elect bounty } e_ach r_ange n
+  pick := ((seed, h:kinds) rg:w_ords r_ange n) rg:b_elow t_ally bounty
+  count := 1 m_ax f_loor 0.5 + worth / pick s_elect bounty
+  kinds := count r_eplicate pick
+  waves := count r_eplicate r_ange n
+  place := (r_ange t_ally waves) - waves s_elect 0 c_at '+ s_\ count
+  f_loat o_\ (3 c_at t_ally kinds) r_eshape kinds c_at waves c_at place
+}

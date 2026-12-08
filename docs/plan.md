@@ -2070,6 +2070,45 @@ defaults drawn from the repositories above.
   castle's `play.in` (the scoreboard visited from home); the keys check
   and the monkey cover the mode.
 
+- D74. A match against the AI (D62's PvAI, "the AI plays the other
+  side's moves through the same rules (the attacker's sends, the
+  defender's builds), deterministic from a seed"; maintenance step 052,
+  as the user chose, 2026-12-07: the AI plans, then war turns):
+  - The AI writes its plan as a siege begins
+    (`games/defense/Opponent.xtl`), with the written side's means, and
+    the siege is then played by the same rules as ever. Its towers,
+    when you attack: the written defender's towers (the same kinds, so
+    the same gold) in an order the seed shuffles, at the written
+    seconds, each on the open ground reaching the most of the road
+    (every open tile against every road tile, one table), one of the
+    best three the seed chooses. Its waves, when you defend: as many
+    as written, each worth what the written wave is (its enemies'
+    bounties), of one kind the seed chooses, as many as that buys, at
+    least one. It does not yet react to your gear or calling, nor
+    change its plan as the siege goes.
+  - A match is the world's `match.turn`, the other kingdom's turns so
+    far (0: none). The scoreboard's M asks for one (its outcome's
+    `match.go`; it changed nothing before): the castle's program counts
+    the turn, and the AI besieges a place you hold (`wa:t_arget`): a
+    siege (a defense venue) of your lands, the turn's choice among
+    those you hold and have won; none won, the first you hold. You
+    defend it against its waves, on the defender's side whatever side
+    you chose (kept); then home.
+  - From the first turn on, every siege is against the AI's plan
+    (`wa:a_rmed`: the world the mode starts from has `match.ai`, the
+    seed, 1000 times the turn and the place; never kept). Before a
+    match, the written sides, as ever.
+  - In a match, a siege of your own lands lost is the place lost: the
+    other kingdom holds it (`war.held`), its banner on your map; won
+    again, it is yours. Out of a match a lost defense still loses no
+    place (D73). Starting over forgets the match with the war.
+  Proven by `games/castle/match-check.xtl` (the targets over turns, a
+  taken place passed over, the seed, the written and the AI's waves
+  and towers, the scoreboard's M, a match lost with no tower built and
+  the place taken, a match won with the defense golden's builds and
+  the place retaken) and the castle's `play.in` (a match from the
+  scoreboard).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

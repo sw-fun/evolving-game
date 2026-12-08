@@ -3,11 +3,13 @@
 ## of both kingdoms' lands it holds, the sieges it has won and lost,
 ## and its deeds, as the world says (War.xtl); the kingdom served is
 ## marked yours. It shows what the world says, as a page it draws
-## itself, and changes nothing. B or the space bar goes back.
+## itself. B or the space bar goes back, and changes nothing; M is a
+## match against the AI (plan D74): the other kingdom's turn, which the
+## castle's program plays (the outcome's match.go 1).
 ##
 ## The state is (stage, war, left): the war is the kingdoms (their
 ## file, read), the one served and the score (War.xtl's, four numbers
-## a kingdom); left is 1 once it is left.
+## a kingdom); left is 1 once it is left, 2 when left for a match.
 ## Import: "sb:" u_se< "Scoreboard"
 
 "kg:" u_se< "Kingdoms"
@@ -23,7 +25,7 @@
 l:mode := "scoreboard"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The scoreboard: the war of the two kingdoms. For each, the places it holds\n(of both kingdoms' lands), the sieges it has won and lost, and its deeds.\nB, or the space bar: back."
+l:help := "The scoreboard: the war of the two kingdoms. For each, the places it holds\n(of both kingdoms' lands), the sieges it has won and lost, and its deeds.\nM: a match against the AI: the other kingdom's turn, it besieges one of your places.\nB, or the space bar: back."
 
 ## What the score's four numbers are, as the page heads them.
 h:heads := "Places held" "Sieges won" "Sieges lost" "Deeds"
@@ -47,7 +49,7 @@ h:l_ine := { war k ->
   (war h:n_ame k) c_at " (" c_at (kg:f_ield (kingdoms, k, "king")) c_at @ f_ormat< "): places held {f_irst n}, sieges won {2 s_elect n}, sieges lost {3 s_elect n}, deeds {4 s_elect n}."
 }
 ## What the foot says.
-h:foot := "B or Space: back."
+h:foot := "M: a match, the AI's turn. B or Space: back."
 ## The caption: the war, each kingdom's line, the keys.
 h:c_aption := { war -> " " st:j_oin (e_nclose "The war of the two kingdoms.") c_at (e_nclose war h:l_ine 1) c_at (e_nclose war h:l_ine 2) c_at e_nclose h:foot }
 
@@ -55,16 +57,17 @@ h:c_aption := { war -> " " st:j_oin (e_nclose "The war of the two kingdoms.") c_
 ## The scoreboard for a world, the castle's file naming the kingdoms
 ## and the level maps.
 l:n_ew := { (file, world, seed) -> (md:s_tage file, (wa:k_ingdoms file, kg:o_f world, wa:s_core (file, world)), 0) }
-# :: (Any a, Any b, Num c, Any d, Any e) => (a, b, c) -> (Char, d, e) -> (a, b, c)
-## The state after an event: a key it takes goes back; anything else
-## changes nothing.
+# :: (Any a, Any b, Num c, Any d) => (a, b, c) -> (Char, d, Char) -> (a, b, c)
+## The state after an event: M leaves for a match; another key it
+## takes goes back; anything else changes nothing.
 l:s_tep := { (stage, war, left) e ->
+  (e sm:i_s "key") & "m" m_atch st:l_ower sm:t_ext e ? (stage, war, 2)
   e sm:i_s "key" ? (stage, war, 1)
   (stage, war, left)
 }
 # :: Any a => a -> Box Char
-## The events it takes: B and the space bar.
-l:l_egal := { s -> "key b" "key B" "key space" }
+## The events it takes: B, the space bar and M.
+l:l_egal := { s -> "key b" "key B" "key space" "key m" "key M" }
 # :: (Any a, Any b, Num c) => (a, b, c) -> Int
 ## Left once a key that goes back has been pressed; playing until then.
 l:s_tatus := { (_, _, left) -> 0 < left ? md:left; md:playing }
@@ -119,6 +122,10 @@ h:p_icture := { war ->
 ## What to show: the scoreboard's page, and its caption (the terminal's
 ## view): the war, each kingdom's line, the keys.
 l:v_iew := { (stage, war, _) -> vw:d_rawn (stage, h:p_icture war, h:c_aption war) }
-# :: Any a => a -> (Int, (Box Char, Int), (Box Char, Int))
-## The scoreboard changes nothing: it was looked at, and left.
-l:o_utcome := { s -> (md:left, md:nothing, md:nothing) }
+# :: (Any a, Any b, Num c) => (a, b, c) -> (Int, (Box Char, Int), (Box Char, Int))
+## Left: nothing changed; left for a match, the match asked for
+## (match.go 1, which the castle's program plays and clears).
+l:o_utcome := { (_, _, left) ->
+  left = 2 ? (md:left, md:nothing md:s_et ("match.go", 1), md:nothing)
+  (md:left, md:nothing, md:nothing)
+}

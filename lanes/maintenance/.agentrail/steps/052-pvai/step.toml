@@ -1,6 +1,6 @@
 number = 52
 slug = "pvai"
-status = "pending"
+status = "in-progress"
 description = "D62 step 5: PvAI: a match against the AI on the other kingdom over the same p..."
 role = "production"
 context_files = []

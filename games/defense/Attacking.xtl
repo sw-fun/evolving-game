@@ -53,6 +53,7 @@
 
 "cl:" u_se< "Calling"
 "md:" u_se< "Mode"
+"op:" u_se< "Opponent"
 "sm:" u_se< "Sim"
 "st:" u_se< "Strings"
 "vw:" u_se< "View"
@@ -173,7 +174,6 @@ l:n_ew := { (file, world, seed) ->
   stage := md:s_tage file
   towers := file h:t_able ("tower", "towers", "tower-fields", 2 3 4 5 6 7)
   enemies := (file, world) h:p_riced file h:t_able ("enemy", "enemies", "enemy-fields", 2 3 4 5 7)
-  plan := h:p_lan (file, map)
   need := file md:r_ule ("win", "through")
   need < 1.0 ? (file, "win") h:f_ail "how many must get through: \"through N\", N at least 1"
   gold := (file md:r_ule ("start", "gold")) m_ax f_loat world md:g_et "resource.gold"
@@ -181,15 +181,26 @@ l:n_ew := { (file, world, seed) ->
   cart < 1.0 ? (file, "start") h:f_ail "how many creeps the siege cart holds: \"cart N\", N at least 1"
   cheap := 'm_in r_/ 5 s_elect_2 enemies
   slots := f_loor cart
+  road := (file, seed) md:r_oads slots
+  plan := (map, road, towers, world) h:d_efender h:p_lan (file, map)
   loot := h:l_oot file
   foes := o_\ (6 c_at slots) r_eshape (slots r_eshape 0.0) c_at (slots r_eshape 0.0) c_at (slots r_eshape -1.0) c_at (slots r_eshape 0.0) c_at (slots r_eshape 0.0) c_at slots r_eshape 0.0
   made := o_\ (7 c_at t_ally plan) r_eshape (f_irst_2 plan) c_at (2 s_elect_2 plan) c_at (3 s_elect_2 plan) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at (t_ally plan) r_eshape 9.0
   gear := f_loat '{ k -> world md:g_et d_isclose k } e_ach "gear.armor" "gear.healthkit" "gear.revive"
   free := f_loat world md:g_et "gear.free-creep"
   n := gold c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at need c_at cheap c_at gear c_at (1 d_rop gear) c_at loot c_at free c_at free
-  (stage, (file, seed) md:r_oads slots, (towers, enemies, plan), made, foes, n)
+  (stage, road, (towers, enemies, plan), made, foes, n)
 }
 
+## The defender's plan: the written one, or in a match (the world's
+## match.ai, the seed of the AI's plans) the AI's (Opponent.xtl): the
+## same towers, built where they reach the most of the road.
+h:d_efender := { (map, road, towers, world) written ->
+  ai := world md:g_et "match.ai"
+  ai < 1 ? written
+  (tiles, _, _) := road
+  (map, tiles, 2 s_elect_2 towers, written) op:b_uilds ai
+}
 ## The creeps' table with a Merchant's price (lib/Calling, where the
 ## scenario names a callings file): each costs that share less, a whole
 ## number of gold, and at least 1.

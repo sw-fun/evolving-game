@@ -1,0 +1,100 @@
+#!/usr/bin/env xetal
+## A match against the AI, proved (plan D62, D74). The scoreboard's M is
+## the other kingdom's turn (match.turn counts them): the AI besieges a
+## place you hold (wa:t_arget), and from then on every siege's other
+## side is the AI's plan, written from a seed (wa:a_rmed, games/defense's
+## Opponent.xtl): you defending, its waves; you attacking, its towers. A
+## siege of your own lands lost in a match is the place lost to the
+## other kingdom; won, it is yours again. A match won and a match lost,
+## played through the same rules as every siege.
+"df:" u_se< "Defending"
+"ak:" u_se< "Attacking"
+"md:" u_se< "Mode"
+"sb:" u_se< "Scoreboard"
+"vn:" u_se< "Venues"
+"wa:" u_se< "War"
+
+file := "castle.toml"
+
+## The place's number in the castle's file, by its name.
+u:a_t := { id -> f_irst (vn:n_ames file) i_ndexOf e_nclose id }
+## A place's name by its number.
+u:n_ame := { k -> d_isclose k s_elect vn:n_ames file }
+## A world serving the Lowlands, defending, the AI's turns so many.
+u:m_atch := { turn -> ((md:nothing md:s_et ("character.kingdom", 1)) md:s_et ("session.side", 1)) md:s_et ("match.turn", turn) }
+## A world with the places named won.
+u:w_on := { world ids -> world md:m_erge ('{ id -> e_nclose "venue." c_at (d_isclose id) c_at ".done" } e_ach ids, (t_ally ids) r_eshape 1) }
+
+# The place the AI besieges on its turn: with nothing won, the first
+# siege of your lands you hold (the summer bridge); then the turn's
+# choice among the sieges you hold and have won, over six turns.
+u:n_ame wa:t_arget (file, u:m_atch 1)
+'{ t -> e_nclose u:n_ame wa:t_arget (file, (u:m_atch t) u:w_on "bridge-1" "bridge-2" "hill-fort") } e_ach r_ange 6
+# A place the AI has taken is not besieged again while you hold others.
+u:n_ame wa:t_arget (file, ((u:m_atch 1) u:w_on "bridge-1" "bridge-2") md:s_et ("war.held.1.bridge-2", 2))
+
+# Armed for a siege: no match, the world as it is (no match.ai); in a
+# match, the seed of the AI's plans, the turn and the place.
+(u:m_atch 0) md:g_et "match.ai"
+((file, u:m_atch 0) wa:a_rmed u:a_t "bridge-1") md:g_et "match.ai"
+((file, u:m_atch 2) wa:a_rmed u:a_t "bridge-1") md:g_et "match.ai"
+
+# The summer bridge's waves, written (no match) and the AI's (the
+# first turn's): a row an enemy, its kind (1 runner, 2 brute, 3
+# shield bearer), its wave, its place in the wave.
+u:c_ast := { world ->
+  (_, _, (_, _, cast, _), _, _, _) := df:n_ew ("../defense/level-1.toml", (file, world) wa:a_rmed u:a_t "bridge-1", 1)
+  f_loor o_\ cast
+}
+u:c_ast u:m_atch 0
+u:c_ast u:m_atch 1
+# The summer bridge stormed: the defender's towers, written and the
+# AI's (kind 1 archer, 2 fire, 3 ice; row, column, the second it
+# stands).
+u:p_lan := { world ->
+  (_, _, (_, _, plan), _, _, _) := ak:n_ew ("../defense/attack-1.toml", (file, world) wa:a_rmed u:a_t "bridge-attack-1", 1)
+  f_loor plan
+}
+u:p_lan u:m_atch 0
+u:p_lan (u:m_atch 1) md:s_et ("session.side", 2)
+
+# The scoreboard's M asks for a match (the outcome's match.go); B does
+# not.
+board := sb:n_ew (file, u:m_atch 0, u:a_t "scoreboard")
+u:a_sked := { key ->
+  (_, gone) := 'sb:l_egal 'sb:s_tatus 'sb:s_tep md:r_esult (1 r_eshape e_nclose key, board)
+  (_, changes, _) := sb:o_utcome gone
+  changes md:g_et "match.go"
+}
+'{ key -> u:a_sked d_isclose key } e_ach "key m" "key M" "key b"
+
+# A match lost: the AI's first turn at the summer bridge, every wave
+# sent and no tower built. The siege lost, the place is the Craggy
+# Coast's: the score (places held, sieges won, sieges lost, deeds; the
+# Lowlands, then the Coast).
+turn := u:m_atch 1
+siege := df:n_ew ("../defense/level-1.toml", (file, turn) wa:a_rmed u:a_t "bridge-1", 1)
+u:t_icks := { n -> n r_eshape e_nclose "tick 0.05" }
+u:e_nd := { events ->
+  (_, s) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (events, siege)
+  s
+}
+lost := u:e_nd ((5 r_eshape e_nclose "key space") c_at u:t_icks 3000)
+md:s_tatusName df:s_tatus lost
+taken := (file, turn) wa:r_ecord (u:a_t "bridge-1", df:s_tatus lost)
+wa:s_core (file, taken)
+taken md:g_et "war.held.1.bridge-1"
+# The same siege lost with no match is no place lost.
+wa:s_core (file, (file, u:m_atch 0) wa:r_ecord (u:a_t "bridge-1", md:lost))
+# A match won: the same turn, the towers built as the defense's golden
+# builds them, a wave at a time. The place is the Lowlands' again.
+w1 := "key 1" "choose 6 16" "choose 6 13" "key space" c_at u:t_icks 500
+w2 := w1 c_at "choose 6 10" "key space" c_at u:t_icks 600
+w3 := w2 c_at "key 3" "choose 9 8" "key 1" "choose 7 9" "key space" c_at u:t_icks 600
+w4 := w3 c_at "key 2" "choose 7 8" "key 1" "choose 10 13" "key space" c_at u:t_icks 800
+w5 := w4 c_at "key 2" "choose 13 13" "key 1" "choose 13 15" "choose 15 13" "key 3" "choose 10 15" "key space" c_at u:t_icks 1000
+held := u:e_nd w5
+md:s_tatusName df:s_tatus held
+df:c_ount held
+kept := (file, taken) wa:r_ecord (u:a_t "bridge-1", df:s_tatus held)
+wa:s_core (file, kept)

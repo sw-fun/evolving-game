@@ -34,6 +34,7 @@
 
 "cl:" u_se< "Calling"
 "md:" u_se< "Mode"
+"op:" u_se< "Opponent"
 "sk:" u_se< "Sky"
 "sm:" u_se< "Sim"
 "st:" u_se< "Strings"
@@ -118,7 +119,7 @@ l:n_ew := { (file, world, seed) ->
   towers := o_\ (6 c_at f_irst s_hape read) r_eshape ((3 s_elect e) * f_irst_2 read) c_at (2 s_elect_2 read) c_at ((4 s_elect e) * 3 s_elect_2 read) c_at (4 s_elect_2 read) c_at (5 s_elect_2 read) c_at 6 s_elect_2 read
   foe := file h:t_able ("enemy", "enemies", "enemy-fields", 4)
   enemies := o_\ (4 c_at f_irst s_hape foe) r_eshape ((5 s_elect e) * f_irst_2 foe) c_at (2 s_elect_2 foe) c_at (3 s_elect_2 foe) c_at 4 s_elect_2 foe
-  cast := h:c_ast file
+  cast := (world, 4 s_elect_2 enemies) h:a_ttacker h:c_ast file
   waves := t_ally file md:l_ist "waves"
   hp := (f_loor f_irst_2 cast) s_elect f_irst_2 enemies
   foes := o_\ (3 c_at t_ally hp) r_eshape hp c_at ((t_ally hp) r_eshape -1.0) c_at (t_ally hp) r_eshape 0.0
@@ -128,6 +129,15 @@ l:n_ew := { (file, world, seed) ->
   facts := (file md:l_ist "won-facts", file md:l_ist "lost-facts")
   (stage, (file, seed) md:r_oads t_ally hp, (towers, enemies, cast, facts), 0 7 r_eshape 0.0, foes, n)
 }
+## The cast: the written one, or in a match (the world's match.ai, the
+## seed of the AI's plans) the AI's (Opponent.xtl): as many waves, each
+## worth as much, of the kinds it chooses.
+h:a_ttacker := { (world, bounty) written ->
+  ai := world md:g_et "match.ai"
+  ai < 1 ? written
+  (bounty, written) op:w_aves ai
+}
+
 ## What the difficulty chosen and the character's calling do to a level
 ## (the scenario's effects file, a path from it): the starting gold's
 ## multiplier, the lives added, the multipliers of the towers' costs and

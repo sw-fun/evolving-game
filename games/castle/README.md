@@ -426,6 +426,14 @@ the next. This is the game the others are parts of.
   places it holds, its sieges won and lost and its deeds, your kingdom
   framed; B or the space bar goes back. Starting over forgets the war
   ([`war-check.xtl`](war-check.xtl)).
+- **A match against the AI.** The scoreboard's M is the other
+  kingdom's turn: its AI besieges one of the places you hold (one you
+  have won, or else the first) and you defend it. From then on every
+  siege's other side is the AI's plan, written from a seed as the
+  siege begins: its waves when you defend, its towers when you attack
+  ([`../defense/Opponent.xtl`](../defense/Opponent.xtl)). In a match a
+  siege of your own lands lost is the place lost to the other kingdom,
+  until you win it again ([`match-check.xtl`](match-check.xtl)).
 - **The front door.** Before the castle ([`Front.xtl`](Front.xtl),
   `front`, [`front.toml`](front.toml)): the slots, the character (a
   calling, a build, pronouns, a title for a Witch/Warlock, a cloak),
