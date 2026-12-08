@@ -465,6 +465,18 @@ h:t_owers := { (n, (sites, g)) ->
   clips := ((1 + firing) s_elect "idle" "fire") c_at (j + b + smoked) r_eshape e_nclose ""
   (models, clips, stand c_at dust c_at (b t_ake hit) c_at smoked t_ake cloud)
 }
+## How long a hit is shown, in ms: the caption's health red and the
+## view's edges framed in red, fading to nothing once (lib/View's hurt).
+h:sore := 600.0
+## The view with a hit shown (lib/View's hurt), as strong as the hit
+## is fresh; as it was when none was this recent.
+h:h_urt := { (n, (sites, g)) seen ->
+  last := 7 s_elect g
+  ago := (12 s_elect n) - last
+  (last < 0.0) | ago >= h:sore ? seen
+  health := @ f_ormat< "=Health {f_loor 5 s_elect g} of {f_loor 6 s_elect g}."
+  vw:w_ith (seen, health, "", (4 r_eshape 0.0) c_at (1.0 - ago / h:sore) c_at 3 r_eshape 0.0)
+}
 ## What the towers add to the caption: what they do, and what a smoke
 ## screen does.
 h:g_uardSays := { s -> (h:w_arned s) c_at h:s_moked s }
@@ -587,7 +599,7 @@ l:v_iew := { s ->
   eye := (2 t_ake n) c_at (s_in h) c_at (0.0 - c_os h) c_at (4 s_elect n) c_at 0.0 0.0 0.05
   (models, clips, pieces) := h:t_owers (n, guard)
   seen := vw:w_ith (vw:m_any (stage, models, clips, pieces, where c_at (h:g_uardSays s) c_at h:s_ays s), "eye", "", eye)
-  n h:f_lashed (n, mini, eye) h:m_apped seen
+  n h:f_lashed (n, mini, eye) h:m_apped (n, guard) h:h_urt seen
 }
 h:s_ays := { s ->
   (zone, _, _, _) := s

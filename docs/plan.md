@@ -2160,6 +2160,18 @@ defaults drawn from the repositories above.
   a first goal missed said; falling goals a message; a click on the
   goal's label), `attack-check.xtl`, the scripts of `attack.in` and
   the browser test.
+- D76. A hit on foot is hard to miss (feedback F48: the health was only
+  in the caption). For 0.6 s after a tower's shot hits you
+  (Roaming.xtl's `sore`), the view's edges are framed in red and the
+  caption's "Health N of M." is red, both fading once from nearly full
+  to nothing: no flash repeated, no strobe (as F15 chose for players
+  sensitive to flashing). Drawn by X_eTaL through lib/View: a model
+  that begins with = is a hurt, its t how strong, its words those of
+  the caption to show red; the frame is drawn after the flat group, so
+  it shows over the 3D view too, and the scene and the text do not
+  show it. Proven by `lib/test.xtl` (the frame, the red words, nothing
+  at 0), `games/walk/camp.xtl` (a tick after the hit, and 12 ticks on)
+  and the browser test.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

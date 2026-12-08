@@ -459,6 +459,23 @@ shone := vw:p_icture flashed
 wash := (-1 + f_irst "<rect class=\"flash\"" st:f_ind shone) d_rop shone
 (5 + f_irst "/>" st:f_ind wash) t_ake wash
 (vw:t_ext flashed) m_atch vw:t_ext atnight
+# A hurt in a view (a model that begins with =, its words those of the
+# caption to show in red, its t how strong, 0 to 1): the picture's
+# edges are framed in red that strongly, over the flat group (so over a
+# 3D view too), and those words of the caption are red; the scene and
+# the text do not show it. At 0 (the hurt faded) the picture is as it
+# was without it.
+(sn, mn, cn, pn, _) := atnight
+told := (sn, mn, cn, pn, "Row 1. Hit! Health 5 of 8. Walk on.")
+hurt := vw:w_ith (told, "=Health 5 of 8.", "", 0.0 0.0 0.0 0.0 0.5 0.0 0.0 0.0)
+(vw:s_cene hurt) m_atch vw:s_cene told
+(vw:t_ext hurt) m_atch vw:t_ext told
+red := vw:p_icture hurt
+edge := (-1 + f_irst "<g class=\"hurt\"" st:f_ind red) d_rop red
+(3 + f_irst "</g>" st:f_ind edge) t_ake edge
+line := (-1 + f_irst "Row 1. " st:f_ind red) d_rop red
+(6 + f_irst "</text>" st:f_ind line) t_ake line
+(vw:p_icture vw:w_ith (told, "=Health 5 of 8.", "", 8 r_eshape 0.0)) m_atch vw:p_icture told
 
 # Terrain beyond the map: the band of ground round the small map, three
 # tiles wide (42 corners, two triangles for each of 18 pieces of edge and

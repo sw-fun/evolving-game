@@ -141,6 +141,20 @@ vw:c_aption rm:v_iew u:e_nd (e_nclose "choose 2 87") c_at u:t_icks 84
 hit := u:e_nd (e_nclose "choose 2 87") c_at u:t_icks 151
 vw:c_aption rm:v_iew hit
 "'fire'" st:o_ccurrences vw:s_cene rm:v_iew hit
+# Hit, it is hard to miss: the picture's edges framed in red (over the
+# 3D view too) and the health red in the caption, a tick after the hit
+# nearly at full strength; it fades once, and 0.6 s on (12 ticks) the
+# picture has neither.
+u:r_ed := { s ->
+  p := vw:p_icture rm:v_iew s
+  at := "<g class=\"hurt\">" st:f_ind p
+  red := f_ormat "<tspan fill=\"#ff5a4f\">" st:o_ccurrences p
+  0 = t_ally at ? "no frame, red words " c_at red
+  q := ((f_irst at) - 1) d_rop p
+  ((3 + f_irst "</g>" st:f_ind q) t_ake q) c_at ", red words " c_at red
+}
+u:r_ed hit
+u:r_ed u:f_rom (u:t_icks 12, hit)
 
 # The winning way, running (Shift held): sidestep east five tiles (D),
 # run north up the gap between the towers' reach to the wall (W),

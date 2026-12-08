@@ -68,7 +68,9 @@ A site rises when you come within its reach, in tiles, and stands in
 your way from then on; rise seconds later it shoots, and again every
 so many seconds while you stay within reach; while one rises, in its
 dust, the caption warns of it. Each shot costs hurt of your health
-(the caption shows it, and a burst flares before your eyes). Passing a
+(the caption shows it, and a burst flares before your eyes; for a
+moment the view's edges glow red and the health turns red, fading
+once). Passing a
 tower's reach before it has risen keeps you whole; the camp is the
 attacker's tutorial, its towers slow (3 seconds to rise, 3 between
 shots), and walking straight up its road you take a hit but come to

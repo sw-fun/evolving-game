@@ -596,7 +596,13 @@ await feedTicks(84);
 check((await caption()).includes("A tower is rising"), `walking up the road, the caption warns of a tower rising (${(await caption()).slice(0, 90)})`);
 await feedTicks(67);
 check(/Hit! Health 9 of 10\./.test(await caption()), `then a tower's shot hits you (${(await caption()).slice(0, 60)})`);
-await feedTicks(40);
+// F48: the hit is hard to miss: the view's edges framed in red, shown
+// over the 3D view (not in the flat group it hides), and the health red.
+const hurt = () => page("(() => { const g = document.querySelector('#flat svg g.hurt'); const t = document.querySelector('#flat svg tspan'); return JSON.stringify({ frame: !!g && !g.closest('.flat') && getComputedStyle(g).display !== 'none', red: t ? t.getAttribute('fill') + ' ' + t.textContent : '' }); })()");
+check(await hurt() === JSON.stringify({ frame: true, red: "#ff5a4f Health 9 of 10." }), `hit, the view's edges flash red and the health is red (${await hurt()})`);
+await feedTicks(12);
+check(await hurt() === JSON.stringify({ frame: false, red: "" }), `0.6 s on, the red has faded (${await hurt()})`);
+await feedTicks(28);
 check(await until("document.title.endsWith(': ready')", 4000) && (await caption()).includes("1 won"), `walking straight up the road takes hits but wins the camp at Normal (${(await caption()).slice(0, 60)})`);
 // Novice: you cannot lose. W held into the towers' reach, then standing
 // there thirty seconds while they shoot: still in the camp, with 1 of

@@ -51,6 +51,8 @@ Row 22, column 14, facing north. Health 6 of 6. Towers rise as you near the wall
 Row 12, column 14, facing north. Health 8 of 8. A tower is rising: it shoots when it is up. Keep moving, out of its reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
 Row 3, column 14, facing north. Hit! Health 7 of 8. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
 8
+<g class="hurt"><rect width="1048" height="627" fill="none" stroke="#e63946" stroke-width="48" stroke-opacity="0.321"/><rect width="1048" height="627" fill="none" stroke="#e63946" stroke-width="16" stroke-opacity="0.688"/></g>, red words 1
+no frame, red words 0
  4.5 1.5   -1.0 -1.0
  8.5 3.5   -1.0 -1.0
 12.5 6.5   -1.0 -1.0

@@ -1,6 +1,6 @@
 number = 62
 slug = "feedback-hit-shown"
-status = "pending"
+status = "in-progress"
 description = "F48 (feedback of 2026-12-03): on foot, being hit is easy to miss (the health ..."
 role = "production"
 context_files = []

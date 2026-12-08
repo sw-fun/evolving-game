@@ -486,6 +486,11 @@ sky('#49506e', '#616a85', 1.05)
 fog('#535c76', 0.011)
 <rect class="flash" width="188" height="172" fill="#dfe8ff" fill-opacity="0.3"/></g>
 1
+1
+1
+<g class="hurt"><rect width="188" height="172" fill="none" stroke="#e63946" stroke-width="48" stroke-opacity="0.175"/><rect width="188" height="172" fill="none" stroke="#e63946" stroke-width="16" stroke-opacity="0.375"/></g>
+Row 1. Hit! <tspan fill="#ff5a4f">Health 5 of 8.</tspan> Walk on.</text>
+1
 42 3 36 3 42 3
 -3.0 -3.0 0.0
  7.0 -3.0 0.0
