@@ -1,8 +1,9 @@
 number = 60
 slug = "feedback-siege-waves"
-status = "in-progress"
+status = "completed"
 description = "F46 (feedback of 2026-12-03): in the summer and snow sieges as the attacker t..."
 role = "production"
 context_files = []
 created_at = "2026-12-07T19:43:43"
-commits = []
+completed_at = "2026-12-08T11:08:41"
+commits = ["9aaa080479218c997bc6f6eeaa081b1f11055eb4"]
