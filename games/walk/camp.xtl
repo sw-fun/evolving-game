@@ -164,6 +164,17 @@ _ := '{ level ->
 # street a row, but where the tents and fires stand.
 "class=\"street\"" st:o_ccurrences vw:p_icture rm:v_iew u:e_nd e_nclose "key m"
 
+# A tent's canvas reaches almost a tile from its middle, so you are
+# kept a margin short of all of it, not only of the tile its pole
+# stands on, and slide along it: turned west, walking along the
+# south edge, then north up column 6 toward the tent whose pole is at
+# x 5.2, z 13.0, you stop south of its canvas (it stops you at row 15,
+# its canvas reaching to z 13.95), where you once walked into it (row
+# 14, z 13.4) and saw inside.
+tent := u:e_nd (u:h_old ("37", 18)) c_at (u:h_old ("87", 68)) c_at (u:h_old ("39", 18)) c_at u:h_old ("87", 120)
+rm:p_lace tent
+u:a_t tent
+
 # Towers that are wrong are a message naming the file and the field;
 # so is a difficulty's (towers-hard) that is wrong.
 u:w_rong := { name -> '{ @ -> _ := rm:n_ew ("fixtures/bad-towers-" c_at name c_at ".toml", md:nothing md:s_et ("session.level", 4), 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }

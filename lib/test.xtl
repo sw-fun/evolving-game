@@ -581,9 +581,10 @@ _ := t:l_ines '{ i -> e_nclose (1 + i s_elect on) s_elect ".#" } e_ach r_ange f_
 
 # The camp (lib/Camp), from a seed: on a map 28 wide and 22 deep with
 # six fires, how many things and of each kind (tents, fires, banners,
-# the cart); the same seed is the same camp, another another; none
-# stands on the road; its scene's lines, and flames and smoke at the
-# fires.
+# the cart); the same seed is the same camp, another another; the
+# tiles it stops a walker on (a tent's pole's and those its canvas
+# reaches well into), none on the road; its scene's lines, and flames
+# and smoke at the fires.
 camp := cp:l_ayout (3, 28.0, 22.0, 6)
 s_hape camp
 '{ k -> '+ r_/ k = f_loor 3 s_elect_2 camp } e_ach r_ange 4

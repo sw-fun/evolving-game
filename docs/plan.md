@@ -665,6 +665,14 @@ defaults drawn from the repositories above.
   edge (the bridge is one tile wide). Proven by `games/walk/roam.xtl`
   (W held against the house at the street's end stops at x 1.375, its
   wall at 1.0; W and D held slide on west along the north houses).
+  A camp's tent is wider than its tile (F47: its canvas reaches 0.95
+  of a tile from its pole, and you walked into it from the next
+  tile): it also stands on each tile round its pole's that the canvas
+  reaches more than the margin into (nearer the pole than 0.65), so
+  the margin keeps you out of the canvas; not every tile it touches,
+  which closed the camp's gaps between the towers' reach (lib/Camp's
+  `cp:b_locked`; `games/walk/camp.xtl`: north up column 6 stops at
+  row 15, z 14.375, where it once went in at row 14).
   Its buildings are of several colors, with doors and windows on their
   outer walls (feedback F13: the city's buildings were all white, the
   door and window on one side only, often facing a neighbor). A house

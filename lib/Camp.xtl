@@ -41,17 +41,37 @@ l:l_ayout := { (seed, wide, deep, fires) ->
   cart := 1 5 r_eshape ((0.5 * wide) + 1.4) c_at (deep - 3.0) c_at 4.0 0.0 -1.0
   tents c_at blazes c_at flags c_at cart
 }
+## How far a tent's canvas reaches from its pole, in tiles (its roof,
+## assets/Castle.xtl's tent), and how far short of a stopping tile a
+## walker on foot is kept (games/walk/Roaming.xtl's margin).
+h:canvas := 0.95
+h:short := 0.3
 # :: (Any a, Any c, Truthy d) => ((a, b, c), Int, Int) -> d
 ## The tiles of a map a camp's tents, fires and cart stand on, a matrix
-## of the map's shape (1 where one does): (map, seed, fires).
+## of the map's shape (1 where one does): (map, seed, fires). A tent
+## stands on its pole's tile and on each of the eight round it that
+## its canvas reaches more than a walker's margin into (nearer its
+## pole than the canvas less the margin), so a walker kept that margin
+## off them is kept out of the tent: a table of every thing by every
+## one of the nine tiles.
 l:b_locked := { (map, seed, fires) ->
   rc := w:s_ize map
-  all := l:l_ayout (seed, f_loat 2 s_elect rc, f_loat f_irst rc, fires)
+  cols := 2 s_elect rc
+  all := l:l_ayout (seed, f_loat cols, f_loat f_irst rc, fires)
   solid := (n_ot 3.0 = 3 s_elect_2 all) r_eplicate all
-  col := 1 + f_loor f_irst_2 solid
-  row := 1 + f_loor 2 s_elect_2 solid
-  inside := (col >= 1) & (col <= 2 s_elect rc) & (row >= 1) & row <= f_irst rc
-  rc r_eshape (r_ange (f_irst rc) * 2 s_elect rc) m_ember? inside r_eplicate col + (2 s_elect rc) * row - 1
+  n := 9 * t_ally solid
+  x := n r_eshape f_irst_2 solid
+  z := n r_eshape 2 s_elect_2 solid
+  reach := n r_eshape (h:canvas - h:short) * f_loat 1.0 = 3 s_elect_2 solid
+  dc := r_avel o_\ ((t_ally solid) c_at 9) r_eshape -1 0 1 -1 0 1 -1 0 1
+  dr := r_avel o_\ ((t_ally solid) c_at 9) r_eshape -1 -1 -1 0 0 0 1 1 1
+  col := dc + 1 + f_loor x
+  row := dr + 1 + f_loor z
+  nx := (f_loat col - 1) m_ax x m_in f_loat col
+  nz := (f_loat row - 1) m_ax z m_in f_loat row
+  near := ((dc = 0) & dr = 0) | (reach * reach) > ((nx - x) * nx - x) + (nz - z) * nz - z
+  inside := near & (col >= 1) & (col <= cols) & (row >= 1) & row <= f_irst rc
+  rc r_eshape (r_ange (f_irst rc) * cols) m_ember? inside r_eplicate col + cols * row - 1
 }
 h:f_ine := { x -> (f_loat f_loor 0.5 + 1000.0 * x) / 1000.0 }
 # :: (Any a, Num b) => ((a, Int, b), Int, Int) -> Char

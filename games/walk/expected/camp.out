@@ -68,7 +68,9 @@ resource.xp 15
 8 8 won
 6 6 won
 4 4 won
-45
+53
+15 6
+5.0 14.375
 fixtures/bad-towers-missing.toml: towers: it says sites, seed, rows, reach, rise, every, hurt, health, none below 0 ("sites 6", "seed 5", "rows 9", "reach 4", "rise 1", "every 0.8", "hurt 1", "health 5")
 fixtures/bad-towers-whole.toml: towers: sites, seed, rows, hurt and health are whole numbers
 fixtures/bad-towers-reach.toml: towers: sites, rows, reach, every, hurt and health are more than 0
