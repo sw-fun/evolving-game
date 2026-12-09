@@ -80,5 +80,4 @@ commit), won't fix (why), duplicate (of which).
 | F67 | 2026-12-08 | Novice chosen, the level map still shows places marked hard. | triaged | 075 |
 | F68 | 2026-12-08 | Going from one menu or level to another changes the music settings: music muted starts playing again. | triaged | 076 |
 | F69 | 2026-12-08 | The city has fewer buildings than it had, and the ways are unclear: places where no house is drawn still block the walker. The mini map (M) helps. | triaged | 077 |
-
 | F70 | 2026-12-08 | The user: a level that cannot be beaten needs a way to buy a victory (hire someone to finish it, bribe the monsters, a potion of invincibility or a scroll that carries you through). | triaged (D79): each kind of place its own way, the level passed with no prize | 078, 079 |
