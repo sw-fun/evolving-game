@@ -1,8 +1,9 @@
 number = 64
 slug = "feedback-dungeon-symbols"
-status = "in-progress"
+status = "completed"
 description = "F56 (feedback of 2026-12-03): in the dungeon the items (letters since D37 and..."
 role = "production"
 context_files = []
 created_at = "2026-12-07T19:43:43"
-commits = []
+completed_at = "2026-12-08T19:11:38"
+commits = ["5ad59e947080a2d69a9e89e00300e06b0e72de99"]
