@@ -2205,6 +2205,15 @@ defaults drawn from the repositories above.
   the level: the places after it open, as after a win, but it gives no
   gold, no experience and no deed, so buying is a way through and never
   a better deal than playing. The ways and their prices are data.
+- D80. The hill fort has its own town behind its wall (feedback F58:
+  its road ended at a wall with nothing behind it; F27 had said the
+  same). hill-fort.toml says `village = ["seed 13", "wide 25", "deep
+  15"]`: lib/Village as the bridges have, a smaller town of another
+  seed than the castle's (7), as the fields' (11) is; it stands from the
+  turned map's gate, lit by the scenario's hour and lift. Nothing in
+  the rules changes (the written win holds). Proven by
+  `games/defense/defense.xtl` (its houses, keep and smoke counted) and
+  the browser test (the scene has them; the path's light as before).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

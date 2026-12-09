@@ -12,6 +12,7 @@
 ## tile does.
 "df:" u_se< "Defending"
 "md:" u_se< "Mode"
+"st:" u_se< "Strings"
 "t:" u_se< "Text"
 "w:" u_se< "World"
 
@@ -110,6 +111,11 @@ u:s_ide (2, 2)
 fort := df:n_ew ("hill-fort.toml", md:nothing, 1)
 t_ally df:mode md:p_roblem "hill-fort.toml"
 df:c_ount fort
+# Behind its wall stands the fort's own village (lib/Village, another
+# seed than the castle's), lit as its hour, as the bridges have theirs:
+# how often the scene names houses and the keep, and chimney smoke.
+(_, _, _, _, scene, _) := md:s_tage "hill-fort.toml"
+'{ w -> (d_isclose w) st:o_ccurrences scene } e_ach "'house" "'keep'" "particles('smoke'"
 u:h_eld := { lines ->
   (_, s) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (lines, fort)
   s

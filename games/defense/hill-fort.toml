@@ -25,6 +25,11 @@ time = ["17.75"]
 # and the sky's light stronger, the haze thinner; 0 to 1).
 light = ["lift 1.0"]
 
+# What stands behind the fort's wall: its own town, made from a seed, so
+# many tiles wide and deep (lib/Village): not the castle's village (seed
+# 7), and lit as the hour above.
+village = ["seed 13", "wide 25", "deep 15"]
+
 # What you start with.
 start = ["gold 100", "lives 10"]
 

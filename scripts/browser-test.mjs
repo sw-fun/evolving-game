@@ -1247,6 +1247,9 @@ const pathLuma = async (place) => {
   // were a quarter and an eighth before their light was lifted)
   check(storm >= 0.65 * snow, `the storm's path reads, near the snow's (${storm.toFixed(1)} against ${snow.toFixed(1)})`);
   check(hill >= 0.65 * snow, `and the hill fort's (${hill.toFixed(1)} against ${snow.toFixed(1)})`);
+  // F58: the hill fort's path no longer ends at a wall with nothing
+  // behind it: its own town stands there, houses and chimney smoke
+  check(await page("(() => { const t = document.querySelector('#flat svg metadata').textContent; return /tiles\\('house'/.test(t) && t.includes(\"particles('smoke'\"); })()"), "behind the hill fort's wall stands its town: houses and smoke in its scene");
 }
 // A road that branches (the storm, the castle's sixth place): each
 // enemy takes the road or a track cutting the corner of the road's
