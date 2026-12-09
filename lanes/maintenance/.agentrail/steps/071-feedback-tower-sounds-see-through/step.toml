@@ -1,8 +1,9 @@
 number = 71
 slug = "feedback-tower-sounds-see-through"
-status = "in-progress"
+status = "completed"
 description = "F49 and F59 (feedback of 2026-12-03): towers' shots have no sound, and tall t..."
 role = "production"
 context_files = []
 created_at = "2026-12-07T19:43:43"
-commits = []
+completed_at = "2026-12-09T12:48:06"
+commits = ["99d0e291ebb45442a3add95656a1f59604854d0e"]

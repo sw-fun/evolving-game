@@ -1,0 +1,1 @@
+F59: V (high view) and O (quarter turn) in every mode's loop, kept as settings.view; scene camera and labels follow; 3D board clicks come as 'up X Y' and are mapped to the flat click (vw:f_lat). F49 left open on D84's sound ask. D85, new golden lib/look.xtl. Browser section for defense passes; full browser test not run (hangs), so not published.
