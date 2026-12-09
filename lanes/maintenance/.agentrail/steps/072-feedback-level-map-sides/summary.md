@@ -1,0 +1,1 @@
+F64: each side's level map keeps its own wins. vn:w_on records venue.ID.done plus venue.ID.done.SIDE (vn:s_ided); Roads counts the side's fact, old saves fall back (defend side, or attack where war.held says taken); wa:h_older banners follow. Invariant players use vn:w_on (judging unchanged). D86, road-check golden, browser check. Not published (full browser test hangs).

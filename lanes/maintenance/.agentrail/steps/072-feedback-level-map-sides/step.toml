@@ -1,8 +1,9 @@
 number = 72
 slug = "feedback-level-map-sides"
-status = "in-progress"
+status = "completed"
 description = "F64 (feedback of 2026-12-08): switching from defending to attacking, the atta..."
 role = "production"
 context_files = []
 created_at = "2026-12-08T23:04:19"
-commits = []
+completed_at = "2026-12-09T14:04:13"
+commits = ["160aa85fe9ef4b36e355b21cff0c6dfeccff42d8"]
