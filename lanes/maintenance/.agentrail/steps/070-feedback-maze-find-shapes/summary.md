@@ -1,0 +1,1 @@
+F53 in part (D84): the gate maze's finds drawn as shapes (coins, shield, helm, rat, tower and creep tokens) in the view and on the mini map, maze.toml's shape field checked (wr:shapes, wr:s_hapeSvg, wr:d_ata exported). Sounds asked of X_eTaL-extensions (sound(name, volume)), shared with F49. Gate ok (7 known reds); maze browser section passed cut-down; not yet published.
