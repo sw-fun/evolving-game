@@ -435,14 +435,18 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
     const steps = async () => Number(((await caption()).match(/Steps (\d+)/) || [0, -1])[1]);
     const glows = () => page("!!document.querySelector('#flat svg .glow')");
     // The ends of dead ends hold finds (F14): on the way, one is seen
-    // ahead (a disk on the floor) and one is taken (the caption says
-    // what), unless the way out comes first.
+    // ahead (its shape on the floor, F53: coins, a shield, a rat ...)
+    // and one is taken (the caption says what), unless the way out
+    // comes first.
     let at = await steps(), steady = false, sawFind = false, took = "", brightest = 0;
     const finding = /A purse in the dust|yours now|A giant rat/;
     for (let i = 0; i < 1500 && at >= 0 && !(steady && sawFind && took && brightest >= 0.3); i++) {
       await page("window.game.feed('key a'), 1");
       for (let t = 0; t < 4; t++) {
-        sawFind ||= await page("!!document.querySelector('#flat svg ellipse.find')");
+        if (!sawFind && await page("!!document.querySelector('#flat svg g.find[data-find]')")) {
+          sawFind = await page("document.querySelector('#flat svg g.find').getAttribute('data-find')");
+          if (process.env.SHOT) writeFileSync(process.env.SHOT, Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
+        }
         await page("window.game.feed('key w'), 1");
         const now = await steps();
         if (now !== at) { at = now; break; }
@@ -467,7 +471,7 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
     }
     check(brightest >= 0.3 && brightest < 0.8, `nearer the way out it grows brighter (${brightest})`);
     check(steady, "the glow was seen on the way");
-    check(sawFind, "a find at a dead end is seen ahead, a disk on the floor");
+    check(sawFind, `a find at a dead end is seen ahead, its shape on the floor (${sawFind})`);
     check(took !== "", `and one is taken, the caption says what (${took})`);
   }
   check(await page("(() => { const r = document.querySelector('#flat svg').getBoundingClientRect(); return r.width > 300 && r.height > 200 && getComputedStyle(document.getElementById('flat')).display !== 'none'; })()"), "and its own picture is shown");

@@ -720,7 +720,7 @@ defaults drawn from the repositories above.
   `back` 1 is a monster, beaten off, that drives you a step back where
   you came from (a short fight would be a mode of its own: not now).
   Finds are seen ahead in the view (a disk of their color on the
-  floor) and on the mini map. What was taken comes out only by the way
+  floor, shapes since D84) and on the mini map. What was taken comes out only by the way
   out, as the dungeon's gold does: a resource's amount added for each
   one (gold and the rats' experience, rewards), gear a fact set
   (`fact.maze-shield`, changes). The check walks to every find in turn
@@ -2284,6 +2284,19 @@ defaults drawn from the repositories above.
   35 to 97 steps) and counts the cycles, 0 carved, 8 with the ways.
   The city's hidden finds, dogs and rats are the second part, a step
   of their own.
+- D84. The gate maze's finds are shapes (feedback F53: colored dots).
+  Each find in `maze.toml` names its `shape`, one of `wr:shapes` (coins,
+  shield, helm, rat, tower-token, creep-token; any other is the file's
+  error naming it), drawn by `wr:s_hapeSvg` in its mark's color, edged
+  dark: standing on the floor ahead with a shadow under it, its size
+  the depth's, and small on the mini map (a group of class find,
+  `data-find` its shape). The shapes are SVG made here, as the rest of
+  the maze's picture is. A sound of its own for each kind waits on the
+  page: it plays music phrases only, so sounds are asked of
+  X_eTaL-extensions (a `sound(name)` line in the picture), and the
+  towers' shots (F49) want the same. Proven by
+  `games/castle/maze-check.xtl` (every shape's SVG, the view and the
+  map, the bad file) and the browser test (a shape seen ahead).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

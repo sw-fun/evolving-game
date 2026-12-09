@@ -1,0 +1,83 @@
+# The gate maze's size and colors, read by X_eTaL-games' Walls.xtl (used at
+# the pin through games/castle's mode for it). This file is this game's
+# own data, begun from X_eTaL-games' maze/maze.toml (same author, MIT);
+# what follows says what each value is.
+#
+# The maze's size and colors, read by Maze.xtl (X_eTaL's []L_IST). Every
+# value is a string.
+#
+# How many cells wide and high the maze is (a new maze each game, from
+# its seed). Bigger is harder; the view and the mini map fit any size.
+size = ["8", "8"]
+# The walls' color at each depth of the view, nearest first, then the
+# floor's and the ceiling's.
+walls = ["#c9a66b", "#a8875a", "#866b48", "#655136", "#463826"]
+floor = ["#3b3a36"]
+ceiling = ["#1c1d26"]
+
+# Read by Warren.xtl (the castle's mode for the maze). The light that
+# grows as you near the way out: how many steps from it it begins to
+# show; it is brightest on the way out, and steady (never a flash).
+glow = ["20"]
+
+# What lies at the ends of dead ends: the deck is dealt, shuffled by the
+# seed, one find to a dead end (but where you start and the way out),
+# as many as there are dead ends or cards. Each card names a find.
+# Taking one sets a name of the world to its amount (a fact), or adds
+# its amount to a resource or to gear (gold, experience; a free tower or
+# a free creep, spent in the next battle); a find with back 1
+# is a monster: you beat it off, and it drives you a step back. Its
+# words are said as you take it, its mark is its color in the view and
+# on the mini map, and its shape what it is drawn as there: coins,
+# shield, helm, rat, tower-token or creep-token. What you take comes out with you by the way out.
+finds = ["gold", "shield", "helm", "rat", "tower", "creep"]
+find-fields = ["says", "name", "amount", "back", "mark", "shape"]
+deck = ["gold", "gold", "gold", "shield", "helm", "rat", "rat", "tower", "creep"]
+
+[find.gold]
+says = "A purse in the dust: 15 gold."
+name = "resource.gold"
+amount = "15"
+back = "0"
+mark = "#f4c430"
+shape = "coins"
+
+[find.shield]
+says = "A shield on a hook: yours now."
+name = "fact.maze-shield"
+amount = "1"
+back = "0"
+mark = "#9db4c0"
+shape = "shield"
+
+[find.helm]
+says = "A helm under the cobwebs: yours now."
+name = "fact.maze-helm"
+amount = "1"
+back = "0"
+mark = "#c0c0c0"
+shape = "helm"
+
+[find.rat]
+says = "A giant rat! You beat it off and fall back a step (5 experience)."
+name = "resource.xp"
+amount = "5"
+back = "1"
+mark = "#e63946"
+shape = "dragon"
+
+[find.tower]
+says = "A tower-wright's token: a free tower in your next defense."
+name = "gear.free-tower"
+amount = "1"
+back = "0"
+mark = "#ffb703"
+shape = "tower-token"
+
+[find.creep]
+says = "A recruiter's token: a free creep in your next siege."
+name = "gear.free-creep"
+amount = "1"
+back = "0"
+mark = "#fb8500"
+shape = "creep-token"

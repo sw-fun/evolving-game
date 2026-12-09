@@ -27,10 +27,11 @@ glow = ["20"]
 # its amount to a resource or to gear (gold, experience; a free tower or
 # a free creep, spent in the next battle); a find with back 1
 # is a monster: you beat it off, and it drives you a step back. Its
-# words are said as you take it, and its mark is its color in the view
-# and on the mini map. What you take comes out with you by the way out.
+# words are said as you take it, its mark is its color in the view and
+# on the mini map, and its shape what it is drawn as there: coins,
+# shield, helm, rat, tower-token or creep-token. What you take comes out with you by the way out.
 finds = ["gold", "shield", "helm", "rat", "tower", "creep"]
-find-fields = ["says", "name", "amount", "back", "mark"]
+find-fields = ["says", "name", "amount", "back", "mark", "shape"]
 deck = ["gold", "gold", "gold", "shield", "helm", "rat", "rat", "tower", "creep"]
 
 [find.gold]
@@ -39,6 +40,7 @@ name = "resource.gold"
 amount = "15"
 back = "0"
 mark = "#f4c430"
+shape = "coins"
 
 [find.shield]
 says = "A shield on a hook: yours now."
@@ -46,6 +48,7 @@ name = "fact.maze-shield"
 amount = "1"
 back = "0"
 mark = "#9db4c0"
+shape = "shield"
 
 [find.helm]
 says = "A helm under the cobwebs: yours now."
@@ -53,6 +56,7 @@ name = "fact.maze-helm"
 amount = "1"
 back = "0"
 mark = "#c0c0c0"
+shape = "helm"
 
 [find.rat]
 says = "A giant rat! You beat it off and fall back a step (5 experience)."
@@ -60,6 +64,7 @@ name = "resource.xp"
 amount = "5"
 back = "1"
 mark = "#e63946"
+shape = "rat"
 
 [find.tower]
 says = "A tower-wright's token: a free tower in your next defense."
@@ -67,6 +72,7 @@ name = "gear.free-tower"
 amount = "1"
 back = "0"
 mark = "#ffb703"
+shape = "tower-token"
 
 [find.creep]
 says = "A recruiter's token: a free creep in your next siege."
@@ -74,3 +80,4 @@ name = "gear.free-creep"
 amount = "1"
 back = "0"
 mark = "#fb8500"
+shape = "creep-token"

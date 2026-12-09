@@ -110,7 +110,9 @@ the next. This is the game the others are parts of.
   dead ends hold gold, gear, or a giant
   rat that drives you a step back, or a token (a tower-wright's: a
   free tower in your next Castle Defense; a recruiter's: a free creep
-  in your next siege), dealt from the deck in `maze.toml`;
+  in your next siege), dealt from the deck in `maze.toml`, each drawn
+  ahead on the floor and on the map as its `shape` (a pile of coins, a
+  shield, a helm, a rat, a token with a tower or a creep's arrow);
   what you take comes out with you by the way out
   ([`maze-check.xtl`](maze-check.xtl)). The dungeon also holds gear, a symbol each
   (only the monsters are letters: r a rat, g a goblin): [ armor, % a

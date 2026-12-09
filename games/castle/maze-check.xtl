@@ -78,13 +78,26 @@ u:g_lows u:p_lay (keys, maze)
 # maze's finds, a row each: its block and its kind (1 gold, 2 a shield,
 # 3 a helm, 4 a rat, 5 a tower token, 6 a creep token).
 wr:f_inds maze
-# The way to the first: one step short of it, it is in sight ahead (a
-# disk on the floor of the view); M shows it on the mini map.
+# The way to the first: one step short of it, it is in sight ahead
+# (its shape on the floor of the view: a token, feedback F53); M shows
+# it on the mini map, small.
 first := wr:w_ay (maze, f_irst f_irst wr:f_inds maze)
 d_isclose f_irst -1 t_ake first
 short := u:p_lay (-1 d_rop first, maze)
+"<g class=\"find\" data-find=\"tower-token\"" st:i_nfix? vw:p_icture wr:v_iew short
 "<ellipse class=\"find\"" st:i_nfix? vw:p_icture wr:v_iew short
-"<rect class=\"find\"" st:i_nfix? vw:p_icture wr:v_iew u:p_lay (e_nclose "key m", short)
+"<g class=\"find mark\" data-find=\"tower-token\"" st:i_nfix? vw:p_icture wr:v_iew u:p_lay (e_nclose "key m", short)
+# Each find's shape (maze.toml's shape, in its mark's color; feedback
+# F53: not a dot): a pile of coins, a shield, a helm, a rat, and the
+# tokens, a disk with a tower or with a creep's arrow on it. Drawn
+# standing on the floor at (x, y), so wide (s, its half width).
+wr:shapes
+_ := t:l_ines '{ k -> e_nclose wr:s_hapeSvg (d_isclose k, 400.0, 300.0, 20.0, "#f4c430") } e_ach wr:shapes
+# The finds' data read and checked (wr:d_ata): maze.toml's shapes; a
+# shape not one of these is the file's error, naming it.
+u:s_hapesOf := { file -> (_, _, _, _, _, _, shapes) := wr:d_ata file; " " st:j_oin shapes }
+u:s_hapesOf "maze.toml"
+'{ @ -> u:s_hapesOf "fixtures/bad-maze-shape.toml" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
 # The step onto it takes it: the picture says what it was, at its foot.
 "A tower-wright's token: a free tower in your next defense.</text>" st:i_nfix? vw:p_icture wr:v_iew u:p_lay (first, maze)
 # Walked to each in turn: what is said as each is taken (a monster

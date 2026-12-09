@@ -31,12 +31,12 @@ l:help := "The gate maze: find the way out. The light grows as you near it.\nDea
 ## The maze's own data.
 h:file := "maze.toml"
 
-# :: (Any a, Num b, Truthy c, Num d, Num e) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int, Int, c, d, Int), Int, Float, Int, e, Char, (Box Char, Box Char, Int, Int, Int, Box Char), Float)
+# :: (Any a, Num b, Truthy c, Num d, Num e) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int, Int, c, d, Int), Int, Float, Int, e, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float)
 ## A new maze, carved from the program's seed, its way out chosen and
 ## its dead ends filled.
 l:n_ew := { (file, world, seed) ->
   m := h:o_ut (mz:n_ew seed, seed)
-  data := h:d_ata h:file
+  data := l:d_ata h:file
   (md:s_tage file, m, h:f_rom (m, f_irst -1 t_ake mz:y_ou m), h:file md:n_umber "glow", h:p_lace (m, seed, data), (t_ally h:s_ays data) r_eshape 0, "", data, hd:n_one)
 }
 ## The key the maze's draws are made with: the seed and the maze's own
@@ -71,11 +71,17 @@ h:w_hole := { (file, field, xs) ->
   n_ot '& r_/ ok ? "bad-scenario" []S_IGNAL file c_at ": find." c_at (d_isclose f_irst (n_ot ok) r_eplicate xs) c_at " " c_at field c_at " is not a whole number"
   '{ x -> f_irst f_loor n_umbers d_isclose x } e_ach xs
 }
+# :: Box Char
+## The shapes a find may have (maze.toml's shape): a pile of coins, a
+## shield, a helm, a rat, a token with a tower on it, one with a creep's
+## arrow.
+l:shapes := "coins" "shield" "helm" "rat" "tower-token" "creep-token"
+# :: Char -> (Box Char, Box Char, Int, Int, Int, Box Char, Box Char)
 ## The finds' data, read and checked: (what each says, the world's name
 ## it sets or adds to, by how much, the deck (a find's number a card),
-## whether each drives you back, its mark's color), in the order of
-## finds.
-h:d_ata := { file ->
+## whether each drives you back, its mark's color, its shape, one of
+## l:shapes), in the order of finds.
+l:d_ata := { file ->
   t := '{ @ -> ((e_nclose file) c_at e_nclose "find") []T_ABLE ("finds" "find-fields") } []T_RAP '{ err -> "bad-scenario" []S_IGNAL []E_MESSAGE err }
   kinds := file md:l_ist "finds"
   deck := file md:l_ist "deck"
@@ -83,16 +89,20 @@ h:d_ata := { file ->
   n_ot '& r_/ card <= t_ally kinds ? "bad-scenario" []S_IGNAL file c_at ": deck: " c_at (d_isclose f_irst (card > t_ally kinds) r_eplicate deck) c_at " is not one of finds"
   back := h:w_hole (file, "back", 4 s_elect_2 t)
   n_ot '& r_/ back <= 1 ? "bad-scenario" []S_IGNAL file c_at ": find back: 0 or 1"
-  (1 s_elect_2 t, 2 s_elect_2 t, h:w_hole (file, "amount", 3 s_elect_2 t), card, back, 5 s_elect_2 t)
+  shapes := 6 s_elect_2 t
+  known := '{ x -> (e_nclose d_isclose x) m_ember? l:shapes } e_ach shapes
+  n_ot '& r_/ known ? "bad-scenario" []S_IGNAL file c_at ": find shape: " c_at (d_isclose f_irst (n_ot known) r_eplicate shapes) c_at " is not one of " c_at " " st:j_oin l:shapes
+  (1 s_elect_2 t, 2 s_elect_2 t, h:w_hole (file, "amount", 3 s_elect_2 t), card, back, 5 s_elect_2 t, shapes)
 }
 ## The finds' data, a field each: what each says, the names, the
 ## amounts, the deck, whether each drives you back, the colors.
-h:s_ays := { (x, _, _, _, _, _) -> x }
-h:n_ames := { (_, x, _, _, _, _) -> x }
-h:a_mounts := { (_, _, x, _, _, _) -> x }
-h:d_eck := { (_, _, _, x, _, _) -> x }
-h:b_acks := { (_, _, _, _, x, _) -> x }
-h:c_olors := { (_, _, _, _, _, x) -> x }
+h:s_ays := { (x, _, _, _, _, _, _) -> x }
+h:n_ames := { (_, x, _, _, _, _, _) -> x }
+h:a_mounts := { (_, _, x, _, _, _, _) -> x }
+h:d_eck := { (_, _, _, x, _, _, _) -> x }
+h:b_acks := { (_, _, _, _, x, _, _) -> x }
+h:c_olors := { (_, _, _, _, _, x, _) -> x }
+h:f_orms := { (_, _, _, _, _, _, x) -> x }
 ## Every block's find (0 none): the deck shuffled by the key, dealt to
 ## the ends of the dead ends (open blocks with one open neighbor) but
 ## where you start and the way out, they shuffled too, as many as there
@@ -126,7 +136,7 @@ l:f_ound := { (_, _, _, _, _, found, _, _, _) -> found }
 
 ### Playing
 
-# :: (Any a, Truthy b, Num c, Any d, Any e, Num f, Truthy f) => (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char), Float) -> (Char, Float, Char) -> (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char), Float)
+# :: (Any a, Truthy b, Num c, Any d, Any e, Num f, Truthy f) => (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float) -> (Char, Float, Char) -> (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float)
 ## The state after an event: a key moves or turns you; walking onto a
 ## find takes it. A walking key held walks on through the ticks, at
 ## lib/Held's pace (feedback F52).
@@ -179,7 +189,7 @@ h:g_lowSvg := { g ->
 ## nearest first, and the view's middle.
 h:H := 400.0 230.0 130.0 74.0 42.0 24.0 14.0
 ## The finds ahead in sight as SVG, far to near: on the floor of their
-## block, a disk of their mark's color, its size the depth's.
+## block, its shape in its mark's color, its size the depth's.
 h:a_head := { (m, finds, data) ->
   (G, at, f, n, seen, mp, goal) := m
   NB := t_ally G
@@ -188,22 +198,59 @@ h:a_head := { (m, finds, data) ->
   F := 1 m_ax NB m_in at + k * (1 + f) s_elect (n_eg B) c_at 1 c_at B c_at -1
   D := f_irst (w_here F s_elect G) c_at 6
   ks := r_ev ((k < D) & 0 < F s_elect finds) r_eplicate k
-  "" st:j_oin '{ j -> e_nclose h:d_isk (j, d_isclose ((j s_elect F) s_elect finds) s_elect h:c_olors data) } e_ach ks
+  "" st:j_oin '{ j -> e_nclose h:d_isk (j, (j s_elect F) s_elect finds, data) } e_ach ks
 }
-## A find's disk at depth j, of the color c.
-h:d_isk := { (j, c) ->
+## A find at depth j, of kind k: its shadow on the floor and its shape
+## standing on it.
+h:d_isk := { (j, k, data) ->
   a := (j + 1) s_elect h:H
-  @ f_ormat< "<ellipse class=\"find\" cx=\"400\" cy=\"{f_loor 0.5 + 310.0 + 0.6 * a}\" rx=\"{f_loor 0.5 + 0.22 * a}\" ry=\"{f_loor 0.5 + 0.1 * a}\" fill=\"{c}\" stroke=\"#000000\" stroke-width=\"2\"/>"
+  y := 310.0 + 0.6 * a
+  shadow := @ f_ormat< "<ellipse class=\"shadow\" cx=\"400\" cy=\"{f_loor 0.5 + y}\" rx=\"{f_loor 0.5 + 0.26 * a}\" ry=\"{f_loor 0.5 + 0.06 * a}\" fill=\"#000000\" fill-opacity=\"0.35\"/>"
+  shadow c_at l:s_hapeSvg (d_isclose k s_elect h:f_orms data, 400.0, y, 0.18 * a, d_isclose k s_elect h:c_olors data)
 }
-## The finds on the mini map, when it shows: a small square of its
-## mark's color on each block seen that holds one.
+## A number for SVG, to a tenth.
+h:n_um := { v -> f_ormat (f_loat f_loor 0.5 + 10.0 * v) / 10.0 }
+## A point (x, y) for SVG.
+h:p_t := { (x, y) -> (h:n_um x) c_at "," c_at h:n_um y }
+## An SVG polygon through points (a row x y x y ...), filled and edged.
+h:p_oly := { (xy, fill, edge) ->
+  k := (t_ally xy) d_iv 2
+  "<polygon points=\"" c_at (" " st:j_oin '{ i -> e_nclose h:p_t ((-1 + 2 * i) s_elect xy, (2 * i) s_elect xy) } e_ach r_ange k) c_at "\" fill=\"" c_at fill c_at "\" stroke=\"" c_at edge c_at "\" stroke-width=\"1.5\"/>"
+}
+## An SVG ellipse at (x, y), radii (rx, ry), filled and edged.
+h:o_val := { (x, y, rx, ry, fill, edge) -> "<ellipse cx=\"" c_at (h:n_um x) c_at "\" cy=\"" c_at (h:n_um y) c_at "\" rx=\"" c_at (h:n_um rx) c_at "\" ry=\"" c_at (h:n_um ry) c_at "\" fill=\"" c_at fill c_at "\" stroke=\"" c_at edge c_at "\" stroke-width=\"1.5\"/>" }
+# :: (Char, Float, Float, Float, Char) -> Char
+## A find's shape as SVG: (shape, x, y, s, color), standing on the floor
+## at (x, y), s its half width, in its color, edged dark; a group of
+## class find naming its shape.
+l:s_hapeSvg := { (shape, x, y, s, c) ->
+  "<g class=\"find\" data-find=\"" c_at shape c_at "\">" c_at ((shape, x, y, s, c) h:d_rawn 0) c_at "</g>"
+}
+h:d_rawn := { (shape, x, y, s, c) z ->
+  edge := "#2a2118"
+  shape m_atch "coins" ? "" st:j_oin '{ k -> e_nclose h:o_val (x + 0.15 * s * f_loat k - 2, y - s * 0.25 + 0.3 * f_loat k - 1, s, 0.35 * s, c, edge) } e_ach 1 2 3
+  shape m_atch "shield" ? (h:p_oly ((x - s) c_at (y - 2.2 * s) c_at (x + s) c_at (y - 2.2 * s) c_at (x + s) c_at (y - 1.1 * s) c_at x c_at y c_at (x - s) c_at y - 1.1 * s, c, edge)) c_at h:p_oly (x c_at (y - 2.1 * s) c_at (x + 0.12 * s) c_at (y - 2.1 * s) c_at (x + 0.12 * s) c_at (y - 0.3 * s) c_at x c_at y - 0.2 * s, "#f2efe6", "#f2efe6")
+  shape m_atch "helm" ? (h:p_oly ((x - s) c_at y c_at (x - s) c_at (y - 1.2 * s) c_at (x - 0.6 * s) c_at (y - 1.9 * s) c_at (x + 0.6 * s) c_at (y - 1.9 * s) c_at (x + s) c_at (y - 1.2 * s) c_at (x + s) c_at y, c, edge)) c_at h:p_oly ((x - 0.7 * s) c_at (y - 1.15 * s) c_at (x + 0.7 * s) c_at (y - 1.15 * s) c_at (x + 0.7 * s) c_at (y - 0.95 * s) c_at (x - 0.7 * s) c_at y - 0.95 * s, "#1a1410", "#1a1410")
+  shape m_atch "rat" ? (h:p_oly ((x - 0.9 * s) c_at (y - 0.3 * s) c_at (x - 1.6 * s) c_at (y - 0.9 * s) c_at (x - 1.5 * s) c_at (y - 0.8 * s) c_at (x - 0.9 * s) c_at y - 0.2 * s, c, edge)) c_at (h:o_val (x, y - 0.45 * s, 0.9 * s, 0.45 * s, c, edge)) c_at (h:o_val (x + 0.9 * s, y - 0.55 * s, 0.35 * s, 0.3 * s, c, edge)) c_at (h:o_val (x + 0.75 * s, y - 0.9 * s, 0.15 * s, 0.15 * s, c, edge)) c_at h:o_val (x + 1.05 * s, y - 0.62 * s, 0.07 * s, 0.07 * s, "#1a1410", "#1a1410")
+  disk := h:o_val (x, y - s, s, s, c, edge)
+  shape m_atch "tower-token" ? disk c_at h:p_oly ((x - 0.4 * s) c_at (y - 0.45 * s) c_at (x - 0.4 * s) c_at (y - 1.5 * s) c_at (x - 0.2 * s) c_at (y - 1.5 * s) c_at (x - 0.2 * s) c_at (y - 1.35 * s) c_at (x + 0.2 * s) c_at (y - 1.35 * s) c_at (x + 0.2 * s) c_at (y - 1.5 * s) c_at (x + 0.4 * s) c_at (y - 1.5 * s) c_at (x + 0.4 * s) c_at y - 0.45 * s, "#3a2b1e", "#3a2b1e")
+  disk c_at h:p_oly ((x - 0.45 * s) c_at (y - 1.4 * s) c_at (x + 0.5 * s) c_at (y - s) c_at (x - 0.45 * s) c_at y - 0.6 * s, "#3a2b1e", "#3a2b1e")
+}
+## The finds on the mini map, when it shows: its shape small, in its
+## mark's color, on each block seen that holds one.
 h:m_arks := { (m, finds, data) ->
   (G, at, f, n, seen, mp, goal) := m
   mp = 0 ? ""
   B := 2 s_elect s_hape mz:g_rid m
   x0 := 788.0 - 12.0 * f_loat B
   ids := w_here (finds > 0) & seen
-  "" st:j_oin '{ i -> e_nclose @ f_ormat< "<rect class=\"find\" x=\"{f_loor 3.5 + x0 + 12.0 * f_loat (i - 1) m_od B}\" y=\"{f_loor 75.5 + 12.0 * f_loat (i - 1) d_iv B}\" width=\"6\" height=\"6\" fill=\"{d_isclose (i s_elect finds) s_elect h:c_olors data}\"/>" } e_ach ids
+  "" st:j_oin '{ i -> e_nclose h:m_ark (x0 + 6.5 + 12.0 * f_loat (i - 1) m_od B, 82.0 + 12.0 * f_loat (i - 1) d_iv B, i s_elect finds, data) } e_ach ids
+}
+## A find's shape on the mini map, small, standing at (x, y): a group of
+## class "find mark".
+h:m_ark := { (x, y, k, data) ->
+  svg := l:s_hapeSvg (d_isclose k s_elect h:f_orms data, x, y, 3.0, d_isclose k s_elect h:c_olors data)
+  "<g class=\"find mark\"" c_at 15 d_rop svg
 }
 ## A picture with an overlay put over the view, under the mini map and
 ## the top line: before the end of the view's group (its first </g>).
@@ -213,7 +260,7 @@ h:o_ver := { (svg, more) ->
 }
 ## A picture with more drawn over all of it, at its end.
 h:t_op := { (svg, more) -> (-6 d_rop svg) c_at more c_at -6 t_ake svg }
-# :: (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any j, Any l) => (a, (Int, Int, Int, Int, b, c, Int), d, Float, Int, e, Char, (f, g, h, i, j, Box k), l) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Int, Int, Int, Int, b, c, Int), d, Float, Int, e, Char, (f, g, h, i, j, Box Char, Box Char), k) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the maze's own picture with the finds ahead and the
 ## glow over it, the finds on the mini map, and how far you have come
 ## and what you have just found.
@@ -275,7 +322,7 @@ h:b_ring := { (k, found, data, changes, rewards) ->
   ("resource." st:p_refix? name) | "gear." st:p_refix? name ? h:b_ring (k + 1, found, data, changes, rewards md:a_dd (name, n * amount))
   h:b_ring (k + 1, found, data, changes md:s_et (name, amount), rewards)
 }
-# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Any p) => (a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o), p) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Any p, Any q) => (a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o, p), q) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: the maze is known walked, and it brings experience, and
 ## what was found in it comes out with you.
 l:o_utcome := { s ->

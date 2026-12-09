@@ -32,7 +32,21 @@ outcome: won
 269 6
 key w
 1
+0
 1
+┌→──────────────────────────────────────────────────────────┐
+│ ┌→────┐ ┌→─────┐ ┌→───┐ ┌→──┐ ┌→──────────┐ ┌→──────────┐ │
+│ │coins│ │shield│ │helm│ │rat│ │tower-token│ │creep-token│ │
+│ └─────┘ └──────┘ └────┘ └───┘ └───────────┘ └───────────┘ │
+└∊──────────────────────────────────────────────────────────┘
+<g class="find" data-find="coins"><ellipse cx="397.0" cy="295.0" rx="20.0" ry="7.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><ellipse cx="400.0" cy="289.0" rx="20.0" ry="7.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><ellipse cx="403.0" cy="283.0" rx="20.0" ry="7.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/></g>
+<g class="find" data-find="shield"><polygon points="380.0,256.0 420.0,256.0 420.0,278.0 400.0,300.0 380.0,278.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><polygon points="400.0,258.0 402.4,258.0 402.4,294.0 400.0,296.0" fill="#f2efe6" stroke="#f2efe6" stroke-width="1.5"/></g>
+<g class="find" data-find="helm"><polygon points="380.0,300.0 380.0,276.0 388.0,262.0 412.0,262.0 420.0,276.0 420.0,300.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><polygon points="386.0,277.0 414.0,277.0 414.0,281.0 386.0,281.0" fill="#1a1410" stroke="#1a1410" stroke-width="1.5"/></g>
+<g class="find" data-find="rat"><polygon points="382.0,294.0 368.0,282.0 370.0,284.0 382.0,296.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><ellipse cx="400.0" cy="291.0" rx="18.0" ry="9.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><ellipse cx="418.0" cy="289.0" rx="7.0" ry="6.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><ellipse cx="415.0" cy="282.0" rx="3.0" ry="3.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><ellipse cx="421.0" cy="287.6" rx="1.4" ry="1.4" fill="#1a1410" stroke="#1a1410" stroke-width="1.5"/></g>
+<g class="find" data-find="tower-token"><ellipse cx="400.0" cy="280.0" rx="20.0" ry="20.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><polygon points="392.0,291.0 392.0,270.0 396.0,270.0 396.0,273.0 404.0,273.0 404.0,270.0 408.0,270.0 408.0,291.0" fill="#3a2b1e" stroke="#3a2b1e" stroke-width="1.5"/></g>
+<g class="find" data-find="creep-token"><ellipse cx="400.0" cy="280.0" rx="20.0" ry="20.0" fill="#f4c430" stroke="#2a2118" stroke-width="1.5"/><polygon points="391.0,272.0 410.0,280.0 391.0,288.0" fill="#3a2b1e" stroke="#3a2b1e" stroke-width="1.5"/></g>
+coins shield helm rat tower-token creep-token
+fixtures/bad-maze-shape.toml: find shape: dragon is not one of coins shield helm rat tower-token creep-token
 1
 The gate maze. Steps 36. A tower-wright's token: a free tower in your next defense. W S: walk, A D: turn, M: map.
 The gate maze. Steps 50. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
