@@ -1,0 +1,1 @@
+F57 investigated: no weather was ever drawn on the storm bridge (level-3.toml says rain and lightning not made yet since its first version; only dusk light, lifted by D46 for F27). Closed as duplicate of F9, which stays with reserved step 003 (year saga, D26). Docs only; nothing to publish beyond the held 052, 058-064.

@@ -1,8 +1,9 @@
 number = 65
 slug = "feedback-storm-weather"
-status = "in-progress"
+status = "completed"
 description = 'F57 (feedback of 2026-12-03): the storm bridge "seems to have lost its storm"...'
 role = "production"
 context_files = []
 created_at = "2026-12-07T19:43:43"
-commits = []
+completed_at = "2026-12-08T19:43:16"
+commits = ["8d35abe43a2f4a01974703231d8c2bce1c8ebe43"]
