@@ -1,9 +1,9 @@
 l:mode : Char
 l:help : Char
 l:n_ew : Num a => (Char, (Box Char, Int), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), (Int, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float)
-l:s_tep : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (Char, Float, Char) -> (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float)
+l:s_tep : (Any a, Num b, Num c) => (((a, Int, Int), Float, Box Char, Float, Char, b), (c, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (Char, Float, Char) -> (((a, Int, Int), Float, Box Char, Float, Char, b), (c, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float)
 l:l_egal : (Any a, Any b, Any c, Any d, Any e, Any g, Any h, Any i) => (a, b, (c, d, e, (f, g)), h, i, Float) -> Box Char
-l:s_tatus : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> Int
-l:c_ount : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> Int
-l:v_iew : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (((a, b, c), Float, d, e, f, g), Box Char, Box Char, Float, Char)
-l:o_utcome : (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (Int, (Box Char, Int), (Box Char, Int))
+l:s_tatus : (Any a, Num b, Num c) => (((a, Int, Int), Float, Box Char, Float, Char, b), (c, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> Int
+l:c_ount : (Any a, Num b, Num c) => (((a, Int, Int), Float, Box Char, Float, Char, b), (c, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> Int
+l:v_iew : (Any a, Num b, Num c) => (((a, Int, Int), Float, Box Char, Float, Char, b), (c, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, Box Char, Float, Char)
+l:o_utcome : (Any a, Num b, Num c) => (((a, Int, Int), Float, Box Char, Float, Char, b), (c, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (Int, (Box Char, Int), (Box Char, Int))

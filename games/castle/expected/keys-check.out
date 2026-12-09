@@ -10,3 +10,4 @@ The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find th
 settings.music 6
 settings.mute 1
 settings.contrast 0
+settings.view 0

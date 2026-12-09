@@ -2297,6 +2297,29 @@ defaults drawn from the repositories above.
   towers' shots (F49) want the same. Proven by
   `games/castle/maze-check.xtl` (every shape's SVG, the view and the
   map, the bad file) and the browser test (a shape seen ahead).
+- D85. The board seen from anywhere (feedback F59: tall towers hide
+  the creeps behind them; the user chose a higher view and turning it,
+  both, over see-through towers). A look, 0 to 7, travels with the
+  sound in every mode's loop (lib/Mode's sound tuple is now level,
+  mute, contrast, look) and is kept as the world's `settings.view`:
+  the loop's keys V (from high above, 60 degrees up at 0.7 of the
+  scale, or back) and O (a quarter turn round the board), taken before
+  the mode as \, [ and ] are; there is no settings-panel row for it.
+  The "^" model's fourth number carries it to lib/View, which turns
+  the scene's camera (`h:a_im`, `h:s_cale`) and places the labels over
+  the board with the same camera (`vw:p_laced`). The flat picture is
+  never turned. A click on the 3D board comes from the page as `up X
+  Y` (the pointer let go there: the host's event reader knows only
+  tick, key, down, move, up, click, choose and end, and up was unused)
+  and the loop gives the mode `click` at the flat picture's point that
+  shows the same place (`vw:f_lat`: a label's words under it give that
+  label's anchor; else the ground, the highest level whose own tile is
+  there); at look 0 the point itself, so no mode knows the camera. The
+  towers' shots (F49) stay silent until the sound ask of D84 lands.
+  Proven by `lib/look.xtl` (the keys, the cameras, the labels, every
+  look's click back to its tile, a label chosen at every look) and the
+  browser test (V and O turn the camera; a real click on the turned
+  board builds on the tile clicked).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

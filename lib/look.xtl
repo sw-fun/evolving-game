@@ -1,0 +1,94 @@
+#!/usr/bin/env xetal
+## How the 3D board is looked at (feedback F59: tall towers hide the
+## creeps behind them): a setting every loop keeps beside the sound
+## (lib/Mode's look, the world's settings.view, 0 to 7). V sees the
+## board from high above, or as it was; O turns it a quarter round. The
+## scene's camera follows it (lib/View), and so do the labels drawn over
+## it; a click on the 3D board comes from the page as "up X Y", and
+## the loop gives the mode the click on the flat picture that shows the
+## same place (vw:f_lat), so no mode knows how the board is looked at.
+"md:" u_se< "Mode"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+"w:" u_se< "World"
+
+# A world's look: none set is 0; settings.view as it is, kept in 0 to 7.
+md:s_ound md:nothing
+md:s_ound md:nothing md:s_et ("settings.view", 5)
+md:s_ound md:nothing md:s_et ("settings.view", 12)
+_ := t:l_ines md:l_ines md:s_ettings (6, 0, 0, 5)
+
+# A small mode that says the events it was given; it takes clicks and
+# the space bar. Its view has one label, "#here", on the tile at
+# column 2, row 2 (its middle 1.5, 1.5).
+map := w:r_ead "fixtures/small.toml"
+u:s_tep := { (stage, seen) e -> (stage, seen c_at " " c_at sm:l_ine e) }
+u:s_tatus := { s -> md:playing }
+u:l_egal := { s -> "key space" "click X Y" }
+u:v_iew := { (stage, seen) -> vw:w_ith (vw:e_mpty (stage, "Seen:" c_at seen), "#here", "", 1.5 1.5 0.0 0.0 0.0 1.5 1.5 0.0) }
+u:s_een := { (_, seen) -> seen }
+u:o_utcome := { s -> (md:playing, md:nothing, md:nothing) }
+start := (vw:s_tage map, "")
+u:p_lay := { (world, events) ->
+  'u:o_utcome 'u:v_iew 'u:l_egal 'u:s_tatus 'u:s_tep md:r_eplayHeard ("", world, events, start)
+}
+# V and O are the loop's: V high above, O a quarter turn, twice; the
+# mode saw only the space bar, and the world keeps the look (4 + 2).
+(heard, last) := u:p_lay (md:nothing, "key v" "key o" "key space" "key o")
+_ := t:l_ines md:l_ines heard
+u:s_een last
+# V again comes down, the turns kept; four turns are round again.
+(back, _) := u:p_lay (md:nothing md:s_et ("settings.view", 6), "key v" "key o" "key o")
+_ := t:l_ines md:l_ines back
+
+# The scene's camera for each look: 0 the flat picture's own (30
+# degrees up from the south-east), 1 to 3 turned, 4 to 7 from 60
+# degrees up and a little farther off.
+u:c_amera := { look ->
+  v := md:d_ressed (u:v_iew start, (6, 0, 0, look), "")
+  lines := st:l_ines vw:s_cene v
+  d_isclose f_irst ('{ l -> "camera(" m_atch 7 t_ake d_isclose l } e_ach lines) r_eplicate lines
+}
+_ := t:l_ines '{ k -> e_nclose u:c_amera k } e_ach 0 1 2 4 5
+
+# The label drawn where its tile is seen: at look 0 where the flat
+# picture has it, at another look elsewhere.
+u:l_abel := { look ->
+  svg := vw:p_icture md:d_ressed (u:v_iew start, (6, 0, 0, look), "")
+  at := (-1 + f_irst "<text x=" st:f_ind svg) d_rop svg
+  (f_irst "\">" st:f_ind at) t_ake at
+}
+_ := t:l_ines '{ k -> e_nclose u:l_abel k } e_ach 0 1 5
+
+# A point on the 3D view to the flat picture's: at look 0 the point
+# itself; at any other, the ground seen there, so a tile's middle drawn
+# by a look comes back to that tile's middle in the flat picture (to a
+# tenth), for every look (its ground one step up: the height is found
+# where the point falls); and a point on a label's words is that
+# label's own point, which vw:l_abelled then finds.
+stage := vw:s_tage map
+tile := 1 3 r_eshape 2.5 1.5 1.0
+flat := stage vw:t_o tile
+f_irst flat
+u:b_ack := { look ->
+  v := md:d_ressed (u:v_iew start, (6, 0, 0, look), "")
+  seen := v vw:f_lat f_irst (stage, look) vw:p_laced tile
+  (f_loat f_loor 0.5 + 10.0 * seen) / 10.0
+}
+'{ k -> (u:b_ack k) m_atch (f_loat f_loor 0.5 + 10.0 * f_irst flat) / 10.0 } e_ach r_ange 7
+u:o_nLabel := { look ->
+  v := md:d_ressed (u:v_iew start, (6, 0, 0, look), "")
+  word := (f_irst (stage, look) vw:p_laced 1 3 r_eshape 1.5 1.5 0.0) - 0.0 38.0
+  v vw:l_abelled v vw:f_lat word
+}
+'{ k -> u:o_nLabel k } e_ach 0 1 2 3 4 5 6 7
+# The loop gives the mode a point as that click: at look 0 the same
+# place; turned, the tile's middle seen there is the flat picture's.
+u:p_ointed := { (look, xy) ->
+  (_, s) := u:p_lay (md:nothing md:s_et ("settings.view", look), e_nclose "up " c_at (f_ormat f_irst xy) c_at " " c_at f_ormat 2 s_elect xy)
+  u:s_een s
+}
+u:p_ointed (0, 300.0 200.0)
+u:p_ointed (5, f_irst (stage, 5) vw:p_laced tile)

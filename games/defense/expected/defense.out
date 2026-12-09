@@ -10,6 +10,7 @@ Enemies come up the road in waves, over the bridge, to the castle gate. Each tha
 1, 2, 3: choose a tower to build: archer (quick, far), fire (hurts all round its target), ice (slows).
 Click open ground to build the tower chosen there, if you have the gold.
 Space: send the next wave. Enemies that fall pay gold. See off the last wave to win.
+V: the board seen from high above, or as it was. O: the board turned a quarter round (so a tall tower hides less).
 100 10 0 0 0 0 0
 100 10 0 0 0 0 0
 60 10 0 1 0 0 0

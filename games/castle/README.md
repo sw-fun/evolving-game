@@ -85,6 +85,16 @@ the next. This is the game the others are parts of.
   , or Esc too), or Exit to start menu (the profile's home on the
   front door) ([`pause-check.xtl`](pause-check.xtl)).
 
+- **Seen from anywhere.** In every game V sees the 3D board from high
+  above, or as it was, and O turns it a quarter round, so a tall
+  tower or wall hides less; the look is kept in the world as
+  `settings.view` (0 to 7). The labels over the board follow, and a
+  click on the board (the page sends `up X Y`, the pointer let go
+  there) is the click on the flat picture that shows the same place,
+  so a game knows only its own clicks
+  ([`lib/look.xtl`](../../lib/look.xtl)). The flat picture is always
+  seen as it is.
+
 - **Kept between visits.** In a browser the world (gold, experience,
   places won, deeds) is saved after every game and read back when the
   page is opened again. A profile's home has Start over, which asks

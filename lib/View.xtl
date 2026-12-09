@@ -268,19 +268,20 @@ l:b_uilt := { (map, models) ->
   cols := 1 + ((r_ange n) - 1) m_od 2 s_elect rc
   t:j_oin '{ j -> e_nclose (rows, cols, kinds, heights, d_isclose j s_elect models) h:t_ilesAs j s_elect 3 5 7 } e_ach 1 2 3
 }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Any h, Any i) => (((a, b, c), Float, d, e, f, g), Box Char, h, Float, i) -> Float -> Int
+# :: (Any a, Num b, Any c, Any d) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, c, Float, d) -> Float -> Int
 ## The label under a picture point: view vw:l_abelled (px, py), which
 ## of the view's labels (its pieces written with #, counted in their
 ## order) has the point on its words, or 0 for none. A label is as
 ## wide as its words and as high as a line, so a place is chosen by a
 ## click anywhere on its name; where two labels' words meet, the one
 ## whose middle is nearer.
-l:l_abelled := { (stage, models, _, pieces, _) p ->
-  (map, frame, _, _, _, _) := stage
+l:l_abelled := { (stage, models, _, pieces, _) p -> (stage, models, pieces, 0) h:l_abelAt p }
+## The label under a point where the labels stand as a look draws them
+## (0 the flat picture's places).
+h:l_abelAt := { (stage, models, pieces, look) p ->
   which := h:w_ritten models
   0 = '+ r_/ which ? 0
-  xy := (1 2) s_elect_2 which r_eplicate pieces
-  at := frame h:t_o xy c_at_2 ((t_ally xy) c_at 1) r_eshape map h:u_nder xy
+  at := (stage, look) l:p_laced h:a_nchors (stage, models, pieces)
   half := 3.0 + 2.9 * f_loat '{ w -> (t_ally d_isclose w) - 1 } e_ach which r_eplicate models
   off := a_bs (f_irst_2 at) - f_irst p
   on := (off <= half) & (a_bs ((2 s_elect_2 at) - 38.0) - 2 s_elect p) <= 8.0
@@ -590,10 +591,8 @@ h:w_ritten := { models -> '{ m -> "#" m_atch 1 t_ake d_isclose m } e_ach models 
 ## The labels' SVG: each a line of words centered a little above its
 ## place, with a dark edge to read over anything.
 h:l_abels := { (stage, models, pieces) ->
-  (map, frame, _, _, _, _) := stage
   which := h:w_ritten models
-  xy := (1 2) s_elect_2 which r_eplicate pieces
-  p := frame h:t_o xy c_at_2 ((t_ally xy) c_at 1) r_eshape map h:u_nder xy
+  p := (stage, h:l_ook models) l:p_laced h:a_nchors (stage, models, pieces)
   words := which r_eplicate models
   t:j_oin '{ i -> e_nclose (i s_elect p) h:l_abel 1 d_rop d_isclose f_irst (i - 1) d_rop words } e_ach r_ange t_ally words
 }
@@ -605,6 +604,109 @@ h:l_abel := { p w ->
   pulse := "!" m_atch 1 t_ake w
   beat := d_isclose (1 + pulse) s_elect "" "<animate attributeName=\"opacity\" values=\"0.35;1;0.35\" dur=\"2.4s\" repeatCount=\"indefinite\"/>"
   "<text x=\"" c_at (f_ormat h:w_hole f_irst p) c_at "\" y=\"" c_at (f_ormat h:w_hole (2 s_elect p) - 34.0) c_at "\" font-size=\"11\" text-anchor=\"middle\" fill=\"#ffffff\" stroke=\"#14151c\" stroke-width=\"3\" paint-order=\"stroke\">" c_at ((f_loor pulse) d_rop w) c_at beat c_at "</text>"
+}
+
+## The board points of a view's labels, a row each (x, y, height in
+## steps: on the ground where they stand).
+h:a_nchors := { (stage, models, pieces) ->
+  (map, _, _, _, _, _) := stage
+  xy := (1 2) s_elect_2 (h:w_ritten models) r_eplicate pieces
+  xy c_at_2 ((t_ally xy) c_at 1) r_eshape map h:u_nder xy
+}
+
+### How the 3D board is looked at
+
+## A view's look (lib/Mode's, the fourth number of its "^" model): 0 to
+## 7, the quarter turns round the board and 4 more seen from high
+## above; 0 where it says none.
+h:l_ook := { models ->
+  all := f_loor n_umbers "^" h:m_arked models
+  4 > t_ally all ? 0
+  0 m_ax 7 m_in 4 s_elect all
+}
+## The way toward the board's camera for a look (x east, y up, z south):
+## 30 degrees up along the diagonal from the south-east, as the flat
+## picture sees the board; 60 degrees up from high above; turned so
+## many quarters round.
+h:a_im := { look ->
+  k := 1 + look m_od 4
+  high := f_loat look >= 4
+  up := 0.5 + 0.3660254 * high
+  side := 0.8660254 - 0.3660254 * high
+  (side * k s_elect 0.70710678 -0.70710678 -0.70710678 0.70710678) c_at up c_at side * k s_elect 0.70710678 0.70710678 -0.70710678 -0.70710678
+}
+## How many picture units a tile is for a look: smaller from high
+## above, where the board stands taller in the picture.
+h:s_cale := { look -> (h:tw * 2.0 ^ 0.5) * 1.0 - 0.3 * f_loat look >= 4 }
+## The camera's frame for a look: (right, up, toward), each three
+## numbers, as a camera that looks at its target from toward with the
+## world's up above it has them.
+h:a_xes := { look ->
+  d := h:a_im look
+  flat := (3 s_elect d) c_at 0.0 c_at 0.0 - f_irst d
+  r := flat / ('+ r_/ flat * flat) ^ 0.5
+  u := (((2 s_elect d) * 3 s_elect r) - (3 s_elect d) * 2 s_elect r) c_at (((3 s_elect d) * f_irst r) - (f_irst d) * 3 s_elect r) c_at ((f_irst d) * 2 s_elect r) - (2 s_elect d) * f_irst r
+  (r, u, d)
+}
+## The board point at the middle of a stage's picture, in the scene's
+## (x, height, z): where the camera looks.
+h:t_arget := { frame ->
+  a := ((0.5 * 3 s_elect frame) - f_irst frame) / h:tw
+  b := ((0.5 * 4 s_elect frame) - 2 s_elect frame) / h:th
+  (0.5 * a + b) c_at 0.0 c_at 0.5 * b - a
+}
+# :: (Any a, Num b) => (((a, Int, Int), Float, Box Char, Float, Char, b), Int) -> Float -> Float
+## Where board points (a row each: x, y, height in steps) are in the
+## picture under a look: (stage, look) l:p_laced points; the flat
+## picture's places at look 0.
+l:p_laced := { (stage, look) p ->
+  (_, frame, _, _, _, _) := stage
+  look = 0 ? frame h:t_o p
+  (r, u, d) := h:a_xes look
+  t := h:t_arget frame
+  s := h:s_cale look
+  qx := (f_irst_2 p) - f_irst t
+  qy := 0.5 * 3 s_elect_2 p
+  qz := (2 s_elect_2 p) - 3 s_elect t
+  across := (qx * f_irst r) + (qy * 2 s_elect r) + qz * 3 s_elect r
+  above := (qx * f_irst u) + (qy * 2 s_elect u) + qz * 3 s_elect u
+  o_\ (2 c_at t_ally qx) r_eshape ((0.5 * 3 s_elect frame) + s * across) c_at (0.5 * 4 s_elect frame) - s * above
+}
+# :: (Any a, Num b, Any c, Any d) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, c, Float, d) -> Float -> Float
+## A point on the 3D view (px, py, as the page's board gives it) as the
+## point of the flat picture that shows the same: view vw:f_lat (px,
+## py). A label's words under it give that label's own point (so a
+## click on its words chooses it, vw:l_abelled); else the ground there,
+## its tile at its height. The point itself under the flat picture's
+## own look (0).
+l:f_lat := { view xy ->
+  (stage, models, _, pieces, _) := view
+  look := h:l_ook models
+  look = 0 ? xy
+  k := (stage, models, pieces, look) h:l_abelAt xy
+  0 < k ? (k s_elect (stage, 0) l:p_laced h:a_nchors (stage, models, pieces)) - 0.0 38.0
+  (map, frame, _, _, _, _) := stage
+  levels := (r_ange 1 + 'm_ax r_/ r_avel w:h_eights map) - 1
+  ats := '{ l -> e_nclose (frame, look, xy) h:o_nPlane 0.5 * f_loat l } e_ach levels
+  hits := '{ i -> (f_loat i - 1) = f_irst map h:u_nder d_isclose i s_elect ats } e_ach r_ange t_ally levels
+  top := 'm_ax r_/ 1 c_at w_here hits
+  at := d_isclose top s_elect ats
+  f_irst frame h:t_o at c_at_2 1 1 r_eshape map h:u_nder at
+}
+## The board point (x, y, a 1 by 2 matrix) a picture point shows under
+## a look, on the level at a height (in the scene's units, half a step
+## each): (frame, look, (px, py)) h:o_nPlane height. The ground is the
+## highest level whose own ground is there: the nearest to the eye.
+h:o_nPlane := { (frame, look, xy) height ->
+  (r, u, d) := h:a_xes look
+  t := h:t_arget frame
+  s := h:s_cale look
+  du := ((f_irst xy) - 0.5 * 3 s_elect frame) / s
+  dv := ((0.5 * 4 s_elect frame) - 2 s_elect xy) / s
+  c := (height - dv * 2 s_elect u) / 2 s_elect d
+  x := (f_irst t) + (du * f_irst r) + (dv * f_irst u) + c * f_irst d
+  z := (3 s_elect t) + (du * 3 s_elect r) + (dv * 3 s_elect u) + c * 3 s_elect d
+  1 2 r_eshape x c_at z
 }
 
 ## Which pieces are on or near the map: one far off it (a mode keeps a
@@ -759,7 +861,7 @@ h:p_iecesSvg := { (stage, all, every) ->
   '{ i -> e_nclose (f_irst i s_elect p, 2 s_elect i s_elect p) h:p_ieceSvg d_isclose f_irst (i - 1) d_rop models } e_ach r_ange t_ally pieces
 }
 h:d_epths := { pieces -> 2.5 + (f_loat f_loor f_irst_2 pieces) + f_loat f_loor 2 s_elect_2 pieces }
-# :: (Any a, Num b, Truthy b, Num c) => (((a, Int, b), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char) -> Char
+# :: (Any a, Num b) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, Box Char, Float, Char) -> Char
 ## The flat picture: an SVG document. The tiles and the pieces are drawn
 ## far to near (a piece just after the tile it stands on, so a wall
 ## nearer the eye hides it), then the caption, a line of it a line of
@@ -950,7 +1052,7 @@ h:p_ieceCall := { (model, clip, y, y2, n, lift) ->
   to := (2 t_ake 5 d_rop n) c_at y2
   "piece('" c_at model c_at "', " c_at (h:n_ums (from, 5)) c_at "[0], '" c_at clip c_at "', " c_at (f_ormat h:f_ine 5 s_elect n) c_at ", " c_at (h:n_ums (to, 3)) c_at "[0], " c_at (f_ormat h:f_ine 8 s_elect n) c_at ")\n"
 }
-# :: (Any a, Num b, Truthy b, Num c) => (((a, Int, b), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char) -> Char
+# :: (Any a, Num b) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, Box Char, Float, Char) -> Char
 ## The scene: the calls of a 3D player, a line each, as X_eTaL-extensions
 ## writes scenes (text that names no renderer).
 ##   view(width, height, 'background')      the picture's size
@@ -974,7 +1076,8 @@ l:s_cene := { (stage, models, clips, pieces, _) ->
   b := ((0.5 * h) - 2 s_elect frame) / h:th
   target := (0.5 * a + b) c_at 0.0 c_at 0.5 * b - a
   size := "view(" c_at (f_ormat h:w_hole w) c_at ", " c_at (f_ormat h:w_hole h) c_at ", '#1d1f2b')\n"
-  camera := "camera(" c_at (h:n_ums (target, 3)) c_at "[0], " c_at (h:n_ums (0.6124 0.5 0.6124, 3)) c_at "[0], " c_at (f_ormat h:f_ine h:tw * 2.0 ^ 0.5) c_at ")\n"
+  look := h:l_ook models
+  camera := "camera(" c_at (h:n_ums (target, 3)) c_at "[0], " c_at (h:n_ums (h:a_im look, 3)) c_at "[0], " c_at (f_ormat h:f_ine h:s_cale look) c_at ")\n"
   n := t_ally pieces
   both := (map, smooth) h:s_tands ((1 2) s_elect_2 pieces) c_at (6 7) s_elect_2 pieces
   now := n t_ake both

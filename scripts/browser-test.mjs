@@ -1194,6 +1194,32 @@ check(/Gold (6[5-9]|[7-9]\d),/.test(await caption()), `the tower's shots pay (${
 await sleep(400);
 const army = await page("window.game.player().count().pieces");
 check(army >= 2, `the tower and the enemies on the road are drawn (${army} pieces)`);
+// Tall towers hide what is behind them (F59): V sees the board from
+// high above, O turns it a quarter round (the loop's keys, kept as
+// settings.view). The scene's camera follows; a real click on a tile
+// as it is drawn now builds on that tile: where the tile lands is
+// worked out here from the scene's camera line, apart from the
+// program's own inverse (lib/View's vw:f_lat).
+{
+  const camera = async () => (await page("window.game.picture()")).match(/camera\(nums\('([^']+)', 3\)\[0\], nums\('([^']+)', 3\)\[0\], ([\d.]+)\)/);
+  const before = await camera();
+  for (const [k, c, n] of [["v", "KeyV", 86], ["o", "KeyO", 79]]) { await key("keyDown", k, c, n); await key("keyUp", k, c, n); }
+  await sleep(400);
+  const turned = await camera();
+  check(before[2] === "0.612 0.5 0.612" && turned[2] === "-0.354 0.866 0.354", `V and O: the board seen from high above, turned a quarter (camera ${before[2]} to ${turned[2]})`);
+  const view = (await page("window.game.picture()")).match(/view\((\d+), (\d+),/).slice(1).map(Number);
+  const [t, d, sc] = [turned[1].split(" ").map(Number), turned[2].split(" ").map(Number), Number(turned[3])];
+  const len = Math.hypot(d[2], d[0]), r = [d[2] / len, 0, -d[0] / len];
+  const u = [d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0]];
+  const ground = Number((await page("window.game.picture()")).match(/piece\('archer', nums\('7.5 5.5 ([\d.]+)/)[1]);
+  const spot = (x, z) => { const q = [x - t[0], ground - t[1], z - t[2]]; return [view[0] / 2 + sc * (q[0] * r[0] + q[1] * r[1] + q[2] * r[2]), view[1] / 2 - sc * (q[0] * u[0] + q[1] * u[1] + q[2] * u[2])]; };
+  const [tx, tz] = [9.5, 5.5];
+  await click(...spot(tx, tz));
+  console.log(`info: turned, a click at the tile ${tx} ${tz}: ${(await caption()).slice(-40)}`);
+  check((await caption()).endsWith("Built.") && new RegExp(`piece\\('(archer|fire|ice)', nums\\('${tx} ${tz} `).test(await page("window.game.picture()")), `seen so, a real click on a tile builds on that tile (${tx}, ${tz})`);
+  for (const [k, c, n] of [["o", "KeyO", 79], ["o", "KeyO", 79], ["o", "KeyO", 79], ["v", "KeyV", 86]]) { await key("keyDown", k, c, n); await key("keyUp", k, c, n); }
+  check((await camera())[2] === "0.612 0.5 0.612", "three more turns and V again: the board as it was");
+}
 // The settings panel every game has (lib/Mode): a real click on the
 // strip's gear opens it over the game; ticks while it is open change
 // nothing (the game is paused); the gear again resumes it.

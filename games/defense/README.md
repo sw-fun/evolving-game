@@ -61,6 +61,14 @@ chosen on the ground tile under that point of the picture (`choose R
 C` on the tile of that row and column, which is what a script writes);
 `key space` sends the next wave.
 
+Tall towers hide what stands behind them on the 3D board: `key v`
+sees the board from high above (again, as it was), and `key o` turns
+it a quarter round. A click on the 3D board comes from the page as
+`up X Y` and builds on the tile drawn there, however the board is
+seen. Every game has these keys (the castle's README, Seen from
+anywhere); the tower's shots are still silent, as the page plays
+only music.
+
 ## Data
 
 [`defend.toml`](defend.toml), the scenario: what you start with, the

@@ -78,3 +78,4 @@ Settings. Up and Down choose a setting; Left and Right change it. Music volume: 
 settings.music 5
 settings.mute 0
 settings.contrast 0
+settings.view 0

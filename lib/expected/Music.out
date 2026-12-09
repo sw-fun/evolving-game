@@ -9,4 +9,4 @@ l:n_umbers : (Char, Char, Int) -> Int
 l:t_okens : Char -> Box Char
 l:p_lan : (Char, Char, Int) -> Box Char
 l:l_ine : (Char, Char, Int, (Char, Int)) -> Char
-l:p_lay : (Any a, Any b, Num c, Truthy c, Num d, Any e, Any f) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, c), Float, Box Char, Float, Char, d), Box Char, Box Char, Float, Char)) -> (a -> (e, (Box Char, Int), f)) -> (Char, (Box Char, Int)) -> a -> ((Box Char, Int), a)
+l:p_lay : (Any a, Any b, Num c, Any d, Any e) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> (a -> (d, (Box Char, Int), e)) -> (Char, (Box Char, Int)) -> a -> ((Box Char, Int), a)

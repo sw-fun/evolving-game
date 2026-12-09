@@ -545,11 +545,13 @@ l:a_llows := { legal e -> 0 < '+ r_/ 0 c_at '{ line -> e h:t_akes d_isclose line
 ### Sound
 
 ## Every loop keeps a sound beside the mode's state: (level, mute,
-## contrast), the music's loudness from 0 to md:loudest, 1 when it is
-## muted, and 1 when dark places are shown with higher contrast (the
+## contrast, look), the music's loudness from 0 to md:loudest, 1 when it is
+## muted, 1 when dark places are shown with higher contrast (the
 ## settings panel's third row: lib/View lifts a dark scene's light and
-## lightens its flat picture; the one setting the panel has that is not
-## the music's, kept with it as the world's settings). Every
+## lightens its flat picture), and how the 3D board is looked at (0
+## to 7: the quarter turns round it, and 4 more when it is seen from
+## high above; V and O, lib/View's camera): the settings that are not
+## the music's, kept with it as the world's settings. Every
 ## picture shows it in a strip in a corner (lib/View: a speaker,
 ## quieter, the level, louder), and carries the music to play with it.
 ## A click on the strip's icons, or the keys \ (mute), [ and ] (quieter,
@@ -584,37 +586,42 @@ h:l_evel := { world ->
   (names i_ndexOf e_nclose "settings.music") > t_ally names ? l:usual
   0 m_ax l:loudest m_in world l:g_et "settings.music"
 }
-# :: (Num a, Truthy a, Num b, Truthy b) => (Box Char, Int) -> (Int, a, b)
+# :: (Num a, Truthy a, Num b, Truthy b) => (Box Char, Int) -> (Int, a, b, Int)
 ## The sound a world's settings say: settings.music (md:usual when it
-## is not set), settings.mute and settings.contrast.
+## is not set), settings.mute, settings.contrast and settings.view.
 ## >> "md:" u_se< "Mode"
 ## >> md:s_ound md:nothing md:s_et ("settings.mute", 1)
-## (6, 1, 0)
-l:s_ound := { world -> (h:l_evel world, 0 + 1 = world l:g_et "settings.mute", 0 + 1 = world l:g_et "settings.contrast") }
-# :: (Int, Int, Int) -> (Box Char, Int)
+## (6, 1, 0, 0)
+l:s_ound := { world -> (h:l_evel world, 0 + 1 = world l:g_et "settings.mute", 0 + 1 = world l:g_et "settings.contrast", 0 m_ax 7 m_in world l:g_et "settings.view") }
+# :: (Int, Int, Int, Int) -> (Box Char, Int)
 ## The world's changes that keep a sound: settings.music,
-## settings.mute and settings.contrast.
-l:s_ettings := { (level, mute, contrast) -> ((l:nothing l:s_et ("settings.music", level)) l:s_et ("settings.mute", mute)) l:s_et ("settings.contrast", contrast) }
-# :: (Num a, Num b, Any c) => (a, b, c) -> Float
+## settings.mute, settings.contrast and settings.view.
+l:s_ettings := { (level, mute, contrast, look) -> (((l:nothing l:s_et ("settings.music", level)) l:s_et ("settings.mute", mute)) l:s_et ("settings.contrast", contrast)) l:s_et ("settings.view", look) }
+# :: (Num a, Num b, Any c, Any d) => (a, b, c, d) -> Float
 ## How loud the music plays, from 0 to 1.
 ## >> "md:" u_se< "Mode"
-## >> md:v_olume (6, 0, 0)
+## >> md:v_olume (6, 0, 0, 0)
 ## 0.6
-l:v_olume := { (level, mute, _) -> mute = 1 ? 0.0; (f_loat level) / f_loat l:loudest }
+l:v_olume := { (level, mute, _, _) -> mute = 1 ? 0.0; (f_loat level) / f_loat l:loudest }
 ## The keys the loop takes, in the order of the strip's controls: 1
-## mute, 2 quieter, 3 louder, 4 the settings panel.
-h:keys := "key \\" "key [" "key ]" "key ,"
+## mute, 2 quieter, 3 louder, 4 the settings panel; then 6 V, the 3D
+## board seen from high above or as it was, and 7 O, turned a quarter
+## round (5 is the panel's contrast row, no key).
+h:keys := "key \\" "key [" "key ]" "key ," "" "key v" "key o"
 ## A sound changed by a control (0 none; 4, the panel, is not one; 5,
-## the panel's contrast row, turns the contrast).
-h:t_urn := { (level, mute, contrast) k ->
-  k = 1 ? (level, 1 - mute, contrast)
-  k = 2 ? (0 m_ax level - 1, mute, contrast)
-  k = 3 ? (l:loudest m_in level + 1, mute, contrast)
-  k = 5 ? (level, mute, 1 - contrast)
-  (level, mute, contrast)
+## the panel's contrast row, turns the contrast; 6 the high view on or
+## off; 7 a quarter turn).
+h:t_urn := { (level, mute, contrast, look) k ->
+  k = 1 ? (level, 1 - mute, contrast, look)
+  k = 2 ? (0 m_ax level - 1, mute, contrast, look)
+  k = 3 ? (l:loudest m_in level + 1, mute, contrast, look)
+  k = 5 ? (level, mute, 1 - contrast, look)
+  k = 6 ? (level, mute, contrast, (look m_od 4) + 4 * 1 - look d_iv 4)
+  k = 7 ? (level, mute, contrast, (4 * look d_iv 4) + (1 + look) m_od 4)
+  (level, mute, contrast, look)
 }
 ## The music's part of a sound: (level, mute).
-h:m_usic := { (level, mute, _) -> (level, mute) }
+h:m_usic := { (level, mute, _, _) -> (level, mute) }
 ## Does a mode keep a key line for itself: it names it, or it is being
 ## typed into.
 h:o_wns := { legal line -> 0 < '+ r_/ 0 c_at '{ l -> (line m_atch d_isclose l) | "key TEXT" m_atch d_isclose l } e_ach legal }
@@ -629,13 +636,13 @@ h:c_ontrol := { legal_ view_ s e ->
   (legal_ s) h:o_wns sm:l_ine e ? 0
   k
 }
-# :: (Any a, Any b, Num c, Num d) => ((a, Box Char, Box Char, Float, b), (c, d, e), Char) -> (a, Box Char, Box Char, Float, b)
+# :: (Any a, Any b, Num c, Num d) => ((a, Box Char, Box Char, Float, b), (c, d, e, f), Char) -> (a, Box Char, Box Char, Float, b)
 ## A view with the sound's strip and the music: the tune (the music's
 ## lines, lib/Music, or nothing) and the loudness, as a page reads them.
 l:d_ressed := { (v, sound, tune) ->
-  (level, mute, contrast) := sound
+  (level, mute, contrast, look) := sound
   heard := vw:w_ith (v, "~" c_at tune c_at "volume(" c_at (f_ormat l:v_olume sound) c_at ")", "", 8 r_eshape 0.0)
-  vw:w_ith (heard, "^" c_at (f_ormat level) c_at " " c_at (f_ormat mute) c_at " " c_at f_ormat contrast, "", 8 r_eshape 0.0)
+  vw:w_ith (heard, "^" c_at (f_ormat level) c_at " " c_at (f_ormat mute) c_at " " c_at (f_ormat contrast) c_at " " c_at f_ormat look, "", 8 r_eshape 0.0)
 }
 
 ### The loop
@@ -656,6 +663,17 @@ h:d_raw := { host v -> n_ot host ? 0; _ := []S_HOW vw:p_icture v; 1 }
 h:a_pply := { legal_ step_ (clock, s) e ->
   n_ot (legal_ s) l:a_llows e ? (clock sm:a_dvance e, s)
   (clock sm:a_dvance e, s step_ e)
+}
+## An event as a mode takes it: a point on the 3D board ("up X Y", the
+## pointer let go where the page's board was clicked, under the camera
+## the view says) is the click on the flat picture that shows the same
+## place (lib/View's vw:f_lat: a label under it, or the ground), so a mode
+## knows only clicks, however the board is looked at. Any other event
+## as it is.
+h:p_ointed := { view_ s e ->
+  n_ot e sm:i_s "up" ? e
+  xy := (view_ s) vw:f_lat 2 t_ake sm:n_umbers e
+  sm:p_arse "click " c_at (f_ormat f_irst xy) c_at " " c_at f_ormat 2 s_elect xy
 }
 ## Is the event the command to leave: "choose 0 0"? It is the loop's
 ## own, never a mode's: the game is left as it stands (its outcome is
@@ -679,7 +697,7 @@ h:l_oop := { step_ status_ legal_ view_ outcome_ (host, lines, last, clock, s, s
   shown := 'v_ h:s_how (host, last, s)
   l:playing != status_ s ? (clock, s, sound, 0)
   (n_ot host) & 0 = t_ally lines ? (clock, s, sound, 0)
-  e := h:n_ext (host, lines)
+  e := s 'v_ h:p_ointed h:n_ext (host, lines)
   e sm:i_s "end" ? (clock, s, sound, 0)
   0 < panel ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:p_aused (host, lines, shown, clock, s, sound, tune, wish, panel, e, s 'v_ h:p_anelAt e)
   h:l_eave e ? (clock, s, sound, 0)
@@ -754,8 +772,8 @@ h:s_tripped := { (sound, panel, k) ->
 ## A row taken: the volume one louder (round to 0 after the loudest),
 ## the music on or muted, the contrast on or off, resume, exit.
 h:t_akeRow := { (sound, panel) r ->
-  (level, mute, contrast) := sound
-  r = 1 ? ((0 + (level + 1) m_od l:loudest + 1, mute, contrast), 1)
+  (level, mute, contrast, look) := sound
+  r = 1 ? ((0 + (level + 1) m_od l:loudest + 1, mute, contrast, look), 1)
   r = 2 ? (sound h:t_urn 1, 2)
   r = 3 ? (sound h:t_urn 5, 3)
   r = 4 ? (sound, 0)
@@ -786,19 +804,20 @@ h:w_ish := { outcome_ s ->
 h:a_dopt := { (sound, wish) (named, w) ->
   n_ot named ? (sound, wish)
   w m_atch wish ? (sound, wish)
-  (_, _, contrast) := sound
+  (_, _, contrast, look) := sound
   (level, mute) := w
-  ((level, mute, contrast), w)
+  ((level, mute, contrast, look), w)
 }
 ## A mode told a sound: the events "choose 4 LEVEL" and "choose 5 MUTE",
 ## each given if it takes it.
-h:t_ell := { legal_ step_ s (level, mute, _) ->
+h:t_ell := { legal_ step_ s (level, mute, _, _) ->
   one := s 'step_ 'legal_ h:g_ive sm:p_arse "choose 4 " c_at f_ormat level
   one 'step_ 'legal_ h:g_ive sm:p_arse "choose 5 " c_at f_ormat mute
 }
-## A mode told the sound a control made of it (none for 0 or 4).
+## A mode told the sound a control made of it (none for 0 or 4, nor
+## for the view's, 6 and 7).
 h:t_old := { legal_ step_ s (sound, k) ->
-  (k = 0) | k = 4 ? s
+  (k = 0) | (k = 4) | k >= 6 ? s
   s 'step_ 'legal_ h:t_ell sound h:t_urn k
 }
 ## Given only to a mode that names the command itself ("choose 4 N"):
@@ -810,7 +829,7 @@ h:n_ames := { legal e ->
 }
 ## A mode with no outcome to hear: names nothing.
 h:n_one := { s -> (l:playing, l:nothing, l:nothing) }
-# :: (Any a, Any b, Num c, Truthy c, Num d) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, c), Float, Box Char, Float, Char, d), Box Char, Box Char, Float, Char)) -> a -> ((Int, Int, Int), a)
+# :: (Any a, Any b, Num c) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> a -> ((Int, Int, Int), a)
 ## Play a mode on the host's events, from a state its n_ew gave:
 ## 'm:v_iew 'm:l_egal 'm:s_tatus 'm:s_tep md:p_lay state. The view's
 ## text is printed at the start and whenever it changes, and its
@@ -818,17 +837,17 @@ h:n_one := { s -> (l:playing, l:nothing, l:nothing) }
 ## strip (from md:usual, kept nowhere). The clock and the last state;
 ## its o_utcome says how it ended.
 l:p_lay := { step_ status_ legal_ view_ s ->
-  (clock, last, _, _) := 'h:n_one 'view_ 'legal_ 'status_ 'step_ h:l_oop (1, 0 t_ake e_nclose "", "", sm:start, s, (l:usual, 0, 0), "", (l:usual, 0), 0)
+  (clock, last, _, _) := 'h:n_one 'view_ 'legal_ 'status_ 'step_ h:l_oop (1, 0 t_ake e_nclose "", "", sm:start, s, (l:usual, 0, 0, 0), "", (l:usual, 0), 0)
   (clock, last)
 }
-# :: (Any a, Any b, Num c, Truthy c, Num d) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, c), Float, Box Char, Float, Char, d), Box Char, Box Char, Float, Char)) -> (Box Char, a) -> ((Int, Int, Int), a)
+# :: (Any a, Any b, Num c) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> (Box Char, a) -> ((Int, Int, Int), a)
 ## The same on a script, a list of event lines (a log, a save): ...
 ## md:r_eplay (lines, state).
 l:r_eplay := { step_ status_ legal_ view_ (lines, s) ->
-  (clock, last, _, _) := 'h:n_one 'view_ 'legal_ 'status_ 'step_ h:l_oop (0, lines, "", sm:start, s, (l:usual, 0, 0), "", (l:usual, 0), 0)
+  (clock, last, _, _) := 'h:n_one 'view_ 'legal_ 'status_ 'step_ h:l_oop (0, lines, "", sm:start, s, (l:usual, 0, 0, 0), "", (l:usual, 0), 0)
   (clock, last)
 }
-# :: (Any a, Any b, Num c, Truthy c, Num d, Any e, Any f) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, c), Float, Box Char, Float, Char, d), Box Char, Box Char, Float, Char)) -> (a -> (e, (Box Char, Int), f)) -> (Char, (Box Char, Int), a) -> ((Box Char, Int), a)
+# :: (Any a, Any b, Num c, Any d, Any e) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> (a -> (d, (Box Char, Int), e)) -> (Char, (Box Char, Int), a) -> ((Box Char, Int), a)
 ## Play a mode with a world's sound and a tune (the music's lines,
 ## lib/Music's mu:l_ine, or ""), hearing its outcome's settings at once:
 ## 'm:o_utcome 'm:v_iew 'm:l_egal 'm:s_tatus 'm:s_tep md:p_layHeard
@@ -839,7 +858,7 @@ l:p_layHeard := { step_ status_ legal_ view_ outcome_ (tune, world, s) ->
   start := l:s_ound world
   start h:h_eard 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (1, 0 t_ake e_nclose "", "", sm:start, s, start, tune, h:m_usic start, 0)
 }
-# :: (Any a, Any b, Num c, Truthy c, Num d, Any e, Any f) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, c), Float, Box Char, Float, Char, d), Box Char, Box Char, Float, Char)) -> (a -> (e, (Box Char, Int), f)) -> (Char, (Box Char, Int), Box Char, a) -> ((Box Char, Int), a)
+# :: (Any a, Any b, Num c, Any d, Any e) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> (a -> (d, (Box Char, Int), e)) -> (Char, (Box Char, Int), Box Char, a) -> ((Box Char, Int), a)
 ## The same on a script: md:r_eplayHeard (tune, world, lines, state).
 l:r_eplayHeard := { step_ status_ legal_ view_ outcome_ (tune, world, lines, s) ->
   start := l:s_ound world

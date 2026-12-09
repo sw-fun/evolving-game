@@ -65,7 +65,7 @@ h:c_lick := { s p ->
   j > 0 ? s h:g_o j s_elect w_here h:k_nown s
   s h:g_o s h:a_t stage vw:t_ile p
 }
-# :: (Any a, Num b, Truthy b, Any c, Any d, Any e, Num f, Num g) => (((a, Int, b), Float, c, d, e, f), Char, Int, g, Int) -> (Char, Float, Char) -> (((a, Int, b), Float, c, d, e, f), Char, Int, g, Int)
+# :: (Any a, Num b, Num c) => (((a, Int, Int), Float, Box Char, Float, Char, b), Char, Int, c, Int) -> (Char, Float, Char) -> (((a, Int, Int), Float, Box Char, Float, Char, b), Char, Int, c, Int)
 ## The state after an event: a click on a venue or on its name, or
 ## choose 1 N, goes to it; the key D shows and hides all the venues.
 l:s_tep := { s e ->
@@ -109,7 +109,7 @@ h:w_ord := { name ->
   name m_atch "resource.gold" ? "gold in the world"
   name
 }
-# :: (Any a, Num b, Truthy b, Any c, Any d, Any e, Num f, Num g) => (((a, Int, b), Float, c, d, e, f), Char, Int, g, Int) -> (((a, Int, b), Float, c, d, e, f), Box Char, Box Char, Float, Char)
+# :: (Any a, Num b, Num c) => (((a, Int, Int), Float, Box Char, Float, Char, b), Char, Int, c, Int) -> (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, Box Char, Float, Char)
 ## What to show (lib/View): the realm's map with a piece for every
 ## venue known and its number and name written over it (and whether
 ## it is won, or locked), and the lines under it.

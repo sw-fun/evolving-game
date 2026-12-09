@@ -2,7 +2,8 @@
 // WebAssembly; this file gives it events and shows what it draws, and
 // decides nothing about the game:
 //   - twenty times a second, the line "tick 0.05"; a key, "key NAME";
-//     a click on the board, "click X Y" in the picture's own units;
+//     a click on the flat picture, "click X Y" in its own units, and
+//     on the 3D board, "up X Y" (the program unprojects it);
 //     for a game that holds keys, each key as it goes down and comes
 //     up, "choose 2 CODE" and "choose 3 CODE" (the key's number), and
 //     how far a locked pointer went since the last tick, "move DX DY";
@@ -97,7 +98,7 @@ function draw() {
   document.body.classList.toggle('drawn', !calls);
   if (solid && calls) {
     if (player) player.show(calls);
-    else player = board(view, calls, { models: './models/', keep: q.has('hold'), onPoint: point, onFrame: (f) => { frames = `${f.rate.toFixed(0)} frames a second`; } });
+    else player = board(view, calls, { models: './models/', keep: q.has('hold'), onPoint: aimed, onFrame: (f) => { frames = `${f.rate.toFixed(0)} frames a second`; } });
   }
   const printed = el('printed');
   printed.textContent = wasm.printed();
@@ -218,7 +219,11 @@ function keep() {
   try { store.setItem(KEPT, kept); } catch { /* a full or closed store: the game goes on unsaved */ }
 }
 
-// A click on the 3D board comes in the picture's units already.
+// A click on the 3D board comes in the picture's units already, as the
+// board is seen: the pointer let go there, "up X Y" (the program knows
+// how it looks at the board and makes it the click on its flat picture).
+function aimed(x, y) { feed(`up ${x.toFixed(1)} ${y.toFixed(1)}`); }
+// A click on the flat picture, in its units.
 function point(x, y) { feed(`click ${x.toFixed(1)} ${y.toFixed(1)}`); }
 
 // A click on the flat picture: the same units, through the SVG's own map.
