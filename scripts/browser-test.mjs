@@ -393,10 +393,10 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
     await space();
   }
   check((await caption()).includes(says), `venue ${n} is a game, which says: ${says}`);
-  // the dungeon's gear, a letter each, for the next siege (F17)
+  // the dungeon's gear, a symbol each, for the next siege (F17, F56)
   if (n === 13) {
-    check((await caption()).includes("Gear for the next siege: armor 0 (A), health kits 0 (H), revives 0 (R)"), "the dungeon says the gear carried, under its map");
-    check(await page("['A', 'H', 'R'].every((g) => [...document.querySelectorAll('#flat svg text.entity')].some((t) => t.textContent === g))"), "and draws its gear on the floor: A armor, H a health kit, R a revive");
+    check((await caption()).includes("Gear for the next siege: armor 0 ([), health kits 0 (%), revives 0 (*)"), "the dungeon says the gear carried, under its map");
+    check(await page("['[', '%', '*'].every((g) => [...document.querySelectorAll('#flat svg text.entity')].some((t) => t.textContent === g))"), "and draws its gear on the floor as symbols: [ armor, % a health kit, * a revive");
     // F52: D held 1 s (twenty ticks fed while it is down) is five turns.
     const turns = async () => Number(((await caption()).match(/Turn (\d+)/) || [0, -1])[1]);
     const t0 = await turns();

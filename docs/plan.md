@@ -2185,6 +2185,18 @@ defaults drawn from the repositories above.
   `games/castle/maze-check.xtl` (a tap, 1 s held as five taps, none
   after it is let go), `finds-check.xtl` (the dungeon's turns) and the
   browser test (a real arrow held while ticks are fed).
+- D78. In the dungeon the monsters are letters and everything to pick
+  up is a symbol (feedback F56: the gear's letters, D37 and D64, were
+  hard to tell from the monsters'). The monsters keep r (a rat) and g
+  (a goblin); the gear takes rogue-like symbols: [ armor, % a health
+  kit, * a revive, ^ a free tower's token, ~ a free creep's token,
+  beside ! (a potion) and $ (gold) as they were. The glyphs are
+  dungeon.toml's data, so the picture, the maps and Crawl.xtl at the
+  pin need no other change; the help gives the legend and the band
+  under the map names each symbol. A glyph is never &, < or > (drawn
+  into the picture as it is) nor the map's own (# . +). Proven by
+  `games/castle/gear-check.xtl` (each symbol drawn, no gear letter)
+  and the browser test.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

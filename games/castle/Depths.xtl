@@ -3,12 +3,12 @@
 ## (Crawl.xtl, used as it is at the pin); this is what makes it a mode
 ## of the castle. Its maps and its kinds of monsters and things are
 ## dungeon.toml here. The gold found is brought out, and so is the
-## gear: armor (A), health kits (H) and revives (R) lie on the floor as
-## letters (kinds of dungeon.toml with no component, which Crawl.xtl
-## draws but never picks up); walking onto one picks it up here, and
+## gear: armor ([), health kits (%) and revives (*) lie on the floor as
+## symbols, so that only the monsters are letters (kinds of dungeon.toml
+## with no component, which Crawl.xtl draws but never picks up); walking onto one picks it up here, and
 ## the dungeon won brings it into the world (gear.armor,
 ## gear.healthkit, gear.revive) for the next siege (the mode attack,
-## Attacking.xtl, which spends it). So are the tokens (T, C): a free
+## Attacking.xtl, which spends it). So are the tokens (^, ~): a free
 ## tower in the next Castle Defense (gear.free-tower, Defending.xtl
 ## spends it) and a free creep in the next siege (gear.free-creep).
 ##
@@ -40,7 +40,7 @@ h:found := "You pick up armor, worn in the next siege. " "You pick up a health k
 l:mode := "dungeon"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step; held, you walk on. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nA is armor, H a health kit, R a revive: gear for the next siege, brought out when you find the way out.\nT is a free tower in your next defense, C a free creep in your next siege.\nEsc or the Map button leaves it."
+l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step; held, you walk on. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nLetters are monsters (r a rat, g a goblin); symbols are things to pick up: ! heals, $ is gold.\n[ is armor, % a health kit, * a revive: gear for the next siege, brought out when you find the way out.\n^ is a free tower in your next defense, ~ a free creep in your next siege.\nEsc or the Map button leaves it."
 
 # :: (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float, Float)
 ## A new dungeon, from the program's seed, no gear carried.
@@ -89,7 +89,7 @@ h:b_and := { svg (a, kits, r, t, c) ->
   at := frame vw:f_ind svg
   0 = t_ally at ? svg
   taller := "viewBox=\"0 0 2500 1080 \" width=\"1000\" height=\"432\""
-  band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"38\" fill=\"#e9ecef\">Gear for the next siege: armor {a} (A), health kits {kits} (H), revives {r} (R), free towers {t} (T), free creeps {c} (C)</text>"
+  band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"38\" fill=\"#e9ecef\">Gear for the next siege: armor {a} ([), health kits {kits} (%), revives {r} (*), free towers {t} (^), free creeps {c} (~)</text>"
   (((f_irst at) - 1) t_ake svg) c_at taller c_at (-6 d_rop ((f_irst at) + (t_ally frame) - 1) d_rop svg) c_at band c_at "</svg>"
 }
 # :: (Any a, Any b, Any c, Any d) => (a, b, c, d) -> c

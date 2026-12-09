@@ -1,6 +1,6 @@
 number = 64
 slug = "feedback-dungeon-symbols"
-status = "pending"
+status = "in-progress"
 description = "F56 (feedback of 2026-12-03): in the dungeon the items (letters since D37 and..."
 role = "production"
 context_files = []

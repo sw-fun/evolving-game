@@ -112,9 +112,10 @@ the next. This is the game the others are parts of.
   free tower in your next Castle Defense; a recruiter's: a free creep
   in your next siege), dealt from the deck in `maze.toml`;
   what you take comes out with you by the way out
-  ([`maze-check.xtl`](maze-check.xtl)). The dungeon also holds gear, a letter each:
-  A armor, H a health kit, R a revive, and on some maps the tokens, T
-  a free tower and C a free creep. Walk onto one to pick it up;
+  ([`maze-check.xtl`](maze-check.xtl)). The dungeon also holds gear, a symbol each
+  (only the monsters are letters: r a rat, g a goblin): [ armor, % a
+  health kit, * a revive, and on some maps the tokens, ^ a free tower
+  and ~ a free creep. Walk onto one to pick it up;
   found the way out, it comes out with you into the world
   (`gear.armor`, `gear.healthkit`, `gear.revive`), is shown on your
   home screen, and goes into your next siege as the attacker (the

@@ -20,40 +20,42 @@
 # by Crawl.xtl): Depths.xtl picks it up, by the kind's name (armor, kit,
 # revive), and brings it out of the dungeon won into the world
 # (gear.armor, gear.healthkit, gear.revive), for the next siege (the
-# mode attack). A letter each: A armor, H a health kit, R a revive.
-# And the tokens (tower, creep), one map in three holding each and the
-# third both, where on the floor drawn by the seed as everything is:
-# T a tower-wright's token, a free tower in the next Castle Defense
-# (gear.free-tower), C a recruiter's token, a free creep in the next
-# siege (gear.free-creep). The tokens are the last letters of their
-# maps, so what comes before them stands where it stood without them.
+# mode attack). A symbol each, so that only the monsters are letters (r a
+# rat, g a goblin): [ armor, % a health kit, * a revive. And the tokens
+# (tower, creep), one map in three holding each and the third both, where
+# on the floor drawn by the seed as everything is: ^ a tower-wright's
+# token, a free tower in the next Castle Defense (gear.free-tower), ~ a
+# recruiter's token, a free creep in the next siege (gear.free-creep).
+# The tokens are the last glyphs of their maps, so what comes before them
+# stands where it stood without them. A glyph is never &, < or > (it is
+# drawn into the picture as it is) nor one of the map's own (# . +).
 maps = [
   "#########################",
   "#....#.......r......#...#",
-  "#....#..###..A..#...#.!.#",
+  "#....#..###..[..#...#.!.#",
   "#.r..+..#$#.....#...+...#",
   "#....#..#.#..g..#####...#",
   "##.###..........#..$....#",
-  "#..H....#####...+...R...#",
-  "#...!...#...#...#....g.T#",
+  "#..%....#####...+...*...#",
+  "#...!...#...#...#....g.^#",
   "#########################",
   "#########################",
   "#.......#.......#.......#",
   "#.r.....+...g...+.....$.#",
-  "#...A...#...H...#...R...#",
+  "#...[...#...%...#...*...#",
   "####+#######+#######+####",
   "#.......#.......#.......#",
   "#.!.....+...$...+..r..g.#",
-  "#.......#.......#.....!C#",
+  "#.......#.......#.....!~#",
   "#########################",
   "#########################",
   "#...........#...........#",
   "#.#####.###.#.###.#####.#",
   "#.#..r#...#...#...#g..#.#",
-  "#.#.$.#.#A#####.#.#.!.#.#",
+  "#.#.$.#.#[#####.#.#.!.#.#",
   "#.#...#.#...$...#.#...#.#",
-  "#.##+##.###H#R###.##+##.#",
-  "#.....g.....#.....!..rTC#",
+  "#.##+##.###%#*###.##+##.#",
+  "#.....g.....#.....!..r^~#",
   "#########################",
 ]
 
@@ -100,7 +102,7 @@ gold = "5"
 color = "#ffd166"
 
 [kind.armor]
-glyph = "A"
+glyph = "["
 hp = "0"
 atk = "0"
 chase = "0"
@@ -109,7 +111,7 @@ gold = "0"
 color = "#c0c7d1"
 
 [kind.kit]
-glyph = "H"
+glyph = "%"
 hp = "0"
 atk = "0"
 chase = "0"
@@ -118,7 +120,7 @@ gold = "0"
 color = "#80ed99"
 
 [kind.revive]
-glyph = "R"
+glyph = "*"
 hp = "0"
 atk = "0"
 chase = "0"
@@ -127,7 +129,7 @@ gold = "0"
 color = "#f4a6ff"
 
 [kind.tower]
-glyph = "T"
+glyph = "^"
 hp = "0"
 atk = "0"
 chase = "0"
@@ -136,7 +138,7 @@ gold = "0"
 color = "#ffb703"
 
 [kind.creep]
-glyph = "C"
+glyph = "~"
 hp = "0"
 atk = "0"
 chase = "0"

@@ -66,7 +66,7 @@ commit), won't fix (why), duplicate (of which).
 | F53 | 2026-12-03 | The gate maze's finds are colored dots: shapes instead, and sounds of their own. | triaged | 070 |
 | F54 | 2026-12-03 | The fields are still dark: a lantern lighting the near walls, and a key to call the lightning a few times. | triaged | 068 |
 | F55 | 2026-12-03 | The city is always the same map: a new one each game, shortcuts, hidden finds, dogs and rats. | triaged | 069 |
-| F56 | 2026-12-03 | In the dungeon the items, letters, are hard to tell from the enemies, letters too: symbols for one of them. | triaged | 064 |
+| F56 | 2026-12-03 | In the dungeon the items, letters, are hard to tell from the enemies, letters too: symbols for one of them. | fixed (064, D78): the gear is drawn as symbols ([ armor, % a health kit, * a revive, ^ and ~ the tokens), the monsters stay letters; the help gives the legend | 064 |
 | F57 | 2026-12-03 | The storm bridge seems to have lost its storm: it looks like the summer bridge with another path. | triaged: a regression, or F9 (step 003) | 065 |
 | F58 | 2026-12-03 | The hill front's path ends at a wall with nothing behind it. | triaged | 066 |
 | F59 | 2026-12-03 | Tall towers hide the creeps behind them: towers drawn see-through on a key, or a zoom. | triaged | 071 |

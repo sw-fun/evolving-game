@@ -1,6 +1,6 @@
 #!/usr/bin/env xetal
-## The dungeon's gear, proved: armor (A), health kits (H) and revives
-## (R) lie in the dungeon as letters, are picked up by walking onto
+## The dungeon's gear, proved: armor ([), health kits (%) and revives
+## (*) lie in the dungeon as symbols, are picked up by walking onto
 ## them, and come out of the dungeon won into the world (gear.armor,
 ## gear.healthkit, gear.revive), for the next siege (the attack, whose
 ## own golden, games/defense/gear.xtl, uses them). Beaten in the
@@ -36,13 +36,20 @@ u:a_fter := { outcome ->
   t_ally t:l_ines md:l_ines md:nothing md:a_fter outcome
 }
 
-# A new dungeon: the gear of its map lies on its floor, a letter each
+# A new dungeon: the gear of its map lies on its floor, a symbol each
 # (how many of each kind: armor, kits, revives), and you carry none.
 start := dp:n_ew ("castle.toml", md:nothing, 1)
 (_, (W, _, _, _, _), _, _) := start
 '{ k -> t_ally W u:o_f d_isclose k } e_ach "armor" "kit" "revive"
 dp:g_ear start
 vw:c_aption dp:v_iew start
+# The gear is drawn as symbols, never letters, to tell it from the
+# monsters (r, g): armor [, a health kit %, a revive *; a letter drawn
+# is a monster's (how many of each symbol, then of each gear letter).
+u:d_rawn := { svg glyph -> (">" c_at glyph c_at "</text>") st:o_ccurrences svg }
+pic := vw:p_icture dp:v_iew start
+'{ g -> pic u:d_rawn d_isclose g } e_ach "[" "%" "*"
+'{ g -> pic u:d_rawn d_isclose g } e_ach "A" "H" "R"
 
 # Set down just left of the armor, a step right (d) picks it up: the
 # armor is gone from the floor, you carry it, and the caption says so.
@@ -54,7 +61,7 @@ t_ally W2 u:o_f "armor"
 dp:g_ear took
 vw:c_aption dp:v_iew took
 # The picture says it too, in a band under the map.
-"Gear for the next siege: armor 1 (A), health kits 0 (H), revives 0 (R)" st:i_nfix? vw:p_icture dp:v_iew took
+"Gear for the next siege: armor 1 ([), health kits 0 (%), revives 0 (*)" st:i_nfix? vw:p_icture dp:v_iew took
 
 # And a health kit and a revive the same way: one of each carried.
 kit := f_irst W2 u:o_f "kit"
