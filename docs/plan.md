@@ -2214,6 +2214,21 @@ defaults drawn from the repositories above.
   the rules changes (the written win holds). Proven by
   `games/defense/defense.xtl` (its houses, keep and smoke counted) and
   the browser test (the scene has them; the path's light as before).
+- D81. The attacker chooses the way at a fork (feedback F50: in the
+  snow siege the creeps went either way, and it looked like a choice
+  found by accident; it was the seed's). F, or a click on an arrow,
+  chooses the way the next creeps take: either (as the seed laid them,
+  the default, so every replay before is the same), the road, or a
+  branch; a creep sent is set on the way chosen (md:w_ays, the routes in
+  the form of a walker's road). Arrows are labels where the ways part,
+  -> on both while either is taken and => on the way chosen; they pulse
+  slowly (lib/View: a label written #! pulses its opacity once in 2.4 s,
+  never a strobe) until the first creep is sent, then stay, still, so a
+  later change of way is still shown. The caption ends "Way: either
+  (F)." where the road forks; the help says how. Proven by
+  `games/defense/attack-check.xtl` (F legal only at a fork, the way
+  cycled, six creeps sent on each way, the arrows and their pulse) and
+  the browser test (a real click on the track's arrow, F, the pulse).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

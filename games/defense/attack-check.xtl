@@ -38,6 +38,8 @@
 "ak:" u_se< "Attacking"
 "md:" u_se< "Mode"
 "sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"vw:" u_se< "View"
 
 ## The names of the kinds, in their order in the levels.
 kinds := "runner" "brute" "shield bearer"
@@ -51,7 +53,7 @@ u:p_lay := { (events, s) ->
 }
 ## What a creep of a kind costs on a level.
 u:c_ost := { (file, kind) ->
-  (_, _, (_, et, _), _, _, _) := u:s_tart (file, 0)
+  (_, _, (_, et, _, _), _, _, _) := u:s_tart (file, 0)
   f_loor kind s_elect 5 s_elect_2 et
 }
 ## The creeps of a state through the gate, in the order sent.
@@ -104,3 +106,39 @@ u:l_evel := { file ->
 
 _ := u:l_evel "attack-1.toml"
 _ := u:l_evel "attack-2.toml"
+
+# The way at a fork (F50): where the road forks (the snow's track), F is
+# legal and chooses the way the next creeps take, in turn the road, the
+# track and either again; where it never forks (the summer) it is not
+# taken. The caption says the way (either, the road, the track).
+snow := u:s_tart ("attack-2.toml", 200)
+(e_nclose "key f") m_ember? ak:l_egal snow
+(e_nclose "key f") m_ember? ak:l_egal u:s_tart ("attack-1.toml", 200)
+u:f_s := { (n, s) -> u:p_lay (n r_eshape e_nclose "key f", s) }
+u:s_ays := { s -> '{ w -> (d_isclose w) st:i_nfix? vw:c_aption ak:v_iew s } e_ach "Way: either" "Way: the road" "Way: the track" }
+_ := '{ n -> _ := p_rint! f_ormat u:s_ays u:f_s (n, snow); 0 } e_ach 0 1 2 3
+# Six sent: with either, each where the seed laid it (the road's route
+# starts after row 0 of the routes, the track's after row 38); with the
+# road chosen, all on the road; with the track, all on the track.
+u:s_tarts := { (n, s) ->
+  sent := u:p_lay (6 r_eshape e_nclose "key space", u:f_s (n, s))
+  (_, (_, starts, _), _, _, foes, _) := sent
+  ((f_irst_2 foes) > 0.0) r_eplicate starts
+}
+_ := '{ n -> _ := p_rint! f_ormat u:s_tarts (n, snow); 0 } e_ach 0 1 2
+# The arrows at the fork: a label on each way where they part, -> on
+# both while either is taken, => on the way chosen; they pulse (an
+# animate in the picture each) until the first creep is sent, then stay,
+# still. The summer has none.
+u:a_rrows := { s ->
+  (_, models, _, _, _) := ak:v_iew s
+  " | " st:j_oin (n_eg 2) t_ake models
+}
+u:a_rrows snow
+u:a_rrows u:f_s (2, snow)
+sent := u:p_lay (1 r_eshape e_nclose "key space", u:f_s (2, snow))
+u:a_rrows sent
+u:p_ulses := { s -> "<animate" st:o_ccurrences vw:p_icture ak:v_iew s }
+(u:p_ulses snow) c_at u:p_ulses sent
+(_, summer, _, _, _) := ak:v_iew u:s_tart ("attack-1.toml", 200)
+'+ r_/ '{ m -> ("road" st:s_uffix? d_isclose m) | "track" st:s_uffix? d_isclose m } e_ach summer

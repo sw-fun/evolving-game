@@ -199,8 +199,11 @@ Its levels: [`attack-1.toml`](attack-1.toml) (summer) and
 format with a `cost` for each creep, the defender's plan (`defender`:
 a tower, its row and column, the second it stands), the loot and the
 win. The
-snow level's road branches as the storm's does (`branches`), and each
-creep takes the road or the track, as the seed chooses. In the
+snow level's road branches as the storm's does (`branches`). Arrows
+at the fork name the road and the track, pulsing slowly until the first
+creep is sent; F, or a click on an arrow, chooses the way the next
+creeps take: either (each as the seed chooses), the road or the track,
+and the caption says which (`attack-check.xtl` proves it). In the
 castle they are the attack road's second and third places.
 
 ```bash

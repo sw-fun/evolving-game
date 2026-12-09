@@ -9,6 +9,7 @@ click X Y
 You besiege the castle: send creeps out of the siege cart, up the road and over the bridge, to the gate. The defender builds towers as the fight goes on.
 A click on a creep's button sends one at once, if your gold pays for it: runner (quick, frail), brute (slow, strong), shield bearer (armored).
 Or the keys: 1, 2, 3 choose a creep; space sends one of the kind chosen.
+Where the road forks, arrows show the ways: F (or a click on an arrow) chooses the way the next creeps take, either, the road or the track.
 A creep on the road picks up a little gold as it walks, up to what it cost; the wave rises as time goes on, and each wave's loot is more.
 Each wave has a goal: so many through the gate by its end. A goal met pays a bonus; a goal missed is a warning. The last wave's goal met wins the siege.
 When your gold is spent, none is left on the road and too few are through, the siege has failed.
@@ -77,7 +78,7 @@ outcome: lost
 fact.siege-failed 1
 level attack-2.toml: 3314 events
 163 9 0 4 5 5
-Gold 163, through 5 of 5, sent 9, towers 5, wave 5 of 5 (2.5 gold a tile), its goal 5 through. Sending: shield bearer (25 gold). The gate is yours: enough of them got through.
+Gold 163, through 5 of 5, sent 9, towers 5, wave 5 of 5 (2.5 gold a tile), its goal 5 through. Sending: shield bearer (25 gold). Way: either (F). The gate is yours: enough of them got through.
 outcome: won
 fact.creep-through 1
 fact.bridge-stormed 1
@@ -85,7 +86,7 @@ resource.gold 163
 resource.xp 35
 level attack-2.toml: 2461 events
 130 60 0 60 0 5
-Gold 130, through 0 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile), its goal 5 through. Sending: runner (10 gold). The siege has failed: the cart is empty.
+Gold 130, through 0 of 5, sent 60, towers 5, wave 5 of 5 (2.5 gold a tile), its goal 5 through. Sending: runner (10 gold). Way: either (F). The siege has failed: the cart is empty.
 outcome: lost
 fact.siege-failed 1
 0

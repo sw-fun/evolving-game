@@ -21,6 +21,7 @@ l:n_umber : Char -> Char -> Float
 l:z_ones : Char -> Char
 l:m_ap : Char -> (Char, Int, Int)
 l:r_oads : (Char, Int) -> Int -> (Int, Int, Int)
+l:w_ays : Char -> (Int, Int)
 l:s_tage : Num a => Char -> ((Char, Int, Int), Float, Box Char, Float, Char, a)
 l:l_ight : Char -> Float
 l:l_ightning : Char -> Float

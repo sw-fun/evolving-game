@@ -18,3 +18,17 @@ level attack-2.toml: a new profile's purse 200
   runner, every 4 s as the gold pays: lost at 238 s, 0 through, 60 sent, 130 gold left
   brute, every 4 s as the gold pays: lost at 253 s, 2 through, 60 sent, 131 gold left
   shield bearer, every 4 s as the gold pays: won at 120 s, 5 through, 31 sent, 121 gold left
+1
+0
+1 0 0
+0 1 0
+0 0 1
+1 0 0
+38 38 38 0 38 0
+0 0 0 0 0 0
+38 38 38 38 38 38
+#!-> road | #!-> track
+#!road | #!=> track
+#road | #=> track
+2 0
+0

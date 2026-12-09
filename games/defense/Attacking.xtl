@@ -29,11 +29,12 @@
 ##            cart to the gate stacked, a row a tile, and for each creep
 ##            the row its route starts after and its steps; a level
 ##            whose road branches has a route for each way
-##   level    (tower table, enemy table, plan): a row a kind of tower
+##   level    (tower table, enemy table, plan, ways): a row a kind of tower
 ##            (cost, range, damage, cooldown, splash, slow) and of
 ##            creep (hit points, speed, armor, bounty, cost); the plan
 ##            is a row a tower the defender builds: its kind, row,
-##            column and the second it stands
+##            column and the second it stands; the ways (md:w_ays) the
+##            creeps may take, a route each
 ##   towers   a row a tower of the plan: kind, row, column, the seconds
 ##            till it may shoot again, where its last shot went (x y),
 ##            and the seconds since
@@ -57,7 +58,9 @@
 ##            then the waves judged so far, the bonus the last one judged
 ##            paid (-1 none judged yet, -2 its goal missed), the bonus a
 ##            goal met pays and the more for each creep beyond it, the
-##            creeps already paid the more for, and each wave's goal
+##            creeps already paid the more for, the way the next creeps
+##            take where the road forks (0 either, as the seed laid it;
+##            1 the road; 2 on, a branch), and each wave's goal
 ## Import: "ak:" u_se< "Attacking"
 
 "cl:" u_se< "Calling"
@@ -74,10 +77,10 @@
 l:mode := "attack"
 # :: Char
 ## How it is played, a line a thing to know.
-l:help := "You besiege the castle: send creeps out of the siege cart, up the road and over the bridge, to the gate. The defender builds towers as the fight goes on.\nA click on a creep's button sends one at once, if your gold pays for it: runner (quick, frail), brute (slow, strong), shield bearer (armored).\nOr the keys: 1, 2, 3 choose a creep; space sends one of the kind chosen.\nA creep on the road picks up a little gold as it walks, up to what it cost; the wave rises as time goes on, and each wave's loot is more.\nEach wave has a goal: so many through the gate by its end. A goal met pays a bonus; a goal missed is a warning. The last wave's goal met wins the siege.\nWhen your gold is spent, none is left on the road and too few are through, the siege has failed."
+l:help := "You besiege the castle: send creeps out of the siege cart, up the road and over the bridge, to the gate. The defender builds towers as the fight goes on.\nA click on a creep's button sends one at once, if your gold pays for it: runner (quick, frail), brute (slow, strong), shield bearer (armored).\nOr the keys: 1, 2, 3 choose a creep; space sends one of the kind chosen.\nWhere the road forks, arrows show the ways: F (or a click on an arrow) chooses the way the next creeps take, either, the road or the track.\nA creep on the road picks up a little gold as it walks, up to what it cost; the wave rises as time goes on, and each wave's loot is more.\nEach wave has a goal: so many through the gate by its end. A goal met pays a bonus; a goal missed is a warning. The last wave's goal met wins the siege.\nWhen your gold is spent, none is left on the road and too few are through, the siege has failed."
 
 ## What the game last said, by number (the first is nothing).
-h:said := "" "Sent." "Not enough gold." "The cart is empty: every creep in it is sent." "A health kit: every creep on the road is whole again." "No creep is on the road to heal." "Sent free: a recruiter's token is spent." "Sent free: that was the last free creep."
+h:said := "" "Sent." "Not enough gold." "The cart is empty: every creep in it is sent." "A health kit: every creep on the road is whole again." "No creep is on the road to heal." "Sent free: a recruiter's token is spent." "Sent free: that was the last free creep." "The way is chosen: the arrows at the fork show it."
 ## The buttons drawn on the board, in order: the three creeps.
 h:names := "runner" "brute" "shield bearer"
 
@@ -197,7 +200,7 @@ h:j_udge := { (road, foes) n ->
   now := 3 s_elect n
   ended := (w - 1.0) m_in f_loat f_loor now / 15 s_elect n
   through := f_loat '+ r_/ h:t_hrough (road, foes)
-  goal := (1 + f_loor judged) s_elect 23 d_rop n
+  goal := (1 + f_loor judged) s_elect 24 d_rop n
   won := (judged = w - 1.0) & (w <= n h:w_ave now) & through >= goal
   n_ot (judged < ended) | won ? n
   met := f_loat through >= goal
@@ -213,7 +216,7 @@ h:s_tanding := { (plan, now) -> now >= 4 s_elect_2 plan }
 
 ### The protocol
 
-# :: Num a => (Char, (Box Char, Int), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), (Int, Int, Int), (Float, Float, Float), Float, Float, Float)
+# :: Num a => (Char, (Box Char, Int), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), (Int, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float)
 ## A level from a scenario's file, in a world, with a seed: its map lit
 ## as its hour is and seen from the camp, its road, its towers',
 ## creeps' and plan's numbers, nothing sent. The purse is the world's
@@ -245,8 +248,8 @@ l:n_ew := { (file, world, seed) ->
   made := o_\ (7 c_at t_ally plan) r_eshape (f_irst_2 plan) c_at (2 s_elect_2 plan) c_at (3 s_elect_2 plan) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at ((t_ally plan) r_eshape 0.0) c_at (t_ally plan) r_eshape 9.0
   gear := f_loat '{ k -> world md:g_et d_isclose k } e_ach "gear.armor" "gear.healthkit" "gear.revive"
   free := f_loat world md:g_et "gear.free-creep"
-  n := gold c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at need c_at cheap c_at gear c_at (1 d_rop gear) c_at loot c_at free c_at free c_at 0.0 -1.0 c_at (h:b_onus file) c_at 0.0 c_at goals
-  (stage, road, (towers, enemies, plan), made, foes, n)
+  n := gold c_at 1.0 0.0 0.0 0.0 c_at (file md:n_umber "gap") c_at need c_at cheap c_at gear c_at (1 d_rop gear) c_at loot c_at free c_at free c_at 0.0 -1.0 c_at (h:b_onus file) c_at 0.0 c_at 0.0 c_at goals
+  (stage, road, (towers, enemies, plan, md:w_ays file), made, foes, n)
 }
 
 ## The defender's plan: the written one, or in a match (the world's
@@ -336,7 +339,7 @@ h:r_evive := { (hp2, out, full, left) ->
 ## revive carried stands up a creep that falls.
 h:t_ick := { s dt ->
   (stage, road, level, towers, foes, n) := s
-  (tt, et, plan) := level
+  (tt, et, plan, _) := level
   now := dt + 3 s_elect n
   long := h:e_nd road
   kind := f_loor f_irst_2 foes
@@ -366,7 +369,7 @@ h:s_aying := { n k -> (4 t_ake n) c_at (f_loat k) c_at 5 d_rop n }
 ## comes out of the cart now, or a gap after the one sent before it.
 h:s_end := { s ->
   (stage, road, level, towers, foes, n) := s
-  (_, et, _) := level
+  (_, et, _, _) := level
   kind := f_loor 2 s_elect n
   free := 17 s_elect n
   cost := (f_loat free < 1.0) * kind s_elect 5 s_elect_2 et
@@ -380,13 +383,35 @@ h:s_end := { s ->
   p_ut := { (v, x) -> (this * x) + (1.0 - this) * v }
   foes2 := o_\ (6 c_at t_ally foes) r_eshape (p_ut (f_irst_2 foes, f_loat kind)) c_at (p_ut (2 s_elect_2 foes, kind s_elect 1 s_elect_2 et)) c_at (3 s_elect_2 foes) c_at (4 s_elect_2 foes) c_at (p_ut (5 s_elect_2 foes, due)) c_at 6 s_elect_2 foes
   said := (free >= 1.0) * 5 + free < 2.0
-  (stage, road, level, towers, foes2, ((((f_irst n) - cost) c_at (2 t_ake 1 d_rop n) c_at (f_loat sent + 1) c_at 4 d_rop n) h:s_etN (17, 0.0 m_ax free - 1.0)) h:s_aying 1 + said)
+  (stage, road h:t_aking (level, sent + 1, f_loor 24 s_elect n), level, towers, foes2, ((((f_irst n) - cost) c_at (2 t_ake 1 d_rop n) c_at (f_loat sent + 1) c_at 4 d_rop n) h:s_etN (17, 0.0 m_ax free - 1.0)) h:s_aying 1 + said)
+}
+## A road with a creep set on the way chosen (0 either: as the seed
+## laid it; 1 the road; 2 on, a branch): (level, the creep's slot, the
+## way). The routes are the level's (md:w_ays).
+h:t_aking := { road (level, slot, way) ->
+  0 = way ? road
+  (tiles, starts, ends) := road
+  (_, _, _, (ws, we)) := level
+  this := 0 + (r_ange t_ally starts) = slot
+  (tiles, (this * way s_elect ws) + (1 - this) * starts, (this * way s_elect we) + (1 - this) * ends)
+}
+## The way the next creeps take, chosen (where the road forks): to a
+## way, or the next of either, the road and each branch with F.
+h:c_hooseWay := { s way ->
+  (stage, road, level, towers, foes, n) := s
+  (_, _, _, (ws, _)) := level
+  (t_ally ws) < 2 ? s
+  (stage, road, level, towers, foes, (n h:s_etN (24, f_loat way m_od 1 + t_ally ws)) h:s_aying 8)
+}
+h:f_ork := { s ->
+  (_, _, _, _, _, n) := s
+  s h:c_hooseWay 1 + f_loor 24 s_elect n
 }
 ## A health kit used, if one is carried and a creep is on the road:
 ## every creep on it is whole again.
 h:h_eal := { s ->
   (stage, road, level, towers, foes, n) := s
-  (_, et, _) := level
+  (_, et, _, _) := level
   1.0 > 10 s_elect n ? s
   hp := 2 s_elect_2 foes
   out := h:o_ut (road, hp, 3 s_elect_2 foes)
@@ -400,19 +425,21 @@ h:h_eal := { s ->
 ## 100, and one more each time again: lib/Why's tries).
 h:c_hoose := { s kind ->
   (stage, road, level, towers, foes, n) := s
-  (_, et, _) := level
+  (_, et, _, _) := level
   (kind < 1) | kind > t_ally et ? s
   kind = f_loor 2 s_elect n ? (stage, road, level, towers, foes, n h:s_aying 100 m_ax 1 + f_loor 5 s_elect n)
   (stage, road, level, towers, foes, ((f_irst n) c_at (f_loat kind) c_at 2 d_rop n) h:s_aying 0)
 }
-## A click: on a creep's button chooses it and sends one at once;
-## anywhere else (the wave's goal on the board too) does nothing.
+## A click: on a creep's button chooses it and sends one at once; on an
+## arrow at a fork (the labels after the wave's goal), its way is the
+## next creeps'; anywhere else (the wave's goal too) does nothing.
 h:c_lick := { s p ->
   j := (l:v_iew s) vw:l_abelled p
+  j > 1 + t_ally h:names ? s h:c_hooseWay j - 1 + t_ally h:names
   (j = 0) | j > t_ally h:names ? s
   h:s_end s h:c_hoose j
 }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (Char, Float, Char) -> (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float)
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (Char, Float, Char) -> (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float)
 ## The state after an event: time passes; a key chooses a creep (1 2
 ## 3) or sends one (space); a click on a creep's button sends one of
 ## it at once.
@@ -421,17 +448,20 @@ l:s_tep := { s e ->
   e sm:i_s "click" ? s h:c_lick 2 t_ake sm:n_umbers e
   " " m_atch sm:t_ext e ? h:s_end s
   "h" m_atch sm:t_ext e ? h:h_eal s
+  "f" m_atch sm:t_ext e ? h:f_ork s
   s h:c_hoose "123" i_ndexOf f_irst (sm:t_ext e) c_at " "
 }
-# :: (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, e, Float) -> Box Char
-## The events it takes: time, the keys 1 2 3 and space, a click; and h
-## while a health kit is carried.
+# :: (Any a, Any b, Any c, Any d, Any e, Any g, Any h, Any i) => (a, b, (c, d, e, (f, g)), h, i, Float) -> Box Char
+## The events it takes: time, the keys 1 2 3 and space, a click; h
+## while a health kit is carried; f where the road forks.
 l:l_egal := { s ->
-  (_, _, _, _, _, n) := s
-  1.0 > 10 s_elect n ? "tick S" "key 1" "key 2" "key 3" "key space" "click X Y"
-  "tick S" "key 1" "key 2" "key 3" "key space" "click X Y" "key h"
+  (_, _, level, _, _, n) := s
+  (_, _, _, (ws, _)) := level
+  heal := (0 + 1.0 <= 10 s_elect n) t_ake e_nclose "key h"
+  fork := (0 + 1 < t_ally ws) t_ake e_nclose "key f"
+  ("tick S" "key 1" "key 2" "key 3" "key space" "click X Y") c_at heal c_at fork
 }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> Int
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> Int
 ## Won when every wave is judged (the last wave's goal met); lost when
 ## the gold cannot pay for the cheapest and no free creep is left, or
 ## the cart is empty, none sent is still to come or on the road, and
@@ -448,12 +478,12 @@ l:s_tatus := { s ->
 
 ### What it shows
 
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> Int
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> Int
 ## The game in numbers: gold, creeps sent, on the road, fallen, through,
 ## and the defender's towers standing.
 l:c_ount := { s ->
   (_, road, level, _, foes, n) := s
-  (_, _, plan) := level
+  (_, _, plan, _) := level
   sent := (f_irst_2 foes) > 0.0
   hp := 2 s_elect_2 foes
   prog := 3 s_elect_2 foes
@@ -474,13 +504,13 @@ h:i_f := { flag (a, b) -> flag > 0.0 ? a; b }
 ## The line under the picture without the wave judged.
 h:s_aid := { s ->
   (_, _, level, _, _, n) := s
-  (_, et, _) := level
+  (_, et, _, (ws, _)) := level
   c := l:c_ount s
   kind := f_loor 2 s_elect n
   name := d_isclose kind s_elect h:names
   w := n h:w_ave 3 s_elect n
   price := h:p_rice ((f_loor kind s_elect 5 s_elect_2 et), 17 s_elect n)
-  how := @ f_ormat< "Gold {f_irst c}, through {5 s_elect c} of {f_loor 7 s_elect n}, sent {2 s_elect c}, towers {6 s_elect c}, wave {f_loor w} of {f_loor 16 s_elect n} ({w * 14 s_elect n} gold a tile), its goal {f_loor (f_loor w) s_elect 23 d_rop n} through. Sending: {name} ({price})."
+  how := @ f_ormat< "Gold {f_irst c}, through {5 s_elect c} of {f_loor 7 s_elect n}, sent {2 s_elect c}, towers {6 s_elect c}, wave {f_loor w} of {f_loor 16 s_elect n} ({w * 14 s_elect n} gold a tile), its goal {f_loor (f_loor w) s_elect 24 d_rop n} through. Sending: {name} ({price})." c_at h:w_ayIs (t_ally ws, f_loor 24 s_elect n)
   empty := (f_irst c) >= f_loor 8 s_elect n
   spent := " The siege has failed: the gold is spent."
   told := d_isclose (1 + l:s_tatus s) s_elect "" " The gate is yours: enough of them got through." " The siege has failed: the gold is spent." ""
@@ -493,13 +523,20 @@ h:s_aid := { s ->
   0 < t_ally said ? how c_at gear c_at " " c_at said
   how c_at gear c_at " Click a creep to send it (or 1 2 3 and space)."
 }
+## The way the next creeps take, said where the road forks (the routes,
+## the way chosen): either, the road or the track; nothing where it
+## never forks.
+h:w_ayIs := { (k, way) ->
+  k < 2 ? ""
+  " Way: " c_at (d_isclose (1 + 0 m_ax 2 m_in way) s_elect "either" "the road" "the track") c_at " (F)."
+}
 ## What the last wave judged came to, while the siege goes on: its
 ## goal met and the bonus paid, or missed (a warning: the siege goes
 ## on); nothing before the first is judged, or once all are.
 h:j_udged := { n ->
   judged := f_loor 19 s_elect n
   (judged = 0) | judged >= f_loor 16 s_elect n ? ""
-  goal := f_loor judged s_elect 23 d_rop n
+  goal := f_loor judged s_elect 24 d_rop n
   paid := 20 s_elect n
   paid < -1.0 ? @ f_ormat< " Wave {judged}'s goal of {goal} through was missed: more must get through."
   @ f_ormat< " Wave {judged}'s goal of {goal} through was met: a bonus of {f_loor paid} gold."
@@ -528,10 +565,37 @@ h:f_ree := { n ->
 h:g_oal := { (map, n, through) ->
   rc := f_loat w:s_ize map
   w := n h:w_ave 3 s_elect n
-  word := @ f_ormat< "#Wave {f_loor w} of {f_loor 16 s_elect n}: goal {f_loor (f_loor w) s_elect 23 d_rop n} through, {through} so far"
+  word := @ f_ormat< "#Wave {f_loor w} of {f_loor 16 s_elect n}: goal {f_loor (f_loor w) s_elect 24 d_rop n} through, {through} so far"
   x := 3.5
   y := (f_irst rc) - 0.5
   (e_nclose word, 1 8 r_eshape x c_at y c_at 0.0 1.0 0.0 c_at x c_at y c_at 0.05)
+}
+## The arrows at a fork, labels where the ways part (the road's and each
+## branch's first place apart): -> on both while either is taken, => on
+## the way chosen; they pulse slowly until the first creep is sent, then
+## stay, still. (road, level, the way chosen, creeps sent) gives (words,
+## places); none where the road never forks.
+h:a_rrows := { (road, level, way, sent) ->
+  (tiles, _, _) := road
+  (_, _, _, (ws, we)) := level
+  k := t_ally ws
+  k < 2 ? (0 t_ake e_nclose "", 0 8 r_eshape 0.0)
+  apart := '{ j -> h:p_art (tiles, f_irst ws, j s_elect ws, (f_irst we) m_in j s_elect we) } e_ach 1 d_rop r_ange k
+  rows := ((f_irst ws) + f_irst apart) c_at (1 d_rop ws) + apart
+  place := f_loat rows s_elect tiles
+  x := (2 s_elect_2 place) - 0.5
+  y := (f_irst_2 place) - 0.5
+  pulse := d_isclose (1 + sent = 0) s_elect "#" "#!"
+  mark := '{ j -> e_nclose d_isclose (1 + (way = 0) + 2 * way = j) s_elect "" "-> " "=> " } e_ach r_ange k
+  name := (e_nclose "road") c_at (k - 1) r_eshape e_nclose "track"
+  words := '{ j -> e_nclose pulse c_at (d_isclose j s_elect mark) c_at d_isclose j s_elect name } e_ach r_ange k
+  (words, o_\ (8 c_at k) r_eshape x c_at y c_at (k r_eshape 0.0) c_at (k r_eshape 1.0) c_at (k r_eshape 0.0) c_at x c_at y c_at k r_eshape 0.05)
+}
+## Where two routes part: the first of their places (counted from 1)
+## not the same, (tiles, where each starts, how many to compare).
+h:p_art := { (tiles, a, b, m) ->
+  i := r_ange m
+  f_irst w_here '| r_/_2 ((a + i) s_elect tiles) != (b + i) s_elect tiles
 }
 ## The buttons: a label each, on the board's near edge, a creep's name
 ## and cost, or free and how many free are left (a click sends one);
@@ -545,7 +609,7 @@ h:b_uttons := { (map, et, kind, free) ->
   words := ('{ k -> e_nclose "#" c_at (d_isclose k s_elect mark) c_at (f_ormat k) c_at " " c_at (d_isclose k s_elect h:names) c_at " (" c_at (d_isclose k s_elect costs) c_at ")" } e_ach r_ange 3)
   (words, o_\ (8 c_at 3) r_eshape x c_at y c_at (3 r_eshape 0.0) c_at (3 r_eshape 1.0) c_at (3 r_eshape 0.0) c_at x c_at y c_at 3 r_eshape 0.05)
 }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (((a, b, c), Float, d, e, f, g), Box Char, Box Char, Float, Char)
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (((a, b, c), Float, d, e, f, g), Box Char, Box Char, Float, Char)
 ## What to show (lib/View): the battlefield seen from the camp, every
 ## creep sent and every tower of the plan a piece, the siege cart, the
 ## buttons, the wave's goal, and the line under it. A creep keeps its piece from when it
@@ -559,7 +623,7 @@ h:b_uttons := { (map, et, kind, free) ->
 l:v_iew := { s ->
   (stage, road, level, towers, foes, n) := s
   (map, _, _, _, _, _) := stage
-  (_, et, plan) := level
+  (_, et, plan, _) := level
   sent := w_here (f_irst_2 foes) > 0.0
   kind := sent s_elect f_loor f_irst_2 foes
   hp := sent s_elect 2 s_elect_2 foes
@@ -591,9 +655,10 @@ l:v_iew := { s ->
   cart := 1 8 r_eshape cx c_at cy c_at (3 s_elect_2 from) c_at (4 s_elect_2 from) c_at 0.0 c_at cx c_at cy c_at 0.05
   (words, buttons) := h:b_uttons (map, et, f_loor 2 s_elect n, 17 s_elect n)
   (goal, marked) := h:g_oal (map, n, 5 s_elect l:c_ount s)
-  vw:m_any (stage, models c_at (e_nclose "cart") c_at words c_at goal, clips c_at (e_nclose "") c_at 4 r_eshape e_nclose "", walk c_at stand c_at burst c_at cart c_at buttons c_at marked, h:c_aption s)
+  (arrows, at) := h:a_rrows (road, level, f_loor 24 s_elect n, t_ally sent)
+  vw:m_any (stage, models c_at (e_nclose "cart") c_at words c_at goal c_at arrows, clips c_at (e_nclose "") c_at ((4 + t_ally arrows) r_eshape e_nclose ""), walk c_at stand c_at burst c_at cart c_at buttons c_at marked c_at at, h:c_aption s)
 }
-# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float), Float, Float, Float) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num c, Truthy c, Any d, Any e, Any f, Any g, Num h) => (((a, b, c), Float, d, e, f, g), (h, Int, Int), (Float, Float, Float, (Int, Int)), Float, Float, Float) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left while playing, and nothing changes; lost, and
 ## nothing changes in the world but the gear brought from the dungeon
 ## (the gold was never spent there) and the siege's marks; won, and the

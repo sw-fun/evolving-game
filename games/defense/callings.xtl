@@ -59,7 +59,7 @@ _ := '{ c -> u:s_how (c, md:s_tatusName df:s_tatus u:h_eld (c, (5 r_eshape e_ncl
 # tenth less, whole.
 storm := "attack-1.toml"
 u:c_osts := { c ->
-  (_, _, (_, et, _), _, _, _) := ak:n_ew (storm, u:w_orld c, 1)
+  (_, _, (_, et, _, _), _, _, _) := ak:n_ew (storm, u:w_orld c, 1)
   f_loor 5 s_elect_2 et
 }
 _ := '{ c -> u:s_how (c, f_ormat u:c_osts c) } e_ach (r_ange 8) - 1
@@ -90,7 +90,7 @@ u:t_owersAt := { (c, xp) ->
 }
 _ := '{ c -> u:s_how (c, f_ormat u:t_owersAt (c, 800)) } e_ach 0 2 6
 u:c_ostsAt := { (c, xp) ->
-  (_, _, (_, et, _), _, _, _) := ak:n_ew (storm, u:s_easoned (c, xp), 1)
+  (_, _, (_, et, _, _), _, _, _) := ak:n_ew (storm, u:s_easoned (c, xp), 1)
   f_loor 5 s_elect_2 et
 }
 _ := '{ c -> u:s_how (c, f_ormat u:c_ostsAt (c, 800)) } e_ach 0 2

@@ -335,6 +335,15 @@ l:r_oads := { (file, seed) n ->
   pick := (seed, t_ally lengths) h:p_ick n
   (tiles, pick s_elect first, (pick s_elect lengths) - 1)
 }
+# :: Char -> (Int, Int)
+## The ways a scenario's walkers may take, as md:r_oads gives a
+## walker's: (starts, ends), a route each, the road first and then each
+## branch (the route's row its places start after, in md:r_oads' tiles,
+## and its number of steps); one route when the road never branches.
+l:w_ays := { file ->
+  (_, lengths) := h:r_outes file
+  (-1 d_rop 0 c_at '+ s_\ lengths, lengths - 1)
+}
 # :: Num a => Char -> ((Char, Int, Int), Float, Box Char, Float, Char, a)
 ## A scenario's stage (lib/View), ready to draw: its zone's map made
 ## smooth, under the weather the scenario says (weather = ["snow 0.8"]:

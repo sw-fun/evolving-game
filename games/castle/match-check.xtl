@@ -52,7 +52,7 @@ u:c_ast u:m_atch 1
 # AI's (kind 1 archer, 2 fire, 3 ice; row, column, the second it
 # stands).
 u:p_lan := { world ->
-  (_, _, (_, _, plan), _, _, _) := ak:n_ew ("../defense/attack-1.toml", (file, world) wa:a_rmed u:a_t "bridge-attack-1", 1)
+  (_, _, (_, _, plan, _), _, _, _) := ak:n_ew ("../defense/attack-1.toml", (file, world) wa:a_rmed u:a_t "bridge-attack-1", 1)
   f_loor plan
 }
 u:p_lan u:m_atch 0

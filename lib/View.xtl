@@ -589,7 +589,16 @@ h:l_abels := { (stage, models, pieces) ->
   xy := (1 2) s_elect_2 which r_eplicate pieces
   p := frame h:t_o xy c_at_2 ((t_ally xy) c_at 1) r_eshape map h:u_nder xy
   words := which r_eplicate models
-  t:j_oin '{ i -> e_nclose "<text x=\"" c_at (f_ormat h:w_hole f_irst i s_elect p) c_at "\" y=\"" c_at (f_ormat h:w_hole (2 s_elect i s_elect p) - 34.0) c_at "\" font-size=\"11\" text-anchor=\"middle\" fill=\"#ffffff\" stroke=\"#14151c\" stroke-width=\"3\" paint-order=\"stroke\">" c_at (1 d_rop d_isclose f_irst (i - 1) d_rop words) c_at "</text>" } e_ach r_ange t_ally words
+  t:j_oin '{ i -> e_nclose (i s_elect p) h:l_abel 1 d_rop d_isclose f_irst (i - 1) d_rop words } e_ach r_ange t_ally words
+}
+## A label's SVG at its point: its words; words that begin with ! pulse
+## (the ! not written): their opacity rises and falls slowly, once in
+## 2.4 s, never a strobe (a sign to be noticed, as the attack's arrows at
+## a fork before the first creep is sent).
+h:l_abel := { p w ->
+  pulse := "!" m_atch 1 t_ake w
+  beat := d_isclose (1 + pulse) s_elect "" "<animate attributeName=\"opacity\" values=\"0.35;1;0.35\" dur=\"2.4s\" repeatCount=\"indefinite\"/>"
+  "<text x=\"" c_at (f_ormat h:w_hole f_irst p) c_at "\" y=\"" c_at (f_ormat h:w_hole (2 s_elect p) - 34.0) c_at "\" font-size=\"11\" text-anchor=\"middle\" fill=\"#ffffff\" stroke=\"#14151c\" stroke-width=\"3\" paint-order=\"stroke\">" c_at ((f_loor pulse) d_rop w) c_at beat c_at "</text>"
 }
 
 ## Which pieces are on or near the map: one far off it (a mode keeps a

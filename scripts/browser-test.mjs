@@ -1290,6 +1290,25 @@ check((await caption()).includes("Sending: shield bearer (25 gold)") && /sent 1,
 await space();
 check(/sent 2,/.test(await caption()) && (await caption()).includes(" Sent."), "and the space bar sends one");
 
+// The way at a fork (F50): in the snow siege (the twenty-first place)
+// arrows at the fork pulse until the first creep is sent; a real click
+// on the track's arrow chooses it, F the next way, and the caption says
+// which.
+check(await open("?hold&debug&fresh"), "the castle's map, for the snow siege");
+await page("window.game.feed('choose 1 21'), 1");
+const arrow = (name) => page(`(() => { const t = [...document.querySelectorAll('#flat svg text')].find((x) => x.textContent.endsWith('${name}') && x.textContent.length < 12); if (!t) return null; const r = t.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, !!t.querySelector('animate')]; })()`);
+const [road, track] = [await arrow("-> road"), await arrow("-> track")];
+check(road && track && road[2] && track[2], "arrows at the fork name the road and the track, pulsing");
+check((await caption()).includes("Way: either (F)."), "the caption says either way is taken, and how to choose");
+if (track) await press(track.slice(0, 2));
+check((await caption()).includes("Way: the track") && !!(await arrow("=> track")), `a click on the track's arrow chooses it (${(await caption()).slice(-90)})`);
+await key("keyDown", "f", "KeyF", 70);
+await key("keyUp", "f", "KeyF", 70);
+check((await caption()).includes("Way: either"), "F chooses the next way: either again");
+await space();
+const still = await arrow("-> track");
+check(still && !still[2], "once a creep is sent the arrows stay, no longer pulsing");
+
 // The flat picture alone.
 check(await open("?flat&hold&game=walk&fresh"), "the flat page starts");
 check(!(await page("!!document.querySelector('#view canvas')")), "no 3D is drawn there");
