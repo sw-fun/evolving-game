@@ -112,8 +112,8 @@ l:i_n := { (save, name) (names, values) ->
   (kept md:m_erge mine) md:s_et (pre c_at "profile", 1)
 }
 # :: (Box Char, a) -> (Box Char, a)
-## A profile's world started over: its name, its character and its
-## settings kept; what it won (places, deeds, facts, gold, experience,
+## A profile's world started over: its name, its character, its
+## settings and its game's seed (game.seed: its city) kept; what it won (places, deeds, facts, gold, experience,
 ## stats, the treasury's) forgotten. Put back with l:i_n, it replaces
 ## that profile's world alone.
 l:o_ver := { (names, values) ->
@@ -121,11 +121,11 @@ l:o_ver := { (names, values) ->
   (keep r_eplicate names, keep r_eplicate values)
 }
 ## Does a name of a profile's world outlast starting over? (Its
-## character, the kingdom it serves among it, its settings, its name and
-## its slot.)
+## character, the kingdom it serves among it, its settings, its name,
+## its slot and its game's seed.)
 h:l_asting := { name ->
   t := name c_at "           "
-  ("character." m_atch 10 t_ake t) | ("settings." m_atch 9 t_ake t) | ("front.name." m_atch 11 t_ake t) | "front.slot" m_atch name
+  ("character." m_atch 10 t_ake t) | ("settings." m_atch 9 t_ake t) | ("front.name." m_atch 11 t_ake t) | ("game." m_atch 5 t_ake t) | "front.slot" m_atch name
 }
 # :: (Box Char, Int) -> (Box Char, Int)
 ## A save from before profiles (names without p.): its world becomes the

@@ -2259,6 +2259,31 @@ defaults drawn from the repositories above.
   nothing once you are there; L is legal only while some are left.
   Proven by `games/walk/lantern.xtl`, `storm.xtl` (the flash now the
   third light) and the browser test.
+- D83. A city for each game, with shortcuts (feedback F55, its first
+  part: the city was always the same map). The page always starts the
+  program at seed 1 and a place is played at its venue's number, so a
+  game's own seed must be kept: the save counts the games begun in it
+  (`front.begun`, at its root) and a new game's world keeps its number
+  (`game.seed`, 1 for the first; at the command line, where nothing is
+  kept, always 1). Starting over keeps it, as it keeps the character,
+  so a game's city stays the same. A village line saying `"vary"`
+  (`md:v_illageSeed`) is laid out from its seed plus 7919 times the
+  game's; a world with no game's seed (an older game) has the
+  scenario's own. Modes read a scenario's stage and blocked tiles in
+  a world (`md:s_tageIn`, `md:b_lockedIn`; `md:s_tage` and
+  `md:b_locked` are these with no world); only the city's walk says
+  vary, so the village seen behind the wall elsewhere is the castle's
+  seed 7 still. `"ways 8"` opens so many walls of the village's maze
+  (`vg:s_treets`, drawn by the seed among the closed blocks between
+  two streets): each is a second way round, so the city is no longer
+  one way only (the sidewinder alone is a tree); the village's
+  functions take ways as a sixth number, 0 elsewhere. Every city is
+  walkable: carving joins every street and opening a wall only joins
+  more; `games/walk/streets.xtl` solves the first fifty games' cities
+  (no open tile cut off from the keep's door; the walk from the start
+  35 to 97 steps) and counts the cycles, 0 carved, 8 with the ways.
+  The city's hidden finds, dogs and rats are the second part, a step
+  of their own.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

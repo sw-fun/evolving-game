@@ -176,8 +176,8 @@ h:s_tart := { (file, map, blocked) z ->
 ## A scenario that is wrong is the error bad-scenario.
 l:n_ew := { (file, world, seed) ->
   map := md:m_ap file
-  stage := md:s_tage file
-  blocked := md:b_locked file
+  stage := md:s_tageIn (file, world)
+  blocked := md:b_lockedIn (file, world)
   start := (file, map, blocked) h:s_tart 0
   n := ((2 s_elect start) - 0.5) c_at ((f_irst start) - 0.5) c_at (3 s_elect start) c_at 0.0 c_at (7 r_eshape 0.0) c_at 0.0 c_at (file md:n_umber "speed") c_at (file md:n_umber "turn") c_at 0.0 0.0 0.0 0.0 c_at (md:s_ummons file) c_at (h:l_amp file) c_at h:s_torm (file, seed)
   mini := vw:m_ini (stage, blocked | (w:t_iles map) m_ember? h:stops)

@@ -1,0 +1,58 @@
+#!/usr/bin/env xetal
+## The city's streets (city.toml, feedback F55): a new city for each
+## game and more than one way to the keep. The village says "vary": a
+## game's seed (the world's game.seed, set when the game is begun)
+## varies the village's own, so each game has its city and keeps it; a
+## world with none (an older game) has the scenario's own (seed 7). It says
+## "ways 8": so many walls of its maze are opened, shortcuts, so the
+## streets are no longer one way only. Every city a game can have is
+## walkable: carving joins every street, and opening a wall only joins
+## more; shown here for the first fifty games' cities, each solved
+## (every street reaches the keep's door, lib/World's distances).
+"md:" u_se< "Mode"
+"vg:" u_se< "Village"
+"w:" u_se< "World"
+
+scenario := "city.toml"
+map := md:m_ap scenario
+u:g_ame := { k -> md:nothing md:s_et ("game.seed", k) }
+# The village's seed for a world: the scenario's (7) with no game's
+# seed; another for each game.
+md:v_illageSeed (scenario, md:nothing)
+'{ k -> md:v_illageSeed (scenario, u:g_ame k) } e_ach 1 2 3
+# A world with no game's seed has the scenario's own city: the same
+# tiles blocked as the scenario alone gives.
+(md:b_locked scenario) m_atch md:b_lockedIn (scenario, md:nothing)
+# Games 1 and 2 have other streets; game 1 again has the same.
+one := md:b_lockedIn (scenario, u:g_ame 1)
+n_ot one m_atch md:b_lockedIn (scenario, u:g_ame 2)
+one m_atch md:b_lockedIn (scenario, u:g_ame 1)
+# The stage's scene is of the same village: game 1's is not game 2's.
+n_ot (md:s_tageIn (scenario, u:g_ame 1)) m_atch md:s_tageIn (scenario, u:g_ame 2)
+
+# Ways round: the cycles of a grid of open cells (its joins between
+# neighbors, less its cells, plus one: 0 when there is one way only
+# between any two). The village's maze carved alone has none; with
+# eight walls opened, eight.
+u:c_ycles := { open ->
+  across := '+ r_/ r_avel (1 d_rop o_\ open) & -1 d_rop o_\ open
+  down := '+ r_/ r_avel (1 d_rop open) & -1 d_rop open
+  1 + (across + down) - '+ r_/ r_avel open
+}
+'{ s -> u:c_ycles vg:s_treets (s, 35.0, 21.0, 0) } e_ach 7 8 9
+'{ s -> u:c_ycles vg:s_treets (s, 35.0, 21.0, 8) } e_ach 7 8 9
+
+# The first fifty games' cities solved: for each, the open tiles (not
+# water, wall or cliff, no building on them) that cannot reach the
+# keep's door (none), and the steps from the farthest, where a walk
+# begins (start = ["far"]).
+u:o_pen := { blocked -> (n_ot (w:t_iles map) m_ember? 2 5 6) & n_ot blocked }
+u:s_olved := { k ->
+  open := u:o_pen md:b_lockedIn (scenario, u:g_ame k)
+  d := r_avel map w:d_istance open
+  lost := '+ r_/ (r_avel open) & d >= 999
+  lost c_at 'm_ax r_/ (d < 999) * d
+}
+solved := '{ k -> e_nclose u:s_olved k } e_ach r_ange 50
+'+ r_/ '{ r -> f_irst d_isclose r } e_ach solved
+'{ r -> 2 s_elect d_isclose r } e_ach solved

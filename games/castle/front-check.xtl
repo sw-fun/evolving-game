@@ -110,9 +110,9 @@ u:s_ays ("key 1" "key 7" "key backspace", ann)
 md:s_tatusName fr:s_tatus u:f_ront ("key 1" "key 7" "key 1", ann)
 _ := u:s_ay fr:o_utcome u:f_ront ("key 1" "key 7" "key 2", ann)
 # What starting over keeps, in a save of two profiles: ann's character,
-# settings and name stay, her gold, experience, places and deeds go;
+# settings, name and game's seed (game.seed: her city) stay, her gold, experience, places and deeds go;
 # bob's world is as it was.
-won := (((ann md:s_et ("p.ann.resource.gold", 40)) md:s_et ("p.ann.resource.xp", 250)) md:s_et ("p.ann.venue.bridge-1.done", 1)) md:s_et ("p.ann.front.name.ann", 1)
+won := ((((ann md:s_et ("p.ann.game.seed", 3)) md:s_et ("p.ann.resource.gold", 40)) md:s_et ("p.ann.resource.xp", 250)) md:s_et ("p.ann.venue.bridge-1.done", 1)) md:s_et ("p.ann.front.name.ann", 1)
 two := ((won md:s_et ("p.bob.profile", 1)) md:s_et ("p.bob.resource.gold", 7)) md:s_et ("p.bob.venue.bridge-1.done", 1)
 t:l_ines md:l_ines (two, "ann") fr:i_n fr:o_ver two fr:o_ut "ann"
 

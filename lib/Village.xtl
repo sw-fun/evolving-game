@@ -41,8 +41,10 @@ h:far := 24.0
 ## cells: each cell a street block, each opening between two cells a
 ## street block too. In every row a run of cells is carved east, and
 ## from each run one cell opens south, but in the last row (by the
-## wall), which runs east all along.
-h:c_arve := { (seed, cw, ch) ->
+## wall), which runs east all along. Then so many walls (ways) between
+## two streets are opened, drawn by the seed: shortcuts, each a second
+## way round.
+h:c_arve := { (seed, cw, ch, ways) ->
   bw := 1 + 2 * cw
   bh := 1 + 2 * ch
   n := cw * ch
@@ -57,16 +59,38 @@ h:c_arve := { (seed, cw, ch) ->
   south := (i < ch - 1) & key = best
   cell := 1 + (bw * 1 + 2 * i) + 1 + 2 * j
   open := cell c_at (east r_eplicate cell + 1) c_at south r_eplicate cell + bw
-  (bh c_at bw) r_eshape (r_ange bh * bw) m_ember? open
+  carved := (r_ange bh * bw) m_ember? open
+  (bh c_at bw) r_eshape carved | (r_ange bh * bw) m_ember? (seed, bw, bh, ways) h:s_hortcuts carved
 }
-# :: (Int, Float, Float) -> Float
-## Every lot of a village: (seed, wide, deep) to a table, a row a lot:
+## The blocks of the walls opened (ways of them, or every one there is
+## when fewer), (seed, bw, bh, ways) h:s_hortcuts carved: a wall is a
+## closed block between two cells, east and west or north and south.
+h:s_hortcuts := { (seed, bw, bh, ways) carved ->
+  k := (r_ange bh * bw) - 1
+  r := k d_iv bw
+  c := k m_od bw
+  across := (1 = r m_od 2) & (0 = c m_od 2) & (c > 0) & c < bw - 1
+  down := (0 = r m_od 2) & (1 = c m_od 2) & (r > 0) & r < bh - 1
+  walls := w_here (n_ot carved) & across | down
+  key := (seed, 15) rg:u_nit r_ange t_ally walls
+  ((ways m_in t_ally walls) t_ake g_rade key) s_elect walls
+}
+# :: Truthy a => (Int, Float, Float, Int) -> a
+## A village's streets: (seed, wide, deep, ways) to its maze's blocks, a
+## matrix (1 a street), with so many shortcuts opened.
+l:s_treets := { (seed, wide, deep, ways) ->
+  bw := 1 + 2 * f_loor (wide - 1.0) / 2.0
+  bh := 1 + 2 * f_loor (deep - 1.0) / 2.0
+  h:c_arve (seed, (bw - 1) d_iv 2, (bh - 1) d_iv 2, ways)
+}
+# :: (Int, Float, Float, Int) -> Float
+## Every lot of a village: (seed, wide, deep, ways) to a table, a row a lot:
 ## x and z (from the gate: x east of its middle, z south of the wall's
 ## north face, so every z is negative), its kind (1 a house, 2 a hall,
 ## 3 a stall, 4 a watch tower, 5 the keep), and the way it faces (hx
 ## hz). wide and deep are the village's size in tiles (odd: the maze's
-## blocks).
-l:l_ots := { (seed, wide, deep) ->
+## blocks); ways the shortcuts opened in its maze (l:s_treets).
+l:l_ots := { (seed, wide, deep, ways) ->
   bw := 1 + 2 * f_loor (wide - 1.0) / 2.0
   bh := 1 + 2 * f_loor (deep - 1.0) / 2.0
   mid := bw d_iv 2
@@ -74,7 +98,7 @@ l:l_ots := { (seed, wide, deep) ->
   c := ((r_ange bh * bw) - 1) m_od bw
   square := (r <= 5) & (a_bs c - mid) <= 4
   gap := (r = bh - 1) & c = mid
-  street := (r_avel h:c_arve (seed, (bw - 1) d_iv 2, (bh - 1) d_iv 2)) | square | gap
+  street := (r_avel l:s_treets (seed, wide, deep, ways)) | square | gap
   corner := ((c = 0) | c = bw - 1) & (r = 0) | r = bh - 1
   u := (seed, 13) rg:u_nit r_ange bh * bw
   stall := street & (r = bh - 2) & (n_ot square) & u < 0.35
@@ -137,25 +161,25 @@ l:s_tood := { (map, rows, names) -> t:j_oin '{ k -> e_nclose (map, rows, names) 
 ## The height of a map's ground at points (x, z a row), on the map and
 ## off it.
 l:g_round := { map xz -> map h:g_round xz }
-# :: (Any a, Any b) => ((a, Int, b), Int, Float, Float, Float) -> Float
+# :: (Any a, Any b) => ((a, Int, b), Int, Float, Float, Float, Int) -> Float
 ## A village's lots where they stand by a map: (map, seed, wide, deep,
-## south), l:l_ots's table with x and z the scene's. south negative,
+## south, ways), l:l_ots's table with x and z the scene's. south negative,
 ## it stands behind the map's wall, from its gate; else on the map,
 ## its own wall line that far south (h:o_rigin).
-l:b_ehind := { (map, seed, wide, deep, south) ->
-  lots := l:l_ots (seed, wide, deep)
+l:b_ehind := { (map, seed, wide, deep, south, ways) ->
+  lots := l:l_ots (seed, wide, deep, ways)
   o := h:o_rigin (map, south)
   s := 1.0 - 2.0 * f_loat (south < 0.0) & h:t_urned map
   o_\ (5 c_at t_ally lots) r_eshape ((f_irst o) + s * f_irst_2 lots) c_at ((2 s_elect o) + s * 2 s_elect_2 lots) c_at (3 s_elect_2 lots) c_at (s * 4 s_elect_2 lots) c_at s * 5 s_elect_2 lots
 }
-# :: (Any a, Any b, Truthy c) => ((a, Int, b), Int, Float, Float, Float) -> c
+# :: (Any a, Any b, Truthy c) => ((a, Int, b), Int, Float, Float, Float, Int) -> c
 ## The tiles of a map a village's buildings stand on, a matrix of the
-## map's shape, 1 where one does: (map, seed, wide, deep, south). A
+## map's shape, 1 where one does: (map, seed, wide, deep, south, ways). A
 ## house, a hall or a watch tower takes the tile it stands in, the keep
 ## the tiles within two of its middle; a stall is open to walk under.
 ## A game on foot does not let you into them.
-l:b_locked := { (map, seed, wide, deep, south) ->
-  lots := l:b_ehind (map, seed, wide, deep, south)
+l:b_locked := { (map, seed, wide, deep, south, ways) ->
+  lots := l:b_ehind (map, seed, wide, deep, south, ways)
   rc := w:s_ize map
   rows := f_irst rc
   cols := 2 s_elect rc
@@ -189,12 +213,12 @@ l:c_olors := { (seed, lots) ->
   hall := (kind = 2) * (2 + 6 * u >= 0.5)
   f_loat (house + hall) + (kind > 2) * kind
 }
-# :: (Any a, Num b) => ((a, Int, b), Int, Float, Float, Float) -> Char
-## A village as a scene's lines: (map, seed, wide, deep, south). Every
+# :: (Any a, Num b) => ((a, Int, b), Int, Float, Float, Float, Int) -> Char
+## A village as a scene's lines: (map, seed, wide, deep, south, ways). Every
 ## lot of a model is one line (a model stood many times), and from one
 ## house or hall in six smoke rises (the wind from the west).
-l:c_alls := { (map, seed, wide, deep, south) ->
-  lots := l:b_ehind (map, seed, wide, deep, south)
+l:c_alls := { (map, seed, wide, deep, south, ways) ->
+  lots := l:b_ehind (map, seed, wide, deep, south, ways)
   model := l:c_olors (seed, lots)
   painted := o_\ (5 c_at t_ally lots) r_eshape (f_irst_2 lots) c_at (2 s_elect_2 lots) c_at model c_at (4 s_elect_2 lots) c_at 5 s_elect_2 lots
   built := l:s_tood (map, painted, l:models)

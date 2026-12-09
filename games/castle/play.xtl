@@ -183,10 +183,22 @@ u:t_urn := { world ->
 u:h_ome := { world -> u:d_oor (fr:m_igrate u:k_ept @) md:s_et ("front.home." c_at u:n_ame world, 1) }
 ## A new game begun (front.go 6): its home, in a save that holds it (in
 ## a browser, the kept one; at the command line, where nothing is kept,
-## this game alone, so its character is not lost on the way home).
+## this game alone, so its character is not lost on the way home). The
+## save counts the games begun in it (front.begun), and the new game's
+## world keeps its number as its seed (game.seed: its own city, lib/Mode's
+## md:v_illageSeed), the first 1.
 u:b_egun := { world ->
   name := u:n_ame world
-  u:d_oor ((fr:m_igrate u:k_ept @, name) fr:i_n world) md:s_et ("front.home." c_at name, 1)
+  save := fr:m_igrate u:k_ept @
+  games := 1 + save md:g_et "front.begun"
+  seeded := world md:s_et ("game.seed", games)
+  u:d_oor (u:s_tored (save md:s_et ("front.begun", games), name) fr:i_n seeded) md:s_et ("front.home." c_at name, 1)
+}
+## A save written where it is kept (in a browser), and as it was.
+u:s_tored := { save ->
+  n_ot web ? save
+  _ := (md:t_ext save) []N_PUT "castle.save"
+  save
 }
 ## A slot freed (front.go 7): its game's world forgotten in the kept
 ## save (in a browser), every other game as it was; the save the front
