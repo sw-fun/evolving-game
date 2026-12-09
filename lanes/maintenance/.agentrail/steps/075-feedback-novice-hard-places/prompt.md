@@ -1,0 +1,1 @@
+F67 (feedback of 2026-12-08): Novice chosen, the level map still shows places marked hard (levels.toml tiers). Decide with the code: the tier shown is the level's own, not the difficulty; either show the tier as felt at the chosen difficulty or name it so it does not read as a contradiction (ask the user if the choice is a design question). Failing golden first, mark F67.

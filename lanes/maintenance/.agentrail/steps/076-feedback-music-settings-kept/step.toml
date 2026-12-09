@@ -1,0 +1,8 @@
+number = 76
+slug = "feedback-music-settings-kept"
+status = "pending"
+description = "F68 (feedback of 2026-12-08): going from one menu or level to another changes..."
+role = "production"
+context_files = []
+created_at = "2026-12-08T23:04:19"
+commits = []

@@ -1,0 +1,8 @@
+number = 75
+slug = "feedback-novice-hard-places"
+status = "pending"
+description = "F67 (feedback of 2026-12-08): Novice chosen, the level map still shows places..."
+role = "production"
+context_files = []
+created_at = "2026-12-08T23:04:19"
+commits = []

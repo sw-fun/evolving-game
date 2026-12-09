@@ -1,0 +1,1 @@
+F68 (feedback of 2026-12-08): going from one menu or level to another changes the music settings: muted music plays again. Reproduce in the browser test (mute with the key, enter a level, leave it: still muted; the volume kept too), find where the setting is reset (the page or a mode's music model), fix with the least host code, mark F68.

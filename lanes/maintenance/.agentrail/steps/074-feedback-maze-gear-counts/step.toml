@@ -1,0 +1,8 @@
+number = 74
+slug = "feedback-maze-gear-counts"
+status = "pending"
+description = "F66 (feedback of 2026-12-08): armor, a shield and health bought at the market..."
+role = "production"
+context_files = []
+created_at = "2026-12-08T23:04:19"
+commits = []
