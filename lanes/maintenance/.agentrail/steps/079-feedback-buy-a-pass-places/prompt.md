@@ -1,0 +1,1 @@
+F70, D79, second: the other places' ways through, on step 078's rule: hire a guide in the gate maze (walks you to the way out), bribe the monsters in the dungeon and the camps (let through), each offered where it is used, priced as data. Failing goldens first, the invariants' naive players may use them only where a rule says so, browser check, mark F70 fixed.

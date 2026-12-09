@@ -2197,6 +2197,14 @@ defaults drawn from the repositories above.
   into the picture as it is) nor the map's own (# . +). Proven by
   `games/castle/gear-check.xtl` (each symbol drawn, no gear letter)
   and the browser test.
+- D79. A level that cannot be beaten can be passed for gold (the user,
+  2026-12-08, F70: "a way to buy a victory"). Each kind of place has
+  its own way through, one rule under them all: hire a guide in the
+  mazes, bribe the monsters in the dungeon and the camps, a potion of
+  invincibility against the second maze's chaser. A way bought passes
+  the level: the places after it open, as after a win, but it gives no
+  gold, no experience and no deed, so buying is a way through and never
+  a better deal than playing. The ways and their prices are data.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
