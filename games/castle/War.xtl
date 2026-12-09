@@ -53,14 +53,25 @@ l:l_ands := { (file, world) ->
 # :: Num a => (Box Char, a) -> (a, Char) -> a
 ## Who holds the place id of the k-th kingdom's lands, a kingdom's
 ## number: as the war says, else the kingdom served when the place is
-## won (a game from before the war state), else the kingdom whose lands
-## they are.
+## won on the side those lands are played from (defending its own,
+## attacking the other's: vn:s_ided; a place both sides play won on the
+## other side is not won here, feedback F64), or, in a game from before
+## the war state and the sides (neither side's fact set), won at all;
+## else the kingdom whose lands they are.
 l:h_older := { world (k, id) ->
   held := world md:g_et h:h_eld (k, id)
   0 < held ? held
-  0 < world md:g_et "venue." c_at id c_at ".done" ? kg:o_f world
+  served := kg:o_f world
+  side := 1 + 0 + k != served
+  0 < world md:g_et vn:s_ided (id, side) ? served
+  0 < world md:g_et vn:s_ided (id, 3 - side) ? k
+  0 < world md:g_et "venue." c_at id c_at ".done" ? served
   k
 }
+# :: (Num a, Truthy c) => (Box Char, a) -> (b, Char) -> c
+## Whether the war says the kingdom served took the place id of the
+## k-th kingdom's lands (its war.held fact, set as it was won).
+l:t_aken := { world (k, id) -> (kg:o_f world) = world md:g_et h:h_eld (k, id) }
 # :: (Char, (Box Char, Int)) -> Int -> Int
 ## Who holds each place of the k-th kingdom's lands.
 l:h_olders := { (file, world) k -> '{ id -> world l:h_older (k, d_isclose id) } e_ach d_isclose k s_elect l:l_ands (file, world) }

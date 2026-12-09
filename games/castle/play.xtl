@@ -272,13 +272,14 @@ u:v_isit := { (world, k) ->
 ## Herald's reward the more: lib/Calling, the callings file castle.toml
 ## names); the war's state after it (War.xtl: a place won taken by the
 ## kingdom served, a siege won or lost counted); won, the venue marked
-## done and counted (stat.won); and every deed it has now earned awarded
-## (Deeds.xtl).
+## done, and done on the side played (vn:s_ided: a place both sides play
+## is won on each apart), and counted (stat.won); and every deed it has
+## now earned awarded (Deeds.xtl).
 u:a_fter := { (world, k) outcome ->
   (status, changes, rewards) := outcome
   next := (file, world md:a_fter (status, changes, (file, world) cl:r_ewarded rewards)) wa:r_ecord (k, status)
   n_ot status = md:won ? dd:a_ward (file, next)
-  done := next md:s_et (vn:d_one (file, k), 1)
+  done := vn:w_on (file, next, k)
   dd:a_ward (file, done md:s_et ("stat.won", '+ r_/ 3 s_elect_2 vn:s_tanding (file, done)))
 }
 ## An idle game unlocked, said: its card (Unlock.xtl), with the map's

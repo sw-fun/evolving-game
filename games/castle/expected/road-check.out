@@ -298,6 +298,25 @@ Not yet known: locked, pass the troll first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
+1 2 3 4 5 6 8 9 10
+1
+Winter camp: open, tutorial
+Not yet known: locked, win a level joined to it first
+Not yet known: locked, win a level joined to it first
+Not yet known: locked, win a level joined to it first
+Not yet known: locked, win a level joined to it first
+Not yet known: locked, win a level joined to it first
+Not yet known: locked, win a level joined to it first
+Not yet known: locked, pass the troll first
+Not yet known: locked, win a level joined to it first
+Not yet known: locked, win a level joined to it first
+Not yet known: locked, win a level joined to it first
+1 2 3 4 5 6
+1
+1 2 3 4 5 6 8 9
+1
+1 4 7 9 10
+0 1
 fixtures/bad-road-label.toml: defend.bridge-1.label: a label, or one for each kingdom's lands (two, a | between)
 fixtures/bad-road-label-blank.toml: defend.bridge-1.label: a label is wanted
 fixtures/bad-road-needs.toml: defend.bridge-2.needs: "bridge-9" is neither another level of this side nor a name of the world (as fact.troll-way)

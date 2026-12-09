@@ -1,8 +1,10 @@
 # The level maps: the levels each side plays, as a mesh (plan D40).
 # Read by Roads.xtl through lib/Mode; every value is a string, or a
 # list of strings. The first level of a side, the tutorial, is open
-# from the start; a level opens when any level joined to it is won (the
-# world's venue.ID.done), and what its entry needs is set. To add a
+# from the start; a level opens when any level joined to it is won on
+# that side (the world's venue.ID.done.defend or venue.ID.done.attack: a
+# place both sides play is won on each apart), and what its entry needs
+# is set. To add a
 # level: add its venue in castle.toml, then its id to a side here and
 # its entry below, with a free place and a join to a level already
 # there.

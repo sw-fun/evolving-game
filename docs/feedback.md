@@ -74,7 +74,7 @@ commit), won't fix (why), duplicate (of which).
 | F61 | 2026-12-03 | The gate maze has no mouse support (the reporter does not expect it). | won't fix: holding a key to move (F52) answers the need | 063 |
 | F62 | 2026-12-03 | The tents and the city's buildings have insides no one sees: doors, and chests inside some. | won't fix: the walker is kept out of them (F47, F12); the city's finds are F55 | 061 |
 | F63 | 2026-12-03 | Praise: the summer siege plays well, close to finished; the gold picked up on the road makes it playable; the troll's four ways; the second maze's look and its chaser. | no action | |
-| F64 | 2026-12-08 | Switching from defending to attacking, the attacker's level map is filled in with what was won defending. | triaged | 072 |
+| F64 | 2026-12-08 | Switching from defending to attacking, the attacker's level map is filled in with what was won defending. Confirmed: the places both sides play (the troll, the city, the crossing, the mazes, the dungeon) kept one win for both. | fixed (072, D86): a win is kept for the side it was played on; old saves count shared places as won defending | 072 |
 | F65 | 2026-12-08 | The second maze cannot be beaten: its chaser moves too fast to get away from (the invariants' known reds novice-defend-ray-maze and novice-attack-ray-maze agree). | triaged | 073 |
 | F66 | 2026-12-08 | Even with armor, a shield and health bought at the market, the second maze's chaser kills as quickly: the market's goods seem to do nothing in a maze. | triaged | 074 |
 | F67 | 2026-12-08 | Novice chosen, the level map still shows places marked hard. | triaged | 075 |

@@ -2320,6 +2320,23 @@ defaults drawn from the repositories above.
   look's click back to its tile, a label chosen at every look) and the
   browser test (V and O turn the camera; a real click on the turned
   board builds on the tile clicked).
+- D86. Each side's level map has its own wins (feedback F64: switching
+  from defending to attacking, the attacker's map was filled in with
+  what was won defending). The troll, the city, the crossing, the
+  mazes and the dungeon are levels of both sides, and a win was kept
+  only as `venue.ID.done`. Now a win is recorded by `vn:w_on` (the
+  castle's program and the invariants' players alike): the venue done
+  (the idle games, the deeds and the war still read it) and done on
+  the side played, `venue.ID.done.defend` or `venue.ID.done.attack`
+  (`vn:s_ided`). A side's map counts its own fact; a game from before
+  (neither set) counts the venue done on the defender's map, on the
+  attacker's only for a level no defender's level shares or where the
+  war says the kingdom served took it (`war.held`, `wa:t_aken`); its
+  banners follow the same (`wa:h_older`). Proven by
+  `games/castle/road-check.xtl` (both sides' maps from each side's
+  wins, an old save with and without the war's fact, the banners) and
+  the browser test (a profile that won defending, new and old: the
+  attacker's map names the winter camp alone).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

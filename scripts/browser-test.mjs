@@ -1109,6 +1109,22 @@ await page("window.game.feed('key space'), 1");
   check((await caption()).startsWith("Attack Skerryhold") && (await page("document.querySelectorAll('#flat svg #levels circle[fill=\"#c9a66b\"]').length")) === 11, `the attacker's level map with all eleven levels named (${(await caption()).slice(0, 40)})`);
   check(await levelsFit(), "and every level fits the window: nothing scrolls");
 }
+// Each side's own wins (F64): a profile that won the summer bridges,
+// the troll, the city, the gate maze and the dungeon defending (the
+// venue done and done defending, as the castle records a win), and one
+// from before the sides were kept (the venue done alone): the
+// attacker's map names the winter camp alone, open.
+for (const tag of ["defend", ""]) {
+  const won = ["bridge-1", "bridge-2", "bridge-3", "troll", "city", "gate-maze", "dungeon"].map((id) => `\\np.def.venue.${id}.done 1` + (tag ? `\\np.def.venue.${id}.done.${tag} 1` : "")).join("");
+  await page(`localStorage.setItem('evolving-game/castle.save', 'p.def.profile 1${won}'), document.title = '', 1`);
+  await send("Page.navigate", { url: base + "?hold" });
+  await until("document.title.endsWith(': ready') && !!document.querySelector('#flat svg')");
+  await page("window.game.feed('key space'), 1");
+  const def = await page("[...document.querySelectorAll('#flat svg text')].map((x) => x.textContent).find((t) => /^\\d+\\. Def/.test(t)) || ''");
+  for (const k of [def.slice(0, 1), "1", "2", "3"]) await page(`window.game.feed('key ${k}'), 1`);
+  const named = await page("document.querySelectorAll('#flat svg #levels circle[fill=\"#c9a66b\"]').length");
+  check((await caption()).startsWith("Attack Skerryhold") && named === 1, `won defending${tag ? "" : " (an old save)"}, the attacker's map names its tutorial alone (${named} named; ${(await caption()).slice(0, 40)})`);
+}
 // Game slots (plan D62): a game kept from before the slots is in the
 // first; an evil game begun in an empty slot serves Crimson the Cruel,
 // shows his banner and besieges Fordhall; a slot freed is asked first,

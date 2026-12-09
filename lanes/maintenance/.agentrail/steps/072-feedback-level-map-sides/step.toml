@@ -1,6 +1,6 @@
 number = 72
 slug = "feedback-level-map-sides"
-status = "pending"
+status = "in-progress"
 description = "F64 (feedback of 2026-12-08): switching from defending to attacking, the atta..."
 role = "production"
 context_files = []

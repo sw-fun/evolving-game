@@ -186,6 +186,24 @@ h:a_ll := { (world, names) ->
   0 = t_ally names ? 0 = 0
   0 = '+ r_/ 0 c_at '{ w -> 0 >= world md:g_et d_isclose w } e_ach names
 }
+## Which of a side's levels (ids) are won on that side, 1 or 0 each: the
+## side's own fact (vn:s_ided); not when the other side's alone is set;
+## or, from a game before the sides were kept (neither set), the venue
+## done (venue.ID.done), where the other side has no
+## level of that venue, or defending, or where the war says the kingdom
+## served took it from the lands attacked (feedback F64: a place both
+## sides play is won on each apart).
+h:d_one := { (world, side, other) ids ->
+  served := kg:o_f world
+  land := side s_elect served c_at kg:f_oe served
+  '{ x ->
+    id := d_isclose x
+    0 < world md:g_et vn:s_ided (id, side) ? 0 = 0
+    0 < world md:g_et vn:s_ided (id, 3 - side) ? 0 = 1
+    n_ot 0 < world md:g_et "venue." c_at id c_at ".done" ? 0 = 1
+    (side = 1) | (n_ot (e_nclose id) m_ember? other) | world wa:t_aken (land, id)
+  } e_ach ids
+}
 ## The levels some joins lead to from the levels a mask marks, 1 or 0
 ## each: the joins as a table, the ends of those whose start is marked.
 h:n_ear := { joins marked ->
@@ -214,7 +232,8 @@ l:n_ew := { (file, world, seed) ->
   side := 1 + 0 + 2 = world md:g_et "session.side"
   name := d_isclose side s_elect "defend" "attack"
   (ids, labels, tiers, coming, index, needs, why, places, joins, titles) := h:e_ntries (file, name)
-  done := 0 + '{ id -> 0 < world md:g_et "venue." c_at (d_isclose id) c_at ".done" } e_ach ids
+  other := file md:l_ist d_isclose (3 - side) s_elect "defend" "attack"
+  done := 0 + (world, side, other) h:d_one ids
   k := r_ange t_ally ids
   met := 0 + h:m_et (world, needs)
   near := (k = 1) | joins h:n_ear 0 < done

@@ -51,6 +51,20 @@ l:m_arker := { fk -> fk h:f_ield 8 }
 # :: (Char, Int) -> Char
 ## The name in the world state that says a venue has been won.
 l:d_one := { (file, k) -> "venue." c_at (d_isclose k s_elect l:n_ames file) c_at ".done" }
+# :: (Char, Int) -> Char
+## The name in the world state that says a venue has been won on a
+## side (1 defending, 2 attacking): (id, side). A place both sides play
+## is won on each apart (feedback F64); venue.ID.done says it was won
+## at all.
+l:s_ided := { (id, side) -> "venue." c_at id c_at ".done." c_at d_isclose side s_elect "defend" "attack" }
+# :: Num a => (Char, (Box Char, a), Int) -> (Box Char, a)
+## A world with venue k won on the side it plays (session.side: 2
+## attacking, else defending): (file, world, k). The venue done, and
+## done on that side.
+l:w_on := { (file, world, k) ->
+  side := 1 + 2 = world md:g_et "session.side"
+  (world md:s_et (l:d_one (file, k), 1)) md:s_et (l:s_ided (d_isclose k s_elect l:n_ames file, side), 1)
+}
 # :: Char -> Int
 ## Every venue's place on the realm's map, a row each (row, column).
 l:p_laces := { file ->

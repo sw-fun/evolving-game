@@ -74,12 +74,13 @@ u:l_evels := { side -> (vn:n_ames file) i_ndexOf roads []L_IST side }
 ## A new profile's world on a side (1 defend, 2 attack) at a difficulty.
 u:p_rofile := { (side, level) -> (md:nothing md:s_et ("session.side", side)) md:s_et ("session.level", level) }
 ## The world after a venue's outcome, as the castle's program keeps it:
-## what it changed and brought, and, won, the venue done.
+## what it changed and brought, and, won, the venue done on the side
+## played (vn:w_on, as play.xtl records it).
 u:a_fter := { (world, k) outcome ->
   (status, _, _) := outcome
   next := world md:a_fter outcome
   n_ot status = md:won ? next
-  next md:s_et (vn:d_one (file, k), 1)
+  vn:w_on (file, next, k)
 }
 ## The open levels of a world's side, 1 or 0 each.
 u:o_pen := { world -> (_, _, (_, _, _, _, _, open, _, _, _, _), _) := rd:n_ew (roads, world, 1); open }
@@ -101,10 +102,11 @@ u:s_etAll := { (world, names) ->
   0 = t_ally names ? world
   u:s_etAll (world md:s_et (d_isclose f_irst names, 1), 1 d_rop names)
 }
-## A world with venue k won: done, and the facts its win sets.
+## A world with venue k won: done on the side played (vn:w_on), and the
+## facts its win sets.
 u:w_in := { world k ->
   path := vn:s_cenario (file, k)
-  u:s_etAll (world md:s_et (vn:d_one (file, k), 1), (u:l_isted (path, "won-facts")) c_at u:l_isted (path, "way"))
+  u:s_etAll (vn:w_on (file, world, k), (u:l_isted (path, "won-facts")) c_at u:l_isted (path, "way"))
 }
 ## A world with some venues won.
 u:w_inAll := { (world, ks) ->
