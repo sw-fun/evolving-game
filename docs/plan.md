@@ -2229,6 +2229,36 @@ defaults drawn from the repositories above.
   `games/defense/attack-check.xtl` (F legal only at a fork, the way
   cycled, six creeps sent on each way, the arrows and their pulse) and
   the browser test (a real click on the track's arrow, F, the pulse).
+- D82. A lantern in the dark fields, and lightning at will (feedback
+  F54: the fields still dark after F2's lightning). A scenario says
+  `lantern = ["reach 8", "strength 0.6"]` (`md:l_antern`; a reach not
+  over 0 or a strength outside (0, 1] is its error). The board player
+  has no light at a place (a point light is asked of
+  X_eTaL-extensions), so the lantern is `sk:l_antern`: the light lifted
+  as D46's lift (the sun higher and stronger, the sky's fill
+  stronger), the sun's color warmed toward a flame's (1.0 0.78 0.5),
+  and a dark haze (the night's 0.03 0.035 0.06) as thick as 1/reach,
+  so a tile reach away keeps about a third of itself: what is near is
+  lit, the far field and the town fade to the dusk. It is a view model
+  (`lib/View`: a model written + with the light's calls after the
+  stage's, and a warm radial glow round the piece's place in the flat
+  picture, as wide as the reach and as strong); the setting for dark
+  places (D47) lifts it as it lifts the stage. A flash is of the
+  lantern's light and the lantern fades while it lasts. Measured by
+  the browser test, the mean brightness of the band of the fields'
+  view just ahead of you (55 to 90 hundredths down): 3.8 without the
+  lantern, 30 with it (0.7 strong gave 36, too pale); the check asks
+  over 15. Lightning's `"summon 3"` (`md:s_ummons`, a whole number)
+  is how many strikes L calls a walk (`sk:s_ummoned`): at once, never
+  within `sk:apart` (3 s) of the last strike, so the limit on flashes
+  for players sensitive to them stands; the storm's own next strike is
+  put off to 3 s after a called one, its gaps as the seed drew them.
+  The count is the walk's (Roaming's numbers grew from 18 to 21: the
+  strikes left, the lantern's reach and strength); the caption says
+  "L: 3 strikes." or "(in 2 s)" while one may not be called, and
+  nothing once you are there; L is legal only while some are left.
+  Proven by `games/walk/lantern.xtl`, `storm.xtl` (the flash now the
+  third light) and the browser test.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

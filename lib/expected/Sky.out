@@ -9,8 +9,11 @@ l:apart : Float
 l:fade : Float
 l:s_torm : Num a => (Float, a, Float) -> Float
 l:p_assed : Float -> Float -> Float
+l:w_ait : Float -> Float -> Float
+l:s_ummoned : Float -> Float -> Float
 l:b_right : Float -> Float -> Float
 l:f_lash : (Float, Float) -> Float
+l:l_antern : (Float, Float, Float) -> Float
 l:l_ightAt : Float -> Float -> Float
 l:h_ex : Float -> Char
 l:c_alls : Float -> Char

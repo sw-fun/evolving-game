@@ -136,6 +136,18 @@ more than once in three seconds. The flash is in the scene's light
 there is no thunder. `storm.xtl` shows the strikes of a minute and the
 view at a strike and between strikes.
 
+With `"summon 3"` added to its lightning, L calls a strike at once,
+three times a walk; never within 3 seconds of the last strike (the
+storm's own next one is then put off to 3 seconds after it). The
+caption says `L: 3 strikes.`, and `(in 2 s)` while one may not be
+called yet. A scenario may also give you a lantern, `lantern =
+["reach 8", "strength 0.7"]`: what is near you is lit, warm, and what
+is beyond about the reach fades to the dusk's dark; the flat picture
+has a warm glow that wide round you. The fields have both (a lantern
+0.6 strong). The setting for dark places still lifts the light, the
+lantern's with it. `lantern.xtl` shows the lantern's light, the view
+with it, and L.
+
 M shows a mini map and M again hides it: at the picture's top left,
 the tiles you may walk on (the streets, in the city), dark on a light
 ground where you may not walk, so it reads as a maze, the gate or
@@ -152,6 +164,7 @@ just play walk         # play it at the terminal
 just run walk roam.xtl      # the battlefield on foot, scripted
 just run walk picture.xtl   # the scene and the picture at two moments, as text
 just run walk storm.xtl     # the fields' lightning: a minute's strikes, a flash
+just run walk lantern.xtl   # the fields' lantern, and strikes called with L
 just run walk pointer.xtl   # the long bridge walked by clicks
 just run walk road.xtl      # kept to the road: off it stopped, along it the gate
 just test-game walk    # compare with the expected output

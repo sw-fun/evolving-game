@@ -31,8 +31,15 @@ weather = ["snow 0.0"]
 # Lightning, so the dark fields are seen now and then: a strike at least
 # and at most so many seconds after the last (the seed draws each gap
 # between them; never less than 3, lib/Sky), each a flash over the
-# whole field that fades back to dark; how bright a flash is, from 0 to 1.
-lightning = ["least 4", "most 10", "strength 0.8"]
+# whole field that fades back to dark; how bright a flash is, from 0 to 1;
+# and how many strikes you may call a walk with L (never closer than 3
+# seconds either).
+lightning = ["least 4", "most 10", "strength 0.8", "summon 3"]
+
+# A lantern you carry: what is near you lit, the far field left to the
+# dusk; how far it lights, in tiles, and how strong it is, from 0 to 1
+# (lib/Sky).
+lantern = ["reach 8", "strength 0.6"]
 
 # How fast you walk, in tiles a second (Shift doubles it), and how fast
 # the arrow keys turn you, in degrees a second.

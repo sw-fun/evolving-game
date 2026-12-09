@@ -650,11 +650,12 @@ await manyTicks(600);
 await page("window.game.feed('key b'), 1");
 check(!(await oneLine()).startsWith("Row ") && (await oneLine()).includes("0 won"), `shot down again, B gives up: the attack is lost and nothing is won (${(await oneLine()).slice(0, 60)})`);
 
-// The road through the fields, at dusk: lightning now and then shows
-// the dark field. The clock held, ticks are fed one at a time until
-// the scene carries a strike's light (a second sun line, after the
-// stage's), and the 3D view is brighter then than between strikes;
-// half a second on it is dark again.
+// The road through the fields, at dusk: a lantern lights what is near
+// you (its light after the stage's, a second sun line), and lightning
+// now and then shows the dark field. The clock held, ticks are fed one
+// at a time until the scene carries a strike's light (a third sun
+// line), and the 3D view is brighter then than between strikes; half
+// a second on it is dark again. L calls a strike at once.
 check(await open("?hold&debug&fresh"), "the map opens for the fields");
 await page("window.game.feed('choose 1 22'), 1");
 check(await page("document.querySelector('#flat svg image')?.getAttribute('href') === 'art/block-view-from-tower.jpg'"), "the fields open with the painting from the tower");
@@ -663,7 +664,7 @@ check((await caption()).includes("Follow the road through the fields"), "space g
 const suns = () => page("(document.querySelector('#flat svg metadata').textContent.match(/^sun\\(/gm) || []).length");
 // how bright the window is as it is shown, a mean of 0 to 255: a
 // screenshot, read back in the page
-const luma = async () => {
+const luma = async (y0 = 0, y1 = 1) => {
   const shot = await send("Page.captureScreenshot", { format: "png" });
   return page(`new Promise((ok) => {
     const i = new Image();
@@ -672,7 +673,7 @@ const luma = async () => {
       d.width = 128; d.height = 80;
       const g = d.getContext('2d');
       g.drawImage(i, 0, 0, 128, 80);
-      const p = g.getImageData(0, 0, 128, 80).data;
+      const p = g.getImageData(0, ${Math.round(y0 * 80)}, 128, ${Math.round((y1 - y0) * 80)}).data;
       let s = 0;
       for (let k = 0; k < p.length; k += 4) s += p[k] + p[k + 1] + p[k + 2];
       ok(s / (p.length / 4) / 3);
@@ -684,13 +685,18 @@ const tick = () => page("(() => { const t = performance.now(); window.game.feed(
 for (let i = 0; i < 10; i++) await tick();
 await sleep(600);
 const dark = await luma();
-check((await suns()) === 1 && (await page("window.game.player().count().lights")) === 3, "between strikes the scene has the dusk's light alone");
+check((await suns()) === 2 && (await page("window.game.player().count().lights")) === 6, "between strikes the scene has the dusk's light and the lantern's");
+// the ground just ahead of you, the band of the view from 55 to 90 in
+// a hundred down: 3.8 (of 255) before the lantern, 30 with it (D82)
+const near = await luma(0.55, 0.9);
+check(near > 15, `the lantern lights the ground near you (mean ${near.toFixed(1)}; 3.8 without it)`);
+check(await page("!!document.querySelector('#flat svg ellipse.lantern')") && (await caption()).includes("L: 3 strikes."), "the flat picture has the lantern's glow, and the caption says L and the strikes left");
 let fed = 10, took = 0;
-while (fed < 400 && (await suns()) < 2) { took += await tick(); fed += 1; }
+while (fed < 400 && (await suns()) < 3) { took += await tick(); fed += 1; }
 const perTick = took / Math.max(1, fed - 10);
 await sleep(600);
 const lit = await luma();
-check((await suns()) === 2 && (await page("window.game.player().count().lights")) === 6 && /class="flash"/.test(await page("window.game.picture()")), `lightning strikes ${(fed * 0.05).toFixed(2)} s in: the scene carries its light and the flat picture its wash`);
+check((await suns()) === 3 && (await page("window.game.player().count().lights")) === 9 && /class="flash"/.test(await page("window.game.picture()")), `lightning strikes ${(fed * 0.05).toFixed(2)} s in: the scene carries its light and the flat picture its wash`);
 check(lit > dark * 1.3 + 4, `and the 3D view is brighter during the strike (mean ${lit.toFixed(1)} against ${dark.toFixed(1)})`);
 console.log(`info: the fields' tick, X_eTaL and the scene shown: ${perTick.toFixed(1)} ms (the budget is about 28)`);
 if (capture) {
@@ -699,7 +705,11 @@ if (capture) {
 }
 for (let i = 0; i < 10; i++) await tick();
 await sleep(600);
-check((await suns()) === 1 && (await luma()) < lit, "half a second later it is dark again");
+check((await suns()) === 2 && (await luma()) < lit, "half a second later it is dark again");
+for (let i = 0; i < 60; i++) await tick();
+await page("window.game.feed('key l'), 1");
+check((await suns()) === 3 && (await caption()).includes("L: 2 strikes (in 3 s)."), `L calls a strike at once, one fewer left (${(await caption()).slice(0, 70)})`);
+for (let i = 0; i < 10; i++) await tick();
 // Higher contrast in dark places (the settings panel's third row, kept
 // in the world as settings.contrast): turned on, the fields' light is
 // lifted (the sky's light stronger, the sun higher), the 3D view is

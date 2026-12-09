@@ -1,0 +1,30 @@
+8.0 0.6
+3.0
+
+0.0
+sun(nums('0.997 0.04 0.065', 3)[0], '#8ca6e6', 0.25)
+sky('#101326', '#3d3032', 0.405)
+fog('#372b2d', 0.014)
+
+sun(nums('0.997 0.27 0.065', 3)[0], '#d1baa8', 1.3)
+sky('#65708d', '#3d3032', 2.262)
+fog('#1b171b', 0.081)
+
+1
+2
+sun(nums('0.997 0.27 0.065', 3)[0], '#d1baa9', 1.3)
+sky('#65708d', '#3d3032', 2.262)
+fog('#1b171b', 0.081)
+1
+<ellipse class="lantern" cx="104" cy="355" rx="160" ry="80" fill="url(#lantern)" opacity="0.6"/>
+Row 24, column 4, facing north. L: 3 strikes. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Follow the road through the fields to the town gate.
+1
+3
+1
+Row 24, column 4, facing north. L: 2 strikes (in 3 s). W A S D walk, or click the ground; the arrows or the mouse look; M: map. Follow the road through the fields to the town gate.
+Row 24, column 4, facing north. L: 2 strikes (in 3 s). W A S D walk, or click the ground; the arrows or the mouse look; M: map. Follow the road through the fields to the town gate.
+2
+Row 24, column 4, facing north. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Follow the road through the fields to the town gate.
+0
+5.712969899177551
+4.7 7.7

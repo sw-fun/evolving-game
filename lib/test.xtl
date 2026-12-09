@@ -442,6 +442,18 @@ t_ally md:l_ightning lights
 md:l_ightning "../games/walk/fields.toml"
 u:l_ightning := { name -> '{ @ -> f_ormat md:l_ightning "fixtures/" c_at name c_at ".toml" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
 _ := t:l_ines '{ n -> e_nclose u:l_ightning d_isclose n } e_ach "bad-lightning-least" "bad-lightning-most" "bad-lightning-strength" "bad-lightning-missing" "bad-lightning-number"
+# How many strikes a player may call (lightning's summon, the key L):
+# none when it says none; the fields' three; a count not whole is a
+# message. A scenario's lantern: none when it says none; the fields';
+# a reach of 0 or a strength over 1 is a message.
+md:s_ummons lights
+md:s_ummons "../games/walk/fields.toml"
+u:s_ummons := { name -> '{ @ -> f_ormat md:s_ummons "fixtures/" c_at name c_at ".toml" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+u:s_ummons "bad-lightning-summon"
+t_ally md:l_antern lights
+md:l_antern "../games/walk/fields.toml"
+u:l_antern := { name -> '{ @ -> f_ormat md:l_antern "fixtures/" c_at name c_at ".toml" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+_ := t:l_ines '{ n -> e_nclose u:l_antern d_isclose n } e_ach "bad-lantern-reach" "bad-lantern-strength"
 # A scenario's road and its margin (road = ["margin 0"]): every tile
 # off the road is blocked to a walk on foot; past a margin of 1, none
 # on this small map; each wrong margin is a message naming the file and

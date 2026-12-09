@@ -474,6 +474,13 @@ fixtures/bad-lightning-most.toml: lightning: most is 5.0, under least
 fixtures/bad-lightning-strength.toml: lightning: strength is 1.5: more than 0 and at most 1 is wanted
 fixtures/bad-lightning-missing.toml: lightning: it says least, most and strength ("least 4", "most 10", "strength 0.8")
 fixtures/bad-lightning-number.toml: lightning: many is not a number
+0.0
+3.0
+fixtures/bad-lightning-summon.toml: lightning: summon is 1.5: a whole number from 0 is wanted ("summon 3")
+0
+8.0 0.6
+fixtures/bad-lantern-reach.toml: lantern: it says reach and strength, more than 0, strength at most 1 ("reach 8", "strength 0.7")
+fixtures/bad-lantern-strength.toml: lantern: it says reach and strength, more than 0, strength at most 1 ("reach 8", "strength 0.7")
 0 0 1 1
 1 0 0 0
 1 1 1 1

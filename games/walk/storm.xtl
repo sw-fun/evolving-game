@@ -21,12 +21,12 @@ sk:apart
 sk:fade
 
 # The fields at seed 1, played a tick (0.05 s) at a time for a minute:
-# the storm's numbers are the last of the state's, after its own eighteen.
+# the storm's numbers are the last of the state's, after its own twenty-one.
 u:a_fter := { (seed, ticks) ->
   (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult ((ticks r_eshape e_nclose "tick 0.05"), rm:n_ew (scenario, md:nothing, seed))
   s
 }
-u:s_torm := { s -> (_, _, n, _) := s; 18 d_rop n }
+u:s_torm := { s -> (_, _, n, _) := s; 21 d_rop n }
 storm := u:s_torm u:a_fter (1, 0)
 # Before the first strike: seed 1, the settings, no gap drawn past the
 # first, none struck yet (-1000), the first strike due.
@@ -63,8 +63,9 @@ t_ally strikes
 'm_ax r_/ '{ i -> '+ r_/ 20 t_ake i d_rop flashes } e_ach (r_ange 1181) - 1
 
 # The view a tick after the first strike: the scene ends with the
-# flash's light (the stage's own light is first, so this one counts
-# while it lasts), and the flat picture is washed with cold white.
+# flash's light (the stage's own light is first, the lantern's next,
+# lantern.xtl, so this one counts while it lasts), and the flat picture
+# is washed with cold white; the caption says the strikes you may call.
 at := 1 + f_loor first / 0.05
 struck := rm:v_iew u:a_fter (1, at)
 scene := st:l_ines vw:s_cene struck
@@ -74,8 +75,8 @@ d_isclose f_irst suns r_eplicate scene
 "\n" st:j_oin -3 t_ake scene
 svg := vw:p_icture struck
 (-1 + f_irst "<rect class=\"flash\"" st:f_ind svg) d_rop svg
-# Between strikes (two seconds in): the stage's dark light alone, no
-# wash.
+# Between strikes (two seconds in): the stage's dark light and the
+# lantern's, no wash.
 between := rm:v_iew u:a_fter (1, 40)
 dark := st:l_ines vw:s_cene between
 '+ r_/ '{ l -> "sun(" m_atch 4 t_ake d_isclose l } e_ach dark

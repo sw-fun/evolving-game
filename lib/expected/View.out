@@ -22,5 +22,6 @@ l:s_trip : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Num i) => ((
 l:p_anel : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> Int
 l:m_ini : (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h, Truthy i) => (((a, b, c), d, e, f, g, h), i) -> Char
 l:p_icture : (Any a, Num b, Truthy b, Num c) => (((a, Int, b), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char) -> Char
+l:l_ight : (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, Char, e) -> Float
 l:d_ark : (Any a, Any b) => (a, Box Char, Box Char, Float, b) -> (a, Box Char, Box Char, Float, b)
 l:s_cene : (Any a, Num b, Truthy b, Num c) => (((a, Int, b), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char) -> Char

@@ -353,6 +353,12 @@ l:m_any := { (stage, models, clips, pieces, caption) ->
 ## lasts; its t is how bright the flash is, 0 to 1, and the flat
 ## picture is washed with a cold white that strongly, over its tiles
 ## and pieces. No part of the text.
+## A model that begins with + is a lantern carried (lib/Sky's
+## sk:l_antern): after the + its light's calls, which the scene writes
+## after the stage's own, as a flash's; its piece stands where the
+## lantern is, its heading's first number is how far it lights, in
+## tiles, and its t how strong it is, 0 to 1: the flat picture has a
+## warm glow that wide round that place, as strong. No part of the text.
 ## A model that begins with = is a hurt (a walker hit): its t how
 ## strong, 0 to 1, the picture's edges are framed in red that strongly,
 ## over the flat group (so over a 3D view too), and the words after the
@@ -395,7 +401,7 @@ l:t_ext := { (stage, models, _, every, caption) ->
 
 ## Which of a view's pieces are things standing on the board: not a
 ## burst (a model that begins with a star), which only a scene shows.
-h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!&=" } e_ach models }
+h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!&=+" } e_ach models }
 ## The text after a mark, of the first model that begins with it, or an
 ## empty text.
 h:m_arked := { mark models ->
@@ -779,7 +785,7 @@ l:p_icture := { view ->
   front := head c_at "<metadata id=\"scene\">"
   middle := "</metadata>" c_at (h:t_une models) c_at (h:f_ilter lift) c_at back c_at h:f_latOpen lift
   after := "</g>" c_at (h:h_urtSvg (a, w, h)) c_at (h:l_abels (stage, models, pieces)) c_at words c_at (h:m_iniSvg (models, pieces)) c_at (h:s_tripSvg (models, h:p_lace ("", frame))) c_at (h:p_anelSvg (models, h:p_anelAt ("", frame))) c_at "</svg>"
-  (front c_at l:s_cene view) c_at (middle c_at (t:j_oin order s_elect all) c_at h:f_lashSvg (models, pieces, w, h, lift)) c_at after
+  (front c_at l:s_cene view) c_at (middle c_at (t:j_oin order s_elect all) c_at (h:l_anternSvg (stage, models, pieces)) c_at h:f_lashSvg (models, pieces, w, h, lift)) c_at after
 }
 ## A flash's wash over the flat picture (a model that begins with !, its
 ## t how bright), last in the flat group: over the tiles, the pieces and
@@ -791,6 +797,24 @@ h:f_lashSvg := { (models, pieces, w, h, lift) ->
   "<rect class=\"flash\" width=\"" c_at w c_at "\" height=\"" c_at h c_at "\" fill=\"#dfe8ff\" fill-opacity=\"" c_at (f_ormat h:f_ine 0.6 * a * 1.0 - 0.5 * lift) c_at "\"/>"
 }
 
+## A lantern's glow over the flat picture (a model that begins with +):
+## a warm light fading out from where it stands, as wide as its reach
+## (the first number of its heading, in tiles) and as strong as its t;
+## nothing when there is no lantern.
+h:l_anternSvg := { (stage, models, pieces) ->
+  is := '{ m -> "+" m_atch 1 t_ake d_isclose m } e_ach models
+  0 = '+ r_/ is ? ""
+  n := f_irst is r_eplicate pieces
+  (map, frame, _, _, _, _) := stage
+  xy := 1 2 r_eshape 2 t_ake n
+  p := f_irst frame h:t_o xy c_at_2 1 1 r_eshape map h:u_nder xy
+  x := f_ormat h:w_hole f_irst p
+  y := f_ormat h:w_hole 2 s_elect p
+  rx := f_ormat h:w_hole h:tw * 3 s_elect n
+  ry := f_ormat h:w_hole h:th * 3 s_elect n
+  a := f_ormat h:f_ine 0.0 m_ax 1.0 m_in 5 s_elect n
+  "<defs><radialGradient id=\"lantern\"><stop offset=\"0\" stop-color=\"#ffe2a8\" stop-opacity=\"0.6\"/><stop offset=\"0.5\" stop-color=\"#ffc46b\" stop-opacity=\"0.25\"/><stop offset=\"1\" stop-color=\"#ffb347\" stop-opacity=\"0\"/></radialGradient></defs><ellipse class=\"lantern\" cx=\"" c_at x c_at "\" cy=\"" c_at y c_at "\" rx=\"" c_at rx c_at "\" ry=\"" c_at ry c_at "\" fill=\"url(#lantern)\" opacity=\"" c_at a c_at "\"/>"
+}
 ## How strong a view's hurt is, 0 to 1 (a model that begins with =,
 ## its t); 0 when it has none.
 h:h_urtAt := { (models, pieces) ->
@@ -871,6 +895,14 @@ h:d_arkened := { (svg, models) ->
   open := k + f_irst w_here (k d_rop svg) = f_irst ">"
   ((open t_ake svg) c_at (h:f_ilter 1.0) c_at "<g filter=\"url(#contrast)\">") c_at (-6 d_rop open d_rop svg) c_at "</g></svg>"
 }
+# :: (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, Char, e) -> Float
+## The light a stage is lit by (lib/Sky's 18 numbers, read back from
+## its scene's calls, put there by vw:l_it); none when it is not lit.
+l:l_ight := { stage ->
+  (_, _, _, _, ground, _) := stage
+  n_ot "sun(" m_atch 4 t_ake ground ? 0 r_eshape 0.0
+  sk:r_ead h:h_ead ground
+}
 # :: (Any a, Any b) => (a, Box Char, Box Char, Float, b) -> (a, Box Char, Box Char, Float, b)
 ## A view a game drew of a dark place (a maze, the dungeon), so the
 ## setting for higher contrast lightens it (no part of the scene or
@@ -911,7 +943,7 @@ h:tall := 0.5
 h:p_ieceCall := { (model, clip, y, y2, n, lift) ->
   model m_atch "eye" ? h:e_yeCall (y, n)
   "#" m_atch 1 t_ake model ? ""
-  "!" m_atch 1 t_ake model ? h:c_lear (1 d_rop model, lift)
+  (f_irst model) m_ember? "!+" ? h:c_lear (1 d_rop model, lift)
   (f_irst model) m_ember? "~^%@&=" ? ""
   "*" m_atch 1 t_ake model ? h:b_urstCall (1 d_rop model, y, n)
   from := (2 t_ake n) c_at y c_at 2 t_ake 2 d_rop n

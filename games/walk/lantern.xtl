@@ -1,0 +1,85 @@
+#!/usr/bin/env xetal
+## A lantern in the dark fields, and lightning called at will (feedback
+## F54): the road through the fields (fields.toml) says a lantern, a
+## soft light round you that lights the near walls and leaves the far
+## field to the dusk, and how many strikes you may call a walk with L.
+## Shown here: what the scenario says, the lantern's light (lib/Sky), the
+## view with it (the scene's light after the stage's, a warm glow round
+## you in the flat picture), and L calling a strike: at once, never
+## within three seconds of the last one, so many a walk, the count in
+## the caption.
+"rm:" u_se< "Roaming"
+"md:" u_se< "Mode"
+"sk:" u_se< "Sky"
+"st:" u_se< "Strings"
+"vw:" u_se< "View"
+
+scenario := "fields.toml"
+# What it says: a lantern lighting 8 tiles round you, 0.6 strong; three
+# strikes to call.
+md:l_antern scenario
+md:s_ummons scenario
+# The roam without a lantern or lightning has none of either.
+md:l_antern "roam.toml"
+md:s_ummons "roam.toml"
+
+# The lantern's light from the dusk's: the sun raised and stronger, the
+# sky's fill stronger (as a dark place's lift, lib/Sky's sk:l_ift), and
+# a dark fog from you outward, so what is near is lit and what is
+# beyond the lantern's reach fades to the dusk's dark; what it lights
+# is warm, as a flame is. At 0 strong it
+# is the dusk's light as it was.
+dusk := sk:a_t 18.25
+sk:c_alls dusk
+sk:c_alls sk:l_antern (dusk, 8.0, 0.6)
+(sk:l_antern (dusk, 8.0, 0.0)) m_atch dusk
+
+# The fields at seed 1 after some events.
+u:a_fter := { (seed, events) ->
+  (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (events, rm:n_ew (scenario, md:nothing, seed))
+  s
+}
+u:t_icks := { k -> k r_eshape e_nclose "tick 0.05" }
+u:s_ays := { s -> vw:c_aption rm:v_iew s }
+u:s_torm := { s -> (_, _, n, _) := s; 21 d_rop n }
+u:s_uns := { s -> '+ r_/ '{ l -> "sun(" m_atch 4 t_ake d_isclose l } e_ach st:l_ines vw:s_cene rm:v_iew s }
+# Two seconds in, between strikes: the scene has the stage's light and
+# the lantern's after it, the flat picture a warm glow round you, and
+# the caption says L and how many are left.
+calm := u:a_fter (1, u:t_icks 40)
+u:s_uns calm
+"\n" st:j_oin -3 t_ake st:l_ines vw:s_cene rm:v_iew calm
+svg := vw:p_icture rm:v_iew calm
+"radialGradient id=\"lantern\"" st:i_nfix? svg
+lit := (-1 + f_irst "<ellipse class=\"lantern\"" st:f_ind svg) d_rop svg
+(1 + f_irst "/>" st:f_ind lit) t_ake lit
+u:s_ays calm
+(e_nclose "key l") m_ember? rm:l_egal calm
+
+# L strikes at once: the flash's light is the scene's last, the flat
+# picture washed, two left.
+called := u:a_fter (1, (u:t_icks 40) c_at e_nclose "key l")
+u:s_uns called
+"class=\"flash\"" st:i_nfix? vw:p_icture rm:v_iew called
+u:s_ays called
+# Again at once: not within three seconds of the last strike, so
+# nothing is called and none is spent; the caption says when it is
+# ready.
+again := u:a_fter (1, (u:t_icks 40) c_at (e_nclose "key l") c_at (u:t_icks 10) c_at e_nclose "key l")
+u:s_ays again
+u:s_uns again
+# Three seconds on it strikes again (5.05 s in). The storm's own next
+# strike is then put off to 8.05 s, so a call at 8.1 s is refused;
+# one at 11.1 s strikes: then none is left, and L is no longer taken.
+spent := u:a_fter (1, (u:t_icks 40) c_at (e_nclose "key l") c_at (u:t_icks 61) c_at (e_nclose "key l") c_at (u:t_icks 61) c_at (e_nclose "key l") c_at (u:t_icks 60) c_at e_nclose "key l")
+u:s_ays spent
+(e_nclose "key l") m_ember? rm:l_egal spent
+# A strike called puts off the next of the storm's own: it never comes
+# within three seconds of the one called. At seed 1 the storm's first
+# strike is due so many seconds in; called a second before it, the
+# strike is then, and the storm's next three seconds on at the
+# earliest (the storm's last and next strikes, lib/Sky).
+due := 7 s_elect u:s_torm u:a_fter (1, u:t_icks 0)
+due
+k := f_loor (20.0 * due) - 20.0
+(6 7) s_elect u:s_torm u:a_fter (1, (u:t_icks k) c_at e_nclose "key l")

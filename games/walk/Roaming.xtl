@@ -21,7 +21,10 @@
 ## your speed and turning speed, 1 when the mini map is shown (M
 ## shows and hides it: a map of where you may walk, with you on it,
 ## over the picture), and 1 while you walk by yourself to a place a
-## click chose, and that place (x, y); then, where the scenario says lightning
+## click chose, and that place (x, y); how many strikes you may still
+## call with L (lightning = [..., "summon 3"]: lib/Mode), and the
+## lantern's reach and strength (lantern = ["reach 8", "strength 0.7"]:
+## 0 0 for none); then, where the scenario says lightning
 ## (lightning = ["least 4", "most 10", "strength 0.8"]: lib/Mode), its
 ## storm (lib/Sky's numbers: the strikes drawn by the seed, the light
 ## they fall on). Each tick moves you by what is
@@ -35,7 +38,13 @@
 ## or the river stops you, or a key walks or turns you.
 ## Lightning strikes as the time passed comes to it: a flash over the
 ## whole field, in the scene's light and over the flat picture, fading
-## back to dark in sk:fade seconds.
+## back to dark in sk:fade seconds. L calls a strike at once, as many
+## times a walk as the scenario says, never within sk:apart seconds of
+## the last (lib/Sky's sk:s_ummoned); the caption says how many are
+## left. A lantern lights what is near you (lib/Sky's sk:l_antern, in
+## the scene's light, and a warm glow round you in the flat picture);
+## a flash is of the lantern's light, and the lantern fades while it
+## lasts.
 ##
 ## Towers rise as you near the wall, where the scenario says towers
 ## (towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 1",
@@ -89,7 +98,7 @@
 l:mode := "roam"
 # :: Char
 ## How it is played, a line a thing to know.
-l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nWalls, water and cliffs stop you."
+l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nL: call the lightning, where there is a storm: a few strikes a walk.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nWalls, water and cliffs stop you."
 
 ## The keys' numbers and what each holds: 1 forward, 2 back, 3 left, 4
 ## right, 5 turn left, 6 turn right, 7 run.
@@ -170,7 +179,7 @@ l:n_ew := { (file, world, seed) ->
   stage := md:s_tage file
   blocked := md:b_locked file
   start := (file, map, blocked) h:s_tart 0
-  n := ((2 s_elect start) - 0.5) c_at ((f_irst start) - 0.5) c_at (3 s_elect start) c_at 0.0 c_at (7 r_eshape 0.0) c_at 0.0 c_at (file md:n_umber "speed") c_at (file md:n_umber "turn") c_at 0.0 0.0 0.0 0.0 c_at h:s_torm (file, seed)
+  n := ((2 s_elect start) - 0.5) c_at ((f_irst start) - 0.5) c_at (3 s_elect start) c_at 0.0 c_at (7 r_eshape 0.0) c_at 0.0 c_at (file md:n_umber "speed") c_at (file md:n_umber "turn") c_at 0.0 0.0 0.0 0.0 c_at (md:s_ummons file) c_at (h:l_amp file) c_at h:s_torm (file, seed)
   mini := vw:m_ini (stage, blocked | (w:t_iles map) m_ember? h:stops)
   level := h:l_evel world
   goal := (h:g_oal file) c_at (file, level) h:h_int 0
@@ -522,7 +531,7 @@ h:s_torm := { (file, seed) ->
   sk:s_torm (md:l_ight file, seed, settings)
 }
 ## How many numbers a state has before its storm.
-h:own := 18
+h:own := 21
 ## The seconds passed, from the numbers.
 h:s_econds := { n -> 0.001 * 12 s_elect n }
 ## The numbers when their time has passed: the storm has struck as
@@ -531,23 +540,74 @@ h:s_kies := { n ->
   h:own >= t_ally n ? n
   (h:own t_ake n) c_at (h:own d_rop n) sk:p_assed h:s_econds n
 }
+## The scenario's lantern (lib/Mode): its reach and strength, 0 0 for
+## none.
+h:l_amp := { file ->
+  lamp := md:l_antern file
+  0 = t_ally lamp ? 0.0 0.0
+  lamp
+}
+## How bright the lightning is now: 0 between strikes, or with no storm.
+h:b_right := { n ->
+  h:own >= t_ally n ? 0.0
+  (h:own d_rop n) sk:b_right h:s_econds n
+}
+## The light the view is lit by under a lantern: the stage's, with the
+## lantern in it as strong as it is, less while a flash lasts.
+h:l_amplight := { (stage, n) ->
+  sk:l_antern (vw:l_ight stage, 20 s_elect n, (21 s_elect n) * 1.0 - h:b_right n)
+}
+## The view with the lantern you carry (lib/View's lantern model: its
+## light, where you are, its reach and strength); as it was with none.
+h:l_it := { (stage, n) seen ->
+  0.0 = 21 s_elect n ? seen
+  a := (21 s_elect n) * 1.0 - h:b_right n
+  vw:w_ith (seen, "+" c_at sk:c_alls h:l_amplight (stage, n), "", (2 t_ake n) c_at (20 s_elect n) c_at 0.0 c_at a c_at 3 r_eshape 0.0)
+}
 ## The view with the lightning's flash as it is now (lib/View's flash
-## model: the storm's light flashed, and how bright), or as it was
-## between strikes.
-h:f_lashed := { n seen ->
-  h:own >= t_ally n ? seen
+## model: the storm's light flashed, and how bright; under a lantern,
+## the lantern's light flashed), or as it was between strikes.
+h:f_lashed := { (stage, n) seen ->
+  a := h:b_right n
+  a <= 0.0 ? seen
+  vw:w_ith (seen, "!" c_at sk:c_alls sk:f_lash (h:f_lashedFrom (stage, n), a), "", (4 r_eshape 0.0) c_at a c_at 3 r_eshape 0.0)
+}
+## The light a flash is of: the storm's, or under a lantern the
+## lantern's.
+h:f_lashedFrom := { (stage, n) ->
+  0.0 = 21 s_elect n ? 7 d_rop h:own d_rop n
+  h:l_amplight (stage, n)
+}
+## A strike called (L): at once if there are any left and the last was
+## sk:apart seconds ago or more (lib/Sky), one fewer left; else as it was.
+h:s_ummon := { n ->
+  (h:own >= t_ally n) | 0.0 = 19 s_elect n ? n
   storm := h:own d_rop n
   t := h:s_econds n
-  a := storm sk:b_right t
-  a <= 0.0 ? seen
-  vw:w_ith (seen, "!" c_at sk:c_alls storm sk:l_ightAt t, "", (4 r_eshape 0.0) c_at a c_at 3 r_eshape 0.0)
+  0.0 < (storm sk:p_assed t) sk:w_ait t ? n
+  (18 t_ake n) c_at ((19 s_elect n) - 1.0) c_at (2 t_ake 19 d_rop n) c_at storm sk:s_ummoned t
+}
+## L and how many strikes are left, in words.
+h:s_trikes := { k -> 1 = k ? " L: 1 strike"; @ f_ormat< " L: {k} strikes" }
+## What the lightning you may call adds to the caption: how many strikes
+## are left and L, or when the next may be called; nothing where there
+## are none to call, or once you are there.
+h:c_alls := { s ->
+  (_, _, n, _) := s
+  (h:own >= t_ally n) | md:won = l:s_tatus s ? ""
+  left := f_loor 19 s_elect n
+  0 = left ? ""
+  wait := (h:own d_rop n) sk:w_ait h:s_econds n
+  word := h:s_trikes left
+  wait > 0.0 ? word c_at @ f_ormat< " (in {f_loor 0.999 + wait} s)."
+  word c_at "."
 }
 ## The view with the mini map over it, when it is shown.
 h:m_apped := { (n, mini, eye) seen ->
   0.0 = 15 s_elect n ? seen
   vw:w_ith (seen, mini, "", eye)
 }
-# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> (Char, Float, Char) -> (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float)))
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (Char, Float, Char) -> (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float)))
 ## The state after an event: a key down or up, the pointer moved, time
 ## passed, M (the mini map shown or hidden), or a click on the ground.
 l:s_tep := { (zone, stage, n, kept) e ->
@@ -555,6 +615,7 @@ l:s_tep := { (zone, stage, n, kept) e ->
   at := sm:n_umbers e
   "key m" m_atch sm:l_ine e ? (zone, stage, (14 t_ake n) c_at (1.0 - 15 s_elect n) c_at 15 d_rop n, kept)
   "key x" m_atch sm:l_ine e ? (zone, stage, n, kept) h:s_moke 0
+  "key l" m_atch sm:l_ine e ? (zone, stage, h:s_ummon n, kept)
   e sm:i_s "key" ? (zone, stage, n, kept)
   e sm:i_s "tick" ? (zone, stage, n, kept) h:t_ick 0.001 * f_loat sm:m_illis e
   e sm:i_s "move" ? (zone, stage, n h:l_ook at, kept)
@@ -564,15 +625,20 @@ l:s_tep := { (zone, stage, n, kept) e ->
   (f_irst at) = 3.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 0.0), kept)
   (zone, stage, n, kept)
 }
-# :: Any a => a -> Box Char
+# :: (Any a, Any b, Any c) => (a, b, Float, c) -> Box Char
 ## The events it takes: time, keys down and up, the pointer, M for
 ## the mini map, clicks on the picture and on the eye's view, and,
-## shot down, Enter and B.
-l:l_egal := { s -> "tick S" "choose A N" "move X Y" "key m" "key x" "click X Y" "down X Y" "key enter" "key b" }
-# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> Int
+## shot down, Enter and B; L while there are strikes left to call.
+l:l_egal := { s ->
+  (_, _, n, _) := s
+  all := "tick S" "choose A N" "move X Y" "key m" "key x" "click X Y" "down X Y" "key enter" "key b"
+  (h:own >= t_ally n) | 0.0 = 19 s_elect n ? all
+  all c_at e_nclose "key l"
+}
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> Int
 ## Where you stand: a row and a column.
 l:p_lace := { s -> h:p_lace h:a_t s }
-# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> Int
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> Int
 ## Won when you stand in the gate; lost when the towers have shot you
 ## down and you gave up (B); playing until then.
 l:s_tatus := { s ->
@@ -587,7 +653,7 @@ h:f_acing := { h ->
   k := (f_loor 0.5 + h * 4.0 / p_i @) m_od 8
   d_isclose (1 + k) s_elect "north" "north-east" "east" "south-east" "south" "south-west" "west" "north-west"
 }
-# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> (((a, Int, b), Float, c, d, e, f), Box Char, Box Char, Float, Char)
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (((a, Int, b), Float, c, d, Char, e), Box Char, Box Char, Float, Char)
 ## What to show (lib/View): the map seen through your eyes, and a line
 ## saying where you are, which way you face and what to do; with M,
 ## the mini map too.
@@ -598,8 +664,8 @@ l:v_iew := { s ->
   where := @ f_ormat< "Row {f_irst rk}, column {2 s_elect rk}, facing {h:f_acing h}."
   eye := (2 t_ake n) c_at (s_in h) c_at (0.0 - c_os h) c_at (4 s_elect n) c_at 0.0 0.0 0.05
   (models, clips, pieces) := h:t_owers (n, guard)
-  seen := vw:w_ith (vw:m_any (stage, models, clips, pieces, where c_at (h:g_uardSays s) c_at h:s_ays s), "eye", "", eye)
-  n h:f_lashed (n, mini, eye) h:m_apped (n, guard) h:h_urt seen
+  seen := vw:w_ith (vw:m_any (stage, models, clips, pieces, where c_at (h:g_uardSays s) c_at (h:c_alls s) c_at h:s_ays s), "eye", "", eye)
+  (stage, n) h:f_lashed (n, mini, eye) h:m_apped (n, guard) h:h_urt (stage, n) h:l_it seen
 }
 h:s_ays := { s ->
   (zone, _, _, _) := s
@@ -609,7 +675,7 @@ h:s_ays := { s ->
 }
 ## What to find, as the scenario says it (goal = ["..."]), or the gate.
 h:g_oal := { file -> n_ot file md:h_as "goal" ? "Find the gate."; file md:f_ield "goal" }
-# :: (Any a, Num b, Any c, Any d, Any e, Num f, Truthy g) => (Char, ((a, Int, b), Float, c, d, e, f), Float, (g, Char, (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left, or lost (shot down by the towers: nothing
 ## changes), unless you reached the gate, which the world remembers.
 l:o_utcome := { s ->

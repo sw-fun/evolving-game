@@ -187,6 +187,21 @@ l:p_assed := { storm t ->
   ((4 t_ake storm) c_at k c_at (7 s_elect storm) c_at next c_at 7 d_rop storm) l:p_assed t
 }
 # :: Float -> Float -> Float
+## How many seconds from t until a strike may be called: 0 once sk:apart
+## seconds have passed since the last strike.
+l:w_ait := { storm t -> 0.0 m_ax l:apart - t - 6 s_elect storm }
+# :: Float -> Float -> Float
+## The storm with a strike called at t seconds (a player's, at will):
+## it strikes then, unless the last was under sk:apart seconds before
+## (the storm as it was); the storm's own next strike is put off to
+## sk:apart seconds after it at the earliest. The gaps drawn are not
+## changed, so the storm goes on as its seed says.
+l:s_ummoned := { storm t ->
+  s := storm l:p_assed t
+  0.0 < s l:w_ait t ? s
+  (5 t_ake s) c_at t c_at ((7 s_elect s) m_ax t + l:apart) c_at 7 d_rop s
+}
+# :: Float -> Float -> Float
 ## How bright the lightning is t seconds from the start: the storm's
 ## strength at a strike, fading to 0 over sk:fade seconds, and 0
 ## between strikes.
@@ -212,6 +227,28 @@ l:f_lash := { (light, amount) ->
   low := (3 t_ake 10 d_rop light, 2 s_elect h:struck) h:m_ix a
   haze := (3 t_ake 14 d_rop light, 3 s_elect h:struck) h:m_ix a
   to c_at sun c_at ((7 s_elect light) + 4.0 * a) c_at top c_at low c_at ((14 s_elect light) + 1.6 * a) c_at haze c_at (18 s_elect light) * 1.0 - 0.5 * a
+}
+### A lantern
+## The haze a lantern's light fades into beyond its reach: the dark of
+## a night sky.
+h:unlit := 0.03 0.035 0.06
+## A lantern's flame: what it lights is warm.
+h:flame := 1.0 0.78 0.5
+# :: (Float, Float, Float) -> Float
+## A light with a lantern carried in it: (light, reach, amount), reach
+## in tiles, amount from 0 (none: the light as it was) to 1. A scene
+## has no light of its own at a place, so the lantern is the light
+## lifted as a dark place's is (sk:l_ift: the sun higher and stronger,
+## the sky's fill stronger), the sun's color warmed toward a flame's,
+## for what is near, and a dark haze from the eye outward for what is
+## not: a tile reach away keeps about a third
+## of itself, twice that a fiftieth.
+l:l_antern := { (light, reach, amount) ->
+  a := h:u_nit amount
+  up := l:l_ift (light, a)
+  haze := (3 t_ake 14 d_rop light, h:unlit) h:m_ix a
+  warm := (3 t_ake 3 d_rop light, h:flame) h:m_ix a
+  (3 t_ake up) c_at warm c_at (8 t_ake 6 d_rop up) c_at haze c_at ((18 s_elect light), 1.0 / reach) h:m_ix a
 }
 # :: Float -> Float -> Float
 ## The light of a storm t seconds from the start: its light, flashed as
