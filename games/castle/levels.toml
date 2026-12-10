@@ -20,6 +20,12 @@ zone = ["realm"]
 # by their ids there.
 castle = ["castle.toml"]
 
+# The difficulties' names (a path from this file: its levels), so the
+# map says the one played. Every level is played at the difficulty
+# chosen; a level's tier below is its place in the campaign, not a
+# difficulty, and the map says only the tutorial's (feedback F67).
+front = ["front.toml"]
+
 # The two kingdoms at war (a path from this file, Kingdoms.xtl): the
 # map is titled by the kingdom served, defending its own castle or
 # attacking the other's (plan D62).

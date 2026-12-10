@@ -1024,7 +1024,7 @@ check(await page("document.querySelectorAll('#flat svg #levels circle[stroke-das
 check(await levelsFit(), "and fits the window: nothing scrolls");
 // No numbers (plan D51): each circle has a tooltip X_eTaL draws (an SVG
 // <title>), and no text of the levels is a bare number.
-check(await page("(() => { const t = [...document.querySelectorAll('#flat svg #levels circle > title')].map((x) => x.textContent); return t.length === 3 && t.includes('Defend the Bridge: summer (tutorial), held by the Lowlands') && t.filter((x) => x.startsWith('Not yet known (')).length === 2; })()"), "each level's circle has a tooltip: the venue's title and tier, an outline's what opens it");
+check(await page("(() => { const t = [...document.querySelectorAll('#flat svg #levels circle > title')].map((x) => x.textContent); return t.length === 3 && t.includes('Defend the Bridge: summer (the tutorial), held by the Lowlands') && t.filter((x) => x.startsWith('Not yet known: ')).length === 2; })()"), "each level's circle has a tooltip: the venue's title (the tutorial named), an outline's what opens it");
 check(await page("![...document.querySelectorAll('#flat svg #levels text')].some((x) => /^\\s*\\d+\\s*$/.test(x.textContent))"), "and no circle shows a bare number");
 await page("window.game.feed('key enter'), 1");
 // Before the first siege, a captain of the Lowlands speaks (once).

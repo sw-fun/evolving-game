@@ -2,7 +2,7 @@
 ## The judge of a naive player (tests/bots/naive.xtl, docs/plan.md
 ## D58): reads, a line each, the captions of the level map the castle's
 ## program showed while the player played ("Defend Fordhall. Summer
-## bridge: done. Snow bridge: open, easy. ..."), and says whether the
+## bridge: done. Snow bridge: open. ..."), and says whether the
 ## player made progress: a level won, and still a level open and not
 ## won to go on with (no dead end). --cfg attack and --cfg novice name
 ## the player, as they chose it.
@@ -19,13 +19,14 @@ u:r_ead := { lines ->
   u:r_ead lines c_at e_nclose line
 }
 lines := u:r_ead 0 t_ake e_nclose ""
-## The levels a caption names with a standing ("Snow bridge: open,
-## easy"): how many are done and how many open, and the labels done.
+## The levels a caption names with a standing ("Snow bridge: open",
+## or "Summer bridge: open, the tutorial"): how many are done and how
+## many open, and the labels done.
 u:s_tanding := { caption ->
   all := ". " st:s_plit caption
   parts := ('{ p -> n_ot "Chosen: " st:p_refix? d_isclose p } e_ach all) r_eplicate all
   done := '{ p -> ": done" st:s_uffix? d_isclose p } e_ach parts
-  open := '{ p -> ": open, " st:i_nfix? d_isclose p } e_ach parts
+  open := '{ p -> (": open" st:s_uffix? d_isclose p) | ": open, " st:i_nfix? d_isclose p } e_ach parts
   won := ", " st:j_oin '{ p -> e_nclose -6 d_rop d_isclose p } e_ach done r_eplicate parts
   ('+ r_/ 0 c_at 0 + done, '+ r_/ 0 c_at 0 + open, won)
 }

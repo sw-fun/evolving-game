@@ -359,8 +359,11 @@ the next. This is the game the others are parts of.
   and the levels joined to it are open. Only the levels won and open
   are shown, each named by its short label under its circle (no
   number), with the roads between them; resting the pointer on a
-  circle shows its tooltip (the venue's full title, its tier, and for
-  a dim ring what opens it); a level joined to one of them is a dim ring with no
+  circle shows its tooltip (the venue's full title, the tutorial
+  named so, and for a dim ring what opens it). Every level is played
+  at the difficulty chosen, which the map's caption says once ("You
+  play on Novice."); `levels.toml`'s tiers order the campaign and are
+  not shown, but for the tutorial's; a level joined to one of them is a dim ring with no
   name, so you see where a path leads, and the rest is hidden until
   it is near. The picture is scaled to the levels shown, so it never
   scrolls, even with every level shown (`campaign.all`, the key D of

@@ -310,6 +310,18 @@ u:o_pen (old md:s_et ("session.side", 2)) md:s_et ("war.held.2.city", 1)
 # defending flies no Lowlands banner on the coast's city.
 u:f_lags defended md:s_et ("session.side", 2)
 
+# A level's tier is its place in the campaign, not the difficulty
+# played (feedback F67: Novice chosen, places still said hard): it is
+# said as a kind of level, with the difficulty played where one is
+# chosen (front.toml's names), once in the caption; of the tiers only
+# the tutorial is said, in the lines and the tooltips.
+far := defender u:w_on "bridge-1" "bridge-2" "bridge-3" "city" "troll" "dungeon"
+vw:c_aption rd:v_iew rd:n_ew (file, far md:s_et ("session.level", 1), 1)
+vw:c_aption rd:v_iew rd:n_ew (file, far md:s_et ("session.level", 4), 1)
+vw:c_aption rd:v_iew rd:n_ew (file, attacker md:s_et ("session.level", 5), 1)
+vw:c_aption rd:v_iew rd:n_ew (file, defender, 1)
+_ := u:t_ips vw:p_icture rd:v_iew rd:n_ew (file, far md:s_et ("session.level", 1), 1)
+
 # Level files that are wrong: a label for more lands than there are
 # kingdoms, and a blank one for the coast's;
 rd:p_roblem "fixtures/bad-road-label.toml"

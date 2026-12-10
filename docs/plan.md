@@ -2380,6 +2380,23 @@ defaults drawn from the repositories above.
   Normal and the fourth loses, each blow's caption, the counts set,
   two shields before Novice's scare, won and left after a blow).
 
+- D89. The level map says the difficulty played, not the tiers
+  (feedback F67: Novice chosen, the map still said places were hard).
+  A level's tier in `levels.toml` (tutorial, easy, normal, hard) is its
+  place in the campaign, and every level is played at the difficulty
+  chosen (`session.level`), so the map showed a mixture that read as
+  difficulties. The user's choice (over naming both, or shifting the
+  tier by the difficulty): the chosen difficulty only. The caption
+  says it once after the title ("You play on Novice.", the names from
+  `front.toml`, which `levels.toml`'s new `front` names; nothing where
+  none is chosen or no `front` is named). The levels' lines and
+  tooltips name no tier but the tutorial's ("open, the tutorial";
+  "Defend the Bridge: summer (the tutorial)"); a dim ring's tooltip is
+  "Not yet known: " and what opens it. The tiers stay in the file,
+  checked as before. Proven by `games/castle/road-check.xtl` (the
+  caption at Novice, Hard and Impossible and with none chosen, the
+  lines and tooltips) and the browser test's tooltip check.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

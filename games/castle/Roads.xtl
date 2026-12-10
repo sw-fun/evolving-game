@@ -248,7 +248,19 @@ l:n_ew := { (file, world, seed) ->
   lands := h:l_ands (file, world, side, ids)
   (_, _, land, _) := lands
   own := '{ x -> e_nclose h:f_or (land, d_isclose x) } e_ach labels
-  ((md:s_tage file, lands), (f_irst next c_at 1) c_at 0 0 c_at side c_at 0 0 0, (ids, own, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at e_nclose h:h_eading (lands, side)), (places, joins, h:s_hown (joins, open)))
+  ((md:s_tage file, lands), (f_irst next c_at 1) c_at 0 0 c_at side c_at 0 0 0, (ids, own, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at (e_nclose h:p_layed (file, world)) c_at e_nclose h:h_eading (lands, side)), (places, joins, h:s_hown (joins, open)))
+}
+## A text when a flag is set, else the empty text.
+h:w_hen := { flag text -> flag ? text; "" }
+## The difficulty played, said ("You play on Novice. "): the world's
+## (session.level, 1 to 5) named as the file's front file names it;
+## nothing where none is chosen or the file names no front file.
+h:p_layed := { (file, world) ->
+  level := f_loor world md:g_et "session.level"
+  (level < 1) | (level > 5) | n_ot file md:h_as "front" ? ""
+  names := ((h:d_ir file) c_at file md:f_ield "front") md:l_ist "levels"
+  level > t_ally names ? ""
+  "You play on " c_at (d_isclose level s_elect names) c_at ". "
 }
 ## The kingdoms at war (kingdoms.toml, its path in the file:
 ## Kingdoms.xtl), the one the world serves, the one whose lands the
@@ -554,12 +566,22 @@ l:l_egal := { s -> "click X Y" "key NAME" }
 # :: (Any a, Num b, Any c, Any d) => (a, b, c, d) -> Int
 ## Won when a level is taken (it is then played); left when left.
 l:s_tatus := { (_, n, _, _) -> 0 < 2 s_elect n ? md:won; 0 < 3 s_elect n ? md:left; md:playing }
-## How the k-th level stands, said: done, open (and its tier), or
-## locked and what opens it.
+## A level's kind, said: "the tutorial" for the tutorial's tier,
+## nothing for the rest (every level is played at the difficulty
+## chosen; a tier is its place in the campaign: F67).
+h:k_indOf := { tiers k -> ("tutorial" m_atch d_isclose k s_elect tiers) h:w_hen "the tutorial" }
+## The same after a comma, or nothing.
+h:k_inded := { tiers k ->
+  kind := tiers h:k_indOf k
+  0 = t_ally kind ? ""
+  ", " c_at kind
+}
+## How the k-th level stands, said: done, open (and the tutorial
+## said so), or locked and what opens it.
 h:s_tanding := { s k ->
   (_, _, (_, _, tiers, _, done, open, _, why, met, _), _) := s
   0 < k s_elect done ? "done"
-  0 < k s_elect open ? "open, " c_at d_isclose k s_elect tiers
+  0 < k s_elect open ? "open" c_at tiers h:k_inded k
   0 = k s_elect met ? "locked, " c_at (d_isclose k s_elect why) c_at " first"
   "locked, win a level joined to it first"
 }
@@ -583,6 +605,8 @@ l:l_ine := { s k ->
 }
 ## The title of the side's mesh (the last of the titles: h:h_eading).
 h:t_itle := { (_, _, (_, _, _, _, _, _, _, _, _, titles), _) -> d_isclose f_irst -1 t_ake titles }
+## The difficulty played, said (next to last of the titles: h:p_layed).
+h:p_lay := { (_, _, (_, _, _, _, _, _, _, _, _, titles), _) -> d_isclose f_irst -2 t_ake titles }
 h:how := "Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help."
 ## A drawing when a flag is 1, else nothing.
 h:i_f := { yes drawing -> 0 = yes ? ""; drawing }
@@ -598,12 +622,13 @@ h:e_scape := { t -> ("\"" "&quot;") st:r_eplace (">" "&gt;") st:r_eplace ("<" "&
 ## which the browser shows while the pointer rests on it.
 h:t_ipped := { words circle -> (-2 d_rop circle) c_at "><title>" c_at (h:e_scape words) c_at "</title></circle>" }
 ## The k-th level's tooltip: a named level's venue title (castle.toml),
-## its tier, won, and whether its attack version is coming; an outline,
-## still unnamed, its tier and what opens it.
+## the tutorial said so, won, and whether its attack version is coming;
+## an outline, still unnamed, what opens it.
 h:t_ip := { s k ->
   (_, _, (_, _, tiers, _, done, _, _, _, _, titles), (_, _, shown)) := s
-  tier := " (" c_at (d_isclose k s_elect tiers) c_at ")"
-  1 = k s_elect shown ? "Not yet known" c_at tier c_at ": " c_at s h:s_tanding k
+  kind := tiers h:k_indOf k
+  tier := (0 < t_ally kind) h:w_hen " (" c_at kind c_at ")"
+  1 = k s_elect shown ? "Not yet known: " c_at s h:s_tanding k
   won := (k s_elect done) h:i_f ", won"
   (d_isclose k s_elect titles) c_at tier c_at won c_at (s h:c_oming k) c_at ", held by " c_at s h:s_hort s h:h_older k
 }
@@ -730,7 +755,7 @@ l:v_iew := { s ->
   ((stage, _), n, _, _) := s
   0 < 5 s_elect n ? vw:d_rawn (stage, h:p_icture s, mn:s_aid l:help)
   lines := t:j_oin '{ k -> e_nclose (s l:l_ine k) c_at ". " } e_ach w_here h:n_amed s
-  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at (h:h_eld s) c_at lines c_at (h:a_head s) c_at (t:j_oin '{ j -> e_nclose s h:i_dleSaid j } e_ach r_ange h:i_dles s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:f_oot s)}
+  vw:d_rawn (stage, h:p_icture s, (h:t_itle s) c_at ". " c_at (h:p_lay s) c_at (h:h_eld s) c_at lines c_at (h:a_head s) c_at (t:j_oin '{ j -> e_nclose s h:i_dleSaid j } e_ach r_ange h:i_dles s) c_at "Chosen: " c_at (s l:l_ine f_irst n) c_at ". " c_at h:f_oot s)}
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, Int, (b, c, d, e, f, g, Int, h, i, j), k) -> (Int, (Box Char, Int), (Box Char, Int))
 ## A level taken: the campaign goes to its venue (campaign.go, its
 ## number in castle.toml); left, nothing changes, but where the menu
