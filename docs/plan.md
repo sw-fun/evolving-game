@@ -2358,6 +2358,28 @@ defaults drawn from the repositories above.
   every difficulty, the bad files) and the invariants, whose two known
   reds are removed (binding).
 
+- D88. The market's gear in the second maze (feedback F66: armor, a
+  shield and health kits bought did nothing there; the chaser killed
+  as quickly). What read the goods: the attack read armor, health
+  kits and revives (and free creeps), the defense free towers; the
+  goods for on foot (D63) were set in the world and read by no mode
+  yet. Now `Passage.xtl` reads `gear.shield`, `gear.armor` and
+  `gear.healthkit` as the maze starts: a catch, on any difficulty
+  (Novice's scare too), is taken by one piece, a shield first (it is
+  made to take a hit), then armor, then a health kit (it patches you
+  up); you stand where you are and the chaser goes back where it
+  began, waiting again (the same reset as Novice's scare, without
+  sending you back). The caption says what took the blow and, while
+  any was brought, what is left (`ps:g_ear`). The outcome sets each
+  kind of which some was used to what is left, however the maze ends
+  (won, lost or left), as the attack does with its kits. The other
+  goods (strength, agility, stealth, smoke) are a walk's: the maze has
+  no health, speed or towers for them. The market's lines for armor,
+  the shield and the health kit say the maze too. Proven by
+  `games/castle/chase-check.xtl` (three pieces take three catches on
+  Normal and the fourth loses, each blow's caption, the counts set,
+  two shields before Novice's scare, won and left after a blow).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

@@ -93,6 +93,38 @@ vw:c_aption ps:v_iew scared
 md:s_tatusName ps:s_tatus u:o_n (u:w_ait 60, 2)
 # The run above won on every difficulty (1, won, each).
 '{ k -> ps:s_tatus u:o_n (run, k) } e_ach r_ange 5
+# The market's gear in the maze (feedback F66: armor, a shield and a
+# health kit did nothing here). Each takes one catch, a shield first,
+# then armor, then a health kit: you stand where you are and the chaser
+# is back where it began, waiting again; the caption says what took
+# the blow and what is left. Carried: a shield, armor and a kit, on
+# Normal, standing still: three catches taken, the fourth loses.
+u:g_eared := { (level, sh, ar, kt) -> (((u:a_t level) md:s_et ("gear.shield", sh)) md:s_et ("gear.armor", ar)) md:s_et ("gear.healthkit", kt) }
+u:w_ith := { (lines, world) ->
+  (_, s) := 'ps:l_egal 'ps:s_tatus 'ps:s_tep md:r_esult (lines, ps:n_ew (file, world, 1))
+  s
+}
+all := u:g_eared (3, 1, 1, 1)
+vw:c_aption ps:v_iew u:w_ith (u:w_ait 0, all)
+_ := t:l_ines '{ n -> e_nclose (md:s_tatusName ps:s_tatus u:w_ith (u:w_ait n, all)) c_at " " c_at f_ormat ps:g_ear u:w_ith (u:w_ait n, all) } e_ach 5 10 15 22 30
+first := u:w_ith (u:w_ait 7, all)
+u:w_here first
+vw:c_aption ps:v_iew first
+vw:c_aption ps:v_iew u:w_ith (u:w_ait 14, all)
+vw:c_aption ps:v_iew u:w_ith (u:w_ait 21, all)
+# Lost with it all used: the world keeps none of the three.
+_ := t:l_ines md:l_ines md:nothing md:a_fter ps:o_utcome u:w_ith (u:w_ait 30, all)
+# On Novice a catch takes the gear before it sends you back: with two
+# shields, two catches taken where you stand, then back to the start.
+two := u:g_eared (1, 2, 0, 0)
+_ := t:l_ines '{ n -> e_nclose (f_ormat ps:g_ear u:w_ith (u:w_ait n, two)) c_at " caught " c_at f_ormat ps:c_aught u:w_ith (u:w_ait n, two) } e_ach 14 27 40
+# Won with a blow taken: the shield used, the armor kept (not named
+# where none was used); won without one, no gear named.
+_ := t:l_ines md:l_ines md:nothing md:a_fter ps:o_utcome u:w_ith ((u:w_ait 7) c_at run, u:g_eared (3, 1, 2, 0))
+_ := t:l_ines md:l_ines md:nothing md:a_fter ps:o_utcome u:w_ith (run, u:g_eared (3, 1, 2, 0))
+# Left after a blow (Esc): what was used is gone all the same.
+_ := t:l_ines md:l_ines md:nothing md:a_fter ps:o_utcome u:w_ith (u:w_ait 7, u:g_eared (3, 0, 2, 0))
+
 # A chaser's numbers that are wrong: a pace for each difficulty that
 # is no positive number, too few waits, a catch that is neither start
 # nor lose.

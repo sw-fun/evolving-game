@@ -142,6 +142,11 @@ the next. This is the game the others are parts of.
   it reaches you on Novice you are back at the start and it back where
   it began, waiting again (`caught`: Novice cannot be lost); on any
   other difficulty the maze is lost and stays open to try again.
+  Gear from the market takes a catch first, on any difficulty: a
+  shield, then armor, then a health kit, one a catch; you stand where
+  you are, the chaser goes back where it began and waits again, and
+  the caption says what took the blow and what is left. What is used
+  is gone from the world however the maze ends.
   It is drawn among the walls and on the mini map.
   [`chase-check.xtl`](chase-check.xtl) proves it, and that the maze
   can be walked to the door ahead of it. The second maze is walked as
@@ -327,7 +332,8 @@ the next. This is the game the others are parts of.
   `gear.strength`, `gear.healthkit`, `gear.agility`, `gear.stealth`,
   `gear.smoke`), and its line says where it is spent: armor and health
   kits in a siege as the attacker, as the dungeon's are; the others on
-  foot. 1 to 7, a click on a line, or Enter on the line chosen (Up and
+  foot. A shield, armor and a health kit also each take one catch in
+  the second maze. 1 to 7, a click on a line, or Enter on the line chosen (Up and
   Down choose) buys one; space or B is done, and Esc leaves the same
   way: the gold left and the goods are kept either way. Every key
   answers: a buy you cannot pay for says what it costs and what you

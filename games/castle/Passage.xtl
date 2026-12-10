@@ -9,7 +9,12 @@
 ## its wait and what its catch does are the difficulty's (session.level,
 ## Novice to Impossible; Normal where none is): on Novice a catch is a
 ## scare, not a loss: you are back at the start, and it is back where
-## it began, waiting again (feedback F65).
+## it began, waiting again (feedback F65). The market's gear takes a
+## catch first, on any difficulty (feedback F66): a shield, then armor,
+## then a health kit (the world's gear.shield, gear.armor,
+## gear.healthkit), one a catch; you stand where you are and the chaser
+## is back where it began, waiting again. What is used is gone from the
+## world however the maze ends.
 ##
 ## The state is (stage, the raycaster's own state, the keys held: a 1
 ## for each of up, down, left, right, W, S, A, D that is down, 1 when
@@ -221,16 +226,24 @@ h:s_tart := { (you, seed) ->
 
 ### The chaser
 
-## A new chaser on a difficulty: where it is (x, y), the middle of the
-## tile it walks to (x, y), the seconds it still waits, its pace, its
-## catch (1 back to the start), where it began (x, y), how many times
-## it has caught you, and its wait.
-h:n_ew := { (r, seed, level) ->
+## The gear that takes a catch, in the order it is used, as the world
+## keeps it, and as the caption says what took the blow.
+h:gears := "gear.shield" "gear.armor" "gear.healthkit"
+h:blows := "your shield took the blow" "your armor took the blow" "a health kit patched you up"
+## A new chaser on a difficulty, with the gear you carry (shields,
+## armor, health kits): where it is (x, y), the middle of the tile it
+## walks to (x, y), the seconds it still waits, its pace, its catch (1
+## back to the start), where it began (x, y), how many times it has
+## sent you back, its wait, the gear left, the gear brought, and what
+## took the last blow (1 to 3, in that order; 0 none).
+h:n_ew := { (r, seed, level, gear) ->
   y := rc:y_ou r
   at := h:m_iddle h:s_tart (h:t_ile (f_irst y, 2 s_elect y), seed)
   wait := level s_elect WAITS
-  at c_at at c_at wait c_at (level s_elect PACES) c_at (level s_elect SCARES) c_at at c_at 0.0 c_at wait
+  at c_at at c_at wait c_at (level s_elect PACES) c_at (level s_elect SCARES) c_at at c_at 0.0 c_at wait c_at gear c_at gear c_at 0.0
 }
+## The gear a world carries into the maze: shields, armor, health kits.
+h:c_arried := { world -> f_loat 0 m_ax ('{ k -> world md:g_et d_isclose k } e_ach h:gears) }
 ## The chaser after dt seconds, you at x, y: it waits, then walks to
 ## the tile it is going to; there, it turns to the open neighbor
 ## nearest you (or to you, on your tile).
@@ -253,13 +266,26 @@ h:w_alk := { chaser (x, y, dt) ->
 }
 ## Caught: the chaser within 0.4 tiles of you (straight).
 h:c_aught := { (r, chaser) -> 0.16 > '+ r_/ ((2 t_ake chaser) - 2 t_ake rc:y_ou r) ^ 2.0 }
-## Lost: caught, where a catch is no scare (any difficulty but Novice).
-h:l_ost := { (r, chaser) -> (h:c_aught (r, chaser)) & 0.0 = 7 s_elect chaser }
-## The chaser after a scare: back where it began, waiting again, the
-## catch counted.
-h:a_gain := { c ->
+## The gear left (shields, armor, health kits).
+h:l_eft := { c -> 3 t_ake 11 d_rop c }
+## Lost: caught with no gear left, where a catch is no scare (any
+## difficulty but Novice).
+h:l_ost := { (r, chaser) -> (h:c_aught (r, chaser)) & (0.0 = '+ r_/ h:l_eft chaser) & 0.0 = 7 s_elect chaser }
+## The chaser back where it began, waiting again, so many more times it
+## has sent you back, what took the blow.
+h:h_ome := { c (more, blow) ->
   home := 2 t_ake 7 d_rop c
-  home c_at home c_at (11 s_elect c) c_at (2 t_ake 5 d_rop c) c_at home c_at (1.0 + 10 s_elect c) c_at 11 s_elect c
+  home c_at home c_at (11 s_elect c) c_at (2 t_ake 5 d_rop c) c_at home c_at (more + 10 s_elect c) c_at (11 s_elect c) c_at (6 t_ake 11 d_rop c) c_at blow
+}
+## The chaser after a scare: home, the catch counted.
+h:a_gain := { c -> c h:h_ome (1.0, 0.0) }
+## The chaser after a catch the gear took: home, the first piece left
+## used (a shield, then armor, then a health kit).
+h:t_aken := { c ->
+  left := h:l_eft c
+  k := f_irst w_here left > 0.0
+  used := left - f_loat (r_ange 3) = k
+  ((11 t_ake c) c_at used c_at 14 d_rop c) h:h_ome (0.0, f_loat k)
 }
 ## You back at the start, facing as you began; the clock as it is.
 h:b_ack := { r ->
@@ -273,14 +299,14 @@ h:b_ack := { r ->
 l:mode := "raycaster"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The second maze: find the door. Something comes after you: outrun it.\nW S or Up Down: walk. Left Right: turn. A D: step sideways. Hold a key to keep going. Click the view to walk where you clicked. M: the mini map.\nEsc or the Map button leaves it."
+l:help := "The second maze: find the door. Something comes after you: outrun it.\nW S or Up Down: walk. Left Right: turn. A D: step sideways. Hold a key to keep going. Click the view to walk where you clicked. M: the mini map.\nA shield, armor or a health kit from the market takes a catch, one a catch.\nEsc or the Map button leaves it."
 
 # :: (Num a, Num b, Num c, Num d, Num e) => (Char, (Box Char, a), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Float, Float, Float, Float, c), d, e, Float, Float)
 ## A new game: you at the start, no key held, the chaser waiting
 ## behind you, no click walking you.
 l:n_ew := { (file, world, seed) ->
   r := rc:n_ew seed
-  (md:s_tage file, r, 8 r_eshape 0, 0, h:n_ew (r, seed, h:l_evel world), 0.0)
+  (md:s_tage file, r, 8 r_eshape 0, 0, h:n_ew (r, seed, h:l_evel world, h:c_arried world), 0.0)
 }
 ## The keys that can be held, by the page's code for each, and the
 ## names the raycaster knows them by.
@@ -304,7 +330,9 @@ h:t_ick := { (stage, r, held, hidden, chaser, walk) dt ->
   next := chaser h:w_alk (f_irst y, 2 s_elect y, dt)
   scare := 0.0 < 7 s_elect next
   caught := h:c_aught (walked, next)
-  n_ot caught & scare ? (stage, walked, held, hidden, next, left)
+  n_ot caught ? (stage, walked, held, hidden, next, left)
+  0.0 < '+ r_/ h:l_eft next ? (stage, walked, held, hidden, h:t_aken next, 0.0)
+  n_ot scare ? (stage, walked, held, hidden, next, left)
   (stage, h:b_ack walked, held, hidden, h:a_gain next, 0.0)
 }
 # :: (Any a, Num b, Num c, Truthy c, Num d) => (a, (Float, Float, Float, Float, b), c, d, Float, Float) -> (Char, Float, Char) -> (a, (Float, Float, Float, Float, b), c, d, Float, Float)
@@ -351,10 +379,14 @@ l:s_tatus := { (_, r, _, _, chaser, _) ->
 ## How many times the chaser has caught you and sent you back to the
 ## start (on Novice).
 l:c_aught := { (_, _, _, _, chaser, _) -> f_loor 10 s_elect chaser }
+# :: (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, Float, e) -> Int
+## The gear left to take a catch: shields, armor, health kits.
+l:g_ear := { (_, _, _, _, chaser, _) -> f_loor h:l_eft chaser }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, d, e, f) -> e
 ## The chaser: where it is (x, y), where it walks to (x, y), the
 ## seconds it still waits, its pace, its catch (1 back to the start),
-## where it began (x, y), its catches, its wait.
+## where it began (x, y), its catches, its wait, the gear left and
+## brought (shields, armor, health kits), what took the last blow.
 l:c_haser := { (_, _, _, _, chaser, _) -> chaser }
 # :: (Any a, Any c, Any d, Any e, Any f, Any g) => (a, (b, b, b, b, c), d, e, f, g) -> b
 ## Where you are (x, y), which way you face (radians, 0 east, turning
@@ -395,6 +427,8 @@ h:b_efore := { svg (mark, extra) ->
 h:c_oming := { (r, chaser) ->
   0 < rc:s_tatus r ? ""
   h:l_ost (r, chaser) ? " It caught you. The way stays open: try again."
+  blow := f_loor 18 s_elect chaser
+  ((5 s_elect chaser) > 0.0) & blow > 0 ? " It caught you, but " c_at (d_isclose blow s_elect h:blows) c_at ": you stand. It is back in the dark, waiting again."
   ((5 s_elect chaser) > 0.0) & 0.0 < 10 s_elect chaser ? " It caught you: back to the start. Something stirs again in the dark."
   (5 s_elect chaser) > 0.0 ? " Something stirs in the dark."
   y := rc:y_ou r
@@ -409,7 +443,14 @@ l:v_iew := { (stage, r, _, hidden, chaser, _) ->
   you := 4 t_ake rc:y_ou r
   dotted := drawn h:b_efore ("<g class=\"you\">", h:d_ot chaser)
   seen := dotted h:b_efore ("<rect x=\"" c_at (f_ormat f_loor MAPX) c_at "\" y=\"72\" width=\"8\"", h:f_igure (you, rc:s_ees r, chaser))
-  vw:d_ark vw:d_rawn (stage, (hidden = 1) h:w_ithoutMap seen, "The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door." c_at h:c_oming (r, chaser))
+  vw:d_ark vw:d_rawn (stage, (hidden = 1) h:w_ithoutMap seen, "The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door." c_at (h:c_oming (r, chaser)) c_at h:k_it chaser)
+}
+## What the caption says of the gear brought: what is left of it, or
+## nothing where none was brought.
+h:k_it := { chaser ->
+  0.0 = '+ r_/ 3 t_ake 14 d_rop chaser ? ""
+  g := h:l_eft chaser
+  @ f_ormat< " Gear to take a catch: shields {f_loor f_irst g}, armor {f_loor 2 s_elect g}, health kits {f_loor 3 s_elect g}."
 }
 ## The raycaster's picture without its mini map: from the first of the
 ## map's tiles (rects 8 by 8) to the end of you on it (class "you"). The
@@ -427,10 +468,16 @@ h:w_ithoutMap := { hide svg ->
 }
 # :: (Any a, Num b, Any c, Any d, Any e) => (a, (Float, Float, Float, Float, b), c, d, Float, e) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: it is known walked, and it brings experience; caught,
-## nothing changes (the place stays open).
+## nothing else changes (the place stays open). However it ends, the
+## gear a catch used is gone: each kind of which some was used is set
+## to what is left of it (a kind none of which was used is not named).
 l:o_utcome := { s ->
+  (_, _, _, _, chaser, _) := s
   status := l:s_tatus s
-  status = md:lost ? (md:lost, md:nothing, md:nothing)
-  n_ot md:won = status ? (md:left, md:nothing, md:nothing)
-  (md:won, md:nothing md:s_et ("fact.passage-walked", 1), md:nothing md:s_et ("resource.xp", 20))
+  left := h:l_eft chaser
+  some := w_here left < 3 t_ake 14 d_rop chaser
+  used := md:nothing md:m_erge (some s_elect h:gears, f_loor some s_elect left)
+  status = md:lost ? (md:lost, used, md:nothing)
+  n_ot md:won = status ? (md:left, used, md:nothing)
+  (md:won, used md:s_et ("fact.passage-walked", 1), md:nothing md:s_et ("resource.xp", 20))
 }

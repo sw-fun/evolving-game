@@ -1,6 +1,6 @@
 number = 74
 slug = "feedback-maze-gear-counts"
-status = "pending"
+status = "in-progress"
 description = "F66 (feedback of 2026-12-08): armor, a shield and health bought at the market..."
 role = "production"
 context_files = []

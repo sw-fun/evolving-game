@@ -6,6 +6,7 @@ l:s_tep : (Any a, Num b, Num c, Truthy c, Num d) => (a, (Float, Float, Float, Fl
 l:l_egal : Any a => a -> Box Char
 l:s_tatus : (Any a, Num b, Any c, Any d, Any e) => (a, (Float, Float, Float, Float, b), c, d, Float, e) -> Int
 l:c_aught : (Any a, Any b, Any c, Any d, Num e, Any f) => (a, b, c, d, e, f) -> Int
+l:g_ear : (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, Float, e) -> Int
 l:c_haser : (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, d, e, f) -> e
 l:y_ou : (Any a, Any c, Any d, Any e, Any f, Any g) => (a, (b, b, b, b, c), d, e, f, g) -> b
 l:v_iew : (Any a, Num b, Any c, Num d, Any e) => (a, (Float, Float, Float, Float, b), c, d, Float, e) -> (a, Box Char, Box Char, Float, Char)

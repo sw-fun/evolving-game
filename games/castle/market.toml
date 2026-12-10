@@ -30,10 +30,10 @@ gear = ["gear.armor", "gear.shield", "gear.strength", "gear.healthkit", "gear.ag
 costs = ["50", "40", "35", "30", "35", "45", "40"]
 most = ["3", "3", "3", "3", "3", "3", "3"]
 spent = [
-  "In your next siege as the attacker: every hit on every creep does 1 less a piece; worn out by the siege.",
-  "On foot: takes the next hit that would hurt you, and is gone; one a hit.",
+  "Your next siege as the attacker: each hit on a creep does 1 less a piece, worn out by it. Second maze: takes a catch.",
+  "On foot: takes the next hit that would hurt you, and is gone; one a hit. Second maze: takes a catch.",
   "On foot: drunk as a walk starts, it gives you more health for that walk.",
-  "In a siege as the attacker: H makes every creep on the road whole, a kit a press.",
+  "In a siege as the attacker: H makes every creep on the road whole, a kit a press. Second maze: takes a catch.",
   "On foot: drunk as a walk starts, you run faster for that walk.",
   "On foot: read as a walk starts, towers see you from closer and miss more for that walk.",
   "On foot: a smoke screen, a key: the towers are blind for a few seconds; one a screen.",
