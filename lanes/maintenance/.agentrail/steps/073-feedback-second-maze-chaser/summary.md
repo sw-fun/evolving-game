@@ -1,0 +1,1 @@
+F65: second-maze chaser pace/wait/caught by difficulty in raycaster.toml (checked); Novice catch sends you and it back to the start (user's choice). Known reds novice-defend-ray-maze and novice-attack-ray-maze removed (pass, binding). D87, chase-check golden. No page change; not published (full browser test hangs).
