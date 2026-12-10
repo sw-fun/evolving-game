@@ -66,6 +66,41 @@ u:w_here won
 (status, changes, rewards) := ps:o_utcome won
 _ := t:l_ines md:l_ines md:nothing md:a_fter (status, changes, rewards)
 
+# By difficulty (feedback F65: the chaser was too quick to escape),
+# raycaster.toml's pace and wait for each, Novice to Impossible: the
+# seconds a tile and the seconds it waits, as it starts (seed 1).
+u:a_t := { level -> (md:nothing md:s_et ("session.level", level)) }
+u:s_lowIn := { world -> c := ps:c_haser ps:n_ew (file, world, 1); (5 s_elect c) c_at 6 s_elect c }
+u:s_low := { level -> u:s_lowIn u:a_t level }
+'{ k -> e_nclose u:s_low k } e_ach r_ange 5
+# The difficulty played: where none is set, Normal's.
+(u:s_low 3) m_atch u:s_lowIn md:nothing
+# On Novice it cannot be lost: standing still a minute, it catches you
+# and you are back at the start, the chaser back where it began,
+# waiting again; the caption says so; still playing. Caught on Easy,
+# lost, as before.
+u:o_n := { (lines, level) ->
+  (_, s) := 'ps:l_egal 'ps:s_tatus 'ps:s_tep md:r_esult (lines, ps:n_ew (file, u:a_t level, 1))
+  s
+}
+novice := u:o_n (u:w_ait 60, 1)
+md:s_tatusName ps:s_tatus novice
+ps:c_aught novice
+_ := t:l_ines '{ n -> e_nclose (md:s_tatusName ps:s_tatus u:o_n (u:w_ait n, 1)) c_at " " c_at f_ormat ps:c_aught u:o_n (u:w_ait n, 1) } e_ach 10 20 30
+scared := u:o_n (u:w_ait 13, 1)
+u:w_here scared
+vw:c_aption ps:v_iew scared
+md:s_tatusName ps:s_tatus u:o_n (u:w_ait 60, 2)
+# The run above won on every difficulty (1, won, each).
+'{ k -> ps:s_tatus u:o_n (run, k) } e_ach r_ange 5
+# A chaser's numbers that are wrong: a pace for each difficulty that
+# is no positive number, too few waits, a catch that is neither start
+# nor lose.
+ps:p_roblem "fixtures/bad-chaser-pace.toml"
+ps:p_roblem "fixtures/bad-chaser-wait.toml"
+ps:p_roblem "fixtures/bad-chaser-caught.toml"
+ps:p_roblem "raycaster.toml"
+
 # The look: the walls' colors (raycaster.toml's, drawn darker with
 # distance) are the castle's stone, every one a gray: its red, green
 # and blue within 16 of each other, where the maze had four bright

@@ -1,6 +1,6 @@
 number = 73
 slug = "feedback-second-maze-chaser"
-status = "pending"
+status = "in-progress"
 description = "F65 (feedback of 2026-12-08): the second maze (Passage.xtl) cannot be beaten,..."
 role = "production"
 context_files = []

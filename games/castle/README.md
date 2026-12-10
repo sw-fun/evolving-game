@@ -135,9 +135,13 @@ the next. This is the game the others are parts of.
   proves it. The tokens come out as `gear.free-tower` and
   `gear.free-creep`, added to what the world holds, and are spent in
   the next battle ([`finds-check.xtl`](finds-check.xtl)). In the second maze something comes after you: it
-  stirs a few steps behind you, then walks the maze toward you by the
-  shortest way, about half your pace (`raycaster.toml`'s `chaser`);
-  if it reaches you, the maze is lost and stays open to try again.
+  stirs a few steps behind you, waits, then walks the maze toward you
+  by the shortest way, its pace and wait by difficulty
+  (`raycaster.toml`'s `pace` and `wait`: on Novice a tile in 1.6 s
+  after 8 s, on Hard in 0.75 s after 3 s; you walk one in 0.4 s). If
+  it reaches you on Novice you are back at the start and it back where
+  it began, waiting again (`caught`: Novice cannot be lost); on any
+  other difficulty the maze is lost and stays open to try again.
   It is drawn among the walls and on the mini map.
   [`chase-check.xtl`](chase-check.xtl) proves it, and that the maze
   can be walked to the door ahead of it. The second maze is walked as

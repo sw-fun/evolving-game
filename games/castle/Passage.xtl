@@ -5,7 +5,11 @@
 ## the chaser, which is this mode's own: something that comes out of
 ## the dark behind you and walks the maze toward you, a tile at a set
 ## pace, by the shortest way; it catches you, and you have lost (the
-## place stays open, to try again). Outrun it to the door.
+## place stays open, to try again). Outrun it to the door. Its pace,
+## its wait and what its catch does are the difficulty's (session.level,
+## Novice to Impossible; Normal where none is): on Novice a catch is a
+## scare, not a loss: you are back at the start, and it is back where
+## it began, waiting again (feedback F65).
 ##
 ## The state is (stage, the raycaster's own state, the keys held: a 1
 ## for each of up, down, left, right, W, S, A, D that is down, 1 when
@@ -36,15 +40,67 @@ cells := t:j_oin rows
 R := t_ally rows
 C := (t_ally cells) d_iv R
 OPEN := 0 + cells m_ember? ".E@"
-## The chaser, raycaster.toml's chaser: the seconds it takes a tile;
-## the seconds it waits before it comes; and how near and how far from
-## you, in steps, it may start (always farther than you from the door:
-## behind you).
-chase := '{ x -> f_loat f_irst n_umbers d_isclose x } e_ach "raycaster.toml" []L_IST "chaser"
-PACE := f_irst chase
-WAIT := 2 s_elect chase
-NEAR := f_loor 3 s_elect chase
-FAR := f_loor 4 s_elect chase
+## A message naming a file and its field.
+h:o_ne := { (file, field, why) -> file c_at ": " c_at field c_at ": " c_at why }
+## What is wrong with a field of so many values, each judged good or
+## not, or the empty text: 'good_ h:c_heck (file, field, n, why).
+h:c_heck := { good_ (file, field, n, why) ->
+  n_ot file md:h_as field ? h:o_ne (file, field, "missing: " c_at f_ormat n)
+  list := file md:l_ist field
+  n_ot n = t_ally list ? h:o_ne (file, field, (f_ormat t_ally list) c_at " given, " c_at (f_ormat n) c_at " wanted")
+  bad := w_here n_ot '{ x -> good_ x } e_ach list
+  0 = t_ally bad ? ""
+  h:o_ne (file, field, "\"" c_at (d_isclose (f_irst bad) s_elect list) c_at "\" " c_at why)
+}
+## A positive number, as a value's text: digits with at most one point
+## among them, above 0.
+h:p_ositive := { x ->
+  text := d_isclose x
+  digits := text m_ember? "0123456789"
+  0 = '+ r_/ 0 c_at digits ? 0 = 1
+  n_ot (t_ally text) = ('+ r_/ 0 c_at digits) + '+ r_/ 0 c_at text = f_irst "." ? 0 = 1
+  1 < '+ r_/ 0 c_at text = f_irst "." ? 0 = 1
+  0.0 < f_irst n_umbers text
+}
+## What a catch does: start (back to the start) or lose.
+h:c_atch := { x -> (e_nclose d_isclose x) m_ember? "start" "lose" }
+# :: Char -> Char
+## What is wrong with a file's chaser, as a message naming the file and
+## the field, or the empty text: chaser (how near and how far from you,
+## in steps, it may start), and for each of the five difficulties,
+## Novice to Impossible, pace (the seconds it takes a tile), wait (the
+## seconds before it comes) and caught (start or lose).
+l:p_roblem := { file ->
+  said := (e_nclose 'h:p_ositive h:c_heck (file, "chaser", 2, "is no positive number")) c_at (e_nclose 'h:p_ositive h:c_heck (file, "pace", 5, "is no positive number of seconds")) c_at (e_nclose 'h:p_ositive h:c_heck (file, "wait", 5, "is no positive number of seconds")) c_at e_nclose 'h:c_atch h:c_heck (file, "caught", 5, "is neither start nor lose")
+  wrong := '{ m -> 0 < t_ally d_isclose m } e_ach said
+  0 = '+ r_/ 0 c_at wrong ? ""
+  d_isclose f_irst wrong r_eplicate said
+}
+## The file's numbers checked, or a bad scenario naming what is wrong.
+h:o_k := { file ->
+  wrong := l:p_roblem file
+  0 = t_ally wrong ? 0
+  "bad-scenario" []S_IGNAL wrong
+}
+## The chaser, raycaster.toml's (checked as it is read: h:o_k): how
+## near and how far from you, in steps, it may start (always farther
+## than you from the door: behind you); and by difficulty, its pace (the
+## seconds it takes a tile), its wait (the seconds before it comes) and
+## its catch (1 back to the start, 0 lost).
+h:n_ums := { field -> '{ x -> f_loat f_irst n_umbers d_isclose x } e_ach "raycaster.toml" []L_IST field }
+chase := (f_loat h:o_k "raycaster.toml") + h:n_ums "chaser"
+NEAR := f_loor f_irst chase
+FAR := f_loor 2 s_elect chase
+PACES := h:n_ums "pace"
+WAITS := h:n_ums "wait"
+SCARES := f_loat '{ x -> "start" m_atch d_isclose x } e_ach "raycaster.toml" []L_IST "caught"
+## The difficulty chosen in a world (session.level, 1 Novice to 5
+## Impossible): Normal (3) where none is.
+h:l_evel := { world ->
+  chosen := f_loor world md:g_et "session.level"
+  (chosen < 1) | chosen > 5 ? 3
+  chosen
+}
 ## The picture as Rays.xtl draws it: its width, the view's top and
 ## height, the view's width (raycaster.toml's moves), and the mini map's
 ## corner.
@@ -165,34 +221,52 @@ h:s_tart := { (you, seed) ->
 
 ### The chaser
 
-## A new chaser: where it is (x, y), the middle of the tile it walks to
-## (x, y), and the seconds it still waits.
-h:n_ew := { (r, seed) ->
+## A new chaser on a difficulty: where it is (x, y), the middle of the
+## tile it walks to (x, y), the seconds it still waits, its pace, its
+## catch (1 back to the start), where it began (x, y), how many times
+## it has caught you, and its wait.
+h:n_ew := { (r, seed, level) ->
   y := rc:y_ou r
   at := h:m_iddle h:s_tart (h:t_ile (f_irst y, 2 s_elect y), seed)
-  at c_at at c_at WAIT
+  wait := level s_elect WAITS
+  at c_at at c_at wait c_at (level s_elect PACES) c_at (level s_elect SCARES) c_at at c_at 0.0 c_at wait
 }
 ## The chaser after dt seconds, you at x, y: it waits, then walks to
 ## the tile it is going to; there, it turns to the open neighbor
 ## nearest you (or to you, on your tile).
 h:w_alk := { chaser (x, y, dt) ->
   wait := 5 s_elect chaser
-  wait > 0.0 ? (4 t_ake chaser) c_at wait - dt
+  tail := 5 d_rop chaser
+  wait > 0.0 ? (4 t_ake chaser) c_at (wait - dt) c_at tail
   at := 2 t_ake chaser
   to := 2 t_ake 2 d_rop chaser
-  go := dt / PACE
+  go := dt / f_irst tail
   far := '+ r_/ (to - at) ^ 2.0
-  (far ^ 0.5) > go ? (at + go * (to - at) / far ^ 0.5) c_at to c_at 0.0
+  (far ^ 0.5) > go ? (at + go * (to - at) / far ^ 0.5) c_at to c_at 0.0 c_at tail
   k := h:t_ile (f_irst to, 2 s_elect to)
   me := h:t_ile (x, y)
-  k = me ? to c_at x c_at y c_at 0.0
+  k = me ? to c_at x c_at y c_at 0.0 c_at tail
   d := h:s_teps me
   next := (k - C) c_at (k + C) c_at (k - 1) c_at k + 1
   best := (next s_elect d) i_ndexOf 'm_in r_/ next s_elect d
-  to c_at (h:m_iddle best s_elect next) c_at 0.0
+  to c_at (h:m_iddle best s_elect next) c_at 0.0 c_at tail
 }
 ## Caught: the chaser within 0.4 tiles of you (straight).
 h:c_aught := { (r, chaser) -> 0.16 > '+ r_/ ((2 t_ake chaser) - 2 t_ake rc:y_ou r) ^ 2.0 }
+## Lost: caught, where a catch is no scare (any difficulty but Novice).
+h:l_ost := { (r, chaser) -> (h:c_aught (r, chaser)) & 0.0 = 7 s_elect chaser }
+## The chaser after a scare: back where it began, waiting again, the
+## catch counted.
+h:a_gain := { c ->
+  home := 2 t_ake 7 d_rop c
+  home c_at home c_at (11 s_elect c) c_at (2 t_ake 5 d_rop c) c_at home c_at (1.0 + 10 s_elect c) c_at 11 s_elect c
+}
+## You back at the start, facing as you began; the clock as it is.
+h:b_ack := { r ->
+  (x, y, a, _, _) := rc:n_ew 1
+  (_, _, _, t, done) := r
+  (x, y, a, t, done)
+}
 
 # :: Char
 ## The mode's name in scenarios.
@@ -201,12 +275,12 @@ l:mode := "raycaster"
 ## How it is used, a line a thing to know.
 l:help := "The second maze: find the door. Something comes after you: outrun it.\nW S or Up Down: walk. Left Right: turn. A D: step sideways. Hold a key to keep going. Click the view to walk where you clicked. M: the mini map.\nEsc or the Map button leaves it."
 
-# :: (Any a, Num b, Num c, Num d, Num e) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Float, Float, Float, Float, c), d, e, Float, Float)
+# :: (Num a, Num b, Num c, Num d, Num e) => (Char, (Box Char, a), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Float, Float, Float, Float, c), d, e, Float, Float)
 ## A new game: you at the start, no key held, the chaser waiting
 ## behind you, no click walking you.
 l:n_ew := { (file, world, seed) ->
   r := rc:n_ew seed
-  (md:s_tage file, r, 8 r_eshape 0, 0, h:n_ew (r, seed), 0.0)
+  (md:s_tage file, r, 8 r_eshape 0, 0, h:n_ew (r, seed, h:l_evel world), 0.0)
 }
 ## The keys that can be held, by the page's code for each, and the
 ## names the raycaster knows them by.
@@ -227,7 +301,11 @@ h:t_ick := { (stage, r, held, hidden, chaser, walk) dt ->
   (walked, left) := (((r, held) h:a_ct 1) rc:t_ick dt, walk) h:o_n dt
   y := rc:y_ou walked
   0 < rc:s_tatus walked ? (stage, walked, held, hidden, chaser, 0.0)
-  (stage, walked, held, hidden, chaser h:w_alk (f_irst y, 2 s_elect y, dt), left)
+  next := chaser h:w_alk (f_irst y, 2 s_elect y, dt)
+  scare := 0.0 < 7 s_elect next
+  caught := h:c_aught (walked, next)
+  n_ot caught & scare ? (stage, walked, held, hidden, next, left)
+  (stage, h:b_ack walked, held, hidden, h:a_gain next, 0.0)
 }
 # :: (Any a, Num b, Num c, Truthy c, Num d) => (a, (Float, Float, Float, Float, b), c, d, Float, Float) -> (Char, Float, Char) -> (a, (Float, Float, Float, Float, b), c, d, Float, Float)
 ## The state after an event: a tick moves the clock, you by every key
@@ -235,10 +313,11 @@ h:t_ick := { (stage, r, held, hidden, chaser, walk) dt ->
 ## choose 3 CODE) is held or let go; a key event is one step; a key
 ## going down or a key event ends a click's walk; a click on the view
 ## turns you and starts one; M shows or hides the mini map. Out of the
-## door or caught, nothing moves.
+## door or lost, nothing moves; caught on Novice, the next tick sends
+## you and the chaser back to the start.
 l:s_tep := { (stage, r, held, hidden, chaser, walk) e ->
   s := (stage, r, held, hidden, chaser, walk)
-  (0 < rc:s_tatus r) | h:c_aught (r, chaser) ? s
+  (0 < rc:s_tatus r) | h:l_ost (r, chaser) ? s
   e sm:i_s "tick" ? s h:t_ick f_irst sm:n_umbers e
   "key m" m_atch sm:l_ine e ? (stage, r, held, 1 - hidden, chaser, walk)
   (e sm:i_s "key") & 0 = '+ r_/ held ? (stage, r h:k_ey sm:o_ld e, held, hidden, chaser, 0.0)
@@ -261,15 +340,21 @@ h:s_tarted := { (stage, turned, held, hidden, chaser) walk ->
 ## The events it takes.
 l:l_egal := { s -> "tick DT" "choose 2 CODE" "choose 3 CODE" "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key m" "click X Y" }
 # :: (Any a, Num b, Any c, Any d, Any e) => (a, (Float, Float, Float, Float, b), c, d, Float, e) -> Int
-## Won out of the door; lost when caught; playing until then.
+## Won out of the door; lost when caught (but on Novice); playing
+## until then.
 l:s_tatus := { (_, r, _, _, chaser, _) ->
   0 < rc:s_tatus r ? md:won
-  h:c_aught (r, chaser) ? md:lost
+  h:l_ost (r, chaser) ? md:lost
   md:playing
 }
+# :: (Any a, Any b, Any c, Any d, Num e, Any f) => (a, b, c, d, e, f) -> Int
+## How many times the chaser has caught you and sent you back to the
+## start (on Novice).
+l:c_aught := { (_, _, _, _, chaser, _) -> f_loor 10 s_elect chaser }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, d, e, f) -> e
 ## The chaser: where it is (x, y), where it walks to (x, y), the
-## seconds it still waits.
+## seconds it still waits, its pace, its catch (1 back to the start),
+## where it began (x, y), its catches, its wait.
 l:c_haser := { (_, _, _, _, chaser, _) -> chaser }
 # :: (Any a, Any c, Any d, Any e, Any f, Any g) => (a, (b, b, b, b, c), d, e, f, g) -> b
 ## Where you are (x, y), which way you face (radians, 0 east, turning
@@ -309,7 +394,8 @@ h:b_efore := { svg (mark, extra) ->
 ## behind), or upon you.
 h:c_oming := { (r, chaser) ->
   0 < rc:s_tatus r ? ""
-  h:c_aught (r, chaser) ? " It caught you. The way stays open: try again."
+  h:l_ost (r, chaser) ? " It caught you. The way stays open: try again."
+  ((5 s_elect chaser) > 0.0) & 0.0 < 10 s_elect chaser ? " It caught you: back to the start. Something stirs again in the dark."
   (5 s_elect chaser) > 0.0 ? " Something stirs in the dark."
   y := rc:y_ou r
   steps := (h:t_ile (f_irst chaser, 2 s_elect chaser)) s_elect h:s_teps h:t_ile (f_irst y, 2 s_elect y)

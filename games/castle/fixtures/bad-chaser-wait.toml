@@ -1,0 +1,5 @@
+# Too few waits: one for each of the five difficulties is wanted.
+chaser = ["3", "6"]
+pace = ["1.6", "1.2", "0.9", "0.75", "0.6"]
+wait = ["8", "6", "4"]
+caught = ["start", "lose", "lose", "lose", "lose"]

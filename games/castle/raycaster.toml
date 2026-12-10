@@ -35,8 +35,17 @@ door = ["42 157 143"]
 # per column of the picture).
 moves = ["0.125", "0.1309", "0.66", "120"]
 
-# The chaser (Passage.xtl's own, not Rays.xtl's): the seconds it takes
-# to walk a tile, the seconds it waits before it comes, and how near and
-# how far from you, in steps, it may start (a tile drawn by the seed,
-# always farther than you from the door: behind you).
-chaser = ["0.75", "3", "3", "6"]
+# The chaser (Passage.xtl's own, not Rays.xtl's): how near and how far
+# from you, in steps, it may start (a tile drawn by the seed, always
+# farther than you from the door: behind you).
+chaser = ["3", "6"]
+# By difficulty, Novice, Easy, Normal, Hard, Impossible (the world's
+# session.level; Normal where none is): the seconds it takes to walk a
+# tile (you walk one in 0.4 s, and a quarter turn takes you 0.6 s), the
+# seconds it waits before it comes, and what its catch does: start
+# sends you back to the start and it back where it began, waiting again
+# (Novice cannot be lost), lose ends the maze lost (its place stays
+# open). Checked when read: five of each.
+pace = ["1.6", "1.2", "0.9", "0.75", "0.6"]
+wait = ["8", "6", "4", "3", "2"]
+caught = ["start", "lose", "lose", "lose", "lose"]

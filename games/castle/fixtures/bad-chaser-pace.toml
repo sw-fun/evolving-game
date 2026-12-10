@@ -1,0 +1,5 @@
+# A pace that is no positive number (the third, Normal's).
+chaser = ["3", "6"]
+pace = ["1.6", "1.2", "fast", "0.75", "0.6"]
+wait = ["8", "6", "4", "3", "2"]
+caught = ["start", "lose", "lose", "lose", "lose"]

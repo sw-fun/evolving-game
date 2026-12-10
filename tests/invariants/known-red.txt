@@ -7,8 +7,6 @@
 
 # Found red by these checks on their first run (2026-12-02), not fixed
 # yet; each is the user's call (an invariant or the game).
-novice-defend-ray-maze        # the second maze's chaser catches a Novice standing still or walking on
-novice-attack-ray-maze        # the same from the attacker's side
 keys-front                    # Left/Right on a line with nothing to change, Enter on an empty name, Backspace at the profiles
 keys-gate-maze                # S or Down into the wall behind you at the start: nothing said
 keys-second-maze              # S, A or Down again into a wall: nothing said

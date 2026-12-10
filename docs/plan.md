@@ -2337,6 +2337,26 @@ defaults drawn from the repositories above.
   wins, an old save with and without the war's fact, the banners) and
   the browser test (a profile that won defending, new and old: the
   attacker's map names the winter camp alone).
+- D87. The second maze's chaser by difficulty (feedback F65: it could
+  not be escaped; the invariants novice-defend-ray-maze and
+  novice-attack-ray-maze were red since D58). Measured: you walk a
+  tile in 0.4 s but a quarter turn costs 0.6 s, the way out is 30
+  tiles, and the chaser started 3 to 5 tiles off at a tile in 0.75 s
+  after 3 s, so one dead end was a loss. Now `raycaster.toml` says for
+  each difficulty, Novice to Impossible, `pace` (1.6, 1.2, 0.9, 0.75,
+  0.6 s a tile), `wait` (8, 6, 4, 3, 2 s) and `caught` (start on
+  Novice, lose on the rest), checked when read (`ps:p_roblem`: five of
+  each, positive numbers, start or lose; `chaser` keeps how near and
+  far it starts). Slowing alone cannot keep Novice's promise (the
+  naive players end standing still), so on Novice a catch is a scare
+  (the user's choice over a chaser that waits until you move, or none
+  at all): you are back at the start, the chaser back where it began,
+  waiting again, the catches counted (`ps:c_aught`) and the caption
+  saying so. Hard keeps the old pace. Proven by
+  `games/castle/chase-check.xtl` (each difficulty's numbers, Novice a
+  minute standing still and still playing, Easy lost, the run won on
+  every difficulty, the bad files) and the invariants, whose two known
+  reds are removed (binding).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
