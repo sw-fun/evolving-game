@@ -836,14 +836,16 @@ if (capture) {
 // Back on the map (the loop's leave, as the Map button and Esc give
 // it), the pointer is free: the map is not a view through your eyes, so
 // a real click on it acts with no Esc first (F26). Here the speaker on
-// the sound strip, clicked twice: muted, then playing again.
+// the sound strip, clicked twice: the sound turned (muted to playing,
+// or playing to muted), then back as it was.
 await page("window.game.feed('choose 0 0'), 1");
 check((await caption()).startsWith("The castle and its country") && await until("document.pointerLockElement === null && window.held.gone === 1", 4000), "leaving the walk for the map lets the pointer go");
 {
   const tune = "(document.querySelector('#flat svg metadata#music') || {}).textContent || ''";
   const speaker = await page("(() => { const r = document.querySelector('#flat svg .sound [data-control=mute] rect').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
+  const before = /volume\(0\.0\)$/.test(await page(tune));
   for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
-  check(/volume\(0\.0\)$/.test(await page(tune)), "and a click on the map acts at once, with no Esc first (its speaker mutes the music)");
+  check(/volume\(0\.0\)$/.test(await page(tune)) !== before, "and a click on the map acts at once, with no Esc first (its speaker mutes or unmutes the music)");
   for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
 }
 
