@@ -308,7 +308,7 @@ el('open-debug').addEventListener('click', (e) => { e.currentTarget.blur(); debu
 try { if (localStorage.getItem(DEBUG)) debugPanel(true); } catch { /* no store */ }
 
 // Keys the game may be given; none is a browser's or a system's.
-const NAMES = { ' ': 'space', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Home: 'home', End: 'end', Enter: 'enter', Backspace: 'backspace', '[': '[', ']': ']', ',': ',', '\\': '\\' };
+const NAMES = { ' ': 'space', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Home: 'home', End: 'end', Enter: 'enter', Backspace: 'backspace', '[': '[', ']': ']', ',': ',', '\\': '\\', '-': '-', '+': '+', '=': '=' };
 // X_eTaL's host names neither the page keys nor the mouse wheel, so a
 // picture that says it scrolls (its svg's data-scrolls, as the hall of
 // deeds) is given them as commands: Page Up and Page Down "choose 7 -1"

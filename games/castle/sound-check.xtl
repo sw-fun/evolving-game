@@ -9,8 +9,9 @@
 "t:" u_se< "Text"
 
 file := "front.toml"
-## A save with one profile, ann, her music never set (6 of 10).
-ann := (md:nothing md:s_et ("p.ann.profile", 1)) md:s_et ("p.ann.character.calling", 1)
+## A save with one profile, ann, the game's sound kept at 6 of 10, not
+## muted (sound.music, sound.mute: the save's, for every game).
+ann := (((md:nothing md:s_et ("p.ann.profile", 1)) md:s_et ("p.ann.character.calling", 1)) md:s_et ("sound.music", 6)) md:s_et ("sound.mute", 0)
 ## The front door played on a script, as the castle plays it: what the
 ## loop heard (the world's settings) and the last state. The pictures'
 ## text is printed as it changes.
@@ -45,3 +46,40 @@ u:r_ows "key 1" "key 5" "key ]" "key \\"
 # What comes back: Settings' change and the strip's together, kept.
 (heard, _) := u:h_ear to c_at "key LEFT" "key LEFT" "key ]"
 _ := t:l_ines md:l_ines heard
+
+# One sound for the whole game (feedback F68: muted music played again
+# from one place to the next; the user: global, not a slot's, a
+# player's or a place's). It is kept in the save as sound.music and
+# sound.mute; none kept, it is front.toml's sound: volume 1, muted.
+fresh := (md:nothing md:s_et ("p.bo.profile", 1)) md:s_et ("p.bo.settings.music", 8)
+fr:s_ound ("front.toml", md:nothing)
+fr:s_ound ("front.toml", fresh)
+fr:s_ound ("front.toml", ann)
+# A profile's world out of the save plays at the save's sound, whatever
+# the profile last kept; a save keeping none, at the profile's own.
+_ := t:l_ines md:l_ines (ann md:s_et ("p.ann.settings.music", 3)) fr:o_ut "ann"
+_ := t:l_ines md:l_ines fresh fr:o_ut "bo"
+# A world put back into the save sets the save's sound (the next
+# place, game or player plays at it); a world with no sound leaves it.
+_ := t:l_ines md:l_ines (ann, "ann") fr:i_n (md:nothing md:s_et ("settings.music", 4)) md:s_et ("settings.mute", 1)
+_ := t:l_ines md:l_ines (ann, "ann") fr:i_n md:nothing md:s_et ("character.cloak", 2)
+# The front door's Settings show the save's sound: none kept, 1, muted.
+u:h_earIn := { (save, lines) -> 'fr:o_utcome 'fr:v_iew 'fr:l_egal 'fr:s_tatus 'fr:s_tep md:r_eplayHeard ("", md:nothing, lines, fr:n_ew (file, save, 1)) }
+bare := (md:nothing md:s_et ("p.ann.profile", 1)) md:s_et ("p.ann.character.calling", 1)
+(_, last) := u:h_earIn (bare, "key 1" "key 5")
+(d_isclose 5 s_elect fr:l_ines last) c_at " / " c_at d_isclose 6 s_elect fr:l_ines last
+# A default that is wrong: a volume past 10, a mute that is neither 0
+# nor 1; front.toml's is right.
+fr:s_oundProblem "fixtures/bad-front-volume.toml"
+fr:s_oundProblem "fixtures/bad-front-mute.toml"
+fr:s_oundProblem "front.toml"
+# - and + (or =) turn the music down and up, as [ and ] do: the keys
+# the strip's icons show.
+u:r_ows "key 1" "key 5" "key -" "key -"
+u:r_ows "key 1" "key 5" "key +"
+u:r_ows "key 1" "key 5" "key ="
+# A save holding the game's sound alone (no game begun yet) is not taken
+# for a save from before the profiles: the sound stays the game's.
+_ := t:l_ines md:l_ines fr:m_igrate (md:nothing md:s_et ("sound.music", 3)) md:s_et ("sound.mute", 0)
+# A save from before the profiles keeps its sound the game's too.
+_ := t:l_ines md:l_ines fr:m_igrate ((md:nothing md:s_et ("resource.gold", 5)) md:s_et ("sound.music", 3)) md:s_et ("sound.mute", 0)

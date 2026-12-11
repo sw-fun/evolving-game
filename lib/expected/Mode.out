@@ -38,6 +38,7 @@ l:usual : Int
 l:s_ound : (Num a, Truthy a, Num b, Truthy b) => (Box Char, Int) -> (Int, a, b, Int)
 l:s_ettings : (Int, Int, Int, Int) -> (Box Char, Int)
 l:v_olume : (Num a, Num b, Any c, Any d) => (a, b, c, d) -> Float
+l:save : Char
 l:d_ressed : (Any a, Any b, Num c, Num d) => ((a, Box Char, Box Char, Float, b), (c, d, e, f), Char) -> (a, Box Char, Box Char, Float, b)
 l:p_lay : (Any a, Any b, Num c) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> a -> ((Int, Int, Int), a)
 l:r_eplay : (Any a, Any b, Num c) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> (Box Char, a) -> ((Int, Int, Int), a)

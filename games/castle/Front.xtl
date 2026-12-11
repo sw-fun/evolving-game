@@ -94,11 +94,15 @@ l:p_rofiles := { save -> sl:p_rofiles save }
 ## A number of a profile's world in the save: save l:f_ield (name, key).
 l:f_ield := { save (name, key) -> save md:g_et "p." c_at name c_at "." c_at key }
 # :: (Box Char, Int) -> Char -> (Box Char, Int)
-## A profile's own world, out of the save (its names without p.NAME.).
+## A profile's own world, out of the save (its names without p.NAME.),
+## its sound the save's (sound.music and sound.mute, one for the whole
+## game: feedback F68) where the save keeps one.
 l:o_ut := { (names, values) name ->
   pre := "p." c_at name c_at "."
   mine := '{ x -> pre m_atch (t_ally pre) t_ake (d_isclose x) c_at (t_ally pre) r_eshape " " } e_ach names
-  ('{ x -> e_nclose (t_ally pre) d_rop d_isclose x } e_ach mine r_eplicate names, mine r_eplicate values)
+  world := ('{ x -> e_nclose (t_ally pre) d_rop d_isclose x } e_ach mine r_eplicate names, mine r_eplicate values)
+  n_ot (e_nclose "sound.music") m_ember? names ? world
+  (world md:s_et ("settings.music", (names, values) md:g_et "sound.music")) md:s_et ("settings.mute", (names, values) md:g_et "sound.mute")
 }
 # :: ((Box Char, Int), Char) -> (Box Char, Int) -> (Box Char, Int)
 ## The save with a profile's world put back in it (in place of what it
@@ -109,7 +113,38 @@ l:i_n := { (save, name) (names, values) ->
   other := '{ x -> n_ot pre m_atch (t_ally pre) t_ake (d_isclose x) c_at (t_ally pre) r_eshape " " } e_ach sn
   kept := (other r_eplicate sn, other r_eplicate sv)
   mine := ('{ x -> e_nclose pre c_at d_isclose x } e_ach names, values)
-  (kept md:m_erge mine) md:s_et (pre c_at "profile", 1)
+  put := (kept md:m_erge mine) md:s_et (pre c_at "profile", 1)
+  n_ot (e_nclose "settings.music") m_ember? names ? put
+  (put md:s_et ("sound.music", (names, values) md:g_et "settings.music")) md:s_et ("sound.mute", (names, values) md:g_et "settings.mute")
+}
+## The sound's two numbers in a file (its sound: volume, mute), or the
+## error for them.
+h:t_wo := { file ->
+  n_ot file md:h_as "sound" ? (file, "sound") h:f_ailed "missing: a volume and a mute (\"1\", \"1\")"
+  said := file []L_IST "sound"
+  n_ot 2 = t_ally said ? (file, "sound") h:f_ailed (f_ormat t_ally said) c_at " given, 2 wanted: a volume and a mute"
+  ok := '{ x -> (0 < t_ally d_isclose x) & '& r_/ (d_isclose x) m_ember? "0123456789" } e_ach said
+  n_ot f_irst ok ? (file, "sound") h:f_ailed "the volume \"" c_at (d_isclose f_irst said) c_at "\" is not a whole number from 0 to 10"
+  n_ot 2 s_elect ok ? (file, "sound") h:f_ailed "the mute \"" c_at (d_isclose 2 s_elect said) c_at "\" is neither 0 nor 1"
+  n := f_loor '{ x -> f_irst n_umbers d_isclose x } e_ach said
+  10 < f_irst n ? (file, "sound") h:f_ailed "the volume \"" c_at (d_isclose f_irst said) c_at "\" is not a whole number from 0 to 10"
+  1 < 2 s_elect n ? (file, "sound") h:f_ailed "the mute \"" c_at (d_isclose 2 s_elect said) c_at "\" is neither 0 nor 1"
+  n
+}
+h:f_ailed := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+# :: Char -> Char
+## What is wrong with a front file's sound (the volume and the mute
+## when none is kept), as a message naming the file and the field, or
+## the empty text.
+l:s_oundProblem := { file -> '{ @ -> _ := h:t_wo file; "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+# :: (Char, (Box Char, Int)) -> Int
+## The sound the whole game plays at, from a front file and the save:
+## the save's (sound.music 0 to 10, sound.mute 1 muted), or where it
+## keeps none, the file's sound (volume 1, muted).
+l:s_ound := { (file, save) ->
+  (names, _) := save
+  n_ot (e_nclose "sound.music") m_ember? names ? h:t_wo file
+  (0 m_ax 10 m_in save md:g_et "sound.music") c_at 0 m_ax 1 m_in save md:g_et "sound.mute"
 }
 # :: (Box Char, a) -> (Box Char, a)
 ## A profile's world started over: its name, its character, its
@@ -129,11 +164,14 @@ h:l_asting := { name ->
 }
 # :: (Box Char, Int) -> (Box Char, Int)
 ## A save from before profiles (names without p.): its world becomes the
-## profile "player". Any other save is as it was.
+## profile "player". Any other save is as it was, and so is a save
+## holding the game's sound alone (sound.music, sound.mute: no game yet).
 l:m_igrate := { (names, values) ->
-  0 = t_ally names ? (names, values)
+  game := n_ot names m_ember? "sound.music" "sound.mute"
+  0 = '+ r_/ 0 c_at game ? (names, values)
   0 < t_ally l:p_rofiles (names, values) ? (names, values)
-  (md:nothing, "player") l:i_n (names, values)
+  sound := (n_ot game) r_eplicate names
+  ((md:nothing, "player") l:i_n (game r_eplicate names, game r_eplicate values)) md:m_erge (sound, (n_ot game) r_eplicate values)
 }
 
 ### The data
@@ -153,15 +191,18 @@ l:n_ew := { (file, save, seed) ->
   data := (h:l_ist (file, "callings"), h:l_ist (file, "calling-about"), h:l_ist (file, "pronouns"), h:l_ist (file, "titles"), h:l_ist (file, "cloaks"), h:l_ist (file, "cloak-colors"), h:l_ist (file, "levels"), h:l_ist (file, "level-about"), castle, kingdoms)
   (names, _) := save
   home := '{ x -> "front.home." m_atch 11 t_ake (d_isclose x) c_at "           " } e_ach names
-  0 = '+ r_/ home ? (md:s_tage file, 1, 1, "", h:fresh, data, save)
+  sound := l:s_ound (file, save)
+  0 = '+ r_/ home ? (md:s_tage file, 1, 1, "", h:fresh h:a_tSound sound, data, save)
   key := d_isclose f_irst home r_eplicate names
   at := save md:g_et key
-  (md:s_tage file, (1 + at = 2) s_elect 5 8, 1, 11 d_rop key, h:p_icks (save, 11 d_rop key), data, save)
+  (md:s_tage file, (1 + at = 2) s_elect 5 8, 1, 11 d_rop key, (h:p_icks (save, 11 d_rop key)) h:a_tSound sound, data, save)
 }
 ## A new profile's picks: a Spy, between the builds, they, crimson;
 ## Normal; nothing to go to; the music at 6 of 10, not muted; no help
 ## shown; the first kingdom; no slot yet.
 h:fresh := 1 4 3 1 1 1 3 3 0 6 0 0 1 0
+## Picks at the game's sound (volume, mute): one for every profile.
+h:a_tSound := { picks sound -> (picks h:s_et (10, f_irst sound)) h:s_et (11, 2 s_elect sound) }
 ## A profile's picks, from the save (its kingdom, the Lowlands for a
 ## game from before the kingdoms; its slot, where the slots show it).
 h:p_icks := { (save, name) ->
@@ -396,8 +437,9 @@ h:g_o := { s item ->
 h:o_pen := { s k ->
   (stage, screen, line, name, picks, data, save) := s
   game := d_isclose k s_elect sl:s_lots save
-  0 = t_ally game ? (stage, 10, 1, "", h:fresh h:s_et (14, k), data, save)
-  (stage, 5, 1, game, h:p_icks (save, game), data, save)
+  sound := 10 11 s_elect picks
+  0 = t_ally game ? (stage, 10, 1, "", (h:fresh h:a_tSound sound) h:s_et (14, k), data, save)
+  (stage, 5, 1, game, (h:p_icks (save, game)) h:a_tSound sound, data, save)
 }
 ## The line chosen taken.
 h:t_ake := { s ->

@@ -2397,6 +2397,35 @@ defaults drawn from the repositories above.
   caption at Novice, Hard and Impossible and with none chosen, the
   lines and tooltips) and the browser test's tooltip check.
 
+- D90. One sound for the whole game, kept (feedback F68: going from
+  one menu or level to another, muted music played again; the user:
+  volume 1 and muted by default, remembered in the browser's store
+  across reloads, global for the app, not a game slot's, a player's or
+  a place's). It was a profile's (`p.NAME.settings.music`), lost where
+  no profile was home yet (the splash, the slots) and read stale from
+  one profile to another. Now the save holds `sound.music` and
+  `sound.mute` beside the profiles: `Front.xtl`'s `fr:o_ut` gives a
+  profile's world the save's sound, `fr:i_n` puts a world's sound back
+  as the save's, the front door's Settings show it (`fr:s_ound`), and
+  `play.xtl` plays every place without one at the kept save's, or at
+  `front.toml`'s new `sound` (1, 1: checked when read,
+  `fr:s_oundProblem`). The strip's changes on the splash and the
+  slots are kept too. So a reload in the middle of a place keeps it,
+  `lib/Mode`'s live loop writes the sound into the page's one save
+  (`md:save`, `castle.save`, every program's on the page) the moment
+  its music changes, in a browser only (the config `web`); at the
+  command line nothing is kept, as before. A save holding the sound
+  alone is not taken for one from before the profiles (`fr:m_igrate`).
+  `lib/Mode`'s own default (6, not muted) stays for a mode played
+  alone; the castle never reaches it. With it (the user, the same
+  day): the strip's icons show - and +, so the keys - and + (and =, the
+  + key unshifted) are quieter and louder too, beside [ and ]; the
+  page passes the three keys. Proven by `sound-check.xtl` (the
+  defaults, the save's sound in and out of a profile, the bad files,
+  the keys, the migration) and the browser test (the strip from muted,
+  the keys, muted kept into a walk and back, kept across a reload
+  that skips the cache).
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

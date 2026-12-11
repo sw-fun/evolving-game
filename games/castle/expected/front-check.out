@@ -96,8 +96,12 @@ p.ann.character.calling 1
 p.ann.settings.level 4
 p.ann.game.seed 3
 p.ann.front.name.ann 1
+p.ann.settings.music 6
+p.ann.settings.mute 0
 p.ann.profile 1
-8
+sound.music 6
+sound.mute 0
+12
 Play
 Hall of deeds
 Scoreboard: the war, kingdom against kingdom

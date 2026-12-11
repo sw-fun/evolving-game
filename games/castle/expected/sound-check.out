@@ -79,3 +79,46 @@ settings.music 5
 settings.mute 0
 settings.contrast 0
 settings.view 0
+1 1
+1 1
+6 0
+profile 1
+character.calling 1
+settings.music 6
+settings.mute 0
+profile 1
+settings.music 8
+p.ann.settings.music 4
+p.ann.settings.mute 1
+p.ann.profile 1
+sound.music 4
+sound.mute 1
+sound.music 6
+sound.mute 0
+p.ann.character.cloak 2
+p.ann.profile 1
+Choose a game. Resume a game, or begin a new one in an empty slot. Ann of the Lowlands: Soldier, level 1, 0 places held
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Novice
+Music volume: 1 of 10 / Music: muted
+fixtures/bad-front-volume.toml: sound: the volume "11" is not a whole number from 0 to 10
+fixtures/bad-front-mute.toml: sound: the mute "yes" is neither 0 nor 1
+
+Choose a game. Resume a game, or begin a new one in an empty slot. Ann of the Lowlands: Soldier, level 1, 0 places held
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Novice
+Music volume: 4 of 10 / Music: on
+Choose a game. Resume a game, or begin a new one in an empty slot. Ann of the Lowlands: Soldier, level 1, 0 places held
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Novice
+Music volume: 7 of 10 / Music: on
+Choose a game. Resume a game, or begin a new one in an empty slot. Ann of the Lowlands: Soldier, level 1, 0 places held
+Ann the Soldier (he). For Blue-blood the Pure and the Lowlands. Level 1 Soldier: 2 more health on foot. Experience 0, gold 0. Play
+Settings. Up and Down choose a setting; Left and Right change it. Default difficulty: Novice
+Music volume: 7 of 10 / Music: on
+sound.music 3
+sound.mute 0
+p.player.resource.gold 5
+p.player.profile 1
+sound.music 3
+sound.mute 0

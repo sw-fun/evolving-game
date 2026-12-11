@@ -83,11 +83,20 @@ u:p_rofile := { save ->
   0 = t_ally name ? md:nothing
   save fr:o_ut name
 }
-## A save with what the strip changed put in its home profile's world.
+## A save with what the strip changed put in its home profile's world,
+## and the sound it heard the save's (sound.music, sound.mute: one for
+## the whole game, kept at once in a browser, so a reload keeps it).
 u:i_nto := { save heard ->
   name := u:h_omeName save
-  0 = t_ally name ? save
   (names, values) := heard
+  n_ot (e_nclose "settings.music") m_ember? names ? save u:t_oProfile (name, heard)
+  sounded := (save md:s_et ("sound.music", heard md:g_et "settings.music")) md:s_et ("sound.mute", heard md:g_et "settings.mute")
+  u:s_tored sounded u:t_oProfile (name, heard)
+}
+## A save with a world's names put in a profile's (none for no name).
+u:t_oProfile := { save (name, world) ->
+  0 = t_ally name ? save
+  (names, values) := world
   save md:m_erge ('{ x -> e_nclose "p." c_at name c_at "." c_at d_isclose x } e_ach names, values)
 }
 ## In a browser the world is kept between visits: written after every
@@ -124,7 +133,16 @@ u:p_lace := { (kind, world) ->
 ## panel shows of it: status('KIND', 'PLACE', 'PROFILE').
 u:t_une := { (kind, world) ->
   said := "status('" c_at kind c_at "', '" c_at (u:p_lace (kind, world)) c_at "', '" c_at (u:n_ame world) c_at "')\n"
-  ((mu:l_ine (music, kind, world md:g_et "stat.won", (u:c_ame world, world md:g_et "music.ended"))) c_at said, world)
+  ((mu:l_ine (music, kind, world md:g_et "stat.won", (u:c_ame world, world md:g_et "music.ended"))) c_at said, u:s_ounded world)
+}
+## A world at the game's sound: its own where it has one (the save's,
+## put in it by fr:o_ut, or what the strip changed since); else the kept
+## save's, or front.toml's (volume 1, muted) where none is kept.
+u:s_ounded := { world ->
+  (names, _) := world
+  (e_nclose "settings.music") m_ember? names ? world
+  sound := fr:s_ound ("front.toml", fr:m_igrate u:k_ept @)
+  (world md:s_et ("settings.music", f_irst sound)) md:s_et ("settings.mute", 2 s_elect sound)
 }
 ## The front door (who plays, their character, what to play), over the
 ## whole save; then what was chosen: the castle's map, the hall of

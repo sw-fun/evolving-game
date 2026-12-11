@@ -66,14 +66,17 @@ the next. This is the game the others are parts of.
   dungeon or the ray maze, back from a walk or a maze) the phrase
   playing fades out at its next bar line and the new set's first
   phrase comes in at once. The picture names it, and the page plays it, as loud as the
-  world's `settings.music` (0 to 10; 6 when not set) and silent with
+  world's `settings.music` (0 to 10) and silent with
   `settings.mute`. Every picture has a sound strip in a corner (the
   top right; the bottom right of a screen with its own menu): a click
-  on the speaker, or \, mutes and unmutes; the minus and plus, or [
-  and ], make it quieter and louder; the level is kept in the world
-  when the game ends. The front door's Settings rows (Music volume,
-  Music on or muted) are the same sound, heard at once
-  ([`sound-check.xtl`](sound-check.xtl)). The music is the user's
+  on the speaker, or \, mutes and unmutes; the minus and plus, or the
+  keys - and + (= too, and [ and ]), make it quieter and louder. The
+  sound is one for the whole game, whatever game slot, player or place:
+  it is kept in the save as `sound.music` and `sound.mute`, in a
+  browser at once, so a reload keeps it; a save keeping none plays at
+  `front.toml`'s `sound`, volume 1, muted. The front door's Settings
+  rows (Music volume, Music on or muted) are the same sound, heard at
+  once ([`sound-check.xtl`](sound-check.xtl)). The music is the user's
   own, encoded from WAVs
   into `assets/music` by `just music`.
 
@@ -480,9 +483,10 @@ the next. This is the game the others are parts of.
   35% of shots."), the experience, gold and gear below. Up and Down choose a line, Left and
   Right change it, Enter, space, a click or its number takes it,
   Backspace goes back. Settings is a list: the default difficulty,
-  pronouns, title, cloak, the music's volume (0 to 10, 6 at first,
-  kept as `settings.music`; Left and Right stop at the ends, taking
-  the line goes round) and mute (`settings.mute`, 1 when muted).
+  pronouns, title, cloak, the music's volume (0 to 10, 1 at first,
+  the game's sound: `sound.music`; Left and Right stop at the ends,
+  taking the line goes round) and mute (`sound.mute`, 1 when muted,
+  at first).
   [`front-check.xtl`](front-check.xtl) plays it on
   scripts of events.
 - **The menu bar.** Along the top of every front-door screen and the

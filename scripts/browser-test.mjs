@@ -247,7 +247,7 @@ check((await page("[...document.querySelectorAll('#flat svg text')].map((x) => x
 // decodes its phrases at the length the program gives (headless Chrome
 // may play no sound: that is not asked).
 const tune = () => page("(document.querySelector('#flat svg metadata#music') || {}).textContent || ''");
-check(/^music\('calm', 'calm-A( [a-z0-9]+-[A-Za-z0-9-]+)+'\)\nready\('[^)]*'\)\n(seconds\('[a-z0-9-]+', [\d.]+, \d+\)\n)+status\('atlas', '', 'debug'\)\nvolume\(0\.6\)$/.test(await tune()) && (await tune()).includes("seconds('calm', 26.666667, 8)"), `the map's picture names its music: a plan from the calm set's A, each version's seconds, the default loudness (${(await tune()).slice(0, 40)}...)`);
+check(/^music\('calm', 'calm-A( [a-z0-9]+-[A-Za-z0-9-]+)+'\)\nready\('[^)]*'\)\n(seconds\('[a-z0-9-]+', [\d.]+, \d+\)\n)+status\('atlas', '', 'debug'\)\nvolume\(0\.0\)$/.test(await tune()) && (await tune()).includes("seconds('calm', 26.666667, 8)"), `the map's picture names its music: a plan from the calm set's A, each version's seconds, the default loudness (${(await tune()).slice(0, 40)}...)`);
 check(await page("window.game.music().line === (document.querySelector('#flat svg metadata#music') || {}).textContent"), "and the page has read it");
 const decoded = await page(`fetch('music/calm-A.ogg').then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
   .then((b) => new OfflineAudioContext(2, 48000, 48000).decodeAudioData(b)).then((s) => s.duration, (e) => -1)`);
@@ -255,24 +255,34 @@ check(Math.abs(decoded - 26.666667) < 0.05, `the page serves its first phrase (m
 const faster = await page(`fetch('music/battle-132bpm-A.ogg').then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
   .then((b) => new OfflineAudioContext(2, 48000, 48000).decodeAudioData(b)).then((s) => s.duration, (e) => -1)`);
 check(Math.abs(faster - 29.090907) < 0.05, `and a phrase in another tempo (music/battle-132bpm-A.ogg) decodes to its length (${faster} s)`);
-// The sound strip every picture has (lib/Mode, lib/View): the keys ]
-// and [ and a click on its speaker change the loudness the picture says.
-check(await page("!!document.querySelector('#flat svg .sound [data-control=mute]')"), "the map's picture has the sound strip");
-for (const type of ["keyDown", "keyUp"]) await key(type, "]", "BracketRight", 221);
-check(/volume\(0\.7\)$/.test(await tune()) && (await page("document.querySelector('#flat svg .sound').textContent")).includes("7"), "the key ] makes the music louder: 7 of 10, on the strip and in the music");
+// The sound strip every picture has (lib/Mode, lib/View): a new game is
+// at volume 1, muted (front.toml's sound). A click on its speaker, the
+// keys ] and [, and - and + (or =), the keys its icons show, change the
+// loudness the picture says.
+check(await page("!!document.querySelector('#flat svg .sound [data-control=mute]')"), "the map's picture has the sound strip, muted at first");
 const speaker = await page("(() => { const r = document.querySelector('#flat svg .sound [data-control=mute] rect').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
 for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
-check(/volume\(0\.0\)$/.test(await tune()) && (await caption()).startsWith("The castle and its country"), "a click on its speaker mutes it, and the map is not clicked");
+check(/volume\(0\.1\)$/.test(await tune()) && (await caption()).startsWith("The castle and its country"), "a click on its speaker plays it at 1 of 10, and the map is not clicked");
+for (const type of ["keyDown", "keyUp"]) await key(type, "]", "BracketRight", 221);
+check(/volume\(0\.2\)$/.test(await tune()) && (await page("document.querySelector('#flat svg .sound').textContent")).includes("2"), "the key ] makes the music louder: 2 of 10, on the strip and in the music");
+for (const type of ["keyDown", "keyUp"]) await key(type, "+", "Equal", 187);
+const plus = await tune();
+for (const type of ["keyDown", "keyUp"]) await key(type, "-", "Minus", 189);
+const minus = await tune();
+for (const type of ["keyDown", "keyUp"]) await key(type, "=", "Equal", 187);
+check(/volume\(0\.3\)$/.test(plus) && /volume\(0\.2\)$/.test(minus) && /volume\(0\.3\)$/.test(await tune()), "+ makes it louder, - quieter, and = (the + key unshifted) louder");
+for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
+check(/volume\(0\.0\)$/.test(await tune()), "a click on its speaker mutes it");
 for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: speaker[0], y: speaker[1], button: "left", clickCount: 1 });
 for (const type of ["keyDown", "keyUp"]) await key(type, "[", "BracketLeft", 219);
-check(/volume\(0\.6\)$/.test(await tune()), "clicked again it plays, and [ makes it quieter");
+check(/volume\(0\.2\)$/.test(await tune()), "clicked again it plays, and [ makes it quieter");
 // A person's click: the picture is drawn again between the press and the
 // release (every tick draws it), and the strip still takes it.
 const louder = await page("(() => { const r = document.querySelector('#flat svg .sound [data-control=up] rect').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()");
 await send("Input.dispatchMouseEvent", { type: "mousePressed", x: louder[0], y: louder[1], button: "left", clickCount: 1 });
 await page("(() => { document.getElementById('flat').innerHTML = window.game.picture(); return 1; })()");
 await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: louder[0], y: louder[1], button: "left", clickCount: 1 });
-check(/volume\(0\.7\)$/.test(await tune()), "its + takes a click whose press and release land on two drawings of the picture");
+check(/volume\(0\.3\)$/.test(await tune()), "its + takes a click whose press and release land on two drawings of the picture");
 for (const type of ["keyDown", "keyUp"]) await key(type, "[", "BracketLeft", 219);
 // The front door's Settings and the strip are one sound: a change in
 // Settings is heard with the very key that made it. (Leave the map for
@@ -281,11 +291,17 @@ for (const type of ["keyDown", "keyUp"]) await key(type, "[", "BracketLeft", 219
 for (const k of ['choose 0 0', 'key 5', 'key down', 'key down', 'key down', 'key down']) await page(`window.game.feed('${k}'), 1`);
 const loudBefore = await page("window.game.music().volume");
 await page("window.game.feed('key left'), 1");
-check(loudBefore === 0.6 && (await page("window.game.music().volume")) === 0.5 && (await caption()).includes("Music volume: 5 of 10"), `in Settings, Left on the music's volume is heard at once (${loudBefore} to ${await page("window.game.music().volume")})`);
+check(loudBefore === 0.2 && (await page("window.game.music().volume")) === 0.1 && (await caption()).includes("Music volume: 1 of 10"), `in Settings, Left on the music's volume is heard at once (${loudBefore} to ${await page("window.game.music().volume")})`);
 for (const k of ['key 7', 'key 1', 'key 1', 'key 3']) await page(`window.game.feed('${k}'), 1`);
+check(/volume\(0\.1\)$/.test(await tune()), `back on the map the sound is the one Settings left (F68: ${(await tune()).slice(-12)})`);
+// One sound for the whole game (F68): muted with the key \ on the map,
+// it stays muted in a place and back on the map, its volume kept.
+for (const type of ["keyDown", "keyUp"]) await key(type, "\\", "Backslash", 220);
+check(/volume\(0\.0\)$/.test(await tune()), "the key \\ mutes the music on the map");
 await click(190, 195);
 check((await caption()).includes("W A S D walk"), "a click on the far end of the second place's name goes into the battlefield on foot");
 check(/^music\('explore', 'explore-A /.test(await tune()), "where the explore set plays");
+check(/volume\(0\.0\)$/.test(await tune()), "still muted there (F68)");
 // The debug panel: the key ` shows what is playing, from the program's
 // own status line (mode, place, profile) and the music player; again
 // hides it.
@@ -296,6 +312,9 @@ for (const type of ["keyDown", "keyUp"]) await key(type, "`", "Backquote", 192);
 check(await page("document.getElementById('debug').hidden") && (await caption()).includes("W A S D walk"), "and hides it, the game not given the key");
 await page("document.getElementById('leave').click(), 1");
 check((await caption()).startsWith("The castle and its country: 6 of 26"), "the Map button comes back to the map");
+check(/volume\(0\.0\)$/.test(await tune()), "still muted back on the map (F68)");
+for (const type of ["keyDown", "keyUp"]) await key(type, "\\", "Backslash", 220);
+check(/volume\(0\.1\)$/.test(await tune()), "and \\ again plays it at the volume it had");
 // Leaving a battle changes the music fast: once the battle's set is
 // playing, the map's lines name a bridge (left: release), and the page
 // fades the battle out at its next bar line and plays the bridge
@@ -920,6 +939,26 @@ await send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Escape", code: 
 await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 });
 await sleep(200);
 check((await caption()).startsWith("The castle and its country"), "Escape leaves the game for the map");
+
+// The sound outlasts a reload (F68, the user: kept in the browser's
+// store, one for the whole game): a new store's game is muted at 1 of
+// 10; unmuted and made louder, a reload that skips the cache (as
+// Shift-reload) plays at the same sound.
+{
+  await page("localStorage.removeItem('evolving-game/castle.save'), document.title = '', 1");
+  await send("Page.navigate", { url: base + "?hold" });
+  check(await until("document.title.endsWith(': ready')"), "the castle loads with the browser's store");
+  check(/volume\(0\.0\)$/.test(await tune()), `a new store's sound is muted (${(await tune()).slice(-12)})`);
+  for (const type of ["keyDown", "keyUp"]) await key(type, "\\", "Backslash", 220);
+  for (const type of ["keyDown", "keyUp"]) await key(type, "+", "Equal", 187);
+  for (const type of ["keyDown", "keyUp"]) await key(type, "+", "Equal", 187);
+  check(/volume\(0\.3\)$/.test(await tune()), "unmuted and louder: 3 of 10");
+  await page("document.title = '', 1");
+  await send("Page.reload", { ignoreCache: true });
+  check(await until("document.title.endsWith(': ready')"), "reloaded");
+  check(/volume\(0\.3\)$/.test(await tune()), `the sound is kept across the reload (${(await tune()).slice(-12)})`);
+  await page("localStorage.removeItem('evolving-game/castle.save'), document.title = '', 1");
+}
 
 // The castle opens with its splash: the keep painting, the name, and
 // how to begin; a click goes on to the map.

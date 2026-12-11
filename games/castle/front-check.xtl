@@ -25,8 +25,9 @@ u:s_ay := { (status, changes, rewards) ->
   _ := p_rint! "outcome: " c_at md:s_tatusName status
   t_ally t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
 }
-## A save with one profile, ann, a Soldier who has set Hard.
-ann := ((md:nothing md:s_et ("p.ann.profile", 1)) md:s_et ("p.ann.character.calling", 1)) md:s_et ("p.ann.settings.level", 4)
+## A save with one profile, ann, a Soldier who has set Hard; the
+## game's sound kept at 6 of 10, not muted (the save's, for every game).
+ann := ((((md:nothing md:s_et ("p.ann.profile", 1)) md:s_et ("p.ann.character.calling", 1)) md:s_et ("p.ann.settings.level", 4)) md:s_et ("sound.music", 6)) md:s_et ("sound.mute", 0)
 none := 0 t_ake e_nclose "x"
 
 # The bar is drawn on every screen (no help yet): the profiles, the
@@ -85,8 +86,9 @@ d_isclose 5 s_elect fr:l_ines u:f_ront (vol c_at "key RIGHT" "key RIGHT" "key RI
 d_isclose 5 s_elect fr:l_ines u:f_ront (vol c_at "key RIGHT" "key RIGHT" "key RIGHT" "key RIGHT" "key ENTER", ann)
 d_isclose 5 s_elect fr:l_ines u:f_ront (vol c_at "key LEFT" "key LEFT" "key LEFT" "key LEFT" "key LEFT" "key LEFT" "key LEFT", ann)
 d_isclose 5 s_elect fr:l_ines u:f_ront ("key 1" "key 5" "click 300 470" "click 300 530", ann)
-# A volume of 0 kept in the save stays 0 (6 is only for one never set).
-d_isclose 5 s_elect fr:l_ines u:f_ront ("key 1" "key 5", ann md:s_et ("p.ann.settings.music", 0))
+# A volume of 0 kept in the save stays 0 (front.toml's 1 is only for a
+# save keeping none).
+d_isclose 5 s_elect fr:l_ines u:f_ront ("key 1" "key 5", ann md:s_et ("sound.music", 0))
 # A save that says front.home.ann 2 opens at ann's settings.
 u:s_ays (none, ann md:s_et ("front.home.ann", 2))
 u:s_ays (none, ann md:s_et ("front.home.ann", 1))

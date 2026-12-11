@@ -554,8 +554,9 @@ l:a_llows := { legal e -> 0 < '+ r_/ 0 c_at '{ line -> e h:t_akes d_isclose line
 ## the music's, kept with it as the world's settings. Every
 ## picture shows it in a strip in a corner (lib/View: a speaker,
 ## quieter, the level, louder), and carries the music to play with it.
-## A click on the strip's icons, or the keys \ (mute), [ and ] (quieter,
-## louder), change it, and the mode never sees them: unless it names
+## A click on the strip's icons, or the keys \ (mute), - and + (or [
+## and ], and = for +: quieter, louder), change it, and the mode never
+## sees them: unless it names
 ## the key itself or is being typed into
 ## ("key TEXT": a name), when the keys are its and the icons still work.
 ## A mode with its own settings is the same sound: played with
@@ -608,6 +609,18 @@ l:v_olume := { (level, mute, _, _) -> mute = 1 ? 0.0; (f_loat level) / f_loat l:
 ## board seen from high above or as it was, and 7 O, turned a quarter
 ## round (5 is the panel's contrast row, no key).
 h:keys := "key \\" "key [" "key ]" "key ," "" "key v" "key o"
+## The same controls by the keys the strip's icons show: - quieter, +
+## (or =, the same key unshifted) louder.
+h:also := "key -" "key +" "key ="
+h:alsoIs := 2 3 3
+## Which control a key line is (as h:keys counts; past them, none).
+h:w_hich := { line ->
+  k := h:keys i_ndexOf e_nclose line
+  k <= t_ally h:keys ? k
+  j := h:also i_ndexOf e_nclose line
+  j > t_ally h:also ? 1 + t_ally h:keys
+  j s_elect h:alsoIs
+}
 ## A sound changed by a control (0 none; 4, the panel, is not one; 5,
 ## the panel's contrast row, turns the contrast; 6 the high view on or
 ## off; 7 a quarter turn).
@@ -622,6 +635,28 @@ h:t_urn := { (level, mute, contrast, look) k ->
 }
 ## The music's part of a sound: (level, mute).
 h:m_usic := { (level, mute, _, _) -> (level, mute) }
+# :: Char
+## The host's one kept text, every program's on the page (the page's
+## save; in a browser it outlasts a reload).
+l:save := "castle.save"
+## In a browser (the page's programs run with the config web).
+h:web := @ c_fg< "web"
+## A sound kept: in a browser, its music (sound.music, sound.mute) set
+## in the host's save at once, one for the whole game, so a reload
+## keeps it (feedback F68); elsewhere nothing is kept. The sound as it
+## was.
+h:k_eep := { sound ->
+  n_ot h:web ? sound
+  save := l:f_rom '{ @ -> []N_GET l:save } []T_RAP '{ err -> []R_ECOVER "" }
+  (level, mute) := h:m_usic sound
+  _ := (l:t_ext (save l:s_et ("sound.music", level)) l:s_et ("sound.mute", mute)) []N_PUT l:save
+  sound
+}
+## The sound after a change, kept when its music changed.
+h:k_eepIf := { (before, after) ->
+  (h:m_usic before) m_atch h:m_usic after ? after
+  h:k_eep after
+}
 ## Does a mode keep a key line for itself: it names it, or it is being
 ## typed into.
 h:o_wns := { legal line -> 0 < '+ r_/ 0 c_at '{ l -> (line m_atch d_isclose l) | "key TEXT" m_atch d_isclose l } e_ach legal }
@@ -631,7 +666,7 @@ h:o_wns := { legal line -> 0 < '+ r_/ 0 c_at '{ l -> (line m_atch d_isclose l) |
 h:c_ontrol := { legal_ view_ s e ->
   e sm:i_s "click" ? (view_ s) vw:s_trip 2 t_ake sm:n_umbers e
   n_ot e sm:i_s "key" ? 0
-  k := h:keys i_ndexOf e_nclose sm:l_ine e
+  k := h:w_hich sm:l_ine e
   k > t_ally h:keys ? 0
   (legal_ s) h:o_wns sm:l_ine e ? 0
   k
@@ -705,11 +740,11 @@ h:l_oop := { step_ status_ legal_ view_ outcome_ (host, lines, last, clock, s, s
   k = 4 ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, clock, s, sound, tune, wish, 1)
   turned := sound h:t_urn k
   told := s 'step_ 'legal_ h:t_old (sound, k)
-  0 < k ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, clock sm:a_dvance e, told, turned, tune, h:m_usic turned, 0)
+  0 < k ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, clock sm:a_dvance e, told, h:k_eepIf (sound, turned), tune, h:m_usic turned, 0)
   (c2, s2) := (clock, s) 'step_ 'legal_ h:a_pply e
   n_ot (e sm:i_s "key") | e sm:i_s "click" ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, c2, s2, sound, tune, wish, 0)
   (heard, wished) := (sound, wish) h:a_dopt 'outcome_ h:w_ish s2
-  'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, c2, s2, heard, tune, wished, 0)
+  'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, c2, s2, h:k_eepIf (sound, heard), tune, wished, 0)
 }
 ## The loop with the panel open, at an event: the event changes the
 ## panel and the sound (the mode told), closes the panel, or exits;
@@ -718,7 +753,7 @@ h:p_aused := { step_ status_ legal_ view_ outcome_ (host, lines, shown, clock, s
   (sound2, panel2) := (sound, panel) h:o_nPanel (e, at)
   panel2 < 0 ? (clock, s, sound2, 1)
   told := s 'step_ 'legal_ h:t_ellIf (sound, sound2)
-  'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, clock, told, sound2, tune, h:m_usic sound2, panel2)
+  'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, clock, told, h:k_eepIf (sound, sound2), tune, h:m_usic sound2, panel2)
 }
 ## A mode told a sound, if its music is not the one it had.
 h:t_ellIf := { legal_ step_ s (before, after) ->
@@ -750,7 +785,7 @@ h:o_nPanel := { (sound, panel) (e, at) ->
   h:l_eave e ? (sound, 0)
   n_ot e sm:i_s "key" ? (sound, panel)
   key := sm:t_ext e
-  k := h:keys i_ndexOf e_nclose sm:l_ine e
+  k := h:w_hich sm:l_ine e
   k <= t_ally h:keys ? h:s_tripped (sound, panel, k)
   key m_atch "UP" ? (sound, 1 + (panel - 2) m_od h:rows)
   key m_atch "DOWN" ? (sound, 1 + panel m_od h:rows)

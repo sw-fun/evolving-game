@@ -21,8 +21,8 @@ outcome: won
   changes session.level 3
   changes settings.level 3
   changes front.go 6
-  changes settings.music 6
-  changes settings.mute 0
+  changes settings.music 1
+  changes settings.mute 1
   changes character.kingdom 1
   changes front.slot 1
   changes front.name.ann 1
@@ -36,8 +36,8 @@ outcome: won
   changes session.level 3
   changes settings.level 3
   changes front.go 6
-  changes settings.music 6
-  changes settings.mute 0
+  changes settings.music 1
+  changes settings.mute 1
   changes character.kingdom 2
   changes front.slot 3
   changes front.name.ann 1
@@ -66,8 +66,8 @@ outcome: won
   changes session.level 3
   changes settings.level 1
   changes front.go 1
-  changes settings.music 6
-  changes settings.mute 0
+  changes settings.music 1
+  changes settings.mute 1
   changes character.kingdom 2
   changes front.slot 3
   changes front.name.bob 1
@@ -90,8 +90,8 @@ outcome: won
   changes session.level 3
   changes settings.level 3
   changes front.go 7
-  changes settings.music 6
-  changes settings.mute 0
+  changes settings.music 1
+  changes settings.mute 1
   changes character.kingdom 1
   changes front.slot 0
   changes front.name.bob 1
@@ -143,8 +143,8 @@ outcome: won
   changes session.level 3
   changes settings.level 3
   changes front.go 1
-  changes settings.music 4
-  changes settings.mute 0
+  changes settings.music 1
+  changes settings.mute 1
   changes character.kingdom 1
   changes front.slot 1
   changes front.name.ann 1
