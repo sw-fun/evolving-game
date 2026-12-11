@@ -2426,6 +2426,20 @@ defaults drawn from the repositories above.
   the keys, muted kept into a walk and back, kept across a reload
   that skips the cache).
 
+- D91. The tester's notes of 2026-12-11 (F71 to F79), triaged with the
+  user. Many described the live site, which lacked the steps since
+  052: the user chose to publish at once on cut-down browser-test runs
+  (each changed section run alone passes) while the full run hangs in
+  headless Chrome. The market's goods on foot (F72), the tester's way:
+  a gauge on foot (health, armor, the shield); the shield raised by a
+  key or a button, taking a set number of hits, then broken; the
+  potion of agility a key or button for bursts of a few seconds, up to
+  five carried; a health kit healing over a few seconds (H); armor and
+  the potion of strength dearer (still checked against a won battle's
+  gold); the stealth and smoke lines reworded. The water (F73): a river
+  the whole width of the board under every bridge, not a moat. Steps
+  081 to 087.
+
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

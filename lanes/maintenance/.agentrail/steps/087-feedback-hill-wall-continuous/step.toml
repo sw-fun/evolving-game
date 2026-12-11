@@ -1,0 +1,8 @@
+number = 87
+slug = "feedback-hill-wall-continuous"
+status = "pending"
+description = "F74: the cliff/hill front's wall reads as a lone piece of wall. On the publis..."
+role = "production"
+context_files = []
+created_at = "2026-12-11T14:10:14"
+commits = []

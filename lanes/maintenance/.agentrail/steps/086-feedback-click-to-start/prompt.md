@@ -1,0 +1,1 @@
+F75: the long bridge says click to start, but a click does not start it (space does); every game that waits to start (a card, a title, 'press space') starts with a click too. Find each such wait (Overture.xtl cards, the walks' start, others) and take a click there; failing goldens first (a click starts it), the browser test with a real click on the long bridge; mark F75.

@@ -1,0 +1,1 @@
+F74: the cliff/hill front's wall reads as a lone piece of wall. On the published build (the town behind it, step 066), check how the wall runs; make it a continuous wall round the town (data in the hill fort's scenario or lib/Village/Castles), the path reaching its gate, with the town seen behind it; a failing golden first (the wall's run), a look image; mark F74.
