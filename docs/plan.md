@@ -2439,6 +2439,28 @@ defaults drawn from the repositories above.
   gold); the stealth and smoke lines reworded. The water (F73): a river
   the whole width of the board under every bridge, not a moat. Steps
   081 to 087.
+- D92. The Craggy Coast's castle shown, on crags (the user,
+  2026-12-11, "consider using techniques from try-forma", and chose
+  "ground + layout"). The coast castle built for D62 (lib/Castles,
+  world/castle-coast.toml) is drawn nowhere in play, and it stands on a
+  square, terraced block. Taken from the sibling experiment try-forma
+  (`softwarewrighter/try-forma`, its `xtl/Castle.xtl` and
+  `models/xetal/castle_coast.xtl`), rewritten here in this repository's
+  style and not depended on:
+  - The ground as one height function of x and z: the sea floor, the
+    land behind a steep sigmoid across a coastline, broken crags
+    strongest on the cliff face, flat-topped sea stacks. Its numbers
+    are data in the castle's file, checked as any field; the tile map
+    still says what kind each tile is.
+  - The layout as data, and each piece set on that same ground (its
+    base the lowest ground under it, less a margin; its top the highest
+    plus its height): the curtain wall along the crag's edge, towers
+    at its corners, the gate to the landward side, a stair down the
+    crag to a landing stage. One table both draws and blocks, so
+    picture and blocking cannot disagree (F69's lesson).
+  - The pieces are still made by Blender (D5, D13 unchanged); Forma is
+    not used. Then a siege of a Coast place shows Skerryhold (D62's
+    hook: `cl:v_iew cl:r_ead world cl:f_ile kingdom`). Step 088.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

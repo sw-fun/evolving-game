@@ -1,6 +1,6 @@
 number = 77
 slug = "feedback-city-buildings-regressed"
-status = "pending"
+status = "in-progress"
 description = "F69 (feedback of 2026-12-08): the city has fewer buildings than it had and pl..."
 role = "production"
 context_files = []
