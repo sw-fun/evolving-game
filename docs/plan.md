@@ -2461,6 +2461,16 @@ defaults drawn from the repositories above.
   - The pieces are still made by Blender (D5, D13 unchanged); Forma is
     not used. Then a siege of a Coast place shows Skerryhold (D62's
     hook: `cl:v_iew cl:r_ead world cl:f_ile kingdom`). Step 088.
+  - Also considered (the user, the same day): X_eTaL-graphics
+    (`softwarewrighter/X_eTaL-graphics`, a wgpu renderer). It is not
+    used now: its browser build is WebGPU only and not yet at parity
+    (its Saga 4), it is pinned to another X_eTaL (rule 11), and the
+    page's checks run on WebGL. Its own plan has a saga for this game
+    (its Saga 6: an optional renderer reading our scene beside the SVG
+    and Three.js ones) and terrain from X_eTaL height fields (its Saga
+    7). So the crag ground goes into the scene as a height field (the
+    numbers, not a model baked from them): Three.js draws it now, and
+    that renderer can later.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
