@@ -229,12 +229,16 @@ builds before every release; a development build stays plain.
 
 ## Open
 
-- **The full game, paid?** The source is MIT licensed and public, so
-  anyone may build the full game from it; what can be sold is the
-  convenience (signed installers, updates, support) or content and
-  assets under a license of their own. What the preview holds (every
-  level, or the first ones) and what the full game adds is for the
-  user to decide before the saga's release steps.
+- **The full game.** Decided for now (the user, 2026-12-12): the
+  preview holds everything, and selling a full game is only a future
+  possibility. What a full game would offer: ease of install for
+  people who are not programmers, and a way for players to support
+  further work. The user owns the copyright, so a freemium model stays
+  open: the free version open source, a paid one sold through a store
+  (Steam, for instance) with graphical assets that are not public,
+  extra layers and added features. If that comes, such assets live
+  outside this public repository, and the open game must still be
+  whole without them.
 - Signing: which certificates the user has or wants.
 - The machine floor for the native build (memory, cores, the GPU
   profile): measured in the saga's first step, then decided.

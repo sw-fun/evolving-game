@@ -2505,9 +2505,16 @@ defaults drawn from the repositories above.
     in `docs/xetal-graphics-asks.md` (a fifth asks file).
   - X_eTaL-graphics joins the pinned siblings (a GRAPHICS_COMMIT) when
     the saga starts, on the same X_eTaL as the other four (rule 11).
-  - Open: what the preview holds against the full game, and whether
-    and how the full game is sold (the source is MIT licensed); the
-    machine floor, measured first.
+  - The full game (the user, 2026-12-12): ease of install for people
+    who are not programmers, and a way for players to support further
+    work ("like buy me a coffee, buy my game"). The user owns the
+    copyright, so a freemium model is open to them later: the free
+    version open source, a paid one sold through a store (Steam, for
+    instance) with graphical assets that are not public, extra layers
+    and added features. For now the preview holds everything, and a
+    paid version is only a future possibility: nothing is built for it
+    yet, and nothing is held back.
+  - Open: the machine floor, measured first.
   - The saga (Saga 13, revised) runs after this lane's step 088.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
