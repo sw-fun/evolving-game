@@ -39,7 +39,9 @@ h:t_able := { file ->
 }
 h:n_um := { x -> f_irst f_loor n_umbers d_isclose x }
 ## Is one deed's need met in a world: every name at least the least?
-h:m_et := { world (names, least) -> '& r_/ (0 = 0) c_at '{ name -> least <= world md:g_et d_isclose name } e_ach st:w_ords names }
+## A name whose pass is marked (NAME.passed: a venue passed, a way
+## bought through it, docs/plan.md D79) is not met by the pass.
+h:m_et := { world (names, least) -> '& r_/ (0 = 0) c_at '{ name -> (least <= world md:g_et d_isclose name) & 0 >= world md:g_et (d_isclose name) c_at ".passed" } e_ach st:w_ords names }
 
 # :: Char -> Int
 ## How many deeds a file has.

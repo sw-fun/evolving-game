@@ -73,8 +73,8 @@ _ := u:a_fter (u:g_old 120, mk:o_utcome u:m_arket (1 r_eshape e_nclose "key 7", 
 # not sold, and it says so; the gold stays.
 u:s_ays (1 r_eshape e_nclose "key 1", (u:g_old 500) md:s_et ("gear.armor", 3))
 # Choosing: Down twice and Enter buys the third good (a potion of
-# strength); Up from the first goes round to the last (a scroll of
-# smoke); a click on the second good's line (226) buys a shield; a
+# strength); Up from the first goes round to the last (a potion of
+# invincibility); a click on the second good's line (226) buys a shield; a
 # click off the goods, and a key that buys nothing, say which keys buy.
 u:s_ays ("key down" "key down" "key enter", u:g_old 100)
 u:s_ays ("key up" "key enter", u:g_old 100)
@@ -93,8 +93,14 @@ pic := vw:p_icture mk:v_iew mk:n_ew (file, u:g_old 100, 1)
 
 # Every good bought once, as a world: what the market sets, a gear name
 # each.
-all := (u:g_old 1000) md:a_fter mk:o_utcome u:m_arket (("key 1" "key 2" "key 3" "key 4" "key 5" "key 6" "key 7" "key space"), u:g_old 1000)
+all := (u:g_old 1000) md:a_fter mk:o_utcome u:m_arket (("key 1" "key 2" "key 3" "key 4" "key 5" "key 6" "key 7" "key 8" "key space"), u:g_old 1000)
 _ := t:l_ines md:l_ines all
+
+# The potion of invincibility, a way bought through the second maze
+# (feedback F70, docs/plan.md D79): one may be carried; a second is not
+# sold. Kept as gear.invincible, drunk there (chase-check.xtl).
+u:s_ays (1 r_eshape e_nclose "key 8", u:g_old 100)
+u:s_ays (("key 8" "key 8"), u:g_old 200)
 
 # Spent where it applies: the armor and the health kit bought go into
 # the next siege as the attacker (Attacking.xtl), as the dungeon's do:

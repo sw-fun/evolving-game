@@ -149,7 +149,17 @@ the next. This is the game the others are parts of.
   shield, then armor, then a health kit, one a catch; you stand where
   you are, the chaser goes back where it began and waits again, and
   the caption says what took the blow and what is left. What is used
-  is gone from the world however the maze ends.
+  is gone from the world however the maze ends. A potion of
+  invincibility from the market is a way through for a maze you
+  cannot beat: P drinks it, and for 25 seconds (`raycaster.toml`'s
+  `potion`) the chaser cannot catch you; worn off, it goes back where
+  it began and waits again. Out of the door after drinking one, the
+  maze is passed, not won: the places after it open as after a win,
+  but it brings no experience, it is not counted among the places won,
+  and it earns no deed ([`pass-check.xtl`](pass-check.xtl) proves the
+  rule, the same for every way bought through a place). A line at the
+  foot of the picture says how long it still holds, or how many you
+  carry; P with no potion says the market sells them.
   It is drawn among the walls and on the mini map.
   [`chase-check.xtl`](chase-check.xtl) proves it, and that the maze
   can be walked to the door ahead of it. The second maze is walked as
@@ -329,14 +339,16 @@ the next. This is the game the others are parts of.
   goods, with their prices (each between a
   twentieth and a fifth of what a won battle brings at most): armor
   (50 gold), a shield (40), a potion of strength (35), a health kit
-  (30), a potion of agility (35), a scroll of stealth (45) and a scroll
-  of smoke (40), at most three of each carried. Each is kept in the
+  (30), a potion of agility (35), a scroll of stealth (45), a scroll
+  of smoke (40), at most three of each carried, and a potion of
+  invincibility (55), one carried. Each is kept in the
   world under its gear name (`gear.armor`, `gear.shield`,
   `gear.strength`, `gear.healthkit`, `gear.agility`, `gear.stealth`,
-  `gear.smoke`), and its line says where it is spent: armor and health
-  kits in a siege as the attacker, as the dungeon's are; the others on
-  foot. A shield, armor and a health kit also each take one catch in
-  the second maze. 1 to 7, a click on a line, or Enter on the line chosen (Up and
+  `gear.smoke`, `gear.invincible`), and its line says where it is spent: armor and health
+  kits in a siege as the attacker, as the dungeon's are; the potion of
+  invincibility in the second maze, which it passes rather than wins;
+  the others on foot. A shield, armor and a health kit also each take one catch in
+  the second maze. 1 to 8, a click on a line, or Enter on the line chosen (Up and
   Down choose) buys one; space or B is done, and Esc leaves the same
   way: the gold left and the goods are kept either way. Every key
   answers: a buy you cannot pay for says what it costs and what you

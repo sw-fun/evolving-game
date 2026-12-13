@@ -14,7 +14,7 @@ time = ["11.0"]
 # The painting behind the stall (docs/images, served as art/), and the
 # line saying what to do.
 picture = ["art/block-castle-bazaar.jpg"]
-how = ["1 to 7, a click, or Enter on the chosen line: buy.   Space or B: done."]
+how = ["1 to 8, a click, or Enter on the chosen line: buy.   Space or B: done."]
 
 # The goods, in the order of their keys (1, 2, 3 ...): each one's name,
 # the world's name it is kept under (gear.NAME), what one costs in gold,
@@ -24,11 +24,13 @@ how = ["1 to 7, a click, or Enter on the chosen line: buy.   Space or B: done."]
 # Defense brings at most, 281 to 484 gold (games/castle/idle-check.xtl):
 # each costs between a twentieth and a fifth of the least of them, so a
 # won battle buys a few, and every good carried at most costs more than
-# two battles (market-check.xtl asserts both).
-names = ["Armor", "Shield", "Potion of strength", "Health kit", "Potion of agility", "Scroll of stealth", "Scroll of smoke"]
-gear = ["gear.armor", "gear.shield", "gear.strength", "gear.healthkit", "gear.agility", "gear.stealth", "gear.smoke"]
-costs = ["50", "40", "35", "30", "35", "45", "40"]
-most = ["3", "3", "3", "3", "3", "3", "3"]
+# two battles (market-check.xtl asserts both). The potion of
+# invincibility is a way bought through the second maze (docs/plan.md
+# D79): drunk there, the maze is passed, not won, and brings nothing.
+names = ["Armor", "Shield", "Potion of strength", "Health kit", "Potion of agility", "Scroll of stealth", "Scroll of smoke", "Potion of invincibility"]
+gear = ["gear.armor", "gear.shield", "gear.strength", "gear.healthkit", "gear.agility", "gear.stealth", "gear.smoke", "gear.invincible"]
+costs = ["50", "40", "35", "30", "35", "45", "40", "55"]
+most = ["3", "3", "3", "3", "3", "3", "3", "1"]
 spent = [
   "Your next siege as the attacker: each hit on a creep does 1 less a piece, worn out by it. Second maze: takes a catch.",
   "On foot: takes the next hit that would hurt you, and is gone; one a hit. Second maze: takes a catch.",
@@ -37,4 +39,5 @@ spent = [
   "On foot: drunk as a walk starts, you run faster for that walk.",
   "On foot: read as a walk starts, towers see you from closer and miss more for that walk.",
   "On foot: a smoke screen, a key: the towers are blind for a few seconds; one a screen.",
+  "Second maze: P drinks it, and the chaser cannot catch you for a while; the maze is passed, not won (no prize).",
 ]

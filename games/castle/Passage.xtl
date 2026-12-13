@@ -14,7 +14,13 @@
 ## then a health kit (the world's gear.shield, gear.armor,
 ## gear.healthkit), one a catch; you stand where you are and the chaser
 ## is back where it began, waiting again. What is used is gone from the
-## world however the maze ends.
+## world however the maze ends. A potion of invincibility from the
+## market (gear.invincible) is a way bought through it (docs/plan.md
+## D79, feedback F70): P drinks one, and for raycaster.toml's potion
+## seconds the chaser cannot catch you; when it wears off the chaser is
+## back where it began, waiting again. Out of the door after drinking
+## one, the maze is passed, not won (lib/Mode's md:p_ass): the places
+## after it open, but it brings no experience.
 ##
 ## The state is (stage, the raycaster's own state, the keys held: a 1
 ## for each of up, down, left, right, W, S, A, D that is down, 1 when
@@ -74,9 +80,10 @@ h:c_atch := { x -> (e_nclose d_isclose x) m_ember? "start" "lose" }
 ## the field, or the empty text: chaser (how near and how far from you,
 ## in steps, it may start), and for each of the five difficulties,
 ## Novice to Impossible, pace (the seconds it takes a tile), wait (the
-## seconds before it comes) and caught (start or lose).
+## seconds before it comes) and caught (start or lose); and potion (the
+## seconds a potion of invincibility holds).
 l:p_roblem := { file ->
-  said := (e_nclose 'h:p_ositive h:c_heck (file, "chaser", 2, "is no positive number")) c_at (e_nclose 'h:p_ositive h:c_heck (file, "pace", 5, "is no positive number of seconds")) c_at (e_nclose 'h:p_ositive h:c_heck (file, "wait", 5, "is no positive number of seconds")) c_at e_nclose 'h:c_atch h:c_heck (file, "caught", 5, "is neither start nor lose")
+  said := (e_nclose 'h:p_ositive h:c_heck (file, "chaser", 2, "is no positive number")) c_at (e_nclose 'h:p_ositive h:c_heck (file, "pace", 5, "is no positive number of seconds")) c_at (e_nclose 'h:p_ositive h:c_heck (file, "wait", 5, "is no positive number of seconds")) c_at (e_nclose 'h:c_atch h:c_heck (file, "caught", 5, "is neither start nor lose")) c_at e_nclose 'h:p_ositive h:c_heck (file, "potion", 1, "is no positive number of seconds")
   wrong := '{ m -> 0 < t_ally d_isclose m } e_ach said
   0 = '+ r_/ 0 c_at wrong ? ""
   d_isclose f_irst wrong r_eplicate said
@@ -99,6 +106,8 @@ FAR := f_loor 2 s_elect chase
 PACES := h:n_ums "pace"
 WAITS := h:n_ums "wait"
 SCARES := f_loat '{ x -> "start" m_atch d_isclose x } e_ach "raycaster.toml" []L_IST "caught"
+## The seconds a potion of invincibility holds.
+POTION := f_irst h:n_ums "potion"
 ## The difficulty chosen in a world (session.level, 1 Novice to 5
 ## Impossible): Normal (3) where none is.
 h:l_evel := { world ->
@@ -235,13 +244,19 @@ h:blows := "your shield took the blow" "your armor took the blow" "a health kit 
 ## walks to (x, y), the seconds it still waits, its pace, its catch (1
 ## back to the start), where it began (x, y), how many times it has
 ## sent you back, its wait, the gear left, the gear brought, and what
-## took the last blow (1 to 3, in that order; 0 none).
-h:n_ew := { (r, seed, level, gear) ->
+## took the last blow (1 to 3, in that order; 0 none); then the potions
+## of invincibility left, the seconds the one drunk still holds, 1 once
+## one has been drunk, the seconds what P did is still said (none to
+## drink, or one holding), the potions brought, and how many times P
+## has drunk nothing.
+h:n_ew := { (r, seed, level, gear, potions) ->
   y := rc:y_ou r
   at := h:m_iddle h:s_tart (h:t_ile (f_irst y, 2 s_elect y), seed)
   wait := level s_elect WAITS
-  at c_at at c_at wait c_at (level s_elect PACES) c_at (level s_elect SCARES) c_at at c_at 0.0 c_at wait c_at gear c_at gear c_at 0.0
+  at c_at at c_at wait c_at (level s_elect PACES) c_at (level s_elect SCARES) c_at at c_at 0.0 c_at wait c_at gear c_at gear c_at 0.0 c_at potions c_at 0.0 c_at 0.0 c_at 0.0 c_at potions c_at 0.0
 }
+## The potions of invincibility a world carries into the maze.
+h:p_otions := { world -> f_loat 0 m_ax world md:g_et "gear.invincible" }
 ## The gear a world carries into the maze: shields, armor, health kits.
 h:c_arried := { world -> f_loat 0 m_ax ('{ k -> world md:g_et d_isclose k } e_ach h:gears) }
 ## The chaser after dt seconds, you at x, y: it waits, then walks to
@@ -264,8 +279,9 @@ h:w_alk := { chaser (x, y, dt) ->
   best := (next s_elect d) i_ndexOf 'm_in r_/ next s_elect d
   to c_at (h:m_iddle best s_elect next) c_at 0.0 c_at tail
 }
-## Caught: the chaser within 0.4 tiles of you (straight).
-h:c_aught := { (r, chaser) -> 0.16 > '+ r_/ ((2 t_ake chaser) - 2 t_ake rc:y_ou r) ^ 2.0 }
+## Caught: the chaser within 0.4 tiles of you (straight), and no
+## potion of invincibility holding.
+h:c_aught := { (r, chaser) -> (0.0 >= 20 s_elect chaser) & 0.16 > '+ r_/ ((2 t_ake chaser) - 2 t_ake rc:y_ou r) ^ 2.0 }
 ## The gear left (shields, armor, health kits).
 h:l_eft := { c -> 3 t_ake 11 d_rop c }
 ## Lost: caught with no gear left, where a catch is no scare (any
@@ -275,7 +291,26 @@ h:l_ost := { (r, chaser) -> (h:c_aught (r, chaser)) & (0.0 = '+ r_/ h:l_eft chas
 ## has sent you back, what took the blow.
 h:h_ome := { c (more, blow) ->
   home := 2 t_ake 7 d_rop c
-  home c_at home c_at (11 s_elect c) c_at (2 t_ake 5 d_rop c) c_at home c_at (more + 10 s_elect c) c_at (11 s_elect c) c_at (6 t_ake 11 d_rop c) c_at blow
+  home c_at home c_at (11 s_elect c) c_at (2 t_ake 5 d_rop c) c_at home c_at (more + 10 s_elect c) c_at (11 s_elect c) c_at (6 t_ake 11 d_rop c) c_at blow c_at 18 d_rop c
+}
+## The chaser after dt seconds of the potion's clocks: the one drunk
+## holds less long, and "no potion" is said less long; the potion worn
+## off, the chaser is back where it began, waiting again.
+h:t_imed := { c dt ->
+  held := 20 s_elect c
+  left := 0.0 m_ax held - dt
+  said := 0.0 m_ax (22 s_elect c) - dt
+  timed := (19 t_ake c) c_at left c_at (21 s_elect c) c_at said c_at 22 d_rop c
+  (held > 0.0) & left = 0.0 ? timed h:h_ome (0.0, 0.0)
+  timed
+}
+## The chaser after P: a potion of invincibility drunk, if one is left
+## and none holds; if none is left, or one holds, that is said for
+## three seconds (and counted, so a second P says "still").
+h:d_rink := { c ->
+  potions := 19 s_elect c
+  (potions = 0.0) | 0.0 < 20 s_elect c ? (21 t_ake c) c_at 3.0 c_at (23 s_elect c) c_at 1.0 + 24 s_elect c
+  (18 t_ake c) c_at (potions - 1.0) c_at POTION c_at 1.0 c_at 21 d_rop c
 }
 ## The chaser after a scare: home, the catch counted.
 h:a_gain := { c -> c h:h_ome (1.0, 0.0) }
@@ -299,14 +334,14 @@ h:b_ack := { r ->
 l:mode := "raycaster"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The second maze: find the door. Something comes after you: outrun it.\nW S or Up Down: walk. Left Right: turn. A D: step sideways. Hold a key to keep going. Click the view to walk where you clicked. M: the mini map.\nA shield, armor or a health kit from the market takes a catch, one a catch.\nEsc or the Map button leaves it."
+l:help := "The second maze: find the door. Something comes after you: outrun it.\nW S or Up Down: walk. Left Right: turn. A D: step sideways. Hold a key to keep going. Click the view to walk where you clicked. M: the mini map.\nA shield, armor or a health kit from the market takes a catch, one a catch.\nP: drink a potion of invincibility (the market's): it cannot catch you for a while, and the maze is passed, not won.\nEsc or the Map button leaves it."
 
 # :: (Num a, Num b, Num c, Num d, Num e) => (Char, (Box Char, a), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Float, Float, Float, Float, c), d, e, Float, Float)
 ## A new game: you at the start, no key held, the chaser waiting
 ## behind you, no click walking you.
 l:n_ew := { (file, world, seed) ->
   r := rc:n_ew seed
-  (md:s_tage file, r, 8 r_eshape 0, 0, h:n_ew (r, seed, h:l_evel world, h:c_arried world), 0.0)
+  (md:s_tage file, r, 8 r_eshape 0, 0, h:n_ew (r, seed, h:l_evel world, h:c_arried world, h:p_otions world), 0.0)
 }
 ## The keys that can be held, by the page's code for each, and the
 ## names the raycaster knows them by.
@@ -327,7 +362,7 @@ h:t_ick := { (stage, r, held, hidden, chaser, walk) dt ->
   (walked, left) := (((r, held) h:a_ct 1) rc:t_ick dt, walk) h:o_n dt
   y := rc:y_ou walked
   0 < rc:s_tatus walked ? (stage, walked, held, hidden, chaser, 0.0)
-  next := chaser h:w_alk (f_irst y, 2 s_elect y, dt)
+  next := (chaser h:t_imed dt) h:w_alk (f_irst y, 2 s_elect y, dt)
   scare := 0.0 < 7 s_elect next
   caught := h:c_aught (walked, next)
   n_ot caught ? (stage, walked, held, hidden, next, left)
@@ -340,14 +375,16 @@ h:t_ick := { (stage, r, held, hidden, chaser, walk) dt ->
 ## held, and the chaser; a key going down or coming up (choose 2 CODE,
 ## choose 3 CODE) is held or let go; a key event is one step; a key
 ## going down or a key event ends a click's walk; a click on the view
-## turns you and starts one; M shows or hides the mini map. Out of the
-## door or lost, nothing moves; caught on Novice, the next tick sends
-## you and the chaser back to the start.
+## turns you and starts one; M shows or hides the mini map; P drinks a
+## potion of invincibility. Out of the door or lost, nothing moves;
+## caught on Novice, the next tick sends you and the chaser back to the
+## start.
 l:s_tep := { (stage, r, held, hidden, chaser, walk) e ->
   s := (stage, r, held, hidden, chaser, walk)
   (0 < rc:s_tatus r) | h:l_ost (r, chaser) ? s
   e sm:i_s "tick" ? s h:t_ick f_irst sm:n_umbers e
   "key m" m_atch sm:l_ine e ? (stage, r, held, 1 - hidden, chaser, walk)
+  "key p" m_atch sm:l_ine e ? (stage, r, held, hidden, h:d_rink chaser, walk)
   (e sm:i_s "key") & 0 = '+ r_/ held ? (stage, r h:k_ey sm:o_ld e, held, hidden, chaser, 0.0)
   e sm:i_s "key" ? (stage, r, held, hidden, chaser, 0.0)
   e sm:i_s "click" ? (stage, (r, hidden) h:c_lick 2 t_ake sm:n_umbers e, held, hidden, chaser) h:s_tarted walk
@@ -366,11 +403,13 @@ h:s_tarted := { (stage, turned, held, hidden, chaser) walk ->
 }
 # :: Any a => a -> Box Char
 ## The events it takes.
-l:l_egal := { s -> "tick DT" "choose 2 CODE" "choose 3 CODE" "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key m" "click X Y" }
+l:l_egal := { s -> "tick DT" "choose 2 CODE" "choose 3 CODE" "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key m" "key p" "click X Y" }
 # :: (Any a, Num b, Any c, Any d, Any e) => (a, (Float, Float, Float, Float, b), c, d, Float, e) -> Int
-## Won out of the door; lost when caught (but on Novice); playing
-## until then.
+## Won out of the door, or passed when a potion of invincibility was
+## drunk (a way bought: docs/plan.md D79); lost when caught (but on
+## Novice); playing until then.
 l:s_tatus := { (_, r, _, _, chaser, _) ->
+  (0 < rc:s_tatus r) & 0.0 < 21 s_elect chaser ? md:passed
   0 < rc:s_tatus r ? md:won
   h:l_ost (r, chaser) ? md:lost
   md:playing
@@ -423,7 +462,7 @@ h:b_efore := { svg (mark, extra) ->
   (((f_irst at) - 1) t_ake svg) c_at extra c_at ((f_irst at) - 1) d_rop svg
 }
 ## What the caption says of the chaser: waiting, coming (how many steps
-## behind), or upon you.
+## behind), upon you, or harmless (a potion of invincibility holds).
 h:c_oming := { (r, chaser) ->
   0 < rc:s_tatus r ? ""
   h:l_ost (r, chaser) ? " It caught you. The way stays open: try again."
@@ -431,6 +470,7 @@ h:c_oming := { (r, chaser) ->
   ((5 s_elect chaser) > 0.0) & blow > 0 ? " It caught you, but " c_at (d_isclose blow s_elect h:blows) c_at ": you stand. It is back in the dark, waiting again."
   ((5 s_elect chaser) > 0.0) & 0.0 < 10 s_elect chaser ? " It caught you: back to the start. Something stirs again in the dark."
   (5 s_elect chaser) > 0.0 ? " Something stirs in the dark."
+  0.0 < 20 s_elect chaser ? " Something is upon you, and cannot touch you."
   y := rc:y_ou r
   steps := (h:t_ile (f_irst chaser, 2 s_elect chaser)) s_elect h:s_teps h:t_ile (f_irst y, 2 s_elect y)
   @ f_ormat< " Something is coming, {steps} steps behind: outrun it."
@@ -442,8 +482,43 @@ l:v_iew := { (stage, r, _, hidden, chaser, _) ->
   drawn := rc:d_raw r
   you := 4 t_ake rc:y_ou r
   dotted := drawn h:b_efore ("<g class=\"you\">", h:d_ot chaser)
-  seen := dotted h:b_efore ("<rect x=\"" c_at (f_ormat f_loor MAPX) c_at "\" y=\"72\" width=\"8\"", h:f_igure (you, rc:s_ees r, chaser))
-  vw:d_ark vw:d_rawn (stage, (hidden = 1) h:w_ithoutMap seen, "The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door." c_at (h:c_oming (r, chaser)) c_at h:k_it chaser)
+  seen := (dotted h:b_efore ("<rect x=\"" c_at (f_ormat f_loor MAPX) c_at "\" y=\"72\" width=\"8\"", h:f_igure (you, rc:s_ees r, chaser))) h:b_efore ("</svg>", h:d_rawnPotion chaser)
+  vw:d_ark vw:d_rawn (stage, (hidden = 1) h:w_ithoutMap seen, "The second maze. W S: walk, Left Right: turn, A D: sidestep, M: the map. Find the door." c_at (h:c_oming (r, chaser)) c_at (h:k_it chaser) c_at h:p_otion chaser)
+}
+## The potions of invincibility in the picture, a short line at its
+## foot (the caption is longer): how long the one drunk holds, what P
+## did with none to drink or one holding, or how many you carry and the
+## key; nothing when there are none and P was not pressed.
+h:d_rawnPotion := { chaser ->
+  line := h:p_otionWords chaser
+  0 = t_ally line ? ""
+  "<text class=\"potion\" x=\"16\" y=\"546\" font-size=\"18\" fill=\"#f2c14e\">" c_at line c_at "</text>"
+}
+## The words of that line.
+h:p_otionWords := { chaser ->
+  held := 20 s_elect chaser
+  said := 0.0 < 22 s_elect chaser
+  still := 0 = (f_loor 24 s_elect chaser) m_od 2
+  secs := f_ormat f_loor 0.99 + held
+  said & held > 0.0 ? (d_isclose (1 + still) s_elect "One potion at a time: it holds " "Still one at a time: it holds ") c_at secs c_at " s more"
+  held > 0.0 ? "Potion of invincibility: " c_at secs c_at " s more, it cannot catch you (passed, not won)"
+  said ? d_isclose (1 + still) s_elect "No potion of invincibility: the market sells them" "Still no potion of invincibility: the market sells them"
+  0.0 < 19 s_elect chaser ? "P: drink a potion of invincibility (you carry " c_at (f_ormat f_loor 19 s_elect chaser) c_at "): passed, not won"
+  ""
+}
+## What the caption says of the potions of invincibility: one holding
+## (how long still; P then says one at a time), P with none to drink,
+## or how many you carry. A second P says "still".
+h:p_otion := { chaser ->
+  held := 20 s_elect chaser
+  said := 0.0 < 22 s_elect chaser
+  still := 0 = (f_loor 24 s_elect chaser) m_od 2
+  drunk := @ f_ormat< " The potion of invincibility holds, {f_loor 0.99 + held} s more: it cannot catch you. Out of the door, the maze is passed, not won."
+  said & held > 0.0 ? drunk c_at d_isclose (1 + still) s_elect " One potion at a time." " Still one at a time."
+  held > 0.0 ? drunk
+  said ? d_isclose (1 + still) s_elect " You have no potion of invincibility: the market sells them." " Still no potion of invincibility: the market sells them."
+  0.0 < 19 s_elect chaser ? @ f_ormat< " P: drink a potion of invincibility (you carry {f_loor 19 s_elect chaser}); the maze is then passed, not won."
+  ""
 }
 ## What the caption says of the gear brought: what is left of it, or
 ## nothing where none was brought.
@@ -470,14 +545,18 @@ h:w_ithoutMap := { hide svg ->
 ## Out of it: it is known walked, and it brings experience; caught,
 ## nothing else changes (the place stays open). However it ends, the
 ## gear a catch used is gone: each kind of which some was used is set
-## to what is left of it (a kind none of which was used is not named).
+## to what is left of it (a kind none of which was used is not named),
+## and so are the potions of invincibility drunk. Out of it after one
+## was drunk, passed: known walked, but it brings nothing (md:p_ass).
 l:o_utcome := { s ->
   (_, _, _, _, chaser, _) := s
   status := l:s_tatus s
-  left := h:l_eft chaser
-  some := w_here left < 3 t_ake 14 d_rop chaser
-  used := md:nothing md:m_erge (some s_elect h:gears, f_loor some s_elect left)
+  left := (h:l_eft chaser) c_at 19 s_elect chaser
+  some := w_here left < (3 t_ake 14 d_rop chaser) c_at 23 s_elect chaser
+  used := md:nothing md:m_erge (some s_elect h:gears c_at e_nclose "gear.invincible", f_loor some s_elect left)
   status = md:lost ? (md:lost, used, md:nothing)
+  won := (md:won, used md:s_et ("fact.passage-walked", 1), md:nothing md:s_et ("resource.xp", 20))
+  status = md:passed ? md:p_ass won
   n_ot md:won = status ? (md:left, used, md:nothing)
-  (md:won, used md:s_et ("fact.passage-walked", 1), md:nothing md:s_et ("resource.xp", 20))
+  won
 }

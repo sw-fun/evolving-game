@@ -429,6 +429,11 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
   if (n === 14) {
     check(await page("!!document.querySelector('#flat svg g.chaser') && !!document.querySelector('#flat svg .chaser-dot')"), "the second maze draws its chaser among the walls and on the mini map");
     check(await page("[...document.querySelectorAll('#flat svg rect[fill^=\"rgb(\"]')].every((r) => { const [red, green, blue] = r.getAttribute('fill').slice(4, -1).split(',').map(Number); return Math.max(red, green, blue) - Math.min(red, green, blue) <= 16 || (green > red && blue > red); })"), "its walls are the castle's gray stone (the door alone a color)");
+    // F70, D79: P drinks a potion of invincibility, a way bought through
+    // the maze; a fresh profile carries none, and a real P says so.
+    for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "p", code: "KeyP", windowsVirtualKeyCode: 80, nativeVirtualKeyCode: 80, text: type === "keyDown" ? "p" : undefined });
+    const potion = "document.querySelector('#flat svg text.potion')?.textContent || ''";
+    check((await page(potion)) === "No potion of invincibility: the market sells them", `in the second maze P with no potion says the market sells them, in the picture (${await page(potion)})`);
   }
   // the arrow keys as a player presses them (the user, 2026-11-26: "8
   // maze ... ignores arrow keys")
@@ -1037,6 +1042,7 @@ await page("window.game.feed('choose 0 0'), 1");
 check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood"), "and left, home again");
 await page("window.game.feed('key 4'), 1");
 check((await caption()).startsWith("The market"), `the home's Market goes to the market (${(await caption()).slice(0, 40)})`);
+check((await caption()).includes("8: Potion of invincibility, 55 gold (you carry 0 of 1) Second maze: P drinks it"), "the market sells a potion of invincibility, a way through the second maze (F70, D79)");
 await page("window.game.feed('key b'), 1");
 check((await caption()).startsWith("Aldra the Witch (he) For Blue-blood"), "and done there, home again");
 await front("home");

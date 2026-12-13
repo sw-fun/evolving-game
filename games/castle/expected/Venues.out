@@ -8,6 +8,10 @@ l:m_arker : (Char, Int) -> Char
 l:d_one : (Char, Int) -> Char
 l:s_ided : (Char, Int) -> Char
 l:w_on : Num a => (Char, (Box Char, a), Int) -> (Box Char, a)
+l:p_assed : (Char, Int) -> Char
+l:p_ass : Num a => (Char, (Box Char, a), Int) -> (Box Char, a)
+l:e_nded : Num a => (Char, (Box Char, a), Int) -> Int -> (Box Char, a)
+l:w_ins : (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
 l:p_laces : Char -> Int
 l:s_tanding : (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
 l:n_eeds : (Char, Int) -> Char

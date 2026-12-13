@@ -61,9 +61,49 @@ l:s_ided := { (id, side) -> "venue." c_at id c_at ".done." c_at d_isclose side s
 ## A world with venue k won on the side it plays (session.side: 2
 ## attacking, else defending): (file, world, k). The venue done, and
 ## done on that side.
+## A pass marked before is gone: the venue is won now.
 l:w_on := { (file, world, k) ->
   side := 1 + 2 = world md:g_et "session.side"
-  (world md:s_et (l:d_one (file, k), 1)) md:s_et (l:s_ided (d_isclose k s_elect l:n_ames file, side), 1)
+  done := (world md:s_et (l:d_one (file, k), 1)) md:s_et (l:s_ided (d_isclose k s_elect l:n_ames file, side), 1)
+  n_ot 0 < world md:g_et l:p_assed (file, k) ? done
+  done md:s_et (l:p_assed (file, k), 0)
+}
+# :: (Char, Int) -> Char
+## The name in the world state that says a venue was passed, not won (a
+## way bought through it: docs/plan.md D79): venue.ID.done.passed. Its
+## done opens what a win opens, but it is no place won (l:w_ins) and
+## earns no deed that needs it (Deeds.xtl).
+l:p_assed := { fk -> (l:d_one fk) c_at ".passed" }
+# :: Num a => (Char, (Box Char, a), Int) -> (Box Char, a)
+## A world with venue k passed (a way bought through it): done as when
+## it is won, so the places after it open, and marked passed. A venue
+## done before (won, or passed) is only done on the side it plays now.
+l:p_ass := { (file, world, k) ->
+  was := 0 < world md:g_et l:d_one (file, k)
+  done := (l:w_on (file, world, k)) h:k_ept (world, file, k)
+  was ? done
+  done md:s_et (l:p_assed (file, k), 1)
+}
+## The world with venue k's pass mark as it was before: (world, file, k).
+h:k_ept := { now (before, file, k) ->
+  n_ot 0 < before md:g_et l:p_assed (file, k) ? now
+  now md:s_et (l:p_assed (file, k), 1)
+}
+# :: Num a => (Char, (Box Char, a), Int) -> Int -> (Box Char, a)
+## A world after venue k ended so (lib/Mode's status): won, it is won
+## (l:w_on); passed, it is passed (l:p_ass); anything else changes
+## nothing here.
+l:e_nded := { (file, world, k) status ->
+  status = md:passed ? l:p_ass (file, world, k)
+  status = md:won ? l:w_on (file, world, k)
+  world
+}
+# :: (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
+## How many venues a world has won: done and not passed (the world's
+## stat.won).
+l:w_ins := { (file, world) ->
+  ks := r_ange t_ally l:n_ames file
+  '+ r_/ 0 c_at '{ k -> (0 < world md:g_et l:d_one (file, k)) & 0 >= world md:g_et l:p_assed (file, k) } e_ach ks
 }
 # :: Char -> Int
 ## Every venue's place on the realm's map, a row each (row, column).

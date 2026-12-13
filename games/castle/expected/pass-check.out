@@ -1,0 +1,29 @@
+┌→───────────────────────────────────────┐
+│ ┌→──────┐ ┌→──┐ ┌→───┐ ┌→───┐ ┌→─────┐ │
+│ │playing│ │won│ │lost│ │left│ │passed│ │
+│ └───────┘ └───┘ └────┘ └────┘ └──────┘ │
+└∊───────────────────────────────────────┘
+outcome: won
+  changes fact.crossed 1
+  brings resource.gold 40
+  brings resource.xp 20
+outcome: passed
+  changes fact.crossed 1
+outcome: lost
+  changes gear.shield 0
+outcome: left
+  brings resource.gold 5
+session.side 1
+resource.gold 100
+fact.crossed 1
+1 2 3 4 5 6
+1 2 3 4 5 6 8 9
+1 2 3 4 5 6 8 9
+3 won, gold 220, city passed 1
+4 won, gold 260, city passed 0
+3 won: deed.season-summer deed.every-season deed.purse deed.veteran
+4 won: deed.season-summer deed.every-season deed.cross deed.purse deed.veteran
+4 won: deed.season-summer deed.every-season deed.cross deed.purse deed.veteran
+1
+0
+4 won, gold 260, crossing passed 0

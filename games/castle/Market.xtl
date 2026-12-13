@@ -32,7 +32,7 @@
 l:mode := "market"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The market: your gold buys gear, kept for where each line says it is spent.\n1 to 7, a click on a line, or Enter on the chosen line (Up Down choose): buy one.\nSpace or B: done. Esc: leave. Either way the gold left and what you bought are kept."
+l:help := "The market: your gold buys gear, kept for where each line says it is spent.\n1 to 8, a click on a line, or Enter on the chosen line (Up Down choose): buy one.\nSpace or B: done. Esc: leave. Either way the gold left and what you bought are kept."
 
 ### The goods, read and checked
 
@@ -111,12 +111,12 @@ h:b_uy := { s k ->
   bought h:s_ay (1, k)
 }
 ## Where the k-th good's line is (its name's baseline), in the picture.
-h:r_owY := { k -> 168 + 58 * k - 1 }
+h:r_owY := { k -> 158 + 52 * k - 1 }
 ## A click on a good's line buys it; anywhere else, it says how to buy.
 h:c_lick := { s xy ->
   (_, _, held, _) := s
   y := f_loor 2 s_elect xy
-  on := w_here (y >= (h:r_owY r_ange t_ally held) - 30) & y < (h:r_owY r_ange t_ally held) + 28
+  on := w_here (y >= (h:r_owY r_ange t_ally held) - 30) & y < (h:r_owY r_ange t_ally held) + 22
   0 = t_ally on ? s h:s_ay (4, 0)
   s h:b_uy f_irst on
 }
@@ -170,7 +170,7 @@ h:s_aid := { s ->
 ## A text drawn: (x, y, size, color) and the words.
 h:t_ext := { (x, y, size, color) words -> "<text x=\"" c_at (f_ormat x) c_at "\" y=\"" c_at (f_ormat y) c_at "\" font-size=\"" c_at (f_ormat size) c_at "\" fill=\"" c_at color c_at "\">" c_at words c_at "</text>" }
 ## The highlight behind the chosen line (none for the others).
-h:m_ark := { (on, y) -> n_ot on ? ""; "<rect x=\"60\" y=\"" c_at (f_ormat y - 32) c_at "\" width=\"880\" height=\"58\" rx=\"10\" fill=\"#c9a66b\" opacity=\"0.25\" stroke=\"#f2c14e\" stroke-width=\"2\"/>" }
+h:m_ark := { (on, y) -> n_ot on ? ""; "<rect x=\"60\" y=\"" c_at (f_ormat y - 30) c_at "\" width=\"880\" height=\"52\" rx=\"10\" fill=\"#c9a66b\" opacity=\"0.25\" stroke=\"#f2c14e\" stroke-width=\"2\"/>" }
 ## The k-th good drawn: its line (gold if you can buy it now, gray if it
 ## is too dear or you carry the most), where it is spent under it, and
 ## the chosen line lit.

@@ -1,6 +1,6 @@
 number = 78
 slug = "feedback-buy-a-pass-rule"
-status = "pending"
+status = "in-progress"
 description = "F70, D79, first: a level that cannot be beaten can be passed for gold. The sh..."
 role = "production"
 context_files = []

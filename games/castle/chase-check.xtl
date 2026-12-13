@@ -131,7 +131,52 @@ _ := t:l_ines md:l_ines md:nothing md:a_fter ps:o_utcome u:w_ith (u:w_ait 7, u:g
 ps:p_roblem "fixtures/bad-chaser-pace.toml"
 ps:p_roblem "fixtures/bad-chaser-wait.toml"
 ps:p_roblem "fixtures/bad-chaser-caught.toml"
+ps:p_roblem "fixtures/bad-chaser-potion.toml"
 ps:p_roblem "raycaster.toml"
+
+# A potion of invincibility (the market's, feedback F70, docs/plan.md
+# D79: a way bought through a place that cannot be beaten). On
+# Impossible, carrying one, standing still: it catches you and you have
+# lost. P drinks it: standing still a while, still playing, the chaser
+# upon you and harmless; the caption says how long it holds. Worn off,
+# the chaser is back where it began, waiting again.
+potion := (u:a_t 5) md:s_et ("gear.invincible", 1)
+vw:c_aption ps:v_iew u:w_ith (u:w_ait 0, potion)
+md:s_tatusName ps:s_tatus u:w_ith (u:w_ait 20, potion)
+drunk := (e_nclose "key p") c_at u:w_ait 20
+md:s_tatusName ps:s_tatus u:w_ith (drunk, potion)
+u:w_here u:w_ith (drunk, potion)
+vw:c_aption ps:v_iew u:w_ith (drunk, potion)
+# The picture says it too, in a short line at its foot (the caption
+# is only printed): carried, drinking, none to drink.
+u:l_ine := { s -> pic := vw:p_icture ps:v_iew s; at := f_irst "<text class=\"potion\"" st:f_ind pic; (at - 1) d_rop (-6) d_rop pic }
+u:l_ine u:w_ith (u:w_ait 0, potion)
+u:l_ine u:w_ith (drunk, potion)
+u:l_ine u:w_ith ((e_nclose "key p") c_at u:w_ait 1, u:a_t 5)
+"class=\"potion\"" st:i_nfix? vw:p_icture ps:v_iew u:w_ith (u:w_ait 0, u:a_t 5)
+worn := (e_nclose "key p") c_at u:w_ait 26
+u:w_here u:w_ith (worn, potion)
+vw:c_aption ps:v_iew u:w_ith (worn, potion)
+# P again while it holds drinks no second one, and says one at a time;
+# with none left, P says so, and a second P says still (every key
+# answers).
+ps:c_haser u:w_ith (("key p" "key p"), (u:a_t 5) md:s_et ("gear.invincible", 2))
+vw:c_aption ps:v_iew u:w_ith ((e_nclose "key p") c_at u:w_ait 1, u:a_t 5)
+vw:c_aption ps:v_iew u:w_ith (("key p" "key p"), u:a_t 5)
+vw:c_aption ps:v_iew u:w_ith (("key p" "key p"), (u:a_t 5) md:s_et ("gear.invincible", 2))
+# The run with the potion drunk as it starts: out of the door, passed,
+# not won: known walked, the potion gone, no experience. The same world
+# after it: the place passed; and the run alone (no potion drunk): won,
+# the potion kept.
+passed := u:w_ith ((e_nclose "key p") c_at run, potion)
+md:s_tatusName ps:s_tatus passed
+_ := t:l_ines md:l_ines md:nothing md:a_fter ps:o_utcome passed
+(status, _, _) := ps:o_utcome passed
+md:s_tatusName status
+md:s_tatusName ps:s_tatus u:w_ith (run, potion)
+_ := t:l_ines md:l_ines md:nothing md:a_fter ps:o_utcome u:w_ith (run, potion)
+# Lost after it wore off: the potion is gone all the same.
+_ := t:l_ines md:l_ines md:nothing md:a_fter ps:o_utcome u:w_ith ((e_nclose "key p") c_at u:w_ait 40, potion)
 
 # The look: the walls' colors (raycaster.toml's, drawn darker with
 # distance) are the castle's stone, every one a gray: its red, green

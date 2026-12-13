@@ -1,0 +1,95 @@
+#!/usr/bin/env xetal
+## A way bought through a place, proved (docs/plan.md D79, feedback
+## F70: a level that cannot be beaten can be passed for gold). A way
+## bought ends the mode passed (lib/Mode's md:passed, its outcome made
+## by md:p_ass from the one a win would give): what it changes is made,
+## so the places after it open as after a win (Venues.xtl's vn:e_nded,
+## the level maps of Roads.xtl), but it brings no gold and no
+## experience, it is not counted among the places won (stat.won), and a
+## deed that needs the place won is not earned by it. Won later, the
+## place counts as won. The castle's program does this after every game
+## (play.xtl's u:a_fter); here it is done the same way, by hand.
+"dd:" u_se< "Deeds"
+"md:" u_se< "Mode"
+"rd:" u_se< "Roads"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vn:" u_se< "Venues"
+
+file := "castle.toml"
+## The place's number in the castle's file, by its name.
+u:a_t := { id -> f_irst (vn:n_ames file) i_ndexOf e_nclose id }
+## The world after a game at a place, ended with an outcome, as the
+## castle's program makes it: the outcome made (its rewards only when
+## won), and when it was won or passed the place marked, the places won
+## counted, and every deed met awarded.
+u:a_fter := { (world, k) outcome ->
+  (status, _, _) := outcome
+  next := world md:a_fter outcome
+  n_ot (status = md:won) | status = md:passed ? dd:a_ward (file, next)
+  done := (file, next, k) vn:e_nded status
+  dd:a_ward (file, done md:s_et ("stat.won", vn:w_ins (file, done)))
+}
+## How an outcome ended, what it changes and what it brings.
+u:s_ay := { (status, changes, rewards) ->
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+  t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
+}
+## The open levels of the side a world plays, by number, on one line.
+u:o_pen := { world -> w_here 1 < rd:s_hown rd:n_ew ("levels.toml", world, 1) }
+## How a world stands: the places won, its gold, and whether a place
+## (by name) is marked passed.
+u:s_tood := { (world, id) -> (f_ormat world md:g_et "stat.won") c_at " won, gold " c_at (f_ormat world md:g_et "resource.gold") c_at ", " c_at id c_at " passed " c_at f_ormat world md:g_et vn:p_assed (file, u:a_t id) }
+## The places won and the deeds of a world, on one line.
+u:w_on := { world -> (f_ormat world md:g_et "stat.won") c_at " won: " c_at u:d_eeds world }
+## The deeds a world has achieved, by name, on one line.
+u:d_eeds := { world -> " " st:j_oin (dd:d_one (file, world)) r_eplicate dd:n_ames file }
+
+# The fifth way a mode ends, after playing, won, lost and left.
+'{ n -> e_nclose md:s_tatusName n } e_ach md:playing c_at md:won c_at md:lost c_at md:left c_at md:passed
+# A win's outcome made a pass: what it changes kept, what it brings
+# gone. An outcome that is not a win is as it was.
+win := (md:won, md:nothing md:s_et ("fact.crossed", 1), (md:nothing md:s_et ("resource.gold", 40)) md:s_et ("resource.xp", 20))
+_ := u:s_ay win
+_ := u:s_ay md:p_ass win
+lost := (md:lost, md:nothing md:s_et ("gear.shield", 0), md:nothing)
+_ := u:s_ay md:p_ass lost
+_ := u:s_ay md:p_ass (md:left, md:nothing, md:nothing md:s_et ("resource.gold", 5))
+
+# Passed, the world gains nothing: 100 gold stays 100, no experience.
+purse := (md:nothing md:s_et ("session.side", 1)) md:s_et ("resource.gold", 100)
+_ := t:l_ines md:l_ines purse md:a_fter md:p_ass win
+
+# The defender's map with the summer, snow and storm bridges won (the
+# city open), then the city passed: the gate maze and the dungeon open
+# as after a win; the city is marked passed and the places won are
+# three, not four; the city won instead, four.
+one := (purse, u:a_t "bridge-1") u:a_fter win
+two := (one, u:a_t "bridge-2") u:a_fter win
+three := (two, u:a_t "bridge-3") u:a_fter win
+u:o_pen three
+passedCity := (three, u:a_t "city") u:a_fter md:p_ass win
+u:o_pen passedCity
+wonCity := (three, u:a_t "city") u:a_fter win
+u:o_pen wonCity
+u:s_tood (passedCity, "city")
+u:s_tood (wonCity, "city")
+
+# A deed that needs a place won is not earned by passing it: the long
+# bridge (crossing) passed earns no deed of its own (Cross the long bridge,
+# venue.crossing.done); won, it does. Passed and then won, the mark of
+# the pass is gone and the deed (Cross the long bridge) is earned.
+before := u:d_eeds passedCity
+crossedPassed := (passedCity, u:a_t "crossing") u:a_fter md:p_ass win
+crossedWon := (passedCity, u:a_t "crossing") u:a_fter win
+passedThenWon := (crossedPassed, u:a_t "crossing") u:a_fter win
+u:w_on crossedPassed
+u:w_on crossedWon
+u:w_on passedThenWon
+before m_atch u:d_eeds crossedPassed
+passedThenWon md:g_et vn:p_assed (file, u:a_t "crossing")
+# A place won and then passed (played again with a way bought) stays
+# won: the pass marks nothing.
+wonThenPassed := (crossedWon, u:a_t "crossing") u:a_fter md:p_ass win
+u:s_tood (wonThenPassed, "crossing")

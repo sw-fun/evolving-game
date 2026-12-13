@@ -2219,6 +2219,25 @@ defaults drawn from the repositories above.
   the level: the places after it open, as after a win, but it gives no
   gold, no experience and no deed, so buying is a way through and never
   a better deal than playing. The ways and their prices are data.
+  The rule (step 078): a fifth status, passed (lib/Mode's md:passed),
+  its outcome made from the one a win would give by md:p_ass (the
+  changes kept, the rewards dropped). The castle marks a place passed
+  as it marks one won, so the level maps open what a win opens, and
+  marks it venue.ID.done.passed (Venues.xtl's vn:e_nded): it is not
+  counted in stat.won (vn:w_ins), and a deed whose need is a name so
+  marked is not met (Deeds.xtl). Won later, the mark is gone; won
+  before, a pass marks nothing. The first way: a potion of
+  invincibility, bought at the market (market.toml: 55 gold, one
+  carried, gear.invincible) and drunk with P in the second maze, where
+  the chaser cannot catch you for raycaster.toml's potion seconds (25);
+  worn off, the chaser is back where it began, waiting. Out of the door
+  after drinking one, the maze is passed. A line at the foot of the
+  maze's picture says so (the maze's caption is only printed). Proven by
+  `games/castle/pass-check.xtl` (the rule: the gate maze and the
+  dungeon open after the city passed, no gold, three places won not
+  four, no deed for the long bridge passed), `chase-check.xtl` (the
+  potion keeps you alive on Impossible; the run passes, no experience;
+  P with none says so), `market-check.xtl` and the browser test.
 - D80. The hill fort has its own town behind its wall (feedback F58:
   its road ended at a wall with nothing behind it; F27 had said the
   same). hill-fort.toml says `village = ["seed 13", "wide 25", "deep

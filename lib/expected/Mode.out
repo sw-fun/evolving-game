@@ -2,6 +2,7 @@ l:playing : Int
 l:won : Int
 l:lost : Int
 l:left : Int
+l:passed : Int
 l:s_tatusName : Int -> Char
 l:nothing : (Box Char, Int)
 l:g_et : (Eq a, Num b) => (Box a, b) -> a -> b
@@ -13,6 +14,7 @@ l:l_ines : (Box Char, a) -> Box Char
 l:t_ext : (Box Char, a) -> Char
 l:f_rom : Char -> (Box Char, Int)
 l:a_fter : (Eq a, Num b) => (Box a, b) -> (Int, (Box a, b), (Box a, b)) -> (Box a, b)
+l:p_ass : Any a => (Int, a, (Box Char, Int)) -> (Int, a, (Box Char, Int))
 l:l_ist : Char -> Char -> Box Char
 l:h_as : Truthy a => Char -> Char -> a
 l:f_ield : Char -> Char -> Char

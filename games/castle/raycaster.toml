@@ -49,3 +49,9 @@ chaser = ["3", "6"]
 pace = ["1.6", "1.2", "0.9", "0.75", "0.6"]
 wait = ["8", "6", "4", "3", "2"]
 caught = ["start", "lose", "lose", "lose", "lose"]
+# The seconds a potion of invincibility (the market's, gear.invincible)
+# holds once drunk (P): the chaser cannot catch you, and when it wears
+# off the chaser is back where it began, waiting again. A way bought
+# through the maze (docs/plan.md D79): out of the door after one, the
+# maze is passed, not won. Checked when read: one positive number.
+potion = ["25"]

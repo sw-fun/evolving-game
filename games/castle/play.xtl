@@ -291,14 +291,17 @@ u:v_isit := { (world, k) ->
 ## names); the war's state after it (War.xtl: a place won taken by the
 ## kingdom served, a siege won or lost counted); won, the venue marked
 ## done, and done on the side played (vn:s_ided: a place both sides play
-## is won on each apart), and counted (stat.won); and every deed it has
-## now earned awarded (Deeds.xtl).
+## is won on each apart), and counted (stat.won); passed (a way bought
+## through it, D79), marked done as a win is, so the places after it
+## open, but marked passed and not counted (vn:e_nded, vn:w_ins); and
+## every deed it has now earned awarded (Deeds.xtl: none that needs the
+## place passed).
 u:a_fter := { (world, k) outcome ->
   (status, changes, rewards) := outcome
   next := (file, world md:a_fter (status, changes, (file, world) cl:r_ewarded rewards)) wa:r_ecord (k, status)
-  n_ot status = md:won ? dd:a_ward (file, next)
-  done := vn:w_on (file, next, k)
-  dd:a_ward (file, done md:s_et ("stat.won", '+ r_/ 3 s_elect_2 vn:s_tanding (file, done)))
+  n_ot (status = md:won) | status = md:passed ? dd:a_ward (file, next)
+  done := (file, next, k) vn:e_nded status
+  dd:a_ward (file, done md:s_et ("stat.won", vn:w_ins (file, done)))
 }
 ## An idle game unlocked, said: its card (Unlock.xtl), with the map's
 ## music, until any key or a click goes on; what the sound's strip

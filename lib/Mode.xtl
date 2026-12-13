@@ -12,7 +12,8 @@
 ##   l_egal state     the events it takes now, as lines: "tick S",
 ##                    "click X Y", "key space", "choose 1 N"; a capital
 ##                    word stands for any value
-##   s_tatus state    0 playing, 1 won, 2 lost, 3 left
+##   s_tatus state    0 playing, 1 won, 2 lost, 3 left, 4 passed (a
+##                    way bought through it: md:p_ass)
 ##   v_iew state      what to show: a view (lib/View), which this loop
 ##                    turns into text, a picture and a scene
 ##   o_utcome state   (status, changes, rewards): how it ended, what it
@@ -66,12 +67,17 @@ l:lost := 2
 # :: Int
 ## Left: the events ended, or the player went, before it was decided.
 l:left := 3
+# :: Int
+## Passed: a way bought through it (docs/plan.md D79: a guide hired, the
+## monsters bribed, a potion drunk), which opens what a win opens and
+## brings nothing (md:p_ass).
+l:passed := 4
 # :: Int -> Char
 ## A status as a word.
 ## >> "md:" u_se< "Mode"
 ## >> md:s_tatusName 1
 ## won
-l:s_tatusName := { n -> d_isclose (1 + n) s_elect "playing" "won" "lost" "left" }
+l:s_tatusName := { n -> d_isclose (1 + n) s_elect "playing" "won" "lost" "left" "passed" }
 
 ### The world state
 
@@ -147,6 +153,21 @@ l:a_fter := { world (status, changes, rewards) ->
   changed := world l:m_erge changes
   n_ot status = l:won ? changed
   changed l:g_ain rewards
+}
+
+# :: Any a => (Int, a, (Box Char, Int)) -> (Int, a, (Box Char, Int))
+## The outcome of a way bought through a place (docs/plan.md D79): the
+## one a win would give made passed, what it changes kept (the places
+## after it open as after a win), what it brings gone (no gold, no
+## experience), so buying is a way through and never a better deal than
+## playing. An outcome that is not a win is as it was.
+## >> "md:" u_se< "Mode"
+## >> (status, _, rewards) := md:p_ass (md:won, md:nothing, md:nothing md:s_et ("resource.xp", 20))
+## >> (md:s_tatusName status) c_at " " c_at f_ormat t_ally md:l_ines rewards
+## passed 0
+l:p_ass := { (status, changes, rewards) ->
+  n_ot status = l:won ? (status, changes, rewards)
+  (l:passed, changes, l:nothing)
 }
 
 ### Scenarios
