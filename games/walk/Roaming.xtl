@@ -79,9 +79,14 @@
 ## Spy's), the towers' seed and the draws made, when a shot last
 ## missed, the smoke's seconds and its recharge (a Witch's or
 ## Warlock's), until when the smoke lasts and when it is ready again,
-## and the run's more (a Thief's). A Soldier's more health is in your
-## health, a Spy's sight in the towers' reach. Every site against you
-## is one table a tick.
+## and the run's more (a Thief's); then the bribe (docs/plan.md D79,
+## where the scenario says bribe = ["GOLD"]): the gold you carry (the
+## world's resource.gold), the price (0 for none offered), 1 once paid,
+## what G last said (0 nothing) and when. A Soldier's more health is in
+## your health, a Spy's sight in the towers' reach. Every site against
+## you is one table a tick. Paid (G, where you carry the price), the
+## towers' crews hold their fire: no tower rises nor shoots, and the
+## gate reached is passed, the price paid from your gold.
 ## Import: "rm:" u_se< "Roaming"
 
 "cl:" u_se< "Calling"
@@ -98,7 +103,7 @@
 l:mode := "roam"
 # :: Char
 ## How it is played, a line a thing to know.
-l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nL: call the lightning, where there is a storm: a few strikes a walk.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nWalls, water and cliffs stop you."
+l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nL: call the lightning, where there is a storm: a few strikes a walk.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nG: bribe the towers' crews to hold their fire, where they take a bribe; paid from your gold at the gate, and the walk is passed, not won.\nWalls, water and cliffs stop you."
 
 ## The keys' numbers and what each holds: 1 forward, 2 back, 3 left, 4
 ## right, 5 turn left, 6 turn right, 7 run.
@@ -184,7 +189,9 @@ l:n_ew := { (file, world, seed) ->
   level := h:l_evel world
   goal := (h:g_oal file) c_at (file, level) h:h_int 0
   gift := '{ w -> (file, world) cl:a_dvantage d_isclose w } e_ach h:gifts
-  (goal, stage, n, (blocked, mini, h:g_uard (file, map, blocked, level, 3 t_ake n, gift)))
+  (sites, g) := h:g_uard (file, map, blocked, level, 3 t_ake n, gift)
+  price := (file, t_ally sites) h:p_rice 0
+  (goal, stage, n, (blocked, mini, (sites, g c_at (f_loat world md:g_et "resource.gold") c_at price c_at 0.0 0.0 -1.0)))
 }
 ## The difficulty chosen in a world (session.level, 1 Novice to 5
 ## Impossible): Normal (3) where none is.
@@ -382,7 +389,7 @@ h:w_atch := { (sites, g) (xy, ms) ->
   0 = t_ally sites ? (sites, g)
   dx := (f_irst_2 sites) - f_irst xy
   dy := (2 s_elect_2 sites) - 2 s_elect xy
-  blind := f_loat ms < 19 s_elect g
+  blind := f_loat (ms < 19 s_elect g) | 0.0 < 24 s_elect g
   near := (1.0 - blind) * f_loat (f_irst g) >= s_qrt (dx * dx) + dy * dy
   was := 3 s_elect_2 sites
   up := f_loat was >= 0.0
@@ -424,6 +431,39 @@ h:t_ick := { (zone, stage, n, (blocked, mini, (sites, g))) s ->
   (h:p_lace 2 t_ake walked) m_atch w:g_ate map ? (zone, stage, walked, (blocked, mini, (sites, g)))
   (zone, stage, walked, (blocked, mini, (sites, g) h:w_atch (2 t_ake walked, 12 s_elect walked)))
 }
+## The bribe's price in a scenario with so many tower sites: its bribe,
+## or 0 where it says none or there are no towers.
+h:p_rice := { (file, k) z ->
+  (k = 0) | n_ot file md:h_as "bribe" ? 0.0
+  file md:n_umber "bribe"
+}
+## The state after G: where you carry the price, the towers' crews are
+## paid and hold their fire; else it says why not, or that they are paid
+## already (each said again otherwise when G is pressed again, so that
+## every press is answered).
+h:b_ribe := { (zone, stage, n, (blocked, mini, (sites, g))) z ->
+  ms := 12 s_elect n
+  word := 25 s_elect g
+  0.0 < 24 s_elect g ? (zone, stage, n, (blocked, mini, (sites, (24 t_ake g) c_at ((1 + word = 3.0) s_elect 3.0 4.0) c_at ms)))
+  (22 s_elect g) < 23 s_elect g ? (zone, stage, n, (blocked, mini, (sites, (24 t_ake g) c_at ((1 + word = 1.0) s_elect 1.0 2.0) c_at ms)))
+  (zone, stage, n, (blocked, mini, (sites, (23 t_ake g) c_at 1.0 5.0 c_at ms)))
+}
+## What the bribe adds to the caption: what G just said (for 3 s), that
+## the crews are paid, or the offer; nothing where none is offered, nor
+## shot down or in.
+h:b_ribed := { s ->
+  (_, _, n, (_, _, (sites, g))) := s
+  (0.0 = 23 s_elect g) | (h:d_own s) | h:t_here s ? ""
+  gold := f_loor 22 s_elect g
+  price := f_loor 23 s_elect g
+  word := f_loor 25 s_elect g
+  words := (e_nclose @ f_ormat< "The crews want {price} gold; you carry {gold}.") c_at (e_nclose @ f_ormat< "You carry only {gold} gold; the crews want {price}.") c_at "The crews are paid already." "Paid, the crews keep their eyes off you." c_at e_nclose @ f_ormat< "The towers' crews take {price} gold and hold their fire."
+  (word > 0) & (12 s_elect n) < 3000.0 + 26 s_elect g ? " " c_at d_isclose word s_elect words
+  0.0 < 24 s_elect g ? " The towers' crews are paid: they hold their fire."
+  @ f_ormat< " G: bribe the towers' crews to hold their fire, {price} gold."
+}
+## At the gate: won or passed.
+h:t_here := { s -> (l:s_tatus s) m_ember? md:won c_at md:passed }
 ## Out of health? Only where there are towers.
 h:d_own := { (_, _, _, (_, _, (_, g))) -> (0.0 < 6 s_elect g) & 0.0 >= 5 s_elect g }
 ## Shot down and given up (B)?
@@ -488,7 +528,7 @@ h:h_urt := { (n, (sites, g)) seen ->
 }
 ## What the towers add to the caption: what they do, and what a smoke
 ## screen does.
-h:g_uardSays := { s -> (h:w_arned s) c_at h:s_moked s }
+h:g_uardSays := { s -> (h:w_arned s) c_at (h:s_moked s) c_at h:b_ribed s }
 ## What the towers do, in the caption: your health, a hit or a miss, a
 ## warning while one rises, or that you were shot down; nothing where
 ## there are none.
@@ -503,7 +543,7 @@ h:w_arned := { s ->
   hit ? " Hit!" c_at health
   missed := ((16 s_elect g) >= 0.0) & 600.0 > (12 s_elect n) - 16 s_elect g
   missed ? " Missed!" c_at health
-  md:won = l:s_tatus s ? health
+  (h:t_here s) | 0.0 < 24 s_elect g ? health
   up := 3 s_elect_2 sites
   rising := 0 < '+ r_/ 0 c_at (up >= 0.0) & (12 s_elect n) < up + 2 s_elect g
   rising ? health c_at " A tower is rising: it shoots when it is up. Keep moving, out of its reach."
@@ -516,7 +556,7 @@ h:w_arned := { s ->
 ## in so many, or ready (X).
 h:s_moked := { s ->
   (_, _, n, (_, _, (sites, g))) := s
-  (0 = t_ally sites) | (0.0 = 17 s_elect g) | (h:d_own s) | md:won = l:s_tatus s ? ""
+  (0 = t_ally sites) | (0.0 = 17 s_elect g) | (h:d_own s) | h:t_here s ? ""
   ms := 12 s_elect n
   ms < 19 s_elect g ? @ f_ormat< " Smoke: the towers cannot see you for {f_loor 0.999 + 0.001 * (19 s_elect g) - ms} s."
   ms < 20 s_elect g ? @ f_ormat< " Smoke ready in {f_loor 0.999 + 0.001 * (20 s_elect g) - ms} s."
@@ -594,7 +634,7 @@ h:s_trikes := { k -> 1 = k ? " L: 1 strike"; @ f_ormat< " L: {k} strikes" }
 ## are none to call, or once you are there.
 h:c_alls := { s ->
   (_, _, n, _) := s
-  (h:own >= t_ally n) | md:won = l:s_tatus s ? ""
+  (h:own >= t_ally n) | h:t_here s ? ""
   left := f_loor 19 s_elect n
   0 = left ? ""
   wait := (h:own d_rop n) sk:w_ait h:s_econds n
@@ -615,6 +655,7 @@ l:s_tep := { (zone, stage, n, kept) e ->
   at := sm:n_umbers e
   "key m" m_atch sm:l_ine e ? (zone, stage, (14 t_ake n) c_at (1.0 - 15 s_elect n) c_at 15 d_rop n, kept)
   "key x" m_atch sm:l_ine e ? (zone, stage, n, kept) h:s_moke 0
+  "key g" m_atch sm:l_ine e ? (zone, stage, n, kept) h:b_ribe 0
   "key l" m_atch sm:l_ine e ? (zone, stage, h:s_ummon n, kept)
   e sm:i_s "key" ? (zone, stage, n, kept)
   e sm:i_s "tick" ? (zone, stage, n, kept) h:t_ick 0.001 * f_loat sm:m_illis e
@@ -625,13 +666,15 @@ l:s_tep := { (zone, stage, n, kept) e ->
   (f_irst at) = 3.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 0.0), kept)
   (zone, stage, n, kept)
 }
-# :: (Any a, Any b, Any c) => (a, b, Float, c) -> Box Char
+# :: (Any a, Any b, Any c, Any d, Any e) => (a, b, Float, (c, d, (e, Float))) -> Box Char
 ## The events it takes: time, keys down and up, the pointer, M for
 ## the mini map, clicks on the picture and on the eye's view, and,
-## shot down, Enter and B; L while there are strikes left to call.
+## shot down, Enter and B; L while there are strikes left to call; G
+## where a bribe is offered.
 l:l_egal := { s ->
-  (_, _, n, _) := s
-  all := "tick S" "choose A N" "move X Y" "key m" "key x" "click X Y" "down X Y" "key enter" "key b"
+  (_, _, n, (_, _, (_, g))) := s
+  some := "tick S" "choose A N" "move X Y" "key m" "key x" "click X Y" "down X Y" "key enter" "key b"
+  all := some c_at (f_loor 0.0 < 23 s_elect g) r_eshape e_nclose "key g"
   (h:own >= t_ally n) | 0.0 = 19 s_elect n ? all
   all c_at e_nclose "key l"
 }
@@ -639,14 +682,16 @@ l:l_egal := { s ->
 ## Where you stand: a row and a column.
 l:p_lace := { s -> h:p_lace h:a_t s }
 # :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> Int
-## Won when you stand in the gate; lost when the towers have shot you
-## down and you gave up (B); playing until then.
+## Won when you stand in the gate, passed there when the towers' crews
+## were paid; lost when the towers have shot you down and you gave up
+## (B); playing until then.
 l:s_tatus := { s ->
   h:g_one s ? md:lost
-  (_, stage, _, _) := s
+  (_, stage, _, (_, _, (_, g))) := s
   (map, _, _, _, _, _) := stage
-  (l:p_lace s) m_atch w:g_ate map ? md:won
-  md:playing
+  n_ot (l:p_lace s) m_atch w:g_ate map ? md:playing
+  0.0 < 24 s_elect g ? md:passed
+  md:won
 }
 ## The way a heading faces, in words.
 h:f_acing := { h ->
@@ -669,7 +714,7 @@ l:v_iew := { s ->
 }
 h:s_ays := { s ->
   (zone, _, _, _) := s
-  md:won = l:s_tatus s ? " You are there."
+  h:t_here s ? " You are there."
   h:d_own s ? ""
   " W A S D walk, or click the ground; the arrows or the mouse look; M: map. " c_at zone
 }
@@ -677,10 +722,14 @@ h:s_ays := { s ->
 h:g_oal := { file -> n_ot file md:h_as "goal" ? "Find the gate."; file md:f_ield "goal" }
 # :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left, or lost (shot down by the towers: nothing
-## changes), unless you reached the gate, which the world remembers.
+## changes), unless you reached the gate, which the world remembers;
+## reached with the towers' crews paid, it is passed (md:p_ass): the
+## price is paid from the gold you carry, and nothing is brought.
 l:o_utcome := { s ->
-  (zone, _, _, _) := s
+  (zone, _, _, (_, _, (_, g))) := s
   md:lost = l:s_tatus s ? (md:lost, md:nothing, md:nothing)
-  n_ot md:won = l:s_tatus s ? (md:left, md:nothing, md:nothing)
-  (md:won, md:nothing md:s_et ("fact.walked-in", 1), (md:nothing md:s_et ("resource.gold", 1)) md:s_et ("resource.xp", 15))
+  n_ot h:t_here s ? (md:left, md:nothing, md:nothing)
+  won := (md:won, md:nothing md:s_et ("fact.walked-in", 1), (md:nothing md:s_et ("resource.gold", 1)) md:s_et ("resource.xp", 15))
+  md:won = l:s_tatus s ? won
+  md:p_ass (md:won, (md:nothing md:s_et ("fact.walked-in", 1)) md:s_et ("resource.gold", f_loor (22 s_elect g) - 23 s_elect g), md:nothing)
 }

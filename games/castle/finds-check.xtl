@@ -28,11 +28,11 @@ u:o_f := { W name -> w_here (ec:a_live W) & (f_loor u:k_ind W) = f_irst kinds i_
 ## You.
 u:m_e := { W -> f_irst w_here 0 < u:p_layer W }
 ## A dungeon with you set down at a point (row, column).
-u:p_ut := { (stage, (W, g, n, m, lv), gear, held) p -> (stage, (W u:s_etPos (u:m_e W, p), g, n, m, lv), gear, held) }
+u:p_ut := { (stage, (W, g, n, m, lv), gear, held, bribe) p -> (stage, (W u:s_etPos (u:m_e W, p), g, n, m, lv), gear, held, bribe) }
 ## A dungeon after keys.
 u:k_eys := { s keys -> 'dp:l_egal 'dp:s_tatus 'dp:s_tep md:r_esult (keys, s) }
 ## The dungeon's world.
-u:e_nts := { (_, (W, _, _, _, _), _, _) -> W }
+u:e_nts := { (_, (W, _, _, _, _), _, _, _) -> W }
 ## How many tokens of a tower and of a creep lie on a dungeon's floor.
 u:t_okens := { s -> (t_ally (u:e_nts s) u:o_f "tower") c_at t_ally (u:e_nts s) u:o_f "creep" }
 ## A dungeon with you set beside the first of a kind and stepped onto
@@ -81,7 +81,7 @@ both := tower u:o_nto "creep"
 dp:g_ear both
 vw:c_aption dp:v_iew both
 # Out by the way out: both come into the world, as gear.
-(_, (W, _, _, _, _), _, _) := both
+(_, (W, _, _, _, _), _, _, _) := both
 goal := f_irst w_here 0 < u:g_oal W
 (_, out) := (both u:p_ut (goal s_elect u:p_os W) - 0.0 1.0) u:k_eys 1 r_eshape e_nclose "key d"
 dungeon := dp:o_utcome out

@@ -62,6 +62,12 @@ maps = [
 # You: your hit points, then your attack.
 player = ["12", "2"]
 
+# Read by Depths.xtl (the castle's mode for the dungeon): what the
+# monsters take to stand aside, in gold (docs/plan.md D79). G pays them,
+# from the gold you carry when you are out; the dungeon is then passed,
+# not won.
+bribe = ["50"]
+
 kinds = ["rat", "goblin", "potion", "gold", "armor", "kit", "revive", "tower", "creep"]
 fields = ["glyph", "hp", "atk", "chase", "heal", "gold", "color"]
 

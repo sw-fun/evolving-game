@@ -1,0 +1,45 @@
+The gate maze. Steps 0. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+G: hire a guide to the way out, 40 gold.
+The gate maze. Steps 0. A guide leads you to the way out, for 40 gold. A guide leads you. W S: walk, A D: turn, M: map.
+A guide leads you to the way out.
+The gate maze. Steps 0. Your guide is leading you already. A guide leads you. W S: walk, A D: turn, M: map.
+The gate maze. Steps 0. Your guide leads on, to the way out. A guide leads you. W S: walk, A D: turn, M: map.
+31
+passed
+outcome: passed
+  changes fact.maze-walked 1
+  changes resource.gold 60
+outcome: left
+outcome: won
+  changes fact.maze-walked 1
+  brings resource.xp 20
+The gate maze. Steps 0. A guide costs 40 gold; you carry 10. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 0. You carry only 10 gold; a guide costs 40. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+playing
+4
+The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. Find the way out (>). Arrow keys or WASD to move; walk into a monster to fight.
+G: bribe the monsters to stand aside, 50 gold.
+0
+The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. The monsters take 50 gold and stand aside: the way out is yours.
+The monsters take 50 gold and stand aside: the way out is yours.
+The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. The monsters are paid already.
+passed
+outcome: passed
+  changes fact.dungeon-cleared 1
+  changes resource.gold 50
+4
+The dungeon. Health 12, gold 0, turns 0. Gear: armor 0, health kits 0, revives 0, free towers 0, free creeps 0. The monsters want 50 gold; you carry 10.
+You carry only 10 gold; the monsters want 50.
+1
+Row 22, column 14, facing north. Health 6 of 6. Towers rise as you near the wall: keep out of their reach. G: bribe the towers' crews to hold their fire, 45 gold. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+4.0 6.0
+Row 22, column 14, facing north. Health 6 of 6. The towers' crews take 45 gold and hold their fire. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 22, column 14, facing north. Health 6 of 6. The crews are paid already. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+6.0 6.0
+passed
+outcome: passed
+  changes fact.walked-in 1
+  changes resource.gold 55
+Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. The crews want 45 gold; you carry 10. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. You carry only 10 gold; the crews want 45. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+0

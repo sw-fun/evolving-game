@@ -160,6 +160,15 @@ the next. This is the game the others are parts of.
   rule, the same for every way bought through a place). A line at the
   foot of the picture says how long it still holds, or how many you
   carry; P with no potion says the market sells them.
+  The gate maze and the dungeon have their own ways through, G in
+  both, paid from the gold you carry only once you are out, and passed
+  as the potion's maze is: in the gate maze a guide (`maze.toml`'s
+  `guide`, 40 gold) leads you to the way out by the shortest way, a
+  step every 0.3 s; in the dungeon the monsters take a bribe
+  (`dungeon.toml`'s `bribe`, 50 gold) and are gone. The winter camp's
+  towers' crews take one too (the walk game's README). With too little
+  gold, G says so; the offer is drawn at the foot of the maze and under
+  the dungeon's map ([`ways-check.xtl`](ways-check.xtl)).
   It is drawn among the walls and on the mini map.
   [`chase-check.xtl`](chase-check.xtl) proves it, and that the maze
   can be walked to the door ahead of it. The second maze is walked as

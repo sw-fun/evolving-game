@@ -423,6 +423,11 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
     for (let i = 0; i < 20; i++) await page("window.game.feed('tick 0.05'), 1");
     await send("Input.dispatchKeyEvent", { type: "keyUp", key: "d", code: "KeyD", windowsVirtualKeyCode: 68, nativeVirtualKeyCode: 68 });
     check(t0 >= 0 && (await turns()) === t0 + 5, `in the dungeon D held 1 s is five turns (${t0} to ${await turns()})`);
+    // F70, D79: G bribes the monsters; a fresh profile carries no gold,
+    // and a real G says so under the map.
+    for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "g", code: "KeyG", windowsVirtualKeyCode: 71, nativeVirtualKeyCode: 71, text: type === "keyDown" ? "g" : undefined });
+    const bribe = "document.querySelector('#flat svg text.bribe')?.textContent || ''";
+    check((await page(bribe)) === "The monsters want 50 gold; you carry 0.", `in the dungeon G with too little gold says so, under the map (${await page(bribe)})`);
   }
   // the second maze's chaser, seen ahead in the corridor at the start
   // and a dot on the mini map; its walls the castle's stone (F16)
@@ -438,6 +443,9 @@ for (const [n, says, key, shot, art] of [[10, "Steps 0 | Facing", "w", "maze", "
   // the arrow keys as a player presses them (the user, 2026-11-26: "8
   // maze ... ignores arrow keys")
   if (n === 10) {
+    // F70, D79: the gate maze offers a guide, at the foot of its picture
+    const guide = "document.querySelector('#flat svg text.guide')?.textContent || ''";
+    check((await page(guide)) === "G: hire a guide to the way out, 40 gold.", `the gate maze offers a guide, in the picture (${await page(guide)})`);
     for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "ArrowUp", code: "ArrowUp", windowsVirtualKeyCode: 38, nativeVirtualKeyCode: 38 });
     check((await caption()).includes("Steps 1"), `the gate maze takes the Up arrow: a step (${(await caption()).slice(0, 50)})`);
     for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40, nativeVirtualKeyCode: 40 });

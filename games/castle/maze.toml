@@ -20,6 +20,11 @@ ceiling = ["#1c1d26"]
 # show; it is brightest on the way out, and steady (never a flash).
 glow = ["20"]
 
+# Read by Warren.xtl: what a guide costs, in gold (docs/plan.md D79).
+# G hires one, who leads you to the way out; it is paid from the gold
+# you carry when you are out, and the maze is then passed, not won.
+guide = ["40"]
+
 # What lies at the ends of dead ends: the deck is dealt, shuffled by the
 # seed, one find to a dead end (but where you start and the way out),
 # as many as there are dead ends or cards. Each card names a find.

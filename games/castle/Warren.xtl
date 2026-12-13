@@ -27,17 +27,18 @@
 l:mode := "maze"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The gate maze: find the way out. The light grows as you near it.\nDead ends hold gold, gear, a token for a free tower or creep, or a monster that drives you back.\nW or Up: a step forward. S or Down: a step back. A D or Left Right: turn. Held, a key goes on.\nM: the map of what you have seen.\nEsc or the Map button leaves it."
+l:help := "The gate maze: find the way out. The light grows as you near it.\nDead ends hold gold, gear, a token for a free tower or creep, or a monster that drives you back.\nW or Up: a step forward. S or Down: a step back. A D or Left Right: turn. Held, a key goes on.\nM: the map of what you have seen.\nG: hire a guide, who leads you to the way out; paid from your gold once you are out, and the maze is passed, not won.\nEsc or the Map button leaves it."
 ## The maze's own data.
 h:file := "maze.toml"
 
-# :: (Any a, Num b, Truthy c, Num d, Num e) => (Char, a, Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int, Int, c, d, Int), Int, Float, Int, e, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float)
+# :: (Num a, Num b, Truthy c, Num d, Num e) => (Char, (Box Char, a), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), (Int, Int, Int, Int, c, d, Int), Int, Float, Int, e, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float, Float)
 ## A new maze, carved from the program's seed, its way out chosen and
 ## its dead ends filled.
 l:n_ew := { (file, world, seed) ->
   m := h:o_ut (mz:n_ew seed, seed)
   data := l:d_ata h:file
-  (md:s_tage file, m, h:f_rom (m, f_irst -1 t_ake mz:y_ou m), h:file md:n_umber "glow", h:p_lace (m, seed, data), (t_ally h:s_ays data) r_eshape 0, "", data, hd:n_one)
+  guide := (f_loat world md:g_et "resource.gold") c_at (h:file md:n_umber "guide") c_at 0.0 0.0 0.0
+  (md:s_tage file, m, h:f_rom (m, f_irst -1 t_ake mz:y_ou m), h:file md:n_umber "glow", h:p_lace (m, seed, data), (t_ally h:s_ays data) r_eshape 0, "", data, hd:n_one, guide)
 }
 ## The key the maze's draws are made with: the seed and the maze's own
 ## shape (every block's steps from the start), so each maze is a new
@@ -124,58 +125,120 @@ h:p_lace := { (m, seed, data) ->
   pos := spots i_ndexOf i
   (0 + pos <= k) * (pos m_in k) s_elect cards
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (a, b, c, d, Int, e, f, g, h) -> Int
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, b, c, d, Int, e, f, g, h, i) -> Int
 ## The finds still to take, a row each: (block, kind).
-l:f_inds := { (_, _, _, _, finds, _, _, _, _) ->
+l:f_inds := { (_, _, _, _, finds, _, _, _, _, _) ->
   at := w_here finds > 0
   o_\ (2 c_at t_ally at) r_eshape at c_at at s_elect finds
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i) => (a, b, c, d, e, f, g, h, i) -> f
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j) => (a, b, c, d, e, f, g, h, i, j) -> f
 ## How many of each kind you have taken.
-l:f_ound := { (_, _, _, _, _, found, _, _, _) -> found }
+l:f_ound := { (_, _, _, _, _, found, _, _, _, _) -> found }
 
 ### Playing
 
-# :: (Any a, Truthy b, Num c, Any d, Any e, Num f, Truthy f) => (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float) -> (Char, Float, Char) -> (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float)
+# :: (Any a, Truthy b, Num c, Any d, Any e, Num f, Truthy f) => (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float, Float) -> (Char, Float, Char) -> (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float, Float)
 ## The state after an event: a key moves or turns you; walking onto a
 ## find takes it. A walking key held walks on through the ticks, at
-## lib/Held's pace (feedback F52).
+## lib/Held's pace (feedback F52). G hires a guide (h:h_ire), who
+## leads you on through the ticks.
 l:s_tep := { s e ->
-  (stage, m, togo, reach, finds, found, said, data, held) := s
+  (stage, m, togo, reach, finds, found, said, data, held, guide) := s
+  "key g" m_atch sm:l_ine e ? h:h_ire s
   e sm:i_s "key" ? h:t_ake (s, m mz:k_ey sm:o_ld e)
   now := held hd:t_ake e
-  kept := (stage, m, togo, reach, finds, found, said, data, now)
-  0 = held hd:d_ue now ? kept
+  kept := (stage, m, togo, reach, finds, found, said, data, now, guide)
+  walked := kept h:w_alkOn (held, now)
+  n_ot e sm:i_s "tick" ? walked
+  walked h:l_ed f_loat sm:m_illis e
+}
+## The state after a hold went on from before to now: a step for the
+## held key when one more came due.
+h:w_alkOn := { kept (before, now) ->
+  (_, m, _, _, _, _, _, _, _, _) := kept
+  0 = before hd:d_ue now ? kept
   h:t_ake (kept, m mz:k_ey sm:o_ld hd:k_ey now)
+}
+
+### A guide (docs/plan.md D79)
+
+## The guide's numbers: the gold you carry (the world's
+## resource.gold), the guide's price (maze.toml's guide), 1 once hired,
+## the milliseconds since, and the steps taken; and its pace, a step (a
+## key: a turn, or a step ahead or back) every so many milliseconds.
+h:pace := 300.0
+## The state after G: the guide hired where you carry its price, and
+## said; else said why not, or that it leads already (each said again
+## otherwise when G is pressed again, so that every press is answered).
+h:h_ire := { s ->
+  (stage, m, togo, reach, finds, found, said, data, held, guide) := s
+  gold := f_loor f_irst guide
+  price := f_loor 2 s_elect guide
+  0.0 < 3 s_elect guide ? (stage, m, togo, reach, finds, found, said h:o_r ("Your guide is leading you already.", "Your guide leads on, to the way out."), data, held, guide)
+  gold < price ? (stage, m, togo, reach, finds, found, said h:o_r (@ f_ormat< "A guide costs {price} gold; you carry {gold}.", @ f_ormat< "You carry only {gold} gold; a guide costs {price}."), data, held, guide)
+  (stage, m, togo, reach, finds, found, @ f_ormat< "A guide leads you to the way out, for {price} gold.", data, held, (2 t_ake guide) c_at 1.0 0.0 0.0)
+}
+## Words to say after said: the first, or the second where the first
+## was just said.
+h:o_r := { said (one, two) -> said m_atch one ? two; one }
+## The state after a tick of ms milliseconds: a guide hired takes a
+## step when one is due, the first of the shortest way out (l:w_ay).
+h:l_ed := { s ms ->
+  (stage, m, togo, reach, finds, found, said, data, held, guide) := s
+  0.0 = 3 s_elect guide ? s
+  t := ms + 4 s_elect guide
+  due := (f_loat f_loor t / h:pace) > 5 s_elect guide
+  next := (stage, m, togo, reach, finds, found, said, data, held, (3 t_ake guide) c_at t c_at (5 s_elect guide) + f_loat due)
+  n_ot due ? next
+  keys := l:w_ay (next, l:o_ut next)
+  0 = t_ally keys ? next
+  h:t_ake (next, m mz:k_ey sm:o_ld sm:p_arse d_isclose f_irst keys)
+}
+## The guide's line at the foot of the picture, when nothing was just
+## said: that it leads you, or its offer.
+h:g_uideLine := { (said, guide) ->
+  0 < t_ally said ? ""
+  0.0 < 3 s_elect guide ? "A guide leads you to the way out."
+  @ f_ormat< "G: hire a guide to the way out, {f_loor 2 s_elect guide} gold."
+}
+## The guide's words in the caption.
+h:g_uideSays := { guide ->
+  0.0 < 3 s_elect guide ? "A guide leads you. "
+  @ f_ormat< "G: a guide, {f_loor 2 s_elect guide} gold. "
 }
 ## The state with the maze moved to m2: on a new block, its find taken
 ## (said, counted, gone; a monster drives you back where you were).
 h:t_ake := { (s, m2) ->
-  (stage, m, togo, reach, finds, found, said, data, held) := s
+  (stage, m, togo, reach, finds, found, said, data, held, guide) := s
   (G, at, f, n, seen, mp, goal) := m2
   was := 3 s_elect mz:y_ou m
-  at = was ? (stage, m2, togo, reach, finds, found, said, data, held)
+  at = was ? (stage, m2, togo, reach, finds, found, said, data, held, guide)
   k := at s_elect finds
-  k = 0 ? (stage, m2, togo, reach, finds, found, "", data, held)
+  k = 0 ? (stage, m2, togo, reach, finds, found, "", data, held, guide)
   left := finds * 0 + (r_ange t_ally finds) != at
   more := found + 0 + (r_ange t_ally found) = k
-  1 = k s_elect h:b_acks data ? (stage, (G, was, f, n, seen, mp, goal), togo, reach, left, more, d_isclose k s_elect h:s_ays data, data, held)
-  (stage, m2, togo, reach, left, more, d_isclose k s_elect h:s_ays data, data, held)
+  1 = k s_elect h:b_acks data ? (stage, (G, was, f, n, seen, mp, goal), togo, reach, left, more, d_isclose k s_elect h:s_ays data, data, held, guide)
+  (stage, m2, togo, reach, left, more, d_isclose k s_elect h:s_ays data, data, held, guide)
 }
 # :: Any a => a -> Box Char
 ## The events it takes.
-l:l_egal := { s -> "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key m" "tick S" "choose A N" }
-# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n) => (a, (b, c, d, e, f, g, c), h, i, j, k, l, m, n) -> Int
-## Won on the way out; playing until then.
-l:s_tatus := { (_, m, _, _, _, _, _, _, _) -> 0 < mz:s_tatus m ? md:won; md:playing }
+l:l_egal := { s -> "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key m" "key g" "tick S" "choose A N" }
+# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n) => (a, (b, c, d, e, f, g, c), h, i, j, k, l, m, n, Float) -> Int
+## Won on the way out, or passed there when a guide led you; playing
+## until then.
+l:s_tatus := { (_, m, _, _, _, _, _, _, _, guide) ->
+  0 = mz:s_tatus m ? md:playing
+  0.0 < 3 s_elect guide ? md:passed
+  md:won
+}
 
 ### What it shows
 
-# :: (Any a, Any b, Any c, Any d, Num e, Any f, Any g, Any h, Any i, Any j) => (a, (b, Int, Int, Int, c, d, Int), e, Float, f, g, h, i, j) -> Float
+# :: (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Int, Int, Int, Int, b, c, Int), d, Float, Int, e, Char, (f, g, h, i, j, Box Char, Box Char), k, Float) -> Float
 ## How bright the light is where you stand, as the glow's opacity: from
 ## 0 at the glow's reach (steps from the way out) or farther, to 0.8 on
 ## the way out, in hundredths.
-l:g_low := { (_, m, togo, reach, _, _, _, _, _) ->
+l:g_low := { (_, m, togo, reach, _, _, _, _, _, _) ->
   near := 0.0 m_ax 1.0 m_in (reach - f_loat (3 s_elect mz:y_ou m) s_elect togo) / reach
   (f_loat f_loor 0.5 + 80.0 * near) / 100.0
 }
@@ -260,36 +323,41 @@ h:o_ver := { (svg, more) ->
 }
 ## A picture with more drawn over all of it, at its end.
 h:t_op := { (svg, more) -> (-6 d_rop svg) c_at more c_at -6 t_ake svg }
-# :: (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Int, Int, Int, Int, b, c, Int), d, Float, Int, e, Char, (f, g, h, i, j, Box Char, Box Char), k) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Truthy b, Num c, Num d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Int, Int, Int, Int, b, c, Int), d, Float, Int, e, Char, (f, g, h, i, j, Box Char, Box Char), k, Float) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the maze's own picture with the finds ahead and the
 ## glow over it, the finds on the mini map, and how far you have come
 ## and what you have just found.
 l:v_iew := { s ->
-  (stage, m, _, _, finds, _, said, data, _) := s
-  svg := h:t_op (h:o_ver (mz:d_raw m, (h:a_head (m, finds, data)) c_at h:g_lowSvg l:g_low s), (h:m_arks (m, finds, data)) c_at h:s_aid said)
-  vw:d_ark vw:d_rawn (stage, svg, @ f_ormat< "The gate maze. Steps {f_irst mz:y_ou m}. {h:n_ews said}W S: walk, A D: turn, M: map.")
+  (stage, m, _, _, finds, _, said, data, _, guide) := s
+  svg := h:t_op (h:o_ver (mz:d_raw m, (h:a_head (m, finds, data)) c_at h:g_lowSvg l:g_low s), (h:m_arks (m, finds, data)) c_at (h:s_aid said) c_at h:d_rawnGuide h:g_uideLine (said, guide))
+  vw:d_ark vw:d_rawn (stage, svg, @ f_ormat< "The gate maze. Steps {f_irst mz:y_ou m}. {h:n_ews said}{h:g_uideSays guide}W S: walk, A D: turn, M: map.")
 }
 ## What was just found, written at the foot of the picture (nothing when
 ## nothing was).
 h:s_aid := { said -> 0 = t_ally said ? ""; d_isclose (20.0, 540.0, 22.0) sv:w_ords said }
+## The guide's line drawn, smaller (nothing when there is none).
+h:d_rawnGuide := { line ->
+  0 = t_ally line ? ""
+  "<text class=\"guide\" x=\"20\" y=\"540\" font-size=\"18\" fill=\"#f2c14e\">" c_at line c_at "</text>"
+}
 ## What was just said, and a space after, or nothing.
 h:n_ews := { said -> 0 = t_ally said ? ""; said c_at " " }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j) => (a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i, j) -> Int
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i, j, k) -> Int
 ## The steps from where you are to the way out (every block flooded
 ## from you: a solver), and the longest walk from there.
-l:l_engths := { (_, m, _, _, _, _, _, _, _) ->
+l:l_engths := { (_, m, _, _, _, _, _, _, _, _) ->
   d := r_avel mz:d_istances m
   ((f_irst -1 t_ake mz:y_ou m) s_elect d) c_at 'm_ax r_/ d
 }
-# :: (Any a, Any b, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l) => (a, (b, c, c, c, d, e, c), f, g, h, i, j, k, l) -> c
+# :: (Any a, Truthy b, Num c, Any d, Any e, Num f, Truthy f) => (a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float, Float) -> Int
 ## The way out's block.
-l:o_ut := { (_, m, _, _, _, _, _, _, _) -> f_irst -1 t_ake mz:y_ou m }
-# :: (Any a, Truthy b, Num c, Any d, Any e, Any f, Any g, Any h, Any i, Any j) => ((a, (Int, Int, Int, Int, b, c, Int), d, e, f, g, h, i, j), Int) -> Box Char
+l:o_ut := { (_, m, _, _, _, _, _, _, _, _) -> f_irst -1 t_ake mz:y_ou m }
+# :: (Any a, Truthy b, Num c, Any d, Any e, Num f, Truthy f) => ((a, (Int, Int, Int, Int, b, c, Int), d, e, Int, f, Char, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), Float, Float), Int) -> Box Char
 ## The keys that walk from where you are to the block to (a solver:
 ## every block flooded from it, each step to a neighbor one nearer):
 ## ahead W, back S, a turn first (A or D) to go sideways.
 l:w_ay := { (s, to) ->
-  (_, m, _, _, _, _, _, _, _) := s
+  (_, m, _, _, _, _, _, _, _, _) := s
   y := mz:y_ou m
   h:w_alk (h:f_rom (m, to), 2 s_elect s_hape mz:g_rid m, 3 s_elect y, 2 s_elect y, 0 t_ake e_nclose "")
 }
@@ -322,12 +390,16 @@ h:b_ring := { (k, found, data, changes, rewards) ->
   ("resource." st:p_refix? name) | "gear." st:p_refix? name ? h:b_ring (k + 1, found, data, changes, rewards md:a_dd (name, n * amount))
   h:b_ring (k + 1, found, data, changes md:s_et (name, amount), rewards)
 }
-# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Any p, Any q) => (a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o, p), q) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Any b, Eq c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Any p, Any q) => (a, (b, c, d, e, f, g, c), h, i, j, Int, k, (l, Box Char, Int, m, n, o, p), q, Float) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: the maze is known walked, and it brings experience, and
-## what was found in it comes out with you.
+## what was found in it comes out with you. Led out by a guide, it is
+## passed (md:p_ass): the guide's price is paid from the gold you carry,
+## and nothing is brought.
 l:o_utcome := { s ->
-  n_ot md:won = l:s_tatus s ? (md:left, md:nothing, md:nothing)
-  (_, _, _, _, _, found, _, data, _) := s
+  status := l:s_tatus s
+  (status != md:won) & status != md:passed ? (md:left, md:nothing, md:nothing)
+  (_, _, _, _, _, found, _, data, _, guide) := s
   (changes, rewards) := h:b_ring (1, found, data, md:nothing md:s_et ("fact.maze-walked", 1), md:nothing md:s_et ("resource.xp", 20))
-  (md:won, changes, rewards)
+  status = md:won ? (md:won, changes, rewards)
+  md:p_ass (md:won, changes md:s_et ("resource.gold", f_loor (f_irst guide) - 2 s_elect guide), rewards)
 }

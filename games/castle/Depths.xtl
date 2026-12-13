@@ -14,7 +14,9 @@
 ##
 ## The state is (stage, the dungeon's own state, the gear carried:
 ## armor, health kits, revives, free towers, free creeps; the walking
-## key held: lib/Held).
+## key held: lib/Held; the bribe: the gold you carry, the monsters'
+## price, 1 once paid, and what G last said, until the next step: 0
+## nothing, else its number in h:w_ords).
 ## Import: "dp:" u_se< "Depths"
 
 "cr:" u_se< "Crawl"
@@ -40,33 +42,73 @@ h:found := "You pick up armor, worn in the next siege. " "You pick up a health k
 l:mode := "dungeon"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step; held, you walk on. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nLetters are monsters (r a rat, g a goblin); symbols are things to pick up: ! heals, $ is gold.\n[ is armor, % a health kit, * a revive: gear for the next siege, brought out when you find the way out.\n^ is a free tower in your next defense, ~ a free creep in your next siege.\nEsc or the Map button leaves it."
+l:help := "The dungeon: find the way out (>).\nW A S D or the arrows: a step; held, you walk on. Walk into a monster to fight it.\nPick up what heals and what is gold; the gold comes out with you.\nLetters are monsters (r a rat, g a goblin); symbols are things to pick up: ! heals, $ is gold.\n[ is armor, % a health kit, * a revive: gear for the next siege, brought out when you find the way out.\n^ is a free tower in your next defense, ~ a free creep in your next siege.\nG: bribe the monsters to stand aside; paid from your gold once you are out, and the dungeon is passed, not won.\nEsc or the Map button leaves it."
 
-# :: (Any a, Any b, Num c, Num d, Num e) => (Char, a, b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float, Float)
-## A new dungeon, from the program's seed, no gear carried.
-l:n_ew := { (file, world, seed) -> (md:s_tage file, cr:n_ew seed, 0.0 0.0 0.0 0.0 0.0, hd:n_one) }
+# :: (Num a, Any b, Num c, Num d, Num e) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), (Float, d, e, Char, Int), Float, Float, Float)
+## A new dungeon, from the program's seed, no gear carried, the bribe
+## not paid.
+l:n_ew := { (file, world, seed) -> (md:s_tage file, cr:n_ew seed, 0.0 0.0 0.0 0.0 0.0, hd:n_one, (f_loat world md:g_et "resource.gold") c_at ("dungeon.toml" md:n_umber "bribe") c_at 0.0 0.0) }
 ## The step a key asks for (row, column), or none.
 h:w_ay := { e ->
   k := ("UP" "DOWN" "LEFT" "RIGHT" "w" "s" "a" "d") i_ndexOf e_nclose sm:o_ld e
   f_loat ((1 + (k - 1) m_od 4) s_elect 4 2 r_eshape -1 0 1 0 0 -1 0 1) * k <= 8
 }
-# :: (Any a, Num b) => (a, (Float, Int, b, Char, Int), Float, Float) -> (Char, Float, Char) -> (a, (Float, Int, b, Char, Int), Float, Float)
+# :: (Any a, Num b) => (a, (Float, Int, b, Char, Int), Float, Float, Float) -> (Char, Float, Char) -> (a, (Float, Int, b, Char, Int), Float, Float, Float)
 ## The state after an event: a key is a turn (you, then the monsters),
-## then the gear where you stand is picked up.
-l:s_tep := { (stage, c, carried, held) e ->
-  e sm:i_s "key" ? (stage, c, carried, held) h:w_alk e
+## then the gear where you stand is picked up. G bribes the monsters
+## (h:b_ribe).
+l:s_tep := { (stage, c, carried, held, bribe) e ->
+  "key g" m_atch sm:l_ine e ? h:b_ribe (stage, c, carried, held, bribe)
+  e sm:i_s "key" ? (stage, c, carried, held, bribe) h:w_alk e
   now := held hd:t_ake e
-  0 = held hd:d_ue now ? (stage, c, carried, now)
-  (stage, c, carried, now) h:w_alk hd:k_ey now
+  0 = held hd:d_ue now ? (stage, c, carried, now, bribe)
+  (stage, c, carried, now, bribe) h:w_alk hd:k_ey now
+}
+
+### A bribe (docs/plan.md D79)
+
+## The state after G: where you carry the monsters' price, they take it
+## and stand aside (gone from the dungeon), and it is said; else why not,
+## or that they are paid already (each said again otherwise when G is
+## pressed again, so that every press is answered). Not once the
+## dungeon is over.
+h:b_ribe := { (stage, c, carried, held, bribe) ->
+  (W, g, n, said, lv) := c
+  0 < cr:s_tatus c ? (stage, c, carried, held, bribe)
+  word := 4 s_elect bribe
+  0.0 < 3 s_elect bribe ? (stage, c, carried, held, bribe) h:s_aying (1 + word = 3.0) s_elect 3.0 4.0
+  (f_irst bribe) < 2 s_elect bribe ? (stage, c, carried, held, bribe) h:s_aying (1 + word = 1.0) s_elect 1.0 2.0
+  them := w_here (ec:a_live W) & (0 = h:p_layer W) & 0 < h:a_tk W
+  ((stage, (W ec:d_espawn them, g, n, said, lv), carried, held, (2 t_ake bribe) c_at 1.0 0.0)) h:s_aying 5.0
+}
+## The state with G's word k said: in the caption and under the map.
+h:s_aying := { (stage, c, carried, held, bribe) k ->
+  (W, g, n, _, lv) := c
+  (stage, (W, g, n, d_isclose (f_loor k) s_elect h:w_ords bribe, lv), carried, held, (3 t_ake bribe) c_at k)
+}
+## What G says, by its number: too little gold (twice, in other words),
+## paid already (twice), and paid now.
+h:w_ords := { bribe ->
+  gold := f_loor f_irst bribe
+  price := f_loor 2 s_elect bribe
+  (e_nclose @ f_ormat< "The monsters want {price} gold; you carry {gold}.") c_at (e_nclose @ f_ormat< "You carry only {gold} gold; the monsters want {price}.") c_at "The monsters are paid already." "Paid, the monsters keep out of your way." c_at e_nclose @ f_ormat< "The monsters take {price} gold and stand aside: the way out is yours."
+}
+## The bribe's line under the map: what G just said, that it is paid,
+## or its offer.
+h:b_ribeLine := { bribe ->
+  word := f_loor 4 s_elect bribe
+  word > 0 ? d_isclose word s_elect h:w_ords bribe
+  0.0 < 3 s_elect bribe ? "The monsters are paid: they stand aside."
+  @ f_ormat< "G: bribe the monsters to stand aside, {f_loor 2 s_elect bribe} gold."
 }
 ## The state after a key: a step a turn, the gear where you stand
 ## picked up; not once the dungeon is over, nor for a key that is no
 ## step.
-h:w_alk := { (stage, c, carried, held) e ->
-  0 < cr:s_tatus c ? (stage, c, carried, held)
-  0.0 = '+ r_/ a_bs h:w_ay e ? (stage, c, carried, held)
+h:w_alk := { (stage, c, carried, held, bribe) e ->
+  0 < cr:s_tatus c ? (stage, c, carried, held, bribe)
+  0.0 = '+ r_/ a_bs h:w_ay e ? (stage, c, carried, held, bribe)
   (moved, got) := h:p_ickUp c cr:t_urn h:w_ay e
-  (stage, moved, carried + got, held)
+  (stage, moved, carried + got, held, (3 t_ake bribe) c_at 0.0)
 }
 ## The gear where you stand picked up: (the dungeon's state with it gone
 ## and what was found said, how many of each kind were picked up).
@@ -81,44 +123,55 @@ h:p_ickUp := { c ->
   ((W ec:d_espawn w_here k m_ember? gear, g, n, m c_at t:j_oin (got > 0.0) r_eplicate h:found, lv), got)
 }
 ## The dungeon's picture with a band under it saying the gear carried
-## (armor, kits, revives, free towers, free creeps): its frame made
-## taller by the band. A
+## (armor, kits, revives, free towers, free creeps) and the bribe's
+## line: its frame made taller by the band. A
 ## picture not drawn as Crawl.xtl draws it at the pin is left as it is.
-h:b_and := { svg (a, kits, r, t, c) ->
+h:b_and := { svg (a, kits, r, t, c, line) ->
   frame := "viewBox=\"0 0 2500 1000 \" width=\"1000\" height=\"400\""
   at := frame vw:f_ind svg
   0 = t_ally at ? svg
-  taller := "viewBox=\"0 0 2500 1080 \" width=\"1000\" height=\"432\""
-  band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"80\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"38\" fill=\"#e9ecef\">Gear for the next siege: armor {a} ([), health kits {kits} (%), revives {r} (*), free towers {t} (^), free creeps {c} (~)</text>"
+  taller := "viewBox=\"0 0 2500 1140 \" width=\"1000\" height=\"456\""
+  band := @ f_ormat< "<rect x=\"0\" y=\"1000\" width=\"2500\" height=\"140\" fill=\"#0b0b14\"/><text x=\"20\" y=\"1060\" font-size=\"38\" fill=\"#e9ecef\">Gear for the next siege: armor {a} ([), health kits {kits} (%), revives {r} (*), free towers {t} (^), free creeps {c} (~)</text><text class=\"bribe\" x=\"20\" y=\"1118\" font-size=\"34\" fill=\"#f2c14e\">{line}</text>"
   (((f_irst at) - 1) t_ake svg) c_at taller c_at (-6 d_rop ((f_irst at) + (t_ally frame) - 1) d_rop svg) c_at band c_at "</svg>"
 }
-# :: (Any a, Any b, Any c, Any d) => (a, b, c, d) -> c
+# :: (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, e) -> c
 ## The gear carried: armor, health kits, revives, free towers, free
 ## creeps.
-l:g_ear := { (_, _, carried, _) -> carried }
+l:g_ear := { (_, _, carried, _, _) -> carried }
 # :: Any a => a -> Box Char
 ## The events it takes.
-l:l_egal := { s -> "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "tick S" "choose A N" }
-# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h) => (a, (b, c, d, e, f), g, h) -> Int
-## Won on the way out; lost when beaten; playing until then.
-l:s_tatus := { (_, c, _, _) -> 1 = cr:s_tatus c ? md:won; 2 = cr:s_tatus c ? md:lost; md:playing }
-# :: (Any a, Num b, Any c) => (a, (Float, Int, Int, Char, Int), b, c) -> (a, Box Char, Box Char, Float, Char)
+l:l_egal := { s -> "key w" "key s" "key a" "key d" "key up" "key down" "key left" "key right" "key g" "tick S" "choose A N" }
+# :: (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h) => (a, (b, c, d, e, f), g, h, Float) -> Int
+## Won on the way out, passed there when the monsters were bribed; lost
+## when beaten; playing until then.
+l:s_tatus := { (_, c, _, _, bribe) ->
+  2 = cr:s_tatus c ? md:lost
+  1 != cr:s_tatus c ? md:playing
+  0.0 < 3 s_elect bribe ? md:passed
+  md:won
+}
+# :: (Any a, Num b, Any c) => (a, (Float, Int, Int, Char, Int), b, c, Float) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the dungeon's own picture, and how you stand, the gear
 ## carried and what just happened.
-l:v_iew := { (stage, c, carried, _) ->
+l:v_iew := { (stage, c, carried, _, bribe) ->
   (_, _, _, said, _) := c
   y := cr:y_ou c
   (a, kits, r, t, k) := (f_loor f_irst carried, f_loor 2 s_elect carried, f_loor 3 s_elect carried, f_loor 4 s_elect carried, f_loor 5 s_elect carried)
-  vw:d_ark vw:d_rawn (stage, (cr:d_raw c) h:b_and (a, kits, r, t, k), (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. Gear: armor {a}, health kits {kits}, revives {r}, free towers {t}, free creeps {k}. ") c_at said)
+  vw:d_ark vw:d_rawn (stage, (cr:d_raw c) h:b_and (a, kits, r, t, k, h:b_ribeLine bribe), (@ f_ormat< "The dungeon. Health {f_irst y}, gold {2 s_elect y}, turns {3 s_elect y}. Gear: armor {a}, health kits {kits}, revives {r}, free towers {t}, free creeps {k}. ") c_at said)
 }
-# :: (Any a, Num b, Any c, Any d, Any e) => (a, (b, Int, Int, c, d), Float, e) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num b, Any c, Any d, Any e) => (a, (b, Int, Int, c, d), Float, e, Float) -> (Int, (Box Char, Int), (Box Char, Int))
 ## Out of it: the gold found comes with you, and experience, and the
 ## gear picked up (added to what the world holds; a kind none of which
-## was found is not named); beaten, nothing does.
+## was found is not named); beaten, nothing does. Out with the
+## monsters bribed, it is passed (md:p_ass): their price is paid from
+## the gold you carry, and nothing is brought.
 l:o_utcome := { s ->
-  (_, c, carried, _) := s
-  n_ot md:won = l:s_tatus s ? (l:s_tatus s, md:nothing, md:nothing)
+  (_, c, carried, _, bribe) := s
+  status := l:s_tatus s
+  (status != md:won) & status != md:passed ? (status, md:nothing, md:nothing)
   some := w_here carried > 0.0
   rewards := ((some s_elect h:names, f_loor some s_elect carried) md:m_erge md:nothing) md:s_et ("resource.gold", 2 s_elect cr:y_ou c)
-  (md:won, md:nothing md:s_et ("fact.dungeon-cleared", 1), rewards md:s_et ("resource.xp", 25))
+  changes := md:nothing md:s_et ("fact.dungeon-cleared", 1)
+  status = md:won ? (md:won, changes, rewards md:s_et ("resource.xp", 25))
+  md:p_ass (md:won, changes md:s_et ("resource.gold", f_loor (f_irst bribe) - 2 s_elect bribe), rewards md:s_et ("resource.xp", 25))
 }

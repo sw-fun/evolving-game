@@ -48,15 +48,15 @@ key w
 coins shield helm rat tower-token creep-token
 fixtures/bad-maze-shape.toml: find shape: dragon is not one of coins shield helm rat tower-token creep-token
 1
-The gate maze. Steps 36. A tower-wright's token: a free tower in your next defense. W S: walk, A D: turn, M: map.
-The gate maze. Steps 50. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
-The gate maze. Steps 68. A helm under the cobwebs: yours now. W S: walk, A D: turn, M: map.
-The gate maze. Steps 86. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
-The gate maze. Steps 114. A purse in the dust: 15 gold. W S: walk, A D: turn, M: map.
-The gate maze. Steps 128. A shield on a hook: yours now. W S: walk, A D: turn, M: map.
-The gate maze. Steps 142. A giant rat! You beat it off and fall back a step (5 experience). W S: walk, A D: turn, M: map.
-The gate maze. Steps 163. A giant rat! You beat it off and fall back a step (5 experience). W S: walk, A D: turn, M: map.
-The gate maze. Steps 178. A recruiter's token: a free creep in your next siege. W S: walk, A D: turn, M: map.
+The gate maze. Steps 36. A tower-wright's token: a free tower in your next defense. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 50. A purse in the dust: 15 gold. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 68. A helm under the cobwebs: yours now. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 86. A purse in the dust: 15 gold. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 114. A purse in the dust: 15 gold. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 128. A shield on a hook: yours now. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 142. A giant rat! You beat it off and fall back a step (5 experience). G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 163. A giant rat! You beat it off and fall back a step (5 experience). G: a guide, 40 gold. W S: walk, A D: turn, M: map.
+The gate maze. Steps 178. A recruiter's token: a free creep in your next siege. G: a guide, 40 gold. W S: walk, A D: turn, M: map.
 29
 3 1 1 2 1 1
 outcome: won

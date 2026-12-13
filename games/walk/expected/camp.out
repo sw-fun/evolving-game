@@ -6,7 +6,7 @@
 16.5 8.5 -1.0 -1.0
 22.5 4.5 -1.0 -1.0
 27.5 5.5 -1.0 -1.0
-Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. G: bribe the towers' crews to hold their fire, 45 gold. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
  4.5 1.5   -1.0   -1.0
  8.5 3.5   -1.0   -1.0
 12.5 6.5 4500.0 7500.0
@@ -22,10 +22,10 @@ Row 1, column 14, facing north. Health 7 of 8. You are there.
 7 8 won
 4 6 won
 2 4 won
-Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate. Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate.
+Row 22, column 14, facing north. Health 8 of 8. Towers rise as you near the wall: keep out of their reach. G: bribe the towers' crews to hold their fire, 45 gold. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate. Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate.
 1.0 8.0
 playing
-Row 7, column 14, facing north. Health 1 of 8. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate. Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate.
+Row 7, column 14, facing north. Health 1 of 8. Towers rise as you near the wall: keep out of their reach. G: bribe the towers' crews to hold their fire, 45 gold. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate. Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate.
 playing
 Row 7, column 14, facing north. Shot down: the attack is lost. Enter or click: try again; B or Esc: back to the map.
 1
@@ -42,14 +42,14 @@ lost
 22.5 4.5 -1.0 -1.0
 27.5 5.5 -1.0 -1.0
 playing
-Row 22, column 14, facing north. Health 6 of 6. Towers rise as you near the wall: keep out of their reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 22, column 14, facing north. Health 6 of 6. Towers rise as you near the wall: keep out of their reach. G: bribe the towers' crews to hold their fire, 45 gold. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
 1
 0 0 6
 1 1 6
 2 2 6
 2 0 7
-Row 12, column 14, facing north. Health 8 of 8. A tower is rising: it shoots when it is up. Keep moving, out of its reach. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
-Row 3, column 14, facing north. Hit! Health 7 of 8. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 12, column 14, facing north. Health 8 of 8. A tower is rising: it shoots when it is up. Keep moving, out of its reach. G: bribe the towers' crews to hold their fire, 45 gold. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
+Row 3, column 14, facing north. Hit! Health 7 of 8. G: bribe the towers' crews to hold their fire, 45 gold. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the gate.
 8
 <g class="hurt"><rect width="1048" height="627" fill="none" stroke="#e63946" stroke-width="48" stroke-opacity="0.321"/><rect width="1048" height="627" fill="none" stroke="#e63946" stroke-width="16" stroke-opacity="0.688"/></g>, red words 1
 no frame, red words 0

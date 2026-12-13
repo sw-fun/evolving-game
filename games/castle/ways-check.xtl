@@ -1,0 +1,142 @@
+#!/usr/bin/env xetal
+## The ways bought through the gate maze, the dungeon and the winter
+## camp, proved (docs/plan.md D79, feedback F70: a level that cannot be
+## beaten can be passed for gold). Each is offered where it is used, G
+## its key, its price data (maze.toml's guide, dungeon.toml's bribe,
+## camp.toml's bribe), and paid from the gold you carry (the world's
+## resource.gold) only when it has brought you through: the place is
+## then passed (lib/Mode's md:p_ass), what it changes kept (the gold
+## paid among it), what it would bring gone. Too little gold, G says
+## so, and says it again otherwise when pressed again.
+"dp:" u_se< "Depths"
+"ec:" u_se< "Ecs"
+"md:" u_se< "Mode"
+"rm:" u_se< "Roaming"
+"sm:" u_se< "Sim"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+"wr:" u_se< "Warren"
+
+file := "castle.toml"
+## The dungeon's world as Crawl.xtl writes it.
+"u" ec:c_omponents< "pos:2 hp atk kind chase heal gold player goal"
+## A world carrying so much gold.
+u:p_urse := { n -> md:nothing md:s_et ("resource.gold", n) }
+## How an outcome ended, what it changes and what it brings.
+u:s_ay := { (status, changes, rewards) ->
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+  t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
+}
+## The texts drawn in a picture, those with the class given.
+u:d_rawn := { (svg, class) ->
+  at := ("<text class=\"" c_at class c_at "\"") vw:f_ind svg
+  0 = t_ally at ? ""
+  rest := (f_irst at) d_rop svg
+  inner := (f_irst ">" vw:f_ind rest) d_rop rest
+  (-1 + f_irst "</text>" vw:f_ind inner) t_ake inner
+}
+
+### The gate maze: a guide
+
+## The maze's state after events, given as lines.
+u:m_aze := { (lines, s) -> (_, last) := 'wr:l_egal 'wr:s_tatus 'wr:s_tep md:r_esult (lines, s); last }
+maze := wr:n_ew (file, u:p_urse 100, 9)
+# The offer, in the caption and at the foot of the picture.
+vw:c_aption wr:v_iew maze
+u:d_rawn (vw:p_icture wr:v_iew maze, "guide")
+# G hires the guide: it leads you, a step every 0.3 s, by the shortest
+# way (wr:l_engths: so many steps from where you stand).
+hired := u:m_aze (e_nclose "key g", maze)
+vw:c_aption wr:v_iew hired
+u:d_rawn (vw:p_icture wr:v_iew u:m_aze (20 r_eshape e_nclose "tick 100", hired), "guide")
+# G again says it leads already, and again otherwise.
+again := u:m_aze (e_nclose "key g", hired)
+vw:c_aption wr:v_iew again
+vw:c_aption wr:v_iew u:m_aze (e_nclose "key g", again)
+# Ticks alone bring you out: the maze passed, the 40 gold paid, the
+# finds and the experience not brought.
+f_irst wr:l_engths maze
+led := u:m_aze (200 r_eshape e_nclose "tick 100", hired)
+md:s_tatusName wr:s_tatus led
+_ := u:s_ay wr:o_utcome led
+# Left before the way out, nothing is paid.
+_ := u:s_ay wr:o_utcome u:m_aze (5 r_eshape e_nclose "tick 100", hired)
+# Walked out alone, the maze is won as it was, nothing paid.
+_ := u:s_ay wr:o_utcome u:m_aze (wr:w_ay (maze, wr:o_ut maze), maze)
+# Too little gold: G says so, and again otherwise; no guide comes.
+poor := wr:n_ew (file, u:p_urse 10, 9)
+once := u:m_aze (e_nclose "key g", poor)
+vw:c_aption wr:v_iew once
+twice := u:m_aze (e_nclose "key g", once)
+vw:c_aption wr:v_iew twice
+md:s_tatusName wr:s_tatus u:m_aze (200 r_eshape e_nclose "tick 100", twice)
+
+### The dungeon: the monsters bribed
+
+## The dungeon's state after events, given as lines.
+u:d_ungeon := { (lines, s) -> (_, last) := 'dp:l_egal 'dp:s_tatus 'dp:s_tep md:r_esult (lines, s); last }
+## The dungeon's world in a state.
+u:t_able := { (_, (W, _, _, _, _), _, _, _) -> W }
+## How many monsters are left (living, not you, with an attack).
+u:m_onsters := { s ->
+  W := u:t_able s
+  t_ally w_here (ec:a_live W) & (0 = u:p_layer W) & 0 < u:a_tk W
+}
+## A state with you set down at a point (row, column).
+u:p_ut := { (stage, (W, g, n, m, lv), gear, held, bribe) p -> (stage, (W u:s_etPos (f_irst w_here 0 < u:p_layer W, p), g, n, m, lv), gear, held, bribe) }
+deep := dp:n_ew (file, u:p_urse 100, 1)
+u:m_onsters deep
+vw:c_aption dp:v_iew deep
+u:d_rawn (vw:p_icture dp:v_iew deep, "bribe")
+# G pays them to stand aside: they are gone, and the caption says why.
+bribed := u:d_ungeon (e_nclose "key g", deep)
+u:m_onsters bribed
+vw:c_aption dp:v_iew bribed
+u:d_rawn (vw:p_icture dp:v_iew bribed, "bribe")
+vw:c_aption dp:v_iew u:d_ungeon (e_nclose "key g", bribed)
+# Out of the way out (set down beside it, a step right): the dungeon
+# passed, 50 gold paid, the gold and gear found not brought.
+W := u:t_able bribed
+goal := f_irst w_here 0 < u:g_oal W
+out := u:d_ungeon (e_nclose "key d", bribed u:p_ut (goal s_elect u:p_os W) - 0.0 1.0)
+md:s_tatusName dp:s_tatus out
+_ := u:s_ay dp:o_utcome out
+# Too little gold: the monsters stay, and G says so twice otherwise.
+broke := dp:n_ew (file, u:p_urse 10, 1)
+first := u:d_ungeon (e_nclose "key g", broke)
+u:m_onsters first
+vw:c_aption dp:v_iew first
+u:d_rawn (vw:p_icture dp:v_iew u:d_ungeon (e_nclose "key g", first), "bribe")
+
+### The winter camp: the towers' crews bribed
+
+camp := "../walk/camp.toml"
+## The camp's state after events, given as lines.
+u:c_amp := { (lines, s) -> (_, last) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, s); last }
+## W held n ticks of 0.05 s.
+u:w_alk := { n -> (e_nclose "choose 2 87") c_at (n r_eshape e_nclose "tick 0.05") c_at e_nclose "choose 3 87" }
+## Your health and the most you have.
+u:h_ealth := { (_, _, _, (_, _, (_, g))) -> 5 6 s_elect g }
+tents := rm:n_ew (camp, (u:p_urse 100) md:s_et ("session.level", 4), 1)
+(e_nclose "key g") m_ember? rm:l_egal tents
+vw:c_aption rm:v_iew tents
+# Walking up the road on Hard unbribed, you are hit.
+u:h_ealth u:c_amp (u:w_alk 200, tents)
+# G pays the crews: no tower rises nor shoots; walking up the road you
+# come to the gate whole, the camp passed, 45 gold paid.
+paid := u:c_amp (e_nclose "key g", tents)
+vw:c_aption rm:v_iew paid
+vw:c_aption rm:v_iew u:c_amp (e_nclose "key g", paid)
+through := u:c_amp (u:w_alk 200, paid)
+u:h_ealth through
+md:s_tatusName rm:s_tatus through
+_ := u:s_ay rm:o_utcome through
+# Too little gold: G says so, and again otherwise.
+cold := rm:n_ew (camp, u:p_urse 10, 1)
+asked := u:c_amp (e_nclose "key g", cold)
+vw:c_aption rm:v_iew asked
+vw:c_aption rm:v_iew u:c_amp (e_nclose "key g", asked)
+# The battlefield on foot has no towers, so no bribe is offered.
+(e_nclose "key g") m_ember? rm:l_egal rm:n_ew ("../walk/roam.toml", u:p_urse 100, 1)

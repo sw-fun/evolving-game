@@ -2238,6 +2238,21 @@ defaults drawn from the repositories above.
   four, no deed for the long bridge passed), `chase-check.xtl` (the
   potion keeps you alive on Impossible; the run passes, no experience;
   P with none says so), `market-check.xtl` and the browser test.
+  The other ways (step 079), each offered where it is used, G its key
+  in all three, its price data and paid from the gold you carry
+  (resource.gold, set lower among the outcome's changes) only when it
+  has brought you through, so leaving costs nothing. The gate maze: a
+  guide (maze.toml's guide, 40 gold) leads you to the way out by the
+  shortest way (Warren.xtl's wr:w_ay), a step every 0.3 s; your own
+  keys still walk you. The dungeon: the monsters bribed (dungeon.toml's
+  bribe, 50 gold) take the gold and are gone. The winter camp: its
+  towers' crews bribed (camp.toml's bribe, 45 gold) hold their fire, so
+  no tower rises nor shoots; a walk whose scenario says no bribe, or
+  has no towers, offers none. Too little gold, G says so, and in other
+  words when pressed again (every key answered). The offer, and what G
+  said, are drawn at the foot of the maze and under the dungeon's map.
+  The naive players never press G (no rule says to). Proven by
+  `games/castle/ways-check.xtl` and the browser test.
 - D80. The hill fort has its own town behind its wall (feedback F58:
   its road ended at a wall with nothing behind it; F27 had said the
   same). hill-fort.toml says `village = ["seed 13", "wide 25", "deep

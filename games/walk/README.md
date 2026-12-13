@@ -76,6 +76,13 @@ attacker's tutorial, its towers slow (3 seconds to rise, 3 between
 shots), and walking straight up its road you take a hit but come to
 the gate.
 
+Where a scenario says `bribe = ["45"]` and has towers, G bribes the
+towers' crews with that much of the gold you carry: they hold their
+fire, so no tower rises nor shoots. The gold is paid when you reach
+the gate, and the walk is then passed, not won: the places after it
+open as after a win, but it brings nothing. With too little gold, G
+says so. A walk with no towers offers no bribe.
+
 The difficulty chosen (Novice to Impossible) sets your health, the
 hurt of a shot and the least health the towers leave you, where the
 scenario says it: `towers-novice = ["health 8", "hurt 1", "least 1"]`

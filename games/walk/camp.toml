@@ -46,6 +46,10 @@ towers-novice = ["health 8", "hurt 1", "least 1"]
 towers-easy = ["health 12", "hurt 1", "least 0"]
 towers-hard = ["health 6", "hurt 2", "least 0"]
 towers-impossible = ["health 4", "hurt 2", "least 0"]
+# What the towers' crews take to hold their fire, in gold (docs/plan.md
+# D79): G pays them, from the gold you carry when you are at the gate;
+# the camp is then passed, not won.
+bribe = ["45"]
 hint = ["Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate."]
 
 # How fast you walk, in tiles a second (Shift doubles it), and how fast
