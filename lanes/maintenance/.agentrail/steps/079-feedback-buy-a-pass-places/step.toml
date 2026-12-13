@@ -1,8 +1,9 @@
 number = 79
 slug = "feedback-buy-a-pass-places"
-status = "pending"
+status = "completed"
 description = "F70, D79, second: the other places' ways through, on step 078's rule: hire a ..."
 role = "production"
 context_files = []
 created_at = "2026-12-08T23:07:14"
-commits = []
+completed_at = "2026-12-13T09:11:30"
+commits = ["ea1f60d72a9ddd0b27b420b1d7208f76cbf12cd9"]
