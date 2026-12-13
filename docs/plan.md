@@ -696,6 +696,18 @@ defaults drawn from the repositories above.
   to miss, said only in the help): every walk's caption (the city, the
   battlefield on foot, the camp, the long bridge, the fields) says "M:
   map.", as the mazes' do.
+  And the picture and the blocking agree (feedback F69, step 077):
+  the keep stood nudged off its tile's middle as every lot does, and
+  the tiles within two of that point were blocked, a strip of three
+  beside its west wall with nothing drawn on it. Now the keep stands
+  at its tile's middle, and it stops you on the tiles whose middles
+  its walls and turrets stand over (`vg:reach`, `vg:depth`: each
+  kind's size as `assets/Castle.xtl` makes it). `vg:b_are` counts the
+  tiles that stop you with nothing drawn and the buildings drawn that
+  do not stop you; `lib/test.xtl` holds both at 0 in three games'
+  cities. The number of houses never fell: the city of the first game
+  has as many as when it was first walked (286 houses, 79 halls with
+  no shortcuts).
 
 - D36. The gate maze's way out is not always its longest walk
   (feedback F10: X_eTaL-games' `Walls.xtl` puts it at the open block

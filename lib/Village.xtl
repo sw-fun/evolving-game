@@ -106,7 +106,7 @@ l:l_ots := { (seed, wide, deep, ways) ->
   house := (n_ot street) & n_ot corner
   kind := ((1 + u > 0.8) * house) + (3 * stall) + (4 * corner) + 5 * keep
   any := kind > 0
-  x := (f_loat c - mid) + 0.15 * (u - 0.5)
+  x := (f_loat c - mid) + 0.15 * (u - 0.5) * f_loat n_ot keep
   z := (f_loat r - bh) + 0.5
   hz := 1.0 - 2.0 * f_loat r < 2
   o_\ (5 c_at '+ r_/ any) r_eshape (any r_eplicate x) c_at (any r_eplicate z) c_at (f_loat any r_eplicate kind) c_at (('+ r_/ any) r_eshape 0.0) c_at any r_eplicate hz
@@ -176,7 +176,8 @@ l:b_ehind := { (map, seed, wide, deep, south, ways) ->
 ## The tiles of a map a village's buildings stand on, a matrix of the
 ## map's shape, 1 where one does: (map, seed, wide, deep, south, ways). A
 ## house, a hall or a watch tower takes the tile it stands in, the keep
-## the tiles within two of its middle; a stall is open to walk under.
+## the tiles whose middles its walls and turrets stand over (l:reach); a
+## stall is open to walk under.
 ## A game on foot does not let you into them.
 l:b_locked := { (map, seed, wide, deep, south, ways) ->
   lots := l:b_ehind (map, seed, wide, deep, south, ways)
@@ -192,8 +193,45 @@ l:b_locked := { (map, seed, wide, deep, south, ways) ->
   keep := f_irst (kind = 5) r_eplicate lots
   cx := 0.5 + f_loat (all - 1) m_od cols
   cz := 0.5 + f_loat (all - 1) d_iv cols
-  near := ((a_bs cx - f_irst keep) < 2.0) & (a_bs cz - 2 s_elect keep) < 2.0
+  near := ((a_bs cx - f_irst keep) < 5 s_elect l:reach) & (a_bs cz - 2 s_elect keep) < 5 s_elect l:depth
   rc r_eshape (all m_ember? at) | near
+}
+# :: Float
+## How far each kind's building reaches from its middle (l:l_ots'
+## kinds: a house, a hall, a stall, a watch tower, the keep), east and
+## west (l:depth: north and south), as assets/Castle.xtl makes them: a
+## house 1.0 by 0.8, a hall's upper floor 1.4 by 1.1, a stall's posts
+## walked between (none), a tower 0.9 round, the keep 2.6 square with
+## turrets 0.42 round at its corners.
+l:reach := 0.5 0.7 0.0 0.45 1.72
+# :: Float
+## And north and south (l:reach's partner): the half depths.
+l:depth := 0.4 0.55 0.0 0.45 1.72
+# :: (Any a, Any b, Num c, Truthy c) => ((a, Int, b), Int, Float, Float, Float, Int) -> c
+## Where the picture and the blocking disagree, (map, seed, wide, deep,
+## south, ways) to two counts: the tiles that stop a walker (l:b_locked)
+## with no building drawn over their middle, and the buildings drawn
+## (but a stall, walked under) whose own tile does not stop one. Both 0
+## when you are stopped only where a building stands.
+l:b_are := { (map, seed, wide, deep, south, ways) ->
+  lots := l:b_ehind (map, seed, wide, deep, south, ways)
+  stops := r_avel l:b_locked (map, seed, wide, deep, south, ways)
+  rc := w:s_ize map
+  cols := 2 s_elect rc
+  all := r_ange (f_irst rc) * cols
+  cx := 0.5 + f_loat (all - 1) m_od cols
+  cz := 0.5 + f_loat (all - 1) d_iv cols
+  k := f_loor 3 s_elect_2 lots
+  hx := k s_elect l:reach
+  hz := k s_elect l:depth
+  x := f_irst_2 lots
+  z := 2 s_elect_2 lots
+  drawn := '{ j -> '| r_/ ((a_bs x - j s_elect cx) < hx) & (a_bs z - j s_elect cz) < hz } e_ach all
+  col := 1 + f_loor x
+  row := 1 + f_loor z
+  inside := (k != 3) & (col >= 1) & (col <= cols) & (row >= 1) & row <= f_irst rc
+  at := inside r_eplicate col + cols * row - 1
+  ('+ r_/ stops & n_ot drawn) c_at '+ r_/ n_ot at s_elect stops
 }
 # :: Box Char
 ## The models a village is stood with: its five kinds (as l:l_ots

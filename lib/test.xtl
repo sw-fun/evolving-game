@@ -607,6 +607,11 @@ on := vg:b_locked (city, 7, 35.0, 21.0, 21.0, 0)
 _ := t:l_ines '{ i -> e_nclose (1 + i s_elect on) s_elect ".#" } e_ach r_ange f_irst s_hape on
 '+ r_/ r_avel on * w:w_alked city
 '+ r_/ r_avel vg:b_locked (plain, 7, 35.0, 21.0, -1.0, 0)
+# The picture and the blocking agree (feedback F69): in three games'
+# cities (the seed varied by the game, eight shortcuts), no tile stops
+# you where no building is drawn, and every building drawn but a stall
+# stops you on its tile.
+'{ seed -> e_nclose vg:b_are (city, seed, 35.0, 21.0, 21.0, 8) } e_ach 7 7926 15845
 
 # The camp (lib/Camp), from a seed: on a map 28 wide and 22 deep with
 # six fires, how many things and of each kind (tents, fires, banners,

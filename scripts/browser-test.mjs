@@ -553,6 +553,9 @@ check(/^Row 2, column 6, facing \w+\./.test(await caption()) && (await caption()
 check((await caption()).includes("M: map."), "its caption names the mini map's key (M: map)");
 check((await page("window.game.player().count().pieces")) >= 0 && /tiles\('house'/.test(await page("document.querySelector('#flat svg metadata').textContent")), "its scene has the village's houses");
 check(await page("(() => { const t = document.querySelector('#flat svg metadata').textContent; return ['house-ochre', 'house-rose', 'hall-blue'].every((m) => t.includes(`tiles('${m}'`)); })()") && await page("fetch('models/house-rose.glb').then((r) => r.ok)"), "and houses and halls of other colors, whose models the page serves");
+// the keep stands at its tile's middle, so the tiles it stops you on
+// are the ones it is drawn over (F69)
+check(await page("(() => { const m = /tiles\\('keep', '[^']*', nums\\('([-\\d.]+) /.exec(document.querySelector('#flat svg metadata').textContent); return !!m && Math.abs(Number(m[1]) % 1 - 0.5) < 0.001; })()"), "the city's keep stands at its tile's middle (no tile stops you beside it where nothing is drawn)");
 await hold(900, (c) => /^Row \d+, column \d+/.test(c) && !c.startsWith("Row 2, column 10,"));
 check(/^Row \d+, column \d+/.test(await caption()) && !(await caption()).startsWith("Row 2, column 10,"), "W held walks you on along the street you face");
 if (capture) {
