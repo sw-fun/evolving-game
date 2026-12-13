@@ -213,6 +213,8 @@ defaults drawn from the repositories above.
   self-contained (nothing loaded from another site, works from local
   files and offline), saves go through one small storage interface,
   and nothing assumes a browser tab (window size, full screen, quit).
+  Revised by D93 (2026-12-12): Tauri is now the fallback desktop
+  build, beside a native one on X_eTaL-graphics.
 - D17. Shipped builds deter casual game hacks only (the user,
   2026-11-15; the source is public, so this is not secrecy): programs
   and data are packed rather than left as readable files, and saves
@@ -2471,6 +2473,42 @@ defaults drawn from the repositories above.
     7). So the crag ground goes into the scene as a height field (the
     numbers, not a model baked from them): Three.js draws it now, and
     that renderer can later.
+- D93. Three builds of one game, by the machine (the user, 2026-12-12:
+  "a desktop version of the game with better graphics and faster
+  frame rates using (dogfooding) X_eTaL-graphics"; "a lighter weight
+  web version, lower resolution, lower fps, and a desktop version with
+  higher/faster"; "some desktop users might not have recent CPUs, much
+  RAM, or any GPU, so fall-back to Tauri. So preview or online version
+  in browser or Tauri, full (paid?) game requires decent CPU, RAM, and
+  GPU"; and the choices "both", "rasterize the SVG", "an X_eTaL
+  library here", "plan now, saga after 088"). `docs/desktop.md` is the
+  design:
+  - Web (the preview, online), Tauri (the desktop fallback, the same
+    page offline) and native (the full game: X_eTaL run natively, drawn
+    by X_eTaL-graphics through wgpu). One game: the same programs,
+    data, goldens and saves; the same replay gives the same outcome in
+    each.
+  - Detail levels as data read by X_eTaL (`light` the web's default,
+    `full` Tauri's, `high` native): the drawing scale, the frames a
+    second, particles, lights, shadows, bloom, the far edge. The
+    program writes the level into its scene (`detail(...)`) and draws
+    less where it says. The tick stays 0.05 s in every build (D6, D7):
+    a light build draws fewer frames, never larger ticks.
+  - The native build's starter checks for a real GPU, memory, cores and
+    a short calibration, and opens the Tauri build when they fall
+    short, saying why in a line.
+  - The scene goes to X_eTaL-graphics through an X_eTaL library here
+    (`lib/Gx`: the same scene lines the Three.js player reads, made
+    into `gx:` calls); the flat SVG picture is laid over the 3D view as
+    a texture (an ask); a click on the world is worked out in X_eTaL
+    from the eye and the ground. What X_eTaL-graphics lacks is an ask
+    in `docs/xetal-graphics-asks.md` (a fifth asks file).
+  - X_eTaL-graphics joins the pinned siblings (a GRAPHICS_COMMIT) when
+    the saga starts, on the same X_eTaL as the other four (rule 11).
+  - Open: what the preview holds against the full game, and whether
+    and how the full game is sold (the source is MIT licensed); the
+    machine floor, measured first.
+  - The saga (Saga 13, revised) runs after this lane's step 088.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
@@ -2855,17 +2893,50 @@ Real-time strategy, attacker or defender: selection and orders,
 groups and formations, elevation affecting sight, range and movement,
 capturing bridges, breaching walls, opponents for both sides.
 
-## Saga 13 -- desktop (installers for Linux, macOS and Windows)
+## Saga 13 -- desktop: three builds by the machine (D93)
 
-The browser game wrapped in a web view as a desktop application
-(Tauri, D16; the design is `docs/desktop.md`):
-the packed build of D17 (programs and data in one packed bundle, the
-save check), saves in the user's data directory through the storage
-interface, window and full-screen behavior, an installer a system
-built by a workflow, signing and notarization where a system asks for
-it, and the goldens and the browser test run against the packed
-build. Runs after several iterations of the games (the user,
-2026-11-15), not before.
+Revised 2026-12-12 (D93; the design is `docs/desktop.md`): the web
+build made light, the Tauri build as the fallback, and a native build
+on X_eTaL-graphics as the full game. It runs after the maintenance
+lane's step 088. Steps, each TDD with the gate:
+
+1. measure: the frame and tick times now (Chrome, Safari, the web
+   views; X_eTaL natively at the command line for each mode), the
+   machine floor candidates; recorded in `docs/desktop.md`.
+2. detail-levels: `games/castle/detail.toml` (light, full, high) read
+   and checked by X_eTaL; the scene's `detail(...)` line; the program
+   drawing fewer particles and lights where it says; goldens per
+   level; Settings' choice kept in the one store.
+3. web-light: the Three.js player obeying the line (drawing scale,
+   frames a second); `light` the web's default; the browser test
+   checks the canvas size and frame interval.
+4. pins: X_eTaL-graphics pinned (GRAPHICS_COMMIT) with the other four
+   on one X_eTaL, the goldens run again; `just graphics` builds
+   `xetal-xg`.
+5. gx-scene: `lib/Gx`, the scene lines to `gx:` calls (models
+   instanced, the ground's mesh, sky, sun, lights, sprays, fog, the
+   eye); a golden of the calls as text; offscreen pictures of Defend
+   the Bridge compared under a tolerance.
+6. native-play: `games/castle/play.xtl` in `xetal-xg`'s window: events
+   to the game's lines, ticks from frames, saves in the data
+   directory; headless a scripted level played, a save written and
+   read.
+7. native-overlay: the flat picture laid over the world (the ask), the
+   buttons drawn by X_eTaL, a click on the world worked out in X_eTaL.
+8. native-look: the `high` level (shadows, bloom, many lights, far
+   fog), textures and clips from the GLBs as the asks land; the coast
+   (D92) and the river (F73) on it.
+9. tauri: the Tauri build of the page (`desktop/`), storage in the
+   data directory, `full` by default.
+10. starter: the machine check, the fallback to Tauri, `--build` and
+    `--detail`.
+11. packing: D17's packed bundle and checked saves, the goldens on the
+    packed builds.
+12. release: installers by a workflow on each system (the native and
+    Tauri builds and the starter in one), signing as the user decides,
+    the preview against the full game as the user decides.
+13. retro: the frame times of each build on each system, the asks'
+    state, the retrospective.
 
 ## The look (asked for by the user, 2026-11-16; proposed as the next saga)
 
