@@ -1,0 +1,1 @@
+F69: the city's picture and blocking disagreed only at the keep (nudged off its tile's middle, blocking a 3-tile strip with nothing drawn); the house count never fell. Keep unnudged, blocked by its footprint; vg:reach/vg:depth/vg:b_are; lib/test.xtl holds 0 0 in three games' cities; browser check of the keep's place; D35, F69 fixed. Not yet published.
