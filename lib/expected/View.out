@@ -23,6 +23,7 @@ l:p_anel : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => ((a, Floa
 l:p_laced : (Any a, Num b) => (((a, Int, Int), Float, Box Char, Float, Char, b), Int) -> Float -> Float
 l:f_lat : (Any a, Num b, Any c, Any d) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, c, Float, d) -> Float -> Float
 l:m_ini : (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h, Truthy i) => (((a, b, c), d, e, f, g, h), i) -> Char
+l:m_iniMarks : (Char, Float, Float, Box Char) -> Char
 l:p_icture : (Any a, Num b) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, Box Char, Float, Char) -> Char
 l:l_ight : (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, Char, e) -> Float
 l:d_ark : (Any a, Any b) => (a, Box Char, Box Char, Float, b) -> (a, Box Char, Box Char, Float, b)

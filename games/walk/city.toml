@@ -45,3 +45,68 @@ turn = ["100"]
 win = ["gate"]
 loss = ["never"]
 reward = ["gold 1"]
+
+# What lies in the city's dead ends (docs/plan.md D94): the deck is
+# dealt, shuffled by the city's seed (each game's own city has its own
+# finds, and keeps them), one find to a dead end (none within two
+# tiles of where you start or of the keep's door), as many as there are
+# dead ends or cards. Each card names a find. Stepping onto one takes
+# it: it sets a name of the world to its amount (a fact), or adds its
+# amount to a resource or to gear (gold, experience; a free tower or a
+# free creep, spent in the next battle); a find with back 1 is a
+# creature: you beat it off, and it drives you a tile back. Its words
+# are said as you take it, its mark is its color on the mini map, and
+# its shape what it is drawn as, near you (in the view, the flat
+# picture and the mini map): coins, token, rat or dog. What you take
+# comes out with you by the keep's door.
+finds = ["gold", "purse", "tower", "creep", "rat", "dog"]
+find-fields = ["says", "name", "amount", "back", "mark", "shape"]
+deck = ["gold", "gold", "gold", "purse", "tower", "creep", "rat", "rat", "dog", "dog"]
+
+[find.gold]
+says = "Coins in the gutter: 10 gold."
+name = "resource.gold"
+amount = "10"
+back = "0"
+mark = "#f4c430"
+shape = "coins"
+
+[find.purse]
+says = "A purse dropped by a merchant: 25 gold."
+name = "resource.gold"
+amount = "25"
+back = "0"
+mark = "#e9c46a"
+shape = "coins"
+
+[find.tower]
+says = "A tower-wright's token: a free tower in your next defense."
+name = "gear.free-tower"
+amount = "1"
+back = "0"
+mark = "#ffb703"
+shape = "token"
+
+[find.creep]
+says = "A recruiter's token: a free creep in your next siege."
+name = "gear.free-creep"
+amount = "1"
+back = "0"
+mark = "#fb8500"
+shape = "token"
+
+[find.rat]
+says = "A rat from the drains! You beat it off and fall back a tile (5 experience)."
+name = "resource.xp"
+amount = "5"
+back = "1"
+mark = "#e63946"
+shape = "rat"
+
+[find.dog]
+says = "A stray dog snaps at you! You shoo it off and fall back a tile (5 experience)."
+name = "resource.xp"
+amount = "5"
+back = "1"
+mark = "#d62828"
+shape = "dog"

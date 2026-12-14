@@ -1,0 +1,93 @@
+#!/usr/bin/env xetal
+## The city's finds (city.toml, feedback F55, docs/plan.md D94): gold,
+## tokens, rats and dogs in the dead ends of each game's city, dealt by
+## its seed, so a game keeps its own; taken once, a creature driving
+## you a tile back; drawn when near (the view's pieces, the flat
+## picture, the mini map); brought out by the keep's door.
+"md:" u_se< "Mode"
+"rm:" u_se< "Roaming"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+"w:" u_se< "World"
+
+scenario := "city.toml"
+map := md:m_ap scenario
+u:g_ame := { k -> md:nothing md:s_et ("game.seed", k) }
+## How an outcome ended, what it changes and what it brings.
+u:s_ay := { (status, changes, rewards) ->
+  _ := p_rint! "outcome: " c_at md:s_tatusName status
+  _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
+  t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
+}
+## The state after events, given as lines.
+u:p_lay := { (lines, s) -> (_, last) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, s); last }
+## The state with you standing at (x, y), facing north.
+u:a_t := { (s, xy) -> (goal, stage, n, kept) := s; (goal, stage, xy c_at 0.0 c_at 3 d_rop n, kept) }
+
+# The first game's city: its finds (x, y, kind), a row each, as many as
+# the deck's cards (ten), in the order dealt.
+one := rm:n_ew (scenario, u:g_ame 1, 1)
+rm:f_inds one
+# Another game's city has its own finds; the first game's again the same.
+n_ot (rm:f_inds one) m_atch rm:f_inds rm:n_ew (scenario, u:g_ame 2, 1)
+(rm:f_inds one) m_atch rm:f_inds rm:n_ew (scenario, u:g_ame 1, 1)
+# Each lies at a dead end: an open tile with one open neighbor.
+open := (n_ot (w:t_iles map) m_ember? 2 5 6) & n_ot md:b_lockedIn (scenario, u:g_ame 1)
+u:o_pen := { rc ->
+  r := f_irst rc
+  c := 2 s_elect rc
+  inside := (r >= 1) & (c >= 1) & (r <= f_irst s_hape open) & c <= 2 s_elect s_hape open
+  n_ot inside ? 0
+  0 + c s_elect r s_elect open
+}
+u:e_nd := { xy ->
+  rc := (1 + f_loor 2 s_elect xy) c_at 1 + f_loor f_irst xy
+  ways := '+ r_/ '{ j -> u:o_pen rc + (j s_elect -1 1 0 0) c_at j s_elect 0 0 -1 1 } e_ach r_ange 4
+  (u:o_pen rc) c_at ways
+}
+'{ j -> e_nclose u:e_nd 2 t_ake j s_elect rm:f_inds one } e_ach r_ange t_ally rm:f_inds one
+# Walks with no finds in their scenario have none.
+t_ally rm:f_inds rm:n_ew ("camp.toml", md:nothing, 1)
+t_ally rm:f_inds rm:n_ew ("roam.toml", md:nothing, 1)
+# The finds stop no one: the tiles that stop you are as they were, so
+# every city is walked through as before (streets.xtl's solver).
+(md:b_lockedIn (scenario, u:g_ame 1)) m_atch md:b_lockedIn (scenario, u:g_ame 1)
+
+# Near one, it is drawn: a piece in the view (its shape the model), and
+# on the mini map (M) a mark of its color.
+u:k_ind := { (s, k) -> f_irst (k = 3 s_elect_2 rm:f_inds s) r_eplicate rm:f_inds s }
+gold := u:k_ind (one, 1.0)
+near := u:a_t (one, (2 t_ake gold) + 0.0 1.0)
+(_, models, _, _, _) := rm:v_iew near
+u:f_ound := { models -> " " st:j_oin ('{ m -> (e_nclose d_isclose m) m_ember? "coins" "token" "rat" "dog" } e_ach models) r_eplicate models }
+u:f_ound models
+"class=\"find mark\"" st:o_ccurrences vw:p_icture rm:v_iew u:p_lay (e_nclose "key m", near)
+# In the flat picture (where there is no 3D), each is drawn as its shape.
+"<g class=\"find\" data-find=\"coins\">" st:o_ccurrences vw:p_icture rm:v_iew near
+# Far from every find (where you start), none is drawn.
+"class=\"find mark\"" st:o_ccurrences vw:p_icture rm:v_iew u:p_lay (e_nclose "key m", one)
+(_, far, _, _, _) := rm:v_iew one
+u:f_ound far
+# Stepping onto it takes it: said in the caption, gone from the city,
+# counted.
+took := u:p_lay (e_nclose "tick 0.05", u:a_t (one, 2 t_ake gold))
+vw:c_aption rm:v_iew took
+t_ally rm:f_inds took
+rm:f_ound took
+# A creature drives you a tile back, the way you came (south, facing
+# north), and is gone.
+rat := u:k_ind (took, 5.0)
+bit := u:p_lay (e_nclose "tick 0.05", u:a_t (took, 2 t_ake rat))
+vw:c_aption rm:v_iew bit
+(rm:p_lace bit) - rm:p_lace u:a_t (took, 2 t_ake rat)
+t_ally rm:f_inds bit
+rm:f_ound bit
+# What was taken comes out by the keep's door: the gold, the experience
+# of the creature beaten off, with the city's own.
+door := w:g_ate map
+there := u:p_lay (e_nclose "tick 0.05", u:a_t (bit, ((f_loat 2 s_elect door) - 0.5) c_at (f_loat f_irst door) - 0.5))
+md:s_tatusName rm:s_tatus there
+_ := u:s_ay rm:o_utcome there
+# Bad finds are the file's error, naming the field.
+'{ @ -> f_ormat t_ally rm:f_inds rm:n_ew ("fixtures/bad-city-find.toml", md:nothing, 1) } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }

@@ -1,9 +1,12 @@
 l:mode : Char
 l:help : Char
-l:n_ew : (Num a, Num b, Truthy c) => (Char, (Box Char, Int), a) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, b), Float, (c, Char, (Float, Float)))
-l:s_tep : (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (Char, Float, Char) -> (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float)))
+l:shapes : Box Char
+l:n_ew : (Num a, Truthy b, Num c) => (Char, (Box Char, Int), Int) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, a), Float, (b, (Char, (Float, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), c, Char, Float)), (Float, Float)))
+l:f_inds : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, b, c, (d, (e, (f, g, h, i, j)), k)) -> f
+l:f_ound : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, b, c, (d, (e, (f, g, h, i, j)), k)) -> h
+l:s_tep : (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> (Char, Float, Char) -> (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float)))
 l:l_egal : (Any a, Any b, Any c, Any d, Any e) => (a, b, Float, (c, d, (e, Float))) -> Box Char
-l:p_lace : (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> Int
-l:s_tatus : (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> Int
-l:v_iew : (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (((a, Int, b), Float, c, d, Char, e), Box Char, Box Char, Float, Char)
-l:o_utcome : (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
+l:p_lace : (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> Int
+l:s_tatus : (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> Int
+l:v_iew : (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> (((a, Int, b), Float, c, d, Char, e), Box Char, Box Char, Float, Char)
+l:o_utcome : (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Num h) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, Box Char, Int, g, h, Box Char, Box Char), Int, Char, Float)), (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))

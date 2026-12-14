@@ -1,0 +1,88 @@
+## Finds: what a place hides to be taken (docs/plan.md D36, D64, D94):
+## gold, gear, a token, or a creature that drives you back. A scenario
+## says them as data (finds, find-fields, deck and a [find.NAME] table
+## each: says, name, amount, back, mark, shape), read and checked here;
+## the deck is dealt, shuffled by a key, to the spots a mode offers (the
+## gate maze's dead ends, the city's); what is taken is brought out
+## with you, into the world's changes and rewards.
+## Import: "fd:" u_se< "Finds"
+
+"md:" u_se< "Mode"
+"rg:" u_se< "Rng"
+"st:" u_se< "Strings"
+
+## A field of the finds' table that is whole numbers, each checked: a
+## text that is not one is the error naming the file and the field.
+h:w_hole := { (file, field, xs) ->
+  ok := '{ x -> (0 < t_ally d_isclose x) & '& r_/ (d_isclose x) m_ember? "0123456789" } e_ach xs
+  n_ot '& r_/ ok ? "bad-scenario" []S_IGNAL file c_at ": find." c_at (d_isclose f_irst (n_ot ok) r_eplicate xs) c_at " " c_at field c_at " is not a whole number"
+  '{ x -> f_irst f_loor n_umbers d_isclose x } e_ach xs
+}
+# :: (Char, Box Char) -> (Box Char, Box Char, Int, Int, Int, Box Char, Box Char)
+## A scenario's finds, read and checked, with the shapes a find of its
+## mode may have: (what each says, the world's name it sets or adds to,
+## by how much, the deck (a find's number a card), whether each drives
+## you back, its mark's color, its shape), in the order of finds. A
+## card that is not a find, a back not 0 or 1, an amount not whole or a
+## shape not one of the mode's is the scenario's error.
+l:d_ata := { (file, shapes) ->
+  t := '{ @ -> ((e_nclose file) c_at e_nclose "find") []T_ABLE ("finds" "find-fields") } []T_RAP '{ err -> "bad-scenario" []S_IGNAL []E_MESSAGE err }
+  kinds := file md:l_ist "finds"
+  deck := file md:l_ist "deck"
+  card := kinds i_ndexOf deck
+  n_ot '& r_/ card <= t_ally kinds ? "bad-scenario" []S_IGNAL file c_at ": deck: " c_at (d_isclose f_irst (card > t_ally kinds) r_eplicate deck) c_at " is not one of finds"
+  back := h:w_hole (file, "back", 4 s_elect_2 t)
+  n_ot '& r_/ back <= 1 ? "bad-scenario" []S_IGNAL file c_at ": find back: 0 or 1"
+  forms := 6 s_elect_2 t
+  known := '{ x -> (e_nclose d_isclose x) m_ember? shapes } e_ach forms
+  n_ot '& r_/ known ? "bad-scenario" []S_IGNAL file c_at ": find shape: " c_at (d_isclose f_irst (n_ot known) r_eplicate forms) c_at " is not one of " c_at " " st:j_oin shapes
+  (1 s_elect_2 t, 2 s_elect_2 t, h:w_hole (file, "amount", 3 s_elect_2 t), card, back, 5 s_elect_2 t, forms)
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> a
+## The finds' data, a field each: what each says, the names, the
+## amounts, the deck, whether each drives you back, the colors, the
+## shapes.
+l:s_ays := { (x, _, _, _, _, _, _) -> x }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> b
+## The names each sets or adds to.
+l:n_ames := { (_, x, _, _, _, _, _) -> x }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> c
+## By how much.
+l:a_mounts := { (_, _, x, _, _, _, _) -> x }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> d
+## The deck, a find's number a card.
+l:d_eck := { (_, _, _, x, _, _, _) -> x }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> e
+## Whether each drives you back (1).
+l:b_acks := { (_, _, _, _, x, _, _) -> x }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> f
+## Their marks' colors.
+l:c_olors := { (_, _, _, _, _, x, _) -> x }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> g
+## Their shapes.
+l:f_orms := { (_, _, _, _, _, _, x) -> x }
+# :: ((Int, Int), a, b) -> (a, b)
+## The deck dealt to spots: ((seed, stream), spots, deck), the cards
+## shuffled by the stream after the one given and the spots by the one
+## after that, as many of each as
+## there are of the fewer: (the spots dealt to, their cards).
+l:d_eal := { ((seed, stream), spots, deck) ->
+  k := (t_ally spots) m_in t_ally deck
+  cards := k t_ake (rg:o_rder (seed, stream + 1) rg:w_ords r_ange t_ally deck) s_elect deck
+  at := k t_ake (rg:o_rder (seed, stream + 2) rg:w_ords r_ange t_ally spots) s_elect spots
+  (at, cards)
+}
+# :: (Num a, Any b, Any c, Any d, Any e, Any f) => (Int, a, (b, Box Char, a, c, d, e, f), (Box Char, a), (Box Char, a)) -> ((Box Char, a), (Box Char, a))
+## What is brought out: (k, found, data, changes, rewards), found how
+## many of each kind were taken, from kind k on. A find naming a
+## resource or gear adds its amount to the rewards for each one taken;
+## one naming anything else (a fact) is set in the changes.
+l:b_ring := { (k, found, data, changes, rewards) ->
+  k > t_ally found ? (changes, rewards)
+  n := k s_elect found
+  name := d_isclose k s_elect l:n_ames data
+  amount := k s_elect l:a_mounts data
+  n = 0 ? l:b_ring (k + 1, found, data, changes, rewards)
+  ("resource." st:p_refix? name) | "gear." st:p_refix? name ? l:b_ring (k + 1, found, data, changes, rewards md:a_dd (name, n * amount))
+  l:b_ring (k + 1, found, data, changes md:s_et (name, amount), rewards)
+}

@@ -2562,6 +2562,26 @@ defaults drawn from the repositories above.
     yet, and nothing is held back.
   - Open: the machine floor, measured first.
   - The saga (Saga 13, revised) runs after this lane's step 088.
+- D94. Finds in the city (feedback F55, its second part; step 080),
+  as the gate maze's (D36, D64): `city.toml` says finds, find-fields,
+  a deck and a `[find.NAME]` table each (gold, a merchant's purse, a
+  tower-wright's and a recruiter's token, a rat and a dog), read and
+  checked by `lib/Finds` (the gate maze's reader and dealer moved
+  there: a second game needs them, rule 13). The deck is dealt,
+  shuffled by the city's own seed (a game keeps its finds as it keeps
+  its city), one find to a dead end (an open tile with one open
+  neighbor) not within two tiles of where you start or of the keep's
+  door. A find is drawn within 6 tiles of you: a piece in the 3D view
+  (four new pieces, `coins`, `token`, `rat`, `dog`), its shape in the
+  flat picture, a mark of its color on the mini map. Stepping onto
+  its tile takes it, said in the caption for 3 s; a rat or a dog
+  (back 1) drives you out of its dead end to the tile you came from,
+  for its experience. What you take comes out with you at the keep's
+  door (the facts kept when the walk is passed, the rewards not). The
+  finds stop no one, so every city stays walkable (`streets.xtl`).
+  The four pieces were made with Blender 5.3.0 and added to the 5.1.2
+  pieces: made together under 5.3.0, `hall` and `hall-blue` pass
+  256 KB, which a later remaking must deal with.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

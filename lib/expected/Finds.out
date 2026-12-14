@@ -1,0 +1,10 @@
+l:d_ata : (Char, Box Char) -> (Box Char, Box Char, Int, Int, Int, Box Char, Box Char)
+l:s_ays : (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> a
+l:n_ames : (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> b
+l:a_mounts : (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> c
+l:d_eck : (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> d
+l:b_acks : (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> e
+l:c_olors : (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> f
+l:f_orms : (Any a, Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) -> g
+l:d_eal : ((Int, Int), a, b) -> (a, b)
+l:b_ring : (Num a, Any b, Any c, Any d, Any e, Any f) => (Int, a, (b, Box Char, a, c, d, e, f), (Box Char, a), (Box Char, a)) -> ((Box Char, a), (Box Char, a))

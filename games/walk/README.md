@@ -130,7 +130,13 @@ own city and keeps it: the village line says `"vary"`, so the world's
 a world with none has the scenario's own. `"ways 8"` opens eight
 walls of the maze, shortcuts, so there is more than one way to the
 keep. `streets.xtl` shows the seeds, the ways round, and the first
-fifty games' cities solved. Its buildings (and a
+fifty games' cities solved. Its dead ends hide finds (city.toml's
+`finds`, `deck` and `[find.NAME]` tables): coins, a purse, a token for
+a free tower or a free creep, or a rat or a dog that drives you back
+out of the dead end. Each game's city has its own, dealt by its seed.
+A find is drawn when you are within six tiles of it, in the view and
+on the mini map. Stepping onto it takes it, and what you take comes
+out with you at the keep's door; `finds.xtl` shows them. Its buildings (and a
 camp's tents and fires) stop you 0.3 of a tile short of their walls, so
 your eyes never go inside one (a tent stops you on the tiles round it
 that its wide canvas reaches into, too); walking into one at a slant,
@@ -179,6 +185,7 @@ just run walk picture.xtl   # the scene and the picture at two moments, as text
 just run walk storm.xtl     # the fields' lightning: a minute's strikes, a flash
 just run walk lantern.xtl   # the fields' lantern, and strikes called with L
 just run walk streets.xtl   # a city each game, its shortcuts, fifty solved
+just run walk finds.xtl     # the city's finds: dealt, drawn near, taken, brought out
 just run walk pointer.xtl   # the long bridge walked by clicks
 just run walk road.xtl      # kept to the road: off it stopped, along it the gate
 just test-game walk    # compare with the expected output

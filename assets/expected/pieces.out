@@ -1,4 +1,4 @@
-walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship
+walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship coins token rat dog
 walker: 2
 ground: 0
 water: 0
@@ -31,6 +31,10 @@ wall-coast: 0
 gate-coast: 0
 longhouse: 0
 longship: 0
+coins: 0
+token: 0
+rat: 0
+dog: 0
 
 # Skins: surfaces that look like what they are. A texture is a picture
 # baked from Blender's own nodes (courses of stone, boards, a grain)
@@ -1713,8 +1717,124 @@ attach(o, pc, material("longship shield east 5", nums("0.62 0.06 0.07", 3)[0], 0
 export_piece(bpy.data.objects["longship"], os.path.join(out, "longship.glb"))
 with open(os.path.join(out, "longship-clips.txt"), "w") as f:
     f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "longship.glb"))))
+pc = piece("coins")
+top = pc
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("coins 1")
+o.scale = nums("0.09 0.09 0.03", 3)[0]
+attach(o, pc, material("coins 1", nums("0.95 0.75 0.22", 3)[0], 0.3), nums("0.0 0.0 0.015", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("coins 2")
+o.scale = nums("0.09 0.09 0.03", 3)[0]
+attach(o, pc, material("coins 2", nums("0.95 0.75 0.22", 3)[0], 0.3), nums("0.01 0.005 0.045", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("coins 3")
+o.scale = nums("0.09 0.09 0.03", 3)[0]
+attach(o, pc, material("coins 3", nums("0.95 0.75 0.22", 3)[0], 0.3), nums("-0.005 0.01 0.075", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("coins 4")
+o.scale = nums("0.09 0.09 0.03", 3)[0]
+attach(o, pc, material("coins 4", nums("0.95 0.75 0.22", 3)[0], 0.3), nums("0.16 -0.06 0.015", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("coins 5")
+o.scale = nums("0.09 0.09 0.03", 3)[0]
+attach(o, pc, material("coins 5", nums("0.95 0.75 0.22", 3)[0], 0.3), nums("-0.12 -0.12 0.05", 3)[0], nums("70.0 0.0 20.0", 3)[0])
+export_piece(bpy.data.objects["coins"], os.path.join(out, "coins.glb"))
+with open(os.path.join(out, "coins-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "coins.glb"))))
+pc = piece("token")
+top = pc
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("token disc")
+o.scale = nums("0.13 0.13 0.035", 3)[0]
+attach(o, pc, material("token disc", nums("0.55 0.35 0.17", 3)[0], 0.0), nums("0.0 0.0 0.14", 3)[0], nums("90.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("token boss")
+o.scale = nums("0.07 0.07 0.02", 3)[0]
+attach(o, pc, material("token boss", nums("1.0 0.72 0.1", 3)[0], 0.3), nums("0.0 -0.02 0.14", 3)[0], nums("90.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("token foot")
+o.scale = nums("0.08 0.06 0.02", 3)[0]
+attach(o, pc, material("token foot", nums("0.3 0.25 0.2", 3)[0], 0.0), nums("0.0 0.0 0.01", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["token"], os.path.join(out, "token.glb"))
+with open(os.path.join(out, "token-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "token.glb"))))
+pc = piece("rat")
+top = pc
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("rat body")
+o.scale = nums("0.07 0.13 0.065", 3)[0]
+attach(o, pc, material("rat body", nums("0.42 0.41 0.4", 3)[0], 0.0), nums("0.0 0.0 0.07", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("rat head")
+o.scale = nums("0.045 0.06 0.045", 3)[0]
+attach(o, pc, material("rat head", nums("0.42 0.41 0.4", 3)[0], 0.0), nums("0.0 -0.15 0.08", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("rat ear left")
+o.scale = nums("0.02 0.008 0.02", 3)[0]
+attach(o, pc, material("rat ear left", nums("0.85 0.6 0.6", 3)[0], 0.0), nums("-0.035 -0.13 0.125", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("rat ear right")
+o.scale = nums("0.02 0.008 0.02", 3)[0]
+attach(o, pc, material("rat ear right", nums("0.85 0.6 0.6", 3)[0], 0.0), nums("0.035 -0.13 0.125", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("rat eye")
+o.scale = nums("0.035 0.01 0.01", 3)[0]
+attach(o, pc, material("rat eye", nums("0.05 0.04 0.04", 3)[0], 0.0), nums("0.0 -0.205 0.095", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("rat tail")
+o.scale = nums("0.008 0.008 0.24", 3)[0]
+attach(o, pc, material("rat tail", nums("0.85 0.6 0.6", 3)[0], 0.0), nums("0.0 0.24 0.03", 3)[0], nums("80.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["rat"], os.path.join(out, "rat.glb"))
+with open(os.path.join(out, "rat-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "rat.glb"))))
+pc = piece("dog")
+top = pc
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("dog body")
+o.scale = nums("0.1 0.2 0.1", 3)[0]
+attach(o, pc, material("dog body", nums("0.5 0.32 0.17", 3)[0], 0.0), nums("0.0 0.02 0.3", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("dog head")
+o.scale = nums("0.07 0.08 0.07", 3)[0]
+attach(o, pc, material("dog head", nums("0.5 0.32 0.17", 3)[0], 0.0), nums("0.0 -0.22 0.42", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("dog snout")
+o.scale = nums("0.035 0.05 0.035", 3)[0]
+attach(o, pc, material("dog snout", nums("0.32 0.2 0.11", 3)[0], 0.0), nums("0.0 -0.3 0.4", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("dog ear left")
+o.scale = nums("0.025 0.015 0.04", 3)[0]
+attach(o, pc, material("dog ear left", nums("0.32 0.2 0.11", 3)[0], 0.0), nums("-0.05 -0.2 0.49", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=1.0)
+o = made("dog ear right")
+o.scale = nums("0.025 0.015 0.04", 3)[0]
+attach(o, pc, material("dog ear right", nums("0.32 0.2 0.11", 3)[0], 0.0), nums("0.05 -0.2 0.49", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("dog leg 1")
+o.scale = nums("0.04 0.04 0.24", 3)[0]
+attach(o, pc, material("dog leg 1", nums("0.32 0.2 0.11", 3)[0], 0.0), nums("-0.06 -0.12 0.12", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("dog leg 2")
+o.scale = nums("0.04 0.04 0.24", 3)[0]
+attach(o, pc, material("dog leg 2", nums("0.32 0.2 0.11", 3)[0], 0.0), nums("0.06 -0.12 0.12", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("dog leg 3")
+o.scale = nums("0.04 0.04 0.24", 3)[0]
+attach(o, pc, material("dog leg 3", nums("0.32 0.2 0.11", 3)[0], 0.0), nums("-0.06 0.15 0.12", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cube_add(size=1.0)
+o = made("dog leg 4")
+o.scale = nums("0.04 0.04 0.24", 3)[0]
+attach(o, pc, material("dog leg 4", nums("0.32 0.2 0.11", 3)[0], 0.0), nums("0.06 0.15 0.12", 3)[0], nums("0.0 0.0 0.0", 3)[0])
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=1.0, depth=1.0)
+o = made("dog tail")
+o.scale = nums("0.015 0.015 0.14", 3)[0]
+attach(o, pc, material("dog tail", nums("0.5 0.32 0.17", 3)[0], 0.0), nums("0.0 0.25 0.38", 3)[0], nums("-40.0 0.0 0.0", 3)[0])
+export_piece(bpy.data.objects["dog"], os.path.join(out, "dog.glb"))
+with open(os.path.join(out, "dog-clips.txt"), "w") as f:
+    f.write("".join(c + "\n" for c in glb_clips(os.path.join(out, "dog.glb"))))
 with open(os.path.join(out, "clips.txt"), "w") as f:
-    for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship".split():
+    for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship coins token rat dog".split():
         f.write(n + "\n" + open(os.path.join(out, n + "-clips.txt")).read())
 
 cam = bpy.data.cameras.new("still")
@@ -1726,7 +1846,7 @@ eye.location = (1.6, -3.2, 2.6)
 aim = bpy.data.objects.new("aim", None)
 scene.collection.objects.link(aim)
 aim.location = (0.0, 0.0, 0.9)
-whole = {"fortress": (10.5, 4.3), "crag-tower": (5.2, 2.2), "longship": (4.4, 1.0), "banner-lowlands": (3.4, 1.4), "banner-coast": (3.6, 1.5)}
+whole = {"fortress": (10.5, 4.3), "crag-tower": (5.2, 2.2), "longship": (4.4, 1.0), "banner-lowlands": (3.4, 1.4), "banner-coast": (3.6, 1.5), "coins": (0.6, 0.06), "token": (0.5, 0.14), "rat": (0.7, 0.08), "dog": (0.9, 0.3)}
 look = eye.constraints.new("TRACK_TO")
 look.target = aim
 look.track_axis = "TRACK_NEGATIVE_Z"
@@ -1734,8 +1854,8 @@ look.up_axis = "UP_Y"
 scene.camera = eye
 scene.render.film_transparent = True
 scene.render.resolution_x = scene.render.resolution_y = 256
-for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship".split():
-    for m in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship".split():
+for n in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship coins token rat dog".split():
+    for m in "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship coins token rat dog".split():
         o = bpy.data.objects[m]
         for p in [o] + list(o.children_recursive):
             p.hide_render = m != n

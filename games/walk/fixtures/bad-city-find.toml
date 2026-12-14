@@ -1,0 +1,112 @@
+# The city inside the gate, on foot: the village of seed 7 (the one seen
+# behind the wall), stood on its own ground ("south 21": its wall line
+# is this map's south edge), walked from the gate to the keep's door.
+# The battlefield on foot: you walk it yourself, looking through your
+# own eyes, from the entrance to the castle gate. Read by Roaming.xtl
+# through lib/Mode; every value is a list of strings.
+mode = ["roam"]
+# You start deep in the maze (at the street farthest from the keep's
+# door, by a house) and find the way to the keep.
+start = ["far"]
+# What to find, said under the picture.
+goal = ["Find the way through the streets to the keep's door."]
+# The painting shown on the card before it (in the castle; the page
+# serves docs/images under art/): the keep painting.
+art = ["art/block-castle-keep.jpg"]
+title = ["The city on foot"]
+
+# Where: the castle's zones (a path from this file) and the zone.
+zones = ["../../../world/zones.toml"]
+zone = ["city"]
+
+# What a character's calling gives on foot (a path from this file;
+# lib/Calling): here, a Thief's faster run.
+callings = ["../../../world/callings.toml"]
+
+# What stands behind the wall: the village, made from a seed, so many
+# tiles wide and deep (lib/Village). The same line in every scenario
+# is the same village; "vary": each game's village is its own, the
+# seed varied by the game's (lib/Mode's md:v_illageSeed); "ways 8": so
+# many walls of its maze of streets opened, shortcuts.
+village = ["seed 7", "wide 35", "deep 21", "south 21", "vary", "ways 8"]
+
+# The hour of the day, 0 to 24 (lib/Sky).
+time = ["14.5"]
+
+# The weather: snow, and how thick it falls from 0 to 1.
+weather = ["snow 0.0"]
+
+# How fast you walk, in tiles a second (Shift doubles it), and how fast
+# the arrow keys turn you, in degrees a second.
+speed = ["2.5"]
+turn = ["100"]
+
+# Won when you stand in the gate.
+win = ["gate"]
+loss = ["never"]
+reward = ["gold 1"]
+
+# What lies in the city's dead ends (docs/plan.md D94): the deck is
+# dealt, shuffled by the city's seed (each game's own city has its own
+# finds, and keeps them), one find to a dead end (none within two
+# tiles of where you start or of the keep's door), as many as there are
+# dead ends or cards. Each card names a find. Stepping onto one takes
+# it: it sets a name of the world to its amount (a fact), or adds its
+# amount to a resource or to gear (gold, experience; a free tower or a
+# free creep, spent in the next battle); a find with back 1 is a
+# creature: you beat it off, and it drives you a tile back. Its words
+# are said as you take it, its mark is its color on the mini map, and
+# its shape what it is drawn as, near you (in the view, the flat
+# picture and the mini map): coins, token, rat or dog. What you take
+# comes out with you by the keep's door.
+finds = ["gold", "purse", "tower", "creep", "rat", "dog"]
+find-fields = ["says", "name", "amount", "back", "mark", "shape"]
+deck = ["gold", "gold", "gold", "purse", "tower", "creep", "rat", "rat", "dog", "dog"]
+
+[find.gold]
+says = "Coins in the gutter: 10 gold."
+name = "resource.gold"
+amount = "10"
+back = "0"
+mark = "#f4c430"
+shape = "coins"
+
+[find.purse]
+says = "A purse dropped by a merchant: 25 gold."
+name = "resource.gold"
+amount = "25"
+back = "0"
+mark = "#e9c46a"
+shape = "coins"
+
+[find.tower]
+says = "A tower-wright's token: a free tower in your next defense."
+name = "gear.free-tower"
+amount = "1"
+back = "0"
+mark = "#ffb703"
+shape = "token"
+
+[find.creep]
+says = "A recruiter's token: a free creep in your next siege."
+name = "gear.free-creep"
+amount = "1"
+back = "0"
+mark = "#fb8500"
+shape = "token"
+
+[find.rat]
+says = "A rat from the drains! You beat it off and fall back a tile (5 experience)."
+name = "resource.xp"
+amount = "5"
+back = "1"
+mark = "#e63946"
+shape = "rat"
+
+[find.dog]
+says = "A stray dog snaps at you! You shoo it off and fall back a tile (5 experience)."
+name = "resource.xp"
+amount = "5"
+back = "1"
+mark = "#d62828"
+shape = "wolf"

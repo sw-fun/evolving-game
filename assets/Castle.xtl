@@ -331,6 +331,56 @@ h:c_ampfire := { z ->
     (("campfire log 3", 0.0 0.0 0.14, 0.5 0.09 0.09, 0.0 0.0 88.0, beam, 0.0) bp:b_ox 0) c_at
     ("campfire flame", 0.0 0.0 0.36, 0.16 0.0 0.42, flat, 1.0 0.55 0.12, 3.0) bp:c_one 0)
 }
+### The finds on foot (lib/Finds, D94)
+
+## A pile of coins: three stacked, two fallen beside them, faintly
+## bright so they catch the eye in a dark street.
+h:c_oins := { z ->
+  gold := 0.95 0.75 0.22
+  ((bp:p_iece "coins") c_at
+    (("coins 1", 0.0 0.0 0.015, 0.09 0.09 0.03, flat, gold, 0.3) bp:c_ylinder 0) c_at
+    (("coins 2", 0.01 0.005 0.045, 0.09 0.09 0.03, flat, gold, 0.3) bp:c_ylinder 0) c_at
+    (("coins 3", -0.005 0.01 0.075, 0.09 0.09 0.03, flat, gold, 0.3) bp:c_ylinder 0) c_at
+    (("coins 4", 0.16 -0.06 0.015, 0.09 0.09 0.03, flat, gold, 0.3) bp:c_ylinder 0) c_at
+    ("coins 5", -0.12 -0.12 0.05, 0.09 0.09 0.03, 70.0 0.0 20.0, gold, 0.3) bp:c_ylinder 0)
+}
+## A token on its edge: a bronze disc with a gold boss, facing -y.
+h:t_oken := { z ->
+  ((bp:p_iece "token") c_at
+    (("token disc", 0.0 0.0 0.14, 0.13 0.13 0.035, 90.0 0.0 0.0, 0.55 0.35 0.17, 0.0) bp:c_ylinder 0) c_at
+    (("token boss", 0.0 -0.02 0.14, 0.07 0.07 0.02, 90.0 0.0 0.0, 1.0 0.72 0.1, 0.3) bp:c_ylinder 0) c_at
+    ("token foot", 0.0 0.0 0.01, 0.08 0.06 0.02, flat, 0.3 0.25 0.2, 0.0) bp:b_ox 0)
+}
+## A rat: a gray body low on the ground, its head toward -y, pink ears
+## and a long tail behind.
+h:r_at := { z ->
+  fur := 0.42 0.41 0.4
+  pink := 0.85 0.6 0.6
+  ((bp:p_iece "rat") c_at
+    (("rat body", 0.0 0.0 0.07, 0.07 0.13 0.065, flat, fur, 0.0) bp:s_phere 0) c_at
+    (("rat head", 0.0 -0.15 0.08, 0.045 0.06 0.045, flat, fur, 0.0) bp:s_phere 0) c_at
+    (("rat ear left", -0.035 -0.13 0.125, 0.02 0.008 0.02, flat, pink, 0.0) bp:s_phere 0) c_at
+    (("rat ear right", 0.035 -0.13 0.125, 0.02 0.008 0.02, flat, pink, 0.0) bp:s_phere 0) c_at
+    (("rat eye", 0.0 -0.205 0.095, 0.035 0.01 0.01, flat, 0.05 0.04 0.04, 0.0) bp:b_ox 0) c_at
+    ("rat tail", 0.0 0.24 0.03, 0.008 0.008 0.24, 80.0 0.0 0.0, pink, 0.0) bp:c_ylinder 0)
+}
+## A stray dog: brown, on four legs, its head up toward -y, a tail
+## raised behind.
+h:d_og := { z ->
+  coat := 0.5 0.32 0.17
+  dark := 0.32 0.2 0.11
+  ((bp:p_iece "dog") c_at
+    (("dog body", 0.0 0.02 0.3, 0.1 0.2 0.1, flat, coat, 0.0) bp:s_phere 0) c_at
+    (("dog head", 0.0 -0.22 0.42, 0.07 0.08 0.07, flat, coat, 0.0) bp:s_phere 0) c_at
+    (("dog snout", 0.0 -0.3 0.4, 0.035 0.05 0.035, flat, dark, 0.0) bp:s_phere 0) c_at
+    (("dog ear left", -0.05 -0.2 0.49, 0.025 0.015 0.04, flat, dark, 0.0) bp:s_phere 0) c_at
+    (("dog ear right", 0.05 -0.2 0.49, 0.025 0.015 0.04, flat, dark, 0.0) bp:s_phere 0) c_at
+    (("dog leg 1", -0.06 -0.12 0.12, 0.04 0.04 0.24, flat, dark, 0.0) bp:b_ox 0) c_at
+    (("dog leg 2", 0.06 -0.12 0.12, 0.04 0.04 0.24, flat, dark, 0.0) bp:b_ox 0) c_at
+    (("dog leg 3", -0.06 0.15 0.12, 0.04 0.04 0.24, flat, dark, 0.0) bp:b_ox 0) c_at
+    (("dog leg 4", 0.06 0.15 0.12, 0.04 0.04 0.24, flat, dark, 0.0) bp:b_ox 0) c_at
+    ("dog tail", 0.0 0.25 0.38, 0.015 0.015 0.14, -40.0 0.0 0.0, coat, 0.0) bp:c_ylinder 0)
+}
 h:b_anner := { z ->
   ((bp:p_iece "banner") c_at
     (("banner pole", 0.0 0.0 1.2, 0.025 0.025 2.4, flat, beam, 0.0) bp:c_ylinder 0) c_at
@@ -544,10 +594,10 @@ h:l_ongship := { z ->
 
 # :: Char
 ## The pieces' names, a space between: the files are NAME.glb.
-l:names := "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship"
+l:names := "walker ground water bridge wall gate archer fire ice runner brute shield house hall stall watch keep cart tent campfire banner house-ochre house-rose hall-blue banner-lowlands banner-coast fortress crag-tower wall-coast gate-coast longhouse longship coins token rat dog"
 # :: Box Char
 ## The same, a text each.
-l:list := "walker" "ground" "water" "bridge" "wall" "gate" "archer" "fire" "ice" "runner" "brute" "shield" "house" "hall" "stall" "watch" "keep" "cart" "tent" "campfire" "banner" "house-ochre" "house-rose" "hall-blue" "banner-lowlands" "banner-coast" "fortress" "crag-tower" "wall-coast" "gate-coast" "longhouse" "longship"
+l:list := "walker" "ground" "water" "bridge" "wall" "gate" "archer" "fire" "ice" "runner" "brute" "shield" "house" "hall" "stall" "watch" "keep" "cart" "tent" "campfire" "banner" "house-ochre" "house-rose" "hall-blue" "banner-lowlands" "banner-coast" "fortress" "crag-tower" "wall-coast" "gate-coast" "longhouse" "longship" "coins" "token" "rat" "dog"
 # :: Char -> Char
 ## Python making the piece NAME and keying its clips; "" for another
 ## name.
@@ -584,6 +634,10 @@ l:m_odel := { name ->
   name m_atch "gate-coast" ? h:g_ateCoast 0
   name m_atch "longhouse" ? h:l_onghouse 0
   name m_atch "longship" ? h:l_ongship 0
+  name m_atch "coins" ? h:c_oins 0
+  name m_atch "token" ? h:t_oken 0
+  name m_atch "rat" ? h:r_at 0
+  name m_atch "dog" ? h:d_og 0
   ""
 }
 # :: Char -> Box Char
@@ -607,7 +661,7 @@ l:e_xport := { name -> (l:m_odel name) c_at (bp:e_xportPiece name) c_at bp:c_lip
 ## then writing out/clips.txt:
 ## each piece's name and, under it, its clips as read back from its
 ## file.
-l:all := l:skins c_at l:textures c_at (l:e_xport "walker") c_at (l:e_xport "ground") c_at (l:e_xport "water") c_at (l:e_xport "bridge") c_at (l:e_xport "wall") c_at (l:e_xport "gate") c_at (l:e_xport "archer") c_at (l:e_xport "fire") c_at (l:e_xport "ice") c_at (l:e_xport "runner") c_at (l:e_xport "brute") c_at (l:e_xport "shield") c_at (l:e_xport "house") c_at (l:e_xport "hall") c_at (l:e_xport "stall") c_at (l:e_xport "watch") c_at (l:e_xport "keep") c_at (l:e_xport "cart") c_at (l:e_xport "tent") c_at (l:e_xport "campfire") c_at (l:e_xport "banner") c_at (l:e_xport "house-ochre") c_at (l:e_xport "house-rose") c_at (l:e_xport "hall-blue") c_at (l:e_xport "banner-lowlands") c_at (l:e_xport "banner-coast") c_at (l:e_xport "fortress") c_at (l:e_xport "crag-tower") c_at (l:e_xport "wall-coast") c_at (l:e_xport "gate-coast") c_at (l:e_xport "longhouse") c_at (l:e_xport "longship") c_at "with open(os.path.join(out, \"clips.txt\"), \"w\") as f:\n    for n in \"" c_at l:names c_at "\".split():\n        f.write(n + \"\\n\" + open(os.path.join(out, n + \"-clips.txt\")).read())\n"
+l:all := l:skins c_at l:textures c_at (l:e_xport "walker") c_at (l:e_xport "ground") c_at (l:e_xport "water") c_at (l:e_xport "bridge") c_at (l:e_xport "wall") c_at (l:e_xport "gate") c_at (l:e_xport "archer") c_at (l:e_xport "fire") c_at (l:e_xport "ice") c_at (l:e_xport "runner") c_at (l:e_xport "brute") c_at (l:e_xport "shield") c_at (l:e_xport "house") c_at (l:e_xport "hall") c_at (l:e_xport "stall") c_at (l:e_xport "watch") c_at (l:e_xport "keep") c_at (l:e_xport "cart") c_at (l:e_xport "tent") c_at (l:e_xport "campfire") c_at (l:e_xport "banner") c_at (l:e_xport "house-ochre") c_at (l:e_xport "house-rose") c_at (l:e_xport "hall-blue") c_at (l:e_xport "banner-lowlands") c_at (l:e_xport "banner-coast") c_at (l:e_xport "fortress") c_at (l:e_xport "crag-tower") c_at (l:e_xport "wall-coast") c_at (l:e_xport "gate-coast") c_at (l:e_xport "longhouse") c_at (l:e_xport "longship") c_at (l:e_xport "coins") c_at (l:e_xport "token") c_at (l:e_xport "rat") c_at (l:e_xport "dog") c_at "with open(os.path.join(out, \"clips.txt\"), \"w\") as f:\n    for n in \"" c_at l:names c_at "\".split():\n        f.write(n + \"\\n\" + open(os.path.join(out, n + \"-clips.txt\")).read())\n"
 # :: Int -> Char
 ## Python rendering each piece alone as out/NAME.png, size pixels
 ## square on a transparent ground, from the front a little to the right
@@ -615,5 +669,5 @@ l:all := l:skins c_at l:textures c_at (l:e_xport "walker") c_at (l:e_xport "grou
 ## pieces of the Craggy Coast and the kingdoms' banners, each shown
 ## whole at a scale of its own.
 l:s_tills := { size ->
-  "cam = bpy.data.cameras.new(\"still\")\ncam.type = \"ORTHO\"\ncam.ortho_scale = 2.6\neye = bpy.data.objects.new(\"still\", cam)\nscene.collection.objects.link(eye)\neye.location = (1.6, -3.2, 2.6)\naim = bpy.data.objects.new(\"aim\", None)\nscene.collection.objects.link(aim)\naim.location = (0.0, 0.0, 0.9)\nwhole = {\"fortress\": (10.5, 4.3), \"crag-tower\": (5.2, 2.2), \"longship\": (4.4, 1.0), \"banner-lowlands\": (3.4, 1.4), \"banner-coast\": (3.6, 1.5)}\nlook = eye.constraints.new(\"TRACK_TO\")\nlook.target = aim\nlook.track_axis = \"TRACK_NEGATIVE_Z\"\nlook.up_axis = \"UP_Y\"\nscene.camera = eye\nscene.render.film_transparent = True\nscene.render.resolution_x = scene.render.resolution_y = " c_at (f_ormat size) c_at "\nfor n in \"" c_at l:names c_at "\".split():\n    for m in \"" c_at l:names c_at "\".split():\n        o = bpy.data.objects[m]\n        for p in [o] + list(o.children_recursive):\n            p.hide_render = m != n\n    s, h = whole.get(n, (2.6, 0.9))\n    k = s / 2.6\n    cam.ortho_scale = s\n    aim.location = (0.0, 0.0, h)\n    eye.location = (1.6 * k, -3.2 * k, h + 1.7 * k)\n    scene.render.image_settings.file_format = \"PNG\"\n    scene.render.image_settings.color_mode = \"RGBA\"\n    scene.render.filepath = os.path.join(out, n + \".png\")\n    bpy.ops.render.render(write_still=True)\n"
+  "cam = bpy.data.cameras.new(\"still\")\ncam.type = \"ORTHO\"\ncam.ortho_scale = 2.6\neye = bpy.data.objects.new(\"still\", cam)\nscene.collection.objects.link(eye)\neye.location = (1.6, -3.2, 2.6)\naim = bpy.data.objects.new(\"aim\", None)\nscene.collection.objects.link(aim)\naim.location = (0.0, 0.0, 0.9)\nwhole = {\"fortress\": (10.5, 4.3), \"crag-tower\": (5.2, 2.2), \"longship\": (4.4, 1.0), \"banner-lowlands\": (3.4, 1.4), \"banner-coast\": (3.6, 1.5), \"coins\": (0.6, 0.06), \"token\": (0.5, 0.14), \"rat\": (0.7, 0.08), \"dog\": (0.9, 0.3)}\nlook = eye.constraints.new(\"TRACK_TO\")\nlook.target = aim\nlook.track_axis = \"TRACK_NEGATIVE_Z\"\nlook.up_axis = \"UP_Y\"\nscene.camera = eye\nscene.render.film_transparent = True\nscene.render.resolution_x = scene.render.resolution_y = " c_at (f_ormat size) c_at "\nfor n in \"" c_at l:names c_at "\".split():\n    for m in \"" c_at l:names c_at "\".split():\n        o = bpy.data.objects[m]\n        for p in [o] + list(o.children_recursive):\n            p.hide_render = m != n\n    s, h = whole.get(n, (2.6, 0.9))\n    k = s / 2.6\n    cam.ortho_scale = s\n    aim.location = (0.0, 0.0, h)\n    eye.location = (1.6 * k, -3.2 * k, h + 1.7 * k)\n    scene.render.image_settings.file_format = \"PNG\"\n    scene.render.image_settings.color_mode = \"RGBA\"\n    scene.render.filepath = os.path.join(out, n + \".png\")\n    bpy.ops.render.render(write_still=True)\n"
 }

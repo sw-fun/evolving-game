@@ -234,3 +234,34 @@ glb-sha256 = "068dafccbb0eddaf68b33bcaf4d42b8461c223991706436b12246195a7b6f8e1"
 preview = "longship.png"
 preview-sha256 = "a116c19347084adc190acb3592af14912f81f832f836e1d66d9ddde4f3b658ba"
 clips = []
+
+# coins, token, rat and dog were made with Blender 5.3.0 and added to the
+# pieces of 5.1.2 above: remade together under 5.3.0, hall and hall-blue
+# pass 256 KB (docs/plan.md D94).
+[pieces.coins]
+glb = "coins.glb"
+glb-sha256 = "4e2e6221faf94aee0fed24b99f2ad17c57e4300f2b896431c098e9db3c184dbb"
+preview = "coins.png"
+preview-sha256 = "7e6bcbee1885152c857d127424676a2186bce70b4454444d52e1ad0d329c95e2"
+clips = []
+
+[pieces.token]
+glb = "token.glb"
+glb-sha256 = "2325d0530b7c1deba1b2d746ddef60bb0bbd9a152629ca7d204eab5f7b548f58"
+preview = "token.png"
+preview-sha256 = "48a68c6df1892718d557c54fe643615f65edfdc6b1112353d23f05013955b195"
+clips = []
+
+[pieces.rat]
+glb = "rat.glb"
+glb-sha256 = "55a7d53ae5406f612bef54bfeccd982668a31354d7a95e3c44f9b63ce904fae1"
+preview = "rat.png"
+preview-sha256 = "0cfcd1d0b1c946c56cc2bb2ad4566e057cbc42eb0c469e07ced3ded206099d5c"
+clips = []
+
+[pieces.dog]
+glb = "dog.glb"
+glb-sha256 = "7f6eea30f8ea5309729c5738ea833d1cd11a3ba2e9a2d7af961dcf49f8981f4c"
+preview = "dog.png"
+preview-sha256 = "ae2c2e641c4b9ba9d1287def65e15df91fb68af225cdb2f657710a108babd7ee"
+clips = []

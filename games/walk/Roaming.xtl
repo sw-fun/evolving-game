@@ -87,9 +87,23 @@
 ## you is one table a tick. Paid (G, where you carry the price), the
 ## towers' crews hold their fire: no tower rises nor shoots, and the
 ## gate reached is passed, the price paid from your gold.
+##
+## Finds lie in the dead ends where the scenario says finds (city.toml:
+## finds, find-fields, deck and a [find.NAME] each; lib/Finds, D94):
+## the deck dealt by the city's seed (a game's own), one to a dead end
+## not within two tiles of where you start or of the gate. A find is
+## drawn within h:sight tiles of you (a piece of its shape, and a mark
+## of its color on the mini map) and taken when you step onto its
+## tile: its words said for a while, it is gone and counted; a
+## creature (back 1) drives you back out of its dead end. The finds
+## are (rows, data, found, said, when): a row a find still there (x, y,
+## kind), the finds' data, how many of each kind taken, what was last
+## said and when (ms, -1 for never). What you take comes out with you
+## at the gate. The finds are kept with the mini map, (mini, finds).
 ## Import: "rm:" u_se< "Roaming"
 
 "cl:" u_se< "Calling"
+"fd:" u_se< "Finds"
 "md:" u_se< "Mode"
 "rg:" u_se< "Rng"
 "sk:" u_se< "Sky"
@@ -103,7 +117,7 @@
 l:mode := "roam"
 # :: Char
 ## How it is played, a line a thing to know.
-l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nL: call the lightning, where there is a storm: a few strikes a walk.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nG: bribe the towers' crews to hold their fire, where they take a bribe; paid from your gold at the gate, and the walk is passed, not won.\nWalls, water and cliffs stop you."
+l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nSome places hide finds in their dead ends: gold, a token, or a rat or dog that drives you back. Step onto one to take it.\nL: call the lightning, where there is a storm: a few strikes a walk.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nG: bribe the towers' crews to hold their fire, where they take a bribe; paid from your gold at the gate, and the walk is passed, not won.\nWalls, water and cliffs stop you."
 
 ## The keys' numbers and what each holds: 1 forward, 2 back, 3 left, 4
 ## right, 5 turn left, 6 turn right, 7 run.
@@ -119,6 +133,14 @@ h:road := 4
 h:eye := 0.5
 h:far := 40.0
 h:near := 0.05
+# :: Box Char
+## The shapes a find may have on foot (a scenario's find shape): a pile
+## of coins, a token, a rat, a dog.
+l:shapes := "coins" "token" "rat" "dog"
+## How near a find is drawn, in tiles, and how long what it said is
+## shown, in ms.
+h:sight := 6.0
+h:said := 3000.0
 
 ### The numbers of a state
 
@@ -176,7 +198,7 @@ h:s_tart := { (file, map, blocked) z ->
   way := f_irst g_rade steps + 999 * n_ot inside
   (f_loat r) c_at (f_loat c) c_at 0.5 * (p_i @) * f_loat way - 1
 }
-# :: (Num a, Num b, Truthy c) => (Char, (Box Char, Int), a) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, b), Float, (c, Char, (Float, Float)))
+# :: (Num a, Truthy b, Num c) => (Char, (Box Char, Int), Int) -> (Char, ((Char, Int, Int), Float, Box Char, Float, Char, a), Float, (b, (Char, (Float, (Box Char, Box Char, Int, Int, Int, Box Char, Box Char), c, Char, Float)), (Float, Float)))
 ## You at a scenario's entrance (or deep in its maze), facing north, in a world, with a seed.
 ## A scenario that is wrong is the error bad-scenario.
 l:n_ew := { (file, world, seed) ->
@@ -191,7 +213,8 @@ l:n_ew := { (file, world, seed) ->
   gift := '{ w -> (file, world) cl:a_dvantage d_isclose w } e_ach h:gifts
   (sites, g) := h:g_uard (file, map, blocked, level, 3 t_ake n, gift)
   price := (file, t_ally sites) h:p_rice 0
-  (goal, stage, n, (blocked, mini, (sites, g c_at (f_loat world md:g_et "resource.gold") c_at price c_at 0.0 0.0 -1.0)))
+  finds := h:f_indsOf (file, world, seed, map, blocked, start)
+  (goal, stage, n, (blocked, (mini, finds), (sites, g c_at (f_loat world md:g_et "resource.gold") c_at price c_at 0.0 0.0 -1.0)))
 }
 ## The difficulty chosen in a world (session.level, 1 Novice to 5
 ## Impossible): Normal (3) where none is.
@@ -425,12 +448,98 @@ h:s_moke := { (zone, stage, n, (blocked, mini, (sites, g))) z ->
 ## The state's numbers and the rest after s seconds: you walk (the
 ## risen towers in your way as buildings are), then the towers see
 ## where you are, unless you are in the gate.
-h:t_ick := { (zone, stage, n, (blocked, mini, (sites, g))) s ->
+h:t_ick := { (zone, stage, n, (blocked, (mini, finds), (sites, g))) s ->
   (map, _, _, _, _, _) := stage
-  walked := h:s_kies (stage, n, blocked | h:r_isen (map, sites), 21 s_elect g) h:w_alk s
-  (h:p_lace 2 t_ake walked) m_atch w:g_ate map ? (zone, stage, walked, (blocked, mini, (sites, g)))
-  (zone, stage, walked, (blocked, mini, (sites, g) h:w_atch (2 t_ake walked, 12 s_elect walked)))
+  stops := blocked | h:r_isen (map, sites)
+  (walked, left) := h:t_aken (stage, stops, h:s_kies (stage, n, stops, 21 s_elect g) h:w_alk s, finds)
+  (h:p_lace 2 t_ake walked) m_atch w:g_ate map ? (zone, stage, walked, (blocked, (mini, left), (sites, g)))
+  (zone, stage, walked, (blocked, (mini, left), (sites, g) h:w_atch (2 t_ake walked, 12 s_elect walked)))
 }
+### The finds
+
+## No finds: none to take, no data.
+h:n_one := { z -> (0 3 r_eshape 0.0, (0 r_eshape e_nclose "", 0 r_eshape e_nclose "", 0 r_eshape 0, 0 r_eshape 0, 0 r_eshape 0, 0 r_eshape e_nclose "", 0 r_eshape e_nclose ""), 0 r_eshape 0, "", -1.0) }
+## The seed the finds are dealt by: the village's (a game's own city)
+## where the scenario has a village, else the walk's.
+h:s_eedOf := { (file, world, seed) ->
+  n_ot file md:h_as "village" ? seed
+  md:v_illageSeed (file, world)
+}
+## A scenario's finds (see above), from where you start (row, column,
+## heading): none where it says no finds. A dead end is an open tile
+## (not water, wall or cliff, no building) with one open neighbor.
+h:f_indsOf := { (file, world, seed, map, blocked, start) ->
+  n_ot file md:h_as "finds" ? h:n_one 0
+  data := fd:d_ata (file, l:shapes)
+  open := 0 + r_avel (n_ot (w:t_iles map) m_ember? h:stops) & n_ot blocked
+  rc := w:s_ize map
+  R := f_irst rc
+  C := 2 s_elect rc
+  i := r_ange R * C
+  r := 1 + (i - 1) d_iv C
+  c := 1 + (i - 1) m_od C
+  up := (0 + r > 1) * (1 m_ax i - C) s_elect open
+  down := (0 + r < R) * ((R * C) m_in i + C) s_elect open
+  west := (0 + c > 1) * (1 m_ax i - 1) s_elect open
+  east := (0 + c < C) * ((R * C) m_in i + 1) s_elect open
+  f_ar := { at -> 2 < (a_bs r - f_irst at) m_ax a_bs c - 2 s_elect at }
+  ends := w_here (open = 1) & (1 = up + down + west + east) & (f_ar w:g_ate map) & f_ar f_loor 2 t_ake start
+  (at, cards) := fd:d_eal ((h:s_eedOf (file, world, seed), 4), ends, fd:d_eck data)
+  k := t_ally at
+  x := (f_loat at s_elect c) - 0.5
+  y := (f_loat at s_elect r) - 0.5
+  (o_\ (3 c_at k) r_eshape x c_at y c_at f_loat cards, data, (t_ally fd:s_ays data) r_eshape 0, "", -1.0)
+}
+## The numbers and the finds after a step (n before it, walked after):
+## on a find's tile, it is taken (gone, counted, its words said now);
+## a creature's drives you out of its dead end, to the middle of the
+## tile you came from, and ends a walk a click began.
+h:t_aken := { (stage, blocked, walked, finds) ->
+  (rows, data, found, said, when) := finds
+  0 = t_ally rows ? (walked, finds)
+  me := h:p_lace 2 t_ake walked
+  hit := ((1 + f_loor 2 s_elect_2 rows) = f_irst me) & (1 + f_loor f_irst_2 rows) = 2 s_elect me
+  0 = '+ r_/ 0 c_at hit ? (walked, finds)
+  kind := f_loor 3 s_elect f_irst hit r_eplicate rows
+  more := found + 0 + (r_ange t_ally found) = kind
+  took := ((n_ot hit) r_eplicate rows, data, more, d_isclose kind s_elect fd:s_ays data, 12 s_elect walked)
+  0 = kind s_elect fd:b_acks data ? (walked, took)
+  ((stage, blocked) h:b_ack (me, walked), took)
+}
+## The numbers driven back from the tile (row, column) you stand on to
+## the middle of its open neighbor, nothing held by a click.
+h:b_ack := { (stage, blocked) (me, walked) ->
+  x := (f_loat (2 s_elect me) + 0 0 -1 1) - 0.5
+  y := (f_loat (f_irst me) + -1 1 0 0) - 0.5
+  ok := '{ j -> (stage, blocked) h:o_pen (j s_elect x) c_at j s_elect y } e_ach r_ange 4
+  0 = '+ r_/ 0 c_at ok ? walked
+  j := f_irst w_here ok
+  (j s_elect x) c_at (j s_elect y) c_at (13 t_ake 2 d_rop walked) c_at 0.0 c_at 16 d_rop walked
+}
+## The finds within sight of you as pieces: (models, clips, pieces, and
+## for the mini map their colors, x and y); a creature faces you.
+h:s_een := { (n, (rows, data, _, _, _)) ->
+  dx := (f_irst_2 rows) - f_irst n
+  dy := (2 s_elect_2 rows) - 2 s_elect n
+  t := (h:sight >= s_qrt (dx * dx) + dy * dy) r_eplicate rows
+  k := t_ally t
+  x := f_irst_2 t
+  y := 2 s_elect_2 t
+  kinds := f_loor 3 s_elect_2 t
+  stand := o_\ (8 c_at k) r_eshape x c_at y c_at ((f_irst n) - x) c_at ((2 s_elect n) - y) c_at (k r_eshape 0.001 * 12 s_elect n) c_at x c_at y c_at k r_eshape 0.05
+  (kinds s_elect fd:f_orms data, k r_eshape e_nclose "", stand, kinds s_elect fd:c_olors data, x, y)
+}
+## What a find just said, in the caption, for h:said ms.
+h:f_oundSays := { (_, _, n, (_, (_, (_, _, _, said, when)), _)) ->
+  (when < 0.0) | (12 s_elect n) >= when + h:said ? ""
+  " " c_at said
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, b, c, (d, (e, (f, g, h, i, j)), k)) -> f
+## The finds still to take, a row each: (x, y, kind).
+l:f_inds := { (_, _, _, (_, (_, (rows, _, _, _, _)), _)) -> rows }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, b, c, (d, (e, (f, g, h, i, j)), k)) -> h
+## How many of each kind you have taken.
+l:f_ound := { (_, _, _, (_, (_, (_, _, found, _, _)), _)) -> found }
 ## The bribe's price in a scenario with so many tower sites: its bribe,
 ## or 0 where it says none or there are no towers.
 h:p_rice := { (file, k) z ->
@@ -647,7 +756,7 @@ h:m_apped := { (n, mini, eye) seen ->
   0.0 = 15 s_elect n ? seen
   vw:w_ith (seen, mini, "", eye)
 }
-# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (Char, Float, Char) -> (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float)))
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> (Char, Float, Char) -> (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float)))
 ## The state after an event: a key down or up, the pointer moved, time
 ## passed, M (the mini map shown or hidden), or a click on the ground.
 l:s_tep := { (zone, stage, n, kept) e ->
@@ -678,10 +787,10 @@ l:l_egal := { s ->
   (h:own >= t_ally n) | 0.0 = 19 s_elect n ? all
   all c_at e_nclose "key l"
 }
-# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> Int
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> Int
 ## Where you stand: a row and a column.
 l:p_lace := { s -> h:p_lace h:a_t s }
-# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> Int
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> Int
 ## Won when you stand in the gate, passed there when the towers' crews
 ## were paid; lost when the towers have shot you down and you gave up
 ## (B); playing until then.
@@ -698,19 +807,21 @@ h:f_acing := { h ->
   k := (f_loor 0.5 + h * 4.0 / p_i @) m_od 8
   d_isclose (1 + k) s_elect "north" "north-east" "east" "south-east" "south" "south-west" "west" "north-west"
 }
-# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (((a, Int, b), Float, c, d, Char, e), Box Char, Box Char, Float, Char)
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> (((a, Int, b), Float, c, d, Char, e), Box Char, Box Char, Float, Char)
 ## What to show (lib/View): the map seen through your eyes, and a line
 ## saying where you are, which way you face and what to do; with M,
 ## the mini map too.
 l:v_iew := { s ->
-  (_, stage, n, (_, mini, guard)) := s
+  (_, stage, n, (_, (mini, finds), guard)) := s
   rk := l:p_lace s
   h := 3 s_elect n
   where := @ f_ormat< "Row {f_irst rk}, column {2 s_elect rk}, facing {h:f_acing h}."
   eye := (2 t_ake n) c_at (s_in h) c_at (0.0 - c_os h) c_at (4 s_elect n) c_at 0.0 0.0 0.05
   (models, clips, pieces) := h:t_owers (n, guard)
-  seen := vw:w_ith (vw:m_any (stage, models, clips, pieces, where c_at (h:g_uardSays s) c_at (h:c_alls s) c_at h:s_ays s), "eye", "", eye)
-  (stage, n) h:f_lashed (n, mini, eye) h:m_apped (n, guard) h:h_urt (stage, n) h:l_it seen
+  (fm, fc, fp, colors, fx, fy) := h:s_een (n, finds)
+  marked := vw:m_iniMarks (mini, fx, fy, colors)
+  seen := vw:w_ith (vw:m_any (stage, models c_at fm, clips c_at fc, pieces c_at fp, where c_at (h:f_oundSays s) c_at (h:g_uardSays s) c_at (h:c_alls s) c_at h:s_ays s), "eye", "", eye)
+  (stage, n) h:f_lashed (n, marked, eye) h:m_apped (n, guard) h:h_urt (stage, n) h:l_it seen
 }
 h:s_ays := { s ->
   (zone, _, _, _) := s
@@ -720,16 +831,18 @@ h:s_ays := { s ->
 }
 ## What to find, as the scenario says it (goal = ["..."]), or the gate.
 h:g_oal := { file -> n_ot file md:h_as "goal" ? "Find the gate."; file md:f_ield "goal" }
-# :: (Any a, Num b, Any c, Any d, Num e, Truthy f) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, Char, (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Num h) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, Box Char, Int, g, h, Box Char, Box Char), Int, Char, Float)), (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left, or lost (shot down by the towers: nothing
 ## changes), unless you reached the gate, which the world remembers;
 ## reached with the towers' crews paid, it is passed (md:p_ass): the
-## price is paid from the gold you carry, and nothing is brought.
+## price is paid from the gold you carry, and nothing is brought. What
+## was found comes out with you (lib/Finds), a fact found kept when
+## passed.
 l:o_utcome := { s ->
-  (zone, _, _, (_, _, (_, g))) := s
+  (zone, _, _, (_, (_, (_, data, found, _, _)), (_, g))) := s
   md:lost = l:s_tatus s ? (md:lost, md:nothing, md:nothing)
   n_ot h:t_here s ? (md:left, md:nothing, md:nothing)
-  won := (md:won, md:nothing md:s_et ("fact.walked-in", 1), (md:nothing md:s_et ("resource.gold", 1)) md:s_et ("resource.xp", 15))
-  md:won = l:s_tatus s ? won
-  md:p_ass (md:won, (md:nothing md:s_et ("fact.walked-in", 1)) md:s_et ("resource.gold", f_loor (22 s_elect g) - 23 s_elect g), md:nothing)
+  (changes, rewards) := fd:b_ring (1, found, data, md:nothing md:s_et ("fact.walked-in", 1), (md:nothing md:s_et ("resource.gold", 1)) md:s_et ("resource.xp", 15))
+  md:won = l:s_tatus s ? (md:won, changes, rewards)
+  md:p_ass (md:won, changes md:s_et ("resource.gold", f_loor (22 s_elect g) - 23 s_elect g), rewards)
 }

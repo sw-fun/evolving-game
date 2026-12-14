@@ -25,6 +25,7 @@ The game's 3D pieces, described in X_eTaL and made by Blender.
 | `house`, `house-ochre`, `house-rose`, `hall`, `hall-blue` (the village's, a door and windows on their outer walls), `stall`, `watch`, `keep` (their flags the Lowlands' blue and yellow) | none |
 | `banner-lowlands`, `banner-coast` (the two kingdoms' banners: blue and yellow; red and black) | `idle` (2 s, the cloth sways) |
 | `fortress`, `crag-tower`, `wall-coast`, `gate-coast`, `longhouse`, `longship` (the Craggy Coast's: black stone, tarred timber, turf) | none |
+| `coins`, `token`, `rat`, `dog` (the finds on foot, in the city's dead ends) | none |
 
 ```bash
 just extensions        # once: the blender and digest extensions

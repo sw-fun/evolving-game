@@ -1,0 +1,38 @@
+13.5 17.5 1.0
+23.5 15.5 2.0
+ 1.5 13.5 5.0
+ 5.5 11.5 6.0
+27.5 17.5 4.0
+29.5 11.5 5.0
+17.5 21.5 1.0
+17.5 13.5 6.0
+17.5  9.5 3.0
+21.5  9.5 1.0
+1
+1
+┌→────────────────────────────────────────────────────────────┐
+│ ┌→──┐ ┌→──┐ ┌→──┐ ┌→──┐ ┌→──┐ ┌→──┐ ┌→──┐ ┌→──┐ ┌→──┐ ┌→──┐ │
+│ │1 1│ │1 1│ │1 1│ │1 1│ │1 1│ │1 1│ │1 1│ │1 1│ │1 1│ │1 1│ │
+│ └~──┘ └~──┘ └~──┘ └~──┘ └~──┘ └~──┘ └~──┘ └~──┘ └~──┘ └~──┘ │
+└∊────────────────────────────────────────────────────────────┘
+0
+0
+1
+coins coins
+2
+2
+0
+
+Row 18, column 14, facing north. Coins in the gutter: 10 gold. W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the way through the streets to the keep's door.
+9
+1 0 0 0 0 0
+Row 15, column 2, facing north. A rat from the drains! You beat it off and fall back a tile (5 experience). W A S D walk, or click the ground; the arrows or the mouse look; M: map. Find the way through the streets to the keep's door.
+1 0
+8
+1 0 0 0 1 0
+won
+outcome: won
+  changes fact.walked-in 1
+  brings resource.gold 11
+  brings resource.xp 20
+fixtures/bad-city-find.toml: find shape: wolf is not one of coins token rat dog
