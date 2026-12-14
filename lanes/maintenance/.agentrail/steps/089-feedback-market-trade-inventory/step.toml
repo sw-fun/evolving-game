@@ -1,0 +1,8 @@
+number = 89
+slug = "feedback-market-trade-inventory"
+status = "pending"
+description = "F80 (the user, 2026-12-14): the market trades with the player's inventory. Fi..."
+role = "production"
+context_files = []
+created_at = "2026-12-14T10:36:48"
+commits = []
