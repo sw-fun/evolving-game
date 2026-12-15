@@ -189,7 +189,10 @@ the defender's towers do.
   every creep on the road whole again; a revive stands the next creep
   to fall up again, whole, where it fell. Played to its end, won or
   lost, the world keeps the kits and revives not used; the armor is
-  worn out. [`gear.xtl`](gear.xtl) proves each.
+  worn out. Under the picture the siege's stats (gold, the wave,
+  the towers) take a line, the gear carried the line under it, and
+  the creep chosen and what was last said the next, so none runs off
+  the picture. [`gear.xtl`](gear.xtl) proves each.
 - Free creeps found in the dungeon and the gate maze (the world's
   `gear.free-creep`) send the creep chosen at no cost, the first spent
   before any gold; the buttons read "free, N left" while any is

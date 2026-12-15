@@ -1393,6 +1393,10 @@ check(await open("?hold&debug&fresh"), "the castle's map of every place, for the
 await page("window.game.feed('choose 1 20'), 1");
 check((await caption()).startsWith("Gold 150, through 0 of 5, sent 0, towers 2, wave 1 of 5 (0.5 gold a tile), its goal 1 through."), `its twentieth place is the summer siege, in its first wave, with its goal (${(await caption()).slice(0, 110)})`);
 check(await page("[...document.querySelectorAll('#flat svg text')].some((t) => t.textContent === 'Wave 1 of 5: goal 1 through, 0 so far')"), "the wave's goal is drawn on the board (F46)");
+// The stats and the rest on lines of their own, none running off the
+// picture (F71).
+const fits = await page("(() => { const svg = document.querySelector('#flat svg'); const w = svg.viewBox.baseVal.width; const ts = [...svg.querySelectorAll('text:not([text-anchor])')]; return [ts.length, ts.every((t) => { const b = t.getBBox(); return b.width > 0 && b.x + b.width <= w; })]; })()");
+check(fits[0] >= 2 && fits[1], `the siege's caption is on lines of its own, each inside the picture (F71: ${fits})`);
 await ticks(620);
 check((await caption()).includes("wave 2 of 5 (1.0 gold a tile), its goal 2 through") && (await caption()).includes("Wave 1's goal of 1 through was missed"), "thirty seconds on, the second wave, whose loot is more, and the first wave's goal missed is said");
 // A real click on a creep's button sends one of it at once (feedback

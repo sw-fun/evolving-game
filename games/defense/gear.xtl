@@ -27,6 +27,9 @@
 ## pays, for two minutes.
 sends := ("key 1" "key space" "key space" "key space" "key space" "key space" "key 2" "key space" "key space" "key space" "key 1" "key space")
 march := sends c_at (120 r_eshape e_nclose "tick 0.1") c_at (e_nclose "key h") c_at (480 r_eshape e_nclose "tick 0.1") c_at 1320 r_eshape (e_nclose "key space") c_at 10 r_eshape e_nclose "tick 0.1"
+## The caption's longest line, which must fit the picture (848 wide,
+## about 110 letters of it; F71): its length.
+u:l_ongest := { text -> "longest line: " c_at f_ormat 'm_ax r_/ '{ l -> t_ally d_isclose l } e_ach st:l_ines text }
 ## A world with so much of each gear: armor, kits, revives.
 u:g_eared := { (a, k, r) -> ((md:nothing md:s_et ("gear.armor", a)) md:s_et ("gear.healthkit", k)) md:s_et ("gear.revive", r) }
 ## The siege played in a world: the events it takes at the start, how
@@ -39,6 +42,7 @@ u:s_iege := { world ->
   (_, s) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (march, start)
   _ := p_rint! f_ormat ak:c_ount s
   _ := p_rint! vw:c_aption ak:v_iew s
+  _ := p_rint! u:l_ongest vw:c_aption ak:v_iew s
   outcome := ak:o_utcome s
   (status, _, _) := outcome
   _ := p_rint! "outcome: " c_at md:s_tatusName status
@@ -59,3 +63,9 @@ _ := u:s_iege u:g_eared (2, 2, 3)
 start := ak:n_ew ("attack-1.toml", md:nothing, 1)
 (_, plain) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (sends c_at e_nclose "key h", start)
 vw:c_aption ak:v_iew plain
+# Everything carried and a creep chosen twice: the longest caption,
+# on its lines (the stats, the gear, what is sent and said).
+full := (u:g_eared (2, 2, 3)) md:s_et ("gear.free-creep", 2)
+(_, chosen) := 'ak:l_egal 'ak:s_tatus 'ak:s_tep md:r_esult (("key 2" "key 2"), ak:n_ew ("attack-1.toml", full, 1))
+_ := p_rint! vw:c_aption ak:v_iew chosen
+u:l_ongest vw:c_aption ak:v_iew chosen

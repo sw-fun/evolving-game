@@ -1,6 +1,6 @@
 number = 81
 slug = "feedback-siege-gear-line"
-status = "pending"
+status = "in-progress"
 description = "F71 (feedback of 2026-12-11): attacking (the summer and snow sieges, Attackin..."
 role = "production"
 context_files = []

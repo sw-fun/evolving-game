@@ -491,9 +491,10 @@ l:c_ount := { s ->
   fell := sent & (prog >= 0.0) & (hp <= 0.0) & n_ot through
   (f_loor f_irst n) c_at (f_loor 4 s_elect n) c_at ('+ r_/ h:o_ut (road, hp, prog)) c_at ('+ r_/ fell) c_at ('+ r_/ through) c_at '+ r_/ h:s_tanding (plan, 3 s_elect n)
 }
-## The line under the picture: how it stands, the wave, its loot and
-## its goal, the creep chosen and its cost, what was last said, and,
-## while the siege goes on, what the last wave judged came to.
+## The lines under the picture (F71: each fits it): how it stands, the
+## wave, its loot and its goal; the gear carried, when any; the creep
+## chosen and its cost and what was last said; and, while the siege
+## goes on, what the last wave judged came to.
 h:c_aption := { s ->
   (_, _, _, _, _, n) := s
   going := md:playing = l:s_tatus s
@@ -501,7 +502,7 @@ h:c_aption := { s ->
 }
 ## One of two texts, by a flag (1 the first).
 h:i_f := { flag (a, b) -> flag > 0.0 ? a; b }
-## The line under the picture without the wave judged.
+## The lines under the picture without the wave judged.
 h:s_aid := { s ->
   (_, _, level, _, _, n) := s
   (_, et, _, (ws, _)) := level
@@ -510,18 +511,17 @@ h:s_aid := { s ->
   name := d_isclose kind s_elect h:names
   w := n h:w_ave 3 s_elect n
   price := h:p_rice ((f_loor kind s_elect 5 s_elect_2 et), 17 s_elect n)
-  how := @ f_ormat< "Gold {f_irst c}, through {5 s_elect c} of {f_loor 7 s_elect n}, sent {2 s_elect c}, towers {6 s_elect c}, wave {f_loor w} of {f_loor 16 s_elect n} ({w * 14 s_elect n} gold a tile), its goal {f_loor (f_loor w) s_elect 24 d_rop n} through. Sending: {name} ({price})." c_at h:w_ayIs (t_ally ws, f_loor 24 s_elect n)
+  how := @ f_ormat< "Gold {f_irst c}, through {5 s_elect c} of {f_loor 7 s_elect n}, sent {2 s_elect c}, towers {6 s_elect c}, wave {f_loor w} of {f_loor 16 s_elect n} ({w * 14 s_elect n} gold a tile), its goal {f_loor (f_loor w) s_elect 24 d_rop n} through." c_at (h:g_ear n) c_at (@ f_ormat< "\nSending: {name} ({price}).") c_at h:w_ayIs (t_ally ws, f_loor 24 s_elect n)
   empty := (f_irst c) >= f_loor 8 s_elect n
   spent := " The siege has failed: the gold is spent."
   told := d_isclose (1 + l:s_tatus s) s_elect "" " The gate is yours: enough of them got through." " The siege has failed: the gold is spent." ""
   end := told h:o_r ((told m_atch spent) & empty, " The siege has failed: the cart is empty.")
   again := f_loor 5 s_elect n
   said := d_isclose (1 + again * again < 100) s_elect h:said
-  gear := h:g_ear n
-  0 < t_ally end ? how c_at gear c_at end
-  again >= 100 ? how c_at gear c_at " " c_at ("The " c_at name c_at " is chosen already: space or a click on it sends one.") wy:l_ine again - 99
-  0 < t_ally said ? how c_at gear c_at " " c_at said
-  how c_at gear c_at " Click a creep to send it (or 1 2 3 and space)."
+  0 < t_ally end ? how c_at end
+  again >= 100 ? how c_at " " c_at ("The " c_at name c_at " is chosen already: space or a click on it sends one.") wy:l_ine again - 99
+  0 < t_ally said ? how c_at " " c_at said
+  how c_at " Click a creep to send it (or 1 2 3 and space)."
 }
 ## The way the next creeps take, said where the road forks (the routes,
 ## the way chosen): either, the road or the track; nothing where it
@@ -530,16 +530,17 @@ h:w_ayIs := { (k, way) ->
   k < 2 ? ""
   " Way: " c_at (d_isclose (1 + 0 m_ax 2 m_in way) s_elect "either" "the road" "the track") c_at " (F)."
 }
-## What the last wave judged came to, while the siege goes on: its
-## goal met and the bonus paid, or missed (a warning: the siege goes
-## on); nothing before the first is judged, or once all are.
+## What the last wave judged came to, while the siege goes on, on a line
+## of its own under the rest: its goal met and the bonus paid, or missed
+## (a warning: the siege goes on); nothing before the first is judged,
+## or once all are.
 h:j_udged := { n ->
   judged := f_loor 19 s_elect n
   (judged = 0) | judged >= f_loor 16 s_elect n ? ""
   goal := f_loor judged s_elect 24 d_rop n
   paid := 20 s_elect n
-  paid < -1.0 ? @ f_ormat< " Wave {judged}'s goal of {goal} through was missed: more must get through."
-  @ f_ormat< " Wave {judged}'s goal of {goal} through was met: a bonus of {f_loor paid} gold."
+  paid < -1.0 ? @ f_ormat< "\nWave {judged}'s goal of {goal} through was missed: more must get through."
+  @ f_ormat< "\nWave {judged}'s goal of {goal} through was met: a bonus of {f_loor paid} gold."
 }
 ## What sending a creep costs: its gold, or free (and how many free
 ## are left) while a free creep is carried.
@@ -547,10 +548,15 @@ h:p_rice := { (cost, free) ->
   free < 1.0 ? (f_ormat cost) c_at " gold"
   @ f_ormat< "free, {f_loor free} left"
 }
-## The gear brought from the dungeon, said when there was any: the
-## armor worn, the kits (h uses one) and the revives left; and the free
-## creeps left, when any were brought, or that none is.
-h:g_ear := { n -> (h:a_rmed n) c_at h:f_ree n }
+## The gear brought from the dungeon, said when there was any, on a
+## line of its own under the stats (F71): the armor worn, the kits (h
+## uses one) and the revives left; and the free creeps left, when any
+## were brought, or that none is. Nothing, no line, without gear.
+h:g_ear := { n ->
+  said := (h:a_rmed n) c_at h:f_ree n
+  0 = t_ally said ? ""
+  "\n" c_at 1 d_rop said
+}
 h:a_rmed := { n ->
   0.0 = '+ r_/ (9 s_elect n) c_at 12 13 s_elect n ? ""
   @ f_ormat< " Gear: armor {f_loor 9 s_elect n}, health kits {f_loor 10 s_elect n} (h heals the road), revives {f_loor 11 s_elect n}."
@@ -558,7 +564,7 @@ h:a_rmed := { n ->
 h:f_ree := { n ->
   0.0 = 18 s_elect n ? ""
   0.0 = 17 s_elect n ? " Free creeps: none left."
-  @ f_ormat< " Free creeps: {f_loor 17 s_elect n} (the next creep sent costs nothing)."
+  @ f_ormat< " Free creeps: {f_loor 17 s_elect n} (the next one sent costs nothing)."
 }
 ## The wave's goal on the board, a label at the near edge's left: the
 ## wave, its goal and the creeps through.

@@ -2582,6 +2582,14 @@ defaults drawn from the repositories above.
   The four pieces were made with Blender 5.3.0 and added to the 5.1.2
   pieces: made together under 5.3.0, `hall` and `hall-blue` pass
   256 KB, which a later remaking must deal with.
+- D95. The siege's caption on lines of its own (feedback F71; step
+  081): attacking, the stats (gold, through, sent, towers, the wave,
+  its loot and goal) are the first line, the gear carried (armor,
+  kits, revives, free creeps) the second when there is any, the creep
+  chosen, its cost, the way and what was last said the next, and a
+  wave judged a last line of its own. Each fits the 848-wide picture
+  (`gear.xtl` prints the longest, at most about 110 letters; the
+  browser test checks every line lies inside the picture).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
