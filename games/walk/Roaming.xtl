@@ -86,7 +86,15 @@
 ## your health, a Spy's sight in the towers' reach. Every site against
 ## you is one table a tick. Paid (G, where you carry the price), the
 ## towers' crews hold their fire: no tower rises nor shoots, and the
-## gate reached is passed, the price paid from your gold.
+## gate reached is passed, the price paid from your gold. Then the
+## market's gear on foot (D96, where towers shoot; the scenario's gear
+## = ["shield 3", "heal 4", "seconds 3"]): the shields you carry (the
+## world's gear.shield), the hits the shield raised still takes (0 for
+## none up), the health kits (gear.healthkit), until when one heals you
+## (ms), the hits a shield takes, the health a kit heals and over how
+## many seconds, the armor you carry (gear.armor, shown in the gauge),
+## the shields and kits you brought, and what R or H last said (0
+## nothing) and when.
 ##
 ## Finds lie in the dead ends where the scenario says finds (city.toml:
 ## finds, find-fields, deck and a [find.NAME] each; lib/Finds, D94):
@@ -117,7 +125,7 @@
 l:mode := "roam"
 # :: Char
 ## How it is played, a line a thing to know.
-l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nSome places hide finds in their dead ends: gold, a token, or a rat or dog that drives you back. Step onto one to take it.\nL: call the lightning, where there is a storm: a few strikes a walk.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nG: bribe the towers' crews to hold their fire, where they take a bribe; paid from your gold at the gate, and the walk is passed, not won.\nWalls, water and cliffs stop you."
+l:help := "You are on the battlefield, on foot. Find your way over the bridge to the castle gate.\nW A S D: walk forward, left, back, right. Shift: run.\nThe arrow keys, or Q and E, turn you. Click the ground to walk there; the mouse then looks round (Esc lets it go), and a click walks the way you look.\nM: a map of where you may walk, with you on it.\nSome places hide finds in their dead ends: gold, a token, or a rat or dog that drives you back. Step onto one to take it.\nL: call the lightning, where there is a storm: a few strikes a walk.\nX: a smoke screen, where your calling has one (a Witch or Warlock): the towers cannot see you for a few seconds.\nR: raise a shield (or the gauge's Shield button), where towers shoot: it takes a few hits, then breaks.\nH: use a health kit (or the Kit button): it heals you over a few seconds.\nG: bribe the towers' crews to hold their fire, where they take a bribe; paid from your gold at the gate, and the walk is passed, not won.\nWalls, water and cliffs stop you."
 
 ## The keys' numbers and what each holds: 1 forward, 2 back, 3 left, 4
 ## right, 5 turn left, 6 turn right, 7 run.
@@ -214,7 +222,8 @@ l:n_ew := { (file, world, seed) ->
   (sites, g) := h:g_uard (file, map, blocked, level, 3 t_ake n, gift)
   price := (file, t_ally sites) h:p_rice 0
   finds := h:f_indsOf (file, world, seed, map, blocked, start)
-  (goal, stage, n, (blocked, (mini, finds), (sites, g c_at (f_loat world md:g_et "resource.gold") c_at price c_at 0.0 0.0 -1.0)))
+  gear := h:g_earOf (file, world, t_ally sites)
+  (goal, stage, n, (blocked, (mini, finds), (sites, g c_at (f_loat world md:g_et "resource.gold") c_at price c_at 0.0 0.0 -1.0 c_at gear)))
 }
 ## The difficulty chosen in a world (session.level, 1 Novice to 5
 ## Impossible): Normal (3) where none is.
@@ -421,12 +430,14 @@ h:w_atch := { (sites, g) (xy, ms) ->
   due := near * (f_loat raised >= 0.0) * (f_loat ms >= raised + 2 s_elect g) * f_loat (shot < 0.0) | ms >= shot + 3 s_elect g
   shots := f_loor '+ r_/ 0.0 c_at due
   hits := f_loat g h:l_anded shots
-  hit := f_loat hits > 0.0
+  held := hits m_in 28 s_elect g
+  taken := hits - held
+  hit := f_loat taken > 0.0
   missed := f_loat hits < f_loat shots
   drawn := (15 s_elect g) + (f_loat shots) * f_loat 0.0 < 13 s_elect g
   k := t_ally sites
   after := o_\ (4 c_at k) r_eshape (f_irst_2 sites) c_at (2 s_elect_2 sites) c_at raised c_at (due * ms) + (1.0 - due) * shot
-  (after, (4 t_ake g) c_at ((8 s_elect g) m_ax (5 s_elect g) - hits * 4 s_elect g) c_at (6 s_elect g) c_at ((hit * ms) + (1.0 - hit) * 7 s_elect g) c_at (7 t_ake 7 d_rop g) c_at drawn c_at ((missed * ms) + (1.0 - missed) * 16 s_elect g) c_at 16 d_rop g)
+  (after, (held, ms) h:s_hielded (4 t_ake g) c_at ((8 s_elect g) m_ax (5 s_elect g) - taken * 4 s_elect g) c_at (6 s_elect g) c_at ((hit * ms) + (1.0 - hit) * 7 s_elect g) c_at (7 t_ake 7 d_rop g) c_at drawn c_at ((missed * ms) + (1.0 - missed) * 16 s_elect g) c_at 16 d_rop g)
 }
 ## How many of so many shots hit: all, where the towers never miss;
 ## else each draws a fraction (the towers' seed, stream 2, the draws
@@ -453,7 +464,111 @@ h:t_ick := { (zone, stage, n, (blocked, (mini, finds), (sites, g))) s ->
   stops := blocked | h:r_isen (map, sites)
   (walked, left) := h:t_aken (stage, stops, h:s_kies (stage, n, stops, 21 s_elect g) h:w_alk s, finds)
   (h:p_lace 2 t_ake walked) m_atch w:g_ate map ? (zone, stage, walked, (blocked, (mini, left), (sites, g)))
-  (zone, stage, walked, (blocked, (mini, left), (sites, g) h:w_atch (2 t_ake walked, 12 s_elect walked)))
+  (zone, stage, walked, (blocked, (mini, left), (12 s_elect walked, s) h:h_ealing (sites, g) h:w_atch (2 t_ake walked, 12 s_elect walked)))
+}
+### The gear on foot
+
+## A walk's gear on foot (see above) where so many towers stand: none
+## where there are none; else the scenario's gear (gear = ["shield 3",
+## "heal 4", "seconds 3"]: the hits a shield takes, the health a kit
+## heals and over how many seconds) and what the world carries. Towers
+## with no gear, a number not more than 0, or hits or heal not whole,
+## are the scenario's error.
+h:g_earOf := { (file, world, k) ->
+  k = 0 ? (11 r_eshape 0.0) c_at -1.0
+  f_ail := { what -> "bad-scenario" []S_IGNAL file c_at ": gear: " c_at what }
+  n_ot file md:h_as "gear" ? f_ail "where towers shoot it says shield, heal and seconds (\"shield 3\", \"heal 4\", \"seconds 3\")"
+  v := '{ w -> file md:r_ule ("gear", d_isclose w) } e_ach "shield" "heal" "seconds"
+  0.0 < '+ r_/ f_loat v <= 0.0 ? f_ail "it says shield, heal and seconds, each more than 0 (\"shield 3\", \"heal 4\", \"seconds 3\")"
+  n_ot (2 t_ake v) m_atch f_loat f_loor 2 t_ake v ? f_ail "shield and heal are whole numbers"
+  c := f_loat '{ w -> world md:g_et d_isclose w } e_ach "gear.shield" "gear.healthkit" "gear.armor"
+  (f_irst c) c_at 0.0 c_at (2 s_elect c) c_at 0.0 c_at v c_at (3 s_elect c) c_at (2 t_ake c) c_at 0.0 -1.0
+}
+## The guard's numbers with one put in: g h:p_ut (i, v), counted from 1.
+h:p_ut := { g (i, v) -> ((i - 1) t_ake g) c_at v c_at i d_rop g }
+## The guard's numbers with what R or H says now: (word, when).
+h:s_aying := { g (word, ms) -> (36 t_ake g) c_at word c_at ms }
+## One of two words, the other than the last said (so a key pressed
+## again is answered again).
+h:o_ther := { (word, a, b) -> word = a ? b; a }
+## The state after R: a shield raised, where you carry one and none is
+## up (it takes the next so many hits); else it says why not.
+h:r_aise := { (zone, stage, n, (blocked, mini, (sites, g))) z ->
+  ms := 12 s_elect n
+  word := 37 s_elect g
+  0.0 < 28 s_elect g ? (zone, stage, n, (blocked, mini, (sites, g h:s_aying (h:o_ther (word, 3.0, 4.0), ms))))
+  1.0 > 27 s_elect g ? (zone, stage, n, (blocked, mini, (sites, g h:s_aying (h:o_ther (word, 1.0, 2.0), ms))))
+  up := (g h:p_ut (27, (27 s_elect g) - 1.0)) h:p_ut (28, 31 s_elect g)
+  (zone, stage, n, (blocked, mini, (sites, up h:s_aying (5.0, ms))))
+}
+## The state after H: a health kit used, where you carry one, are hurt
+## and none heals you now (it heals so much over so many seconds); else
+## it says why not.
+h:k_it := { (zone, stage, n, (blocked, mini, (sites, g))) z ->
+  ms := 12 s_elect n
+  word := 37 s_elect g
+  ms < 30 s_elect g ? (zone, stage, n, (blocked, mini, (sites, g h:s_aying (h:o_ther (word, 8.0, 9.0), ms))))
+  1.0 > 29 s_elect g ? (zone, stage, n, (blocked, mini, (sites, g h:s_aying (h:o_ther (word, 6.0, 7.0), ms))))
+  (5 s_elect g) >= 6 s_elect g ? (zone, stage, n, (blocked, mini, (sites, g h:s_aying (h:o_ther (word, 13.0, 14.0), ms))))
+  used := (g h:p_ut (29, (29 s_elect g) - 1.0)) h:p_ut (30, ms + 1000.0 * 33 s_elect g)
+  (zone, stage, n, (blocked, mini, (sites, used h:s_aying (10.0, ms))))
+}
+## The guard's numbers after the shield up took so many hits at ms: so
+## many fewer it still takes, and it says it took the shot, or broke.
+h:s_hielded := { (held, ms) g ->
+  held <= 0.0 ? g
+  left := (28 s_elect g) - held
+  (g h:p_ut (28, left)) h:s_aying ((1 + left > 0.0) s_elect 11.0 12.0, ms)
+}
+## The guard after s seconds that end at ms: while a kit heals you, so
+## much more health (its heal over its seconds), never past the most.
+h:h_ealing := { (ms, s) (sites, g) ->
+  (ms - 1000.0 * s) >= 30 s_elect g ? (sites, g)
+  (sites, g h:p_ut (5, (6 s_elect g) m_in (5 s_elect g) + s * (32 s_elect g) / 33 s_elect g))
+}
+## A click: on the gauge's Shield button raises a shield, on its Kit
+## button uses a kit; anywhere else walks you toward the ground clicked.
+h:c_licked := { (zone, stage, n, kept) at ->
+  j := (l:v_iew (zone, stage, n, kept)) vw:g_auge at
+  j = 1 ? (zone, stage, n, kept) h:r_aise 0
+  j = 2 ? (zone, stage, n, kept) h:k_it 0
+  (zone, stage, n h:t_oward h:m_iddle stage vw:t_ile at, kept)
+}
+## What R or H said, in words.
+h:g_earWords := { g ->
+  up := f_loor 28 s_elect g
+  heal := f_loor 32 s_elect g
+  secs := f_loor 33 s_elect g
+  (e_nclose "You carry no shield: the market sells them.") c_at (e_nclose "No shield to raise: the market sells them.") c_at (e_nclose @ f_ormat< "Your shield is up already: {up} hits left.") c_at (e_nclose @ f_ormat< "The shield is up: it takes {up} more hits.") c_at (e_nclose @ f_ormat< "Shield up: it takes the next {up} hits.") c_at (e_nclose "You carry no health kit: the market sells them.") c_at (e_nclose "No health kit to use: the market sells them.") c_at (e_nclose "A kit is healing you already.") c_at (e_nclose "Still healing: one kit at a time.") c_at (e_nclose @ f_ormat< "A health kit: {heal} health over {secs} s.") c_at (e_nclose "The shield breaks.") c_at (e_nclose "The shield takes the shot.") c_at "Your health is whole: the kit is kept." "Whole already: the kit is kept for later."
+}
+## What R, H or the shield says, for 3 s after; nothing where towers do
+## not shoot, nor shot down or in.
+h:g_earSays := { s ->
+  (_, _, n, (_, _, (_, g))) := s
+  (0.0 = 31 s_elect g) | (h:d_own s) | h:t_here s ? ""
+  word := f_loor 37 s_elect g
+  (word = 0) | (12 s_elect n) >= 3000.0 + 38 s_elect g ? ""
+  " " c_at d_isclose word s_elect h:g_earWords g
+}
+## The view with the gauge (lib/View's gauge model: your health, the
+## most, the armor, shields, the shield up, kits, and 1 while healing),
+## where towers shoot; as it was elsewhere.
+h:g_auged := { (n, (_, g)) seen ->
+  0.0 = 31 s_elect g ? seen
+  healing := f_loat (12 s_elect n) < 30 s_elect g
+  vw:w_ith (seen, "$" c_at " " st:j_oin '{ v -> e_nclose f_ormat v } e_ach (5 6 34 27 28 29 s_elect g) c_at healing, "", 8 r_eshape 0.0)
+}
+## The world's gear after a walk: the shields and kits left where any
+## was used (a shield raised is used).
+h:u_sed := { changes g ->
+  a := changes h:s_etIf ("gear.shield", 27 s_elect g, (35 s_elect g) != 27 s_elect g)
+  a h:s_etIf ("gear.healthkit", 29 s_elect g, (36 s_elect g) != 29 s_elect g)
+}
+## Changes with a name set to a number, where a flag says; else as
+## they were.
+h:s_etIf := { changes (name, v, flag) ->
+  n_ot flag ? changes
+  changes md:s_et (name, f_loor v)
 }
 ### The finds
 
@@ -553,9 +668,9 @@ h:p_rice := { (file, k) z ->
 h:b_ribe := { (zone, stage, n, (blocked, mini, (sites, g))) z ->
   ms := 12 s_elect n
   word := 25 s_elect g
-  0.0 < 24 s_elect g ? (zone, stage, n, (blocked, mini, (sites, (24 t_ake g) c_at ((1 + word = 3.0) s_elect 3.0 4.0) c_at ms)))
-  (22 s_elect g) < 23 s_elect g ? (zone, stage, n, (blocked, mini, (sites, (24 t_ake g) c_at ((1 + word = 1.0) s_elect 1.0 2.0) c_at ms)))
-  (zone, stage, n, (blocked, mini, (sites, (23 t_ake g) c_at 1.0 5.0 c_at ms)))
+  0.0 < 24 s_elect g ? (zone, stage, n, (blocked, mini, (sites, (g h:p_ut (25, (1 + word = 3.0) s_elect 3.0 4.0)) h:p_ut (26, ms))))
+  (22 s_elect g) < 23 s_elect g ? (zone, stage, n, (blocked, mini, (sites, (g h:p_ut (25, (1 + word = 1.0) s_elect 1.0 2.0)) h:p_ut (26, ms))))
+  (zone, stage, n, (blocked, mini, (sites, ((g h:p_ut (24, 1.0)) h:p_ut (25, 5.0)) h:p_ut (26, ms))))
 }
 ## What the bribe adds to the caption: what G just said (for 3 s), that
 ## the crews are paid, or the offer; nothing where none is offered, nor
@@ -637,7 +752,7 @@ h:h_urt := { (n, (sites, g)) seen ->
 }
 ## What the towers add to the caption: what they do, and what a smoke
 ## screen does.
-h:g_uardSays := { s -> (h:w_arned s) c_at (h:s_moked s) c_at h:b_ribed s }
+h:g_uardSays := { s -> (h:w_arned s) c_at (h:s_moked s) c_at (h:g_earSays s) c_at h:b_ribed s }
 ## What the towers do, in the caption: your health, a hit or a miss, a
 ## warning while one rises, or that you were shot down; nothing where
 ## there are none.
@@ -766,10 +881,12 @@ l:s_tep := { (zone, stage, n, kept) e ->
   "key x" m_atch sm:l_ine e ? (zone, stage, n, kept) h:s_moke 0
   "key g" m_atch sm:l_ine e ? (zone, stage, n, kept) h:b_ribe 0
   "key l" m_atch sm:l_ine e ? (zone, stage, h:s_ummon n, kept)
+  "key r" m_atch sm:l_ine e ? (zone, stage, n, kept) h:r_aise 0
+  "key h" m_atch sm:l_ine e ? (zone, stage, n, kept) h:k_it 0
   e sm:i_s "key" ? (zone, stage, n, kept)
   e sm:i_s "tick" ? (zone, stage, n, kept) h:t_ick 0.001 * f_loat sm:m_illis e
   e sm:i_s "move" ? (zone, stage, n h:l_ook at, kept)
-  e sm:i_s "click" ? (zone, stage, n h:t_oward h:m_iddle stage vw:t_ile 2 t_ake at, kept)
+  e sm:i_s "click" ? (zone, stage, n, kept) h:c_licked 2 t_ake at
   e sm:i_s "down" ? (zone, stage, n h:p_ressed 2 t_ake at, kept)
   (f_irst at) = 2.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 1.0), kept)
   (f_irst at) = 3.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 0.0), kept)
@@ -779,11 +896,11 @@ l:s_tep := { (zone, stage, n, kept) e ->
 ## The events it takes: time, keys down and up, the pointer, M for
 ## the mini map, clicks on the picture and on the eye's view, and,
 ## shot down, Enter and B; L while there are strikes left to call; G
-## where a bribe is offered.
+## where a bribe is offered; R and H where towers shoot.
 l:l_egal := { s ->
   (_, _, n, (_, _, (_, g))) := s
   some := "tick S" "choose A N" "move X Y" "key m" "key x" "click X Y" "down X Y" "key enter" "key b"
-  all := some c_at (f_loor 0.0 < 23 s_elect g) r_eshape e_nclose "key g"
+  all := some c_at ((f_loor 0.0 < 23 s_elect g) r_eshape e_nclose "key g") c_at (2 * f_loor 0.0 < 31 s_elect g) r_eshape "key r" "key h"
   (h:own >= t_ally n) | 0.0 = 19 s_elect n ? all
   all c_at e_nclose "key l"
 }
@@ -821,7 +938,7 @@ l:v_iew := { s ->
   (fm, fc, fp, colors, fx, fy) := h:s_een (n, finds)
   marked := vw:m_iniMarks (mini, fx, fy, colors)
   seen := vw:w_ith (vw:m_any (stage, models c_at fm, clips c_at fc, pieces c_at fp, where c_at (h:f_oundSays s) c_at (h:g_uardSays s) c_at (h:c_alls s) c_at h:s_ays s), "eye", "", eye)
-  (stage, n) h:f_lashed (n, marked, eye) h:m_apped (n, guard) h:h_urt (stage, n) h:l_it seen
+  (stage, n) h:f_lashed (n, marked, eye) h:m_apped (n, guard) h:h_urt (n, guard) h:g_auged (stage, n) h:l_it seen
 }
 h:s_ays := { s ->
   (zone, _, _, _) := s
@@ -833,16 +950,18 @@ h:s_ays := { s ->
 h:g_oal := { file -> n_ot file md:h_as "goal" ? "Find the gate."; file md:f_ield "goal" }
 # :: (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Num h) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, Box Char, Int, g, h, Box Char, Box Char), Int, Char, Float)), (Float, Float))) -> (Int, (Box Char, Int), (Box Char, Int))
 ## How it ended: left, or lost (shot down by the towers: nothing
-## changes), unless you reached the gate, which the world remembers;
-## reached with the towers' crews paid, it is passed (md:p_ass): the
-## price is paid from the gold you carry, and nothing is brought. What
-## was found comes out with you (lib/Finds), a fact found kept when
-## passed.
+## changes but the gear used), unless you reached the gate, which the
+## world remembers; reached with the towers' crews paid, it is passed
+## (md:p_ass): the price is paid from the gold you carry, and nothing
+## is brought. What was found comes out with you (lib/Finds), a fact
+## found kept when passed. However it ends, the world keeps the shields
+## and kits not used (a shield raised is used).
 l:o_utcome := { s ->
   (zone, _, _, (_, (_, (_, data, found, _, _)), (_, g))) := s
-  md:lost = l:s_tatus s ? (md:lost, md:nothing, md:nothing)
-  n_ot h:t_here s ? (md:left, md:nothing, md:nothing)
-  (changes, rewards) := fd:b_ring (1, found, data, md:nothing md:s_et ("fact.walked-in", 1), (md:nothing md:s_et ("resource.gold", 1)) md:s_et ("resource.xp", 15))
+  used := md:nothing h:u_sed g
+  md:lost = l:s_tatus s ? (md:lost, used, md:nothing)
+  n_ot h:t_here s ? (md:left, used, md:nothing)
+  (changes, rewards) := fd:b_ring (1, found, data, used md:s_et ("fact.walked-in", 1), (md:nothing md:s_et ("resource.gold", 1)) md:s_et ("resource.xp", 15))
   md:won = l:s_tatus s ? (md:won, changes, rewards)
   md:p_ass (md:won, changes md:s_et ("resource.gold", f_loor (22 s_elect g) - 23 s_elect g), rewards)
 }

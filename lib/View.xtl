@@ -365,6 +365,10 @@ l:m_any := { (stage, models, clips, pieces, caption) ->
 ## over the flat group (so over a 3D view too), and the words after the
 ## = ("=Health 5 of 8.") are red in the caption while it is above 0;
 ## no part of the scene or the text. A mode fades it, once: no strobe.
+## A model that begins with $ is a walker's gauge ("$5 8 1 2 0 1 0": see
+## h:g_augeOf): drawn at the picture's top right under the sound strip,
+## over a 3D view too, with buttons a click on is the mode's
+## (vw:g_auge); no part of the scene or the text.
 ## The model "eye" is not a thing to draw but where you look from: its
 ## place and heading, its pitch in degrees where a piece has its
 ## clip's time, and the tick's length last. The scene is then seen
@@ -402,7 +406,7 @@ l:t_ext := { (stage, models, _, every, caption) ->
 
 ## Which of a view's pieces are things standing on the board: not a
 ## burst (a model that begins with a star), which only a scene shows.
-h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!&=+" } e_ach models }
+h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!&=+$" } e_ach models }
 ## The text after a mark, of the first model that begins with it, or an
 ## empty text.
 h:m_arked := { mark models ->
@@ -574,6 +578,82 @@ l:p_anel := { (stage, models, _, _, _) p ->
   (r < 1) | r > 5 ? 0
   (v - 34.0 + 46.0 * f_loat r) > 38.0 ? 0
   r
+}
+### The gauge
+
+## A walker's gauge, from the model "$HEALTH MOST ARMOR SHIELDS UP KITS
+## HEALING": your health of the most you have, the armor and shields you
+## carry, the hits the shield raised still takes (0 for none up), the
+## health kits you carry, and 1 while one heals you; nothing for a view
+## without one.
+h:g_augeOf := { models ->
+  said := "$" h:m_arked models
+  0 = t_ally said ? 0 r_eshape 0.0
+  n_umbers said
+}
+## The gauge's place and size: under the sound strip, at the picture's
+## top right, as wide (168 of its units) and 82 high.
+h:g_augeAt := { frame ->
+  (x, y, s) := h:p_lace ("", frame)
+  (x, y + s * 40.0, s)
+}
+## A line of the gauge's words, (x, y, size, anchor, words): anchored,
+## so no part of the caption.
+h:g_augeWords := { (x, y, size, anchor, what) -> "<text x=\"" c_at x c_at "\" y=\"" c_at y c_at "\" text-anchor=\"" c_at anchor c_at "\" font-size=\"" c_at size c_at "\" fill=\"#e8e6df\">" c_at what c_at "</text>" }
+## The shields in the gauge's words: the one up and the hits it still
+## takes, or how many are carried.
+h:s_hieldWords := { (up, shields) ->
+  up > 0.0 ? @ f_ormat< "Shield up: {f_loor up} hits"
+  @ f_ormat< "Shields {f_loor shields}"
+}
+## The Kit button's words: healing, or the kits carried.
+h:k_itWords := { (kits, healing) ->
+  healing > 0.0 ? "Healing..."
+  @ f_ormat< "Kit (H): {f_loor kits}"
+}
+## A button of the gauge: a box that a click on is the mode's (class
+## sound: the page hands a click on it to the program over a 3D view
+## too), lit while what it does is going on.
+h:g_augeButton := { (name, at, lit, what) ->
+  "<g class=\"sound\" data-gear=\"" c_at name c_at "\"><rect x=\"" c_at (f_ormat at) c_at "\" y=\"54\" width=\"80\" height=\"28\" rx=\"5\" fill=\"" c_at (d_isclose (1 + lit) s_elect "#2b2e3d" "#6b5a2e") c_at "\" stroke=\"#a8a08a\"/>" c_at (h:g_augeWords (f_ormat at + 40, "73", "14", "middle", what)) c_at "</g>"
+}
+## The gauge's SVG over the picture (and over a 3D view): the health in
+## words and as a red bar, the armor and the shields (or the shield up
+## and the hits it still takes), and the Shield (R) and Kit (H)
+## buttons; nothing for a view without one.
+h:g_augeSvg := { (models, place) ->
+  g := h:g_augeOf models
+  7 > t_ally g ? ""
+  (x, y, s) := place
+  health := f_irst g
+  most := 2 s_elect g
+  armor := 3 s_elect g
+  shields := 4 s_elect g
+  up := 5 s_elect g
+  kits := 6 s_elect g
+  healing := 7 s_elect g
+  wide := 168.0 * 0.0 m_ax 1.0 m_in health / 1.0 m_ax most
+  shield := h:s_hieldWords (up, shields)
+  kit := h:k_itWords (kits, healing)
+  bar := "<rect x=\"0\" y=\"18\" width=\"168\" height=\"8\" rx=\"3\" fill=\"#3a1f1f\"/><rect class=\"health\" x=\"0\" y=\"18\" width=\"" c_at (f_ormat h:f_ine wide) c_at "\" height=\"8\" rx=\"3\" fill=\"#e0503c\"/>"
+  words := (h:g_augeWords ("0", "13", "13", "start", @ f_ormat< "Health {f_loor health} of {f_loor most}")) c_at bar c_at h:g_augeWords ("0", "44", "13", "start", @ f_ormat< "Armor {f_loor armor}, {shield}")
+  buttons := (h:g_augeButton ("shield", 0, f_loor f_loat up > 0.0, "Shield (R)")) c_at h:g_augeButton ("kit", 88, f_loor healing, kit)
+  "<g class=\"gauge\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect x=\"-4\" y=\"-4\" width=\"176\" height=\"90\" rx=\"8\" fill=\"#14151c\" fill-opacity=\"0.6\"/>" c_at words c_at buttons c_at "</g>"
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Num i) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> i
+## Which of the gauge's buttons a picture point is on: view vw:g_auge
+## (px, py), 1 the Shield, 2 the Kit, or 0 for none (and for a view
+## with no gauge).
+l:g_auge := { (stage, models, _, _, _) p ->
+  7 > t_ally h:g_augeOf models ? 0
+  (_, frame, _, _, _, _) := stage
+  (x, y, s) := h:g_augeAt frame
+  u := ((f_irst p) - x) / s
+  v := ((2 s_elect p) - y) / s
+  (v < 54.0) | v > 82.0 ? 0
+  (u >= 0.0) & u <= 80.0 ? 1
+  (u >= 88.0) & u <= 168.0 ? 2
+  0
 }
 ## A view's own drawing, or an empty text: a model that begins with <
 ## is a whole picture (an SVG), drawn by a game that draws itself (one
@@ -915,7 +995,7 @@ l:p_icture := { view ->
   words := t:j_oin '{ i -> e_nclose "<text x=\"" c_at (f_ormat h:w_hole h:edge) c_at "\" y=\"" c_at (f_ormat h:w_hole ((4 s_elect frame) - h:edge) - 20.0 * f_loat (t_ally said) - i) c_at "\" font-size=\"16\" fill=\"#e8e6df\">" c_at ((red, a) h:r_eddened d_isclose f_irst (i - 1) d_rop said) c_at "</text>" } e_ach r_ange t_ally said
   front := head c_at "<metadata id=\"scene\">"
   middle := "</metadata>" c_at (h:t_une models) c_at (h:f_ilter lift) c_at back c_at h:f_latOpen lift
-  after := "</g>" c_at (h:h_urtSvg (a, w, h)) c_at (h:l_abels (stage, models, pieces)) c_at words c_at (h:m_iniSvg (models, pieces)) c_at (h:s_tripSvg (models, h:p_lace ("", frame))) c_at (h:p_anelSvg (models, h:p_anelAt ("", frame))) c_at "</svg>"
+  after := "</g>" c_at (h:h_urtSvg (a, w, h)) c_at (h:l_abels (stage, models, pieces)) c_at words c_at (h:m_iniSvg (models, pieces)) c_at (h:s_tripSvg (models, h:p_lace ("", frame))) c_at (h:g_augeSvg (models, h:g_augeAt frame)) c_at (h:p_anelSvg (models, h:p_anelAt ("", frame))) c_at "</svg>"
   (front c_at l:s_cene view) c_at (middle c_at (t:j_oin order s_elect all) c_at (h:l_anternSvg (stage, models, pieces)) c_at h:f_lashSvg (models, pieces, w, h, lift)) c_at after
 }
 ## A flash's wash over the flat picture (a model that begins with !, its

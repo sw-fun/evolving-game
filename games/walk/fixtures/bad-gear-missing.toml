@@ -1,0 +1,9 @@
+# Towers that shoot and no gear: the market's gear on foot (Roaming.xtl)
+# has nothing to say how many hits a shield takes or what a kit heals.
+mode = ["roam"]
+title = ["Gear, missing"]
+zones = ["../../../world/zones.toml"]
+zone = ["camp"]
+towers = ["sites 6", "seed 5", "rows 9", "reach 4", "rise 1", "every 0.8", "hurt 1", "health 5"]
+speed = ["2.5"]
+turn = ["100"]

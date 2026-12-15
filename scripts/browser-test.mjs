@@ -625,6 +625,14 @@ await page("window.game.feed('choose 1 4'), 1");
 check((await caption()).startsWith("Row 22, column 14, facing north. Health 10 of 10."), `the winter camp is entered from the south, in good health (${(await caption()).slice(0, 50)})`);
 check(/tiles\('tent'/.test(await campScene()) && /particles\('fire'/.test(await campScene()), "its scene has tents and fires");
 check(!/piece\('archer'/.test(await campScene()), "and no tower stands yet: they are hidden in the ground");
+// F72: a gauge over the 3D view (not in the flat group it hides) shows
+// your health, armor and shields, with a Shield and a Kit button; a
+// real click on the Shield button is the program's (the fresh profile
+// carries none, and it says so).
+const gauged = await page("(() => { const g = document.querySelector('#flat svg g.gauge'); const b = g && g.querySelector('[data-gear=shield] rect'); if (!b || g.closest('.flat')) return null; const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, g.textContent]; })()");
+check(gauged && /Health 10 of 10/.test(gauged[2]) && /Shield \(R\)/.test(gauged[2]) && /Kit \(H\)/.test(gauged[2]), `the camp's gauge shows your health, with Shield and Kit buttons, over the 3D view (${gauged && gauged[2]})`);
+if (gauged) for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: gauged[0], y: gauged[1], button: "left", clickCount: 1 });
+check((await caption()).includes("You carry no shield") && /^Row 22, column 14,/.test(await caption()), `a click on the Shield button is answered, and walks you nowhere (${(await caption()).slice(0, 160)})`);
 // No road margin: D held two seconds steps five tiles east of the road,
 // to column 19, where the margin used to stop you at 15.
 await heldFor(68, 40);

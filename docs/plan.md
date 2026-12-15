@@ -2590,6 +2590,25 @@ defaults drawn from the repositories above.
   wave judged a last line of its own. Each fits the 848-wide picture
   (`gear.xtl` prints the longest, at most about 110 letters; the
   browser test checks every line lies inside the picture).
+- D96. The market's gear on foot, first part (feedback F72, D91;
+  step 082). Where towers shoot (the winter camp), a gauge drawn by
+  `lib/View` (a model that begins with `$`) at the picture's top right,
+  under the sound strip and over a 3D view too: your health in words
+  and as a red bar, the armor and shields you carry (or the shield up
+  and the hits it still takes), and a Shield (R) and a Kit (H) button,
+  class `sound` so the page hands a click on them to the program as it
+  does the strip's (`vw:g_auge` says which; no page code). R raises a
+  shield (the world's `gear.shield`): it takes the next so many hits,
+  then breaks. H uses a health kit (`gear.healthkit`): it heals so much
+  over so many seconds, a little each tick, never past the most. Both
+  are data, checked: `gear = ["shield 3", "heal 4", "seconds 3"]` in
+  a scenario whose towers shoot (none there is its error). A key with
+  nothing to do (none carried, a shield up, a kit healing, health
+  whole) says so, in other words when pressed again. The keys are
+  taken only where towers shoot. However the walk ends (won, passed,
+  lost or left), the world keeps the shields and kits not used, a
+  shield raised being used (`games/walk/gear.xtl`). Armor is shown,
+  not worn on foot: it stays the siege's and the second maze's.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

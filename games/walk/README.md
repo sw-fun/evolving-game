@@ -83,6 +83,19 @@ the gate, and the walk is then passed, not won: the places after it
 open as after a win, but it brings nothing. With too little gold, G
 says so. A walk with no towers offers no bribe.
 
+Where towers shoot, the market's gear is used on foot. A gauge at the
+view's top right (over the 3D view too) shows your health as a bar,
+the armor and shields you carry, and two buttons. R, or the Shield
+button, raises a shield: it takes the next hits (`gear = ["shield 3",
+"heal 4", "seconds 3"]`: three), then breaks. H, or the Kit button,
+uses a health kit: it heals 4 health over 3 seconds, never past the
+most you have. With none carried, a shield already up, a kit already
+healing or your health whole, the key says so and nothing is spent.
+However the walk ends, the world keeps the shields and kits not used.
+Towers with no `gear`, or a shield's hits that are not whole, are a
+message naming the file and the field. `just run walk gear.xtl`
+shows each.
+
 The difficulty chosen (Novice to Impossible) sets your health, the
 hurt of a shot and the least health the towers leave you, where the
 scenario says it: `towers-novice = ["health 8", "hurt 1", "least 1"]`

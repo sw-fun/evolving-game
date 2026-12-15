@@ -1,0 +1,115 @@
+#!/usr/bin/env xetal
+## The market's gear on foot (docs/plan.md D91, D96; feedback F72): in
+## a walk whose towers shoot (the winter camp), a gauge in the view
+## shows your health, the armor you carry and your shields, with two
+## buttons. R (or the Shield button) raises a shield (the world's
+## gear.shield): it takes so many hits (camp.toml's gear = ["shield 3",
+## ...]) and then breaks, one shield used. H (or the Kit button) uses a
+## health kit (gear.healthkit): it heals so much health over so many
+## seconds (gear = [..., "heal 4", "seconds 3"]). However the walk ends,
+## the world keeps what was not used. The rules are Roaming.xtl's.
+"rm:" u_se< "Roaming"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+
+u:t_icks := { n -> n r_eshape e_nclose "tick 0.05" }
+## A key (its CODE) held n ticks, then let go.
+u:h_old := { (code, n) -> (e_nclose "choose 2 " c_at code) c_at (u:t_icks n) c_at e_nclose "choose 3 " c_at code }
+## The state after some events, from a state.
+u:f_rom := { (lines, s0) ->
+  (_, s) := 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_esult (lines, s0)
+  s
+}
+## A world carrying so many shields, kits and pieces of armor.
+u:g_eared := { (sh, kt, ar) -> ((md:nothing md:s_et ("gear.shield", sh)) md:s_et ("gear.healthkit", kt)) md:s_et ("gear.armor", ar) }
+## The camp, on Normal, in a world.
+u:c_amp := { world -> rm:n_ew ("camp.toml", world, 1) }
+## Your health and the most you have.
+u:h_ealth := { (_, _, _, (_, _, (_, g))) -> f_loor 5 6 s_elect g }
+## Walking up into the towers' reach and standing there: shot every
+## 3 s by two towers.
+u:s_tand := { n -> (u:h_old ("87", 120)) c_at u:t_icks n }
+## The gauge in the picture: its group, as drawn.
+u:g_auge := { s ->
+  p := vw:p_icture rm:v_iew s
+  at := "<g class=\"gauge\"" st:f_ind p
+  0 = t_ally at ? "no gauge"
+  q := ((f_irst at) - 1) d_rop p
+  (3 + f_irst "</g></g>" st:f_ind q) t_ake q
+}
+
+# The keys R and H are taken where towers shoot, not on a walk with
+# none (roam.toml).
+geared := u:c_amp u:g_eared (2, 1, 1)
+(e_nclose "key r") m_ember? rm:l_egal geared
+(e_nclose "key h") m_ember? rm:l_egal geared
+(e_nclose "key r") m_ember? rm:l_egal rm:n_ew ("roam.toml", u:g_eared (2, 1, 1), 1)
+# The gauge: health 8 of 8 (a bar), armor 1, shields 2, and the
+# Shield (R) and Kit (H) buttons; none on a walk with no towers.
+u:g_auge geared
+u:g_auge rm:n_ew ("roam.toml", u:g_eared (2, 1, 1), 1)
+
+# R raises a shield: one fewer carried, and it takes the next 3 hits.
+up := u:f_rom (e_nclose "key r", geared)
+vw:c_aption rm:v_iew up
+u:g_auge up
+# R again, the shield up: it says so, and nothing is spent.
+vw:c_aption rm:v_iew u:f_rom (e_nclose "key r", up)
+# Standing in the towers' reach 10 s, shot by two towers: the shield
+# takes three of the shots, then breaks; the rest cost health. Without
+# it, all of them do: 3 more health is lost.
+u:h_ealth u:f_rom (u:s_tand 200, up)
+u:h_ealth u:f_rom (u:s_tand 200, geared)
+broken := u:f_rom (u:s_tand 200, up)
+u:g_auge broken
+
+# H uses a kit, hurt: it heals 4 over 3 s, a little a tick, never past
+# the most you have. Still standing in the towers' reach (shot as
+# ever), the health 1.5 s and 3 s on with the kit, and without it
+# (shot down).
+hurt := u:f_rom (u:s_tand 200, geared)
+u:h_ealth hurt
+healing := u:f_rom (e_nclose "key h", hurt)
+vw:c_aption rm:v_iew healing
+_ := '{ k ->
+  _ := p_rint! (f_ormat u:h_ealth u:f_rom (u:t_icks k, healing)) c_at ", without the kit " c_at f_ormat u:h_ealth u:f_rom (u:t_icks k, hurt)
+  0
+} e_ach 30 60
+u:g_auge u:f_rom (u:t_icks 30, healing)
+# H with your health whole keeps the kit, and says so.
+vw:c_aption rm:v_iew u:f_rom (e_nclose "key h", geared)
+
+# Nothing carried, R and H say so, and a second press says it again
+# in other words (every key answered).
+bare := u:c_amp md:nothing
+vw:c_aption rm:v_iew u:f_rom (e_nclose "key r", bare)
+vw:c_aption rm:v_iew u:f_rom ("key r" "key r", bare)
+vw:c_aption rm:v_iew u:f_rom ((u:s_tand 200) c_at e_nclose "key h", bare)
+
+# A click on the gauge's buttons, as the page sends it over the 3D view
+# too (the picture's units): the Shield button raises a shield, the
+# Kit button uses a kit; a click elsewhere still walks you.
+v := rm:v_iew geared
+v vw:g_auge 850.0 150.0
+v vw:g_auge 960.0 150.0
+v vw:g_auge 100.0 400.0
+vw:c_aption rm:v_iew u:f_rom (e_nclose "click 850 150", geared)
+vw:c_aption rm:v_iew u:f_rom (e_nclose "click 960 150", hurt)
+
+# What is used is kept in the world, however the walk ends: left (Esc)
+# with a shield raised and a kit used, one of each is gone.
+used := u:f_rom (e_nclose "key h", u:f_rom (e_nclose "key r", hurt))
+(left, changes, _) := rm:o_utcome used
+md:s_tatusName left
+_ := t:l_ines md:l_ines md:nothing md:a_fter (left, changes, md:nothing)
+# Nothing used, nothing changes.
+(_, none, _) := rm:o_utcome geared
+t_ally md:l_ines none
+
+# Gear on foot that is wrong is a message naming the file and the
+# field: towers with no gear, a shield's hits not whole.
+u:w_rong := { name -> '{ @ -> _ := rm:n_ew ("fixtures/bad-gear-" c_at name c_at ".toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
+u:w_rong "missing"
+u:w_rong "whole"
