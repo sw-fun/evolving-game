@@ -50,10 +50,15 @@ towers-impossible = ["health 4", "hurt 2", "least 0"]
 # D79): G pays them, from the gold you carry when you are at the gate;
 # the camp is then passed, not won.
 bribe = ["45"]
-# The market's gear on foot (Roaming.xtl, D96): R raises a shield, which
-# takes so many hits, then breaks; H uses a health kit, which heals so
-# much health over so many seconds.
-gear = ["shield 3", "heal 4", "seconds 3"]
+# The market's gear on foot (Roaming.xtl, D96, D97): R raises a shield,
+# which takes so many hits, then breaks; H uses a health kit, which heals
+# so much health over so many seconds; F drinks a potion of agility, so
+# many times as fast for so many seconds; a potion of strength, drunk as
+# the walk starts, gives so much more health, and a scroll of stealth,
+# read then, has the towers see you so many tiles closer and miss so
+# much more of their shots; X reads a scroll of smoke (where your calling
+# has none), the towers blind so many seconds.
+gear = ["shield 3", "heal 4", "seconds 3", "fast 1.5", "burst 4", "strength 3", "unseen 1", "miss 0.25", "smoke 4"]
 hint = ["Hint: walk up the road and take the hits, or run (Shift) round the towers: a few steps east, north to the wall, west along it to the gate."]
 
 # How fast you walk, in tiles a second (Shift doubles it), and how fast

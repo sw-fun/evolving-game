@@ -91,9 +91,17 @@ button, raises a shield: it takes the next hits (`gear = ["shield 3",
 uses a health kit: it heals 4 health over 3 seconds, never past the
 most you have. With none carried, a shield already up, a kit already
 healing or your health whole, the key says so and nothing is spent.
-However the walk ends, the world keeps the shields and kits not used.
-Towers with no `gear`, or a shield's hits that are not whole, are a
-message naming the file and the field. `just run walk gear.xtl`
+F, or the Run button, drinks a potion of agility: you run 1.5 times
+as fast for 4 seconds (`"fast 1.5", "burst 4"`). X, or the Smoke
+button, reads a scroll of smoke where your calling's own smoke is not
+ready: the towers cannot see you for 4 seconds (`"smoke 4"`). A
+potion of strength is drunk as the walk starts, 3 more health for it
+(`"strength 3"`), and a scroll of stealth is read: the towers see you
+a tile closer and miss a quarter more of their shots (`"unseen 1",
+"miss 0.25"`). However the walk ends, the world keeps the gear not
+used. Towers with no `gear`, a word missing, a shield's hits that are
+not whole or a miss of 1 or more are a message naming the file and
+the field. `just run walk gear.xtl`
 shows each.
 
 The difficulty chosen (Novice to Impossible) sets your health, the

@@ -633,6 +633,12 @@ const gauged = await page("(() => { const g = document.querySelector('#flat svg 
 check(gauged && /Health 10 of 10/.test(gauged[2]) && /Shield \(R\)/.test(gauged[2]) && /Kit \(H\)/.test(gauged[2]), `the camp's gauge shows your health, with Shield and Kit buttons, over the 3D view (${gauged && gauged[2]})`);
 if (gauged) for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: gauged[0], y: gauged[1], button: "left", clickCount: 1 });
 check((await caption()).includes("You carry no shield") && /^Row 22, column 14,/.test(await caption()), `a click on the Shield button is answered, and walks you nowhere (${(await caption()).slice(0, 160)})`);
+// D97: the gauge's second row, Run (F) and Smoke (X); a real click on
+// Run is the program's too.
+const run = await page("(() => { const g = document.querySelector('#flat svg g.gauge'); const b = g && g.querySelector('[data-gear=run] rect'); if (!b) return null; const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, g.textContent]; })()");
+check(run && /Run \(F\): 0/.test(run[2]) && /Smoke \(X\): 0/.test(run[2]), `the gauge has Run and Smoke buttons (${run && run[2]})`);
+if (run) for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: run[0], y: run[1], button: "left", clickCount: 1 });
+check((await caption()).includes("You carry no potion of agility") && /^Row 22, column 14,/.test(await caption()), `a click on the Run button is answered, and walks you nowhere (${(await caption()).slice(0, 160)})`);
 // No road margin: D held two seconds steps five tiles east of the road,
 // to column 19, where the margin used to stop you at 15.
 await heldFor(68, 40);

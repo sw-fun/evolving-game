@@ -20,7 +20,7 @@ l:t_ext : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (((a, Int,
 l:f_ind : Char -> Char -> Int
 l:s_trip : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Num i) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> i
 l:p_anel : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> Int
-l:g_auge : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Num i) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> i
+l:g_auge : (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> Int
 l:p_laced : (Any a, Num b) => (((a, Int, Int), Float, Box Char, Float, Char, b), Int) -> Float -> Float
 l:f_lat : (Any a, Num b, Any c, Any d) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, c, Float, d) -> Float -> Float
 l:m_ini : (Any a, Num b, Any c, Any d, Any e, Any f, Any g, Any h, Truthy i) => (((a, b, c), d, e, f, g, h), i) -> Char

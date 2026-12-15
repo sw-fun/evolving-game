@@ -2609,6 +2609,27 @@ defaults drawn from the repositories above.
   lost or left), the world keeps the shields and kits not used, a
   shield raised being used (`games/walk/gear.xtl`). Armor is shown,
   not worn on foot: it stays the siege's and the second maze's.
+- D97. The market's gear on foot, second part (feedback F72, D91;
+  step 083), where towers shoot, on D96's gauge and its rules. F, or
+  the gauge's Run button, drinks a potion of agility (`gear.agility`,
+  up to five carried: `market.toml`'s most): you run so many times as
+  fast for so many seconds, one potion a burst. X, or the Smoke button,
+  reads a scroll of smoke (`gear.smoke`) where the calling's own smoke
+  (a Witch's or Warlock's) is not ready: the towers are blind so many
+  seconds, as the calling's smoke blinds them, one scroll a screen. A
+  potion of strength (`gear.strength`) is drunk and a scroll of
+  stealth (`gear.stealth`) read as such a walk starts, one of each
+  carried, and the caption says so: so much more health for that walk,
+  and towers that see you so many tiles closer (never under half a
+  tile) and miss so much more of their shots (never over 0.9). The
+  numbers are the scenario's, checked: `gear = ["shield 3", "heal 4",
+  "seconds 3", "fast 1.5", "burst 4", "strength 3", "unseen 1", "miss
+  0.25", "smoke 4"]` (every word said, more than 0, shield, heal and
+  strength whole, miss less than 1). The gauge gains a second row, Run
+  (F) and Smoke (X). Each used is set in the outcome, however the walk
+  ends. F and X with nothing to do say why, in other words when pressed
+  again; X is now answered where towers shoot even for a calling with
+  no smoke.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

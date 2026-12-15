@@ -113,3 +113,65 @@ t_ally md:l_ines none
 u:w_rong := { name -> '{ @ -> _ := rm:n_ew ("fixtures/bad-gear-" c_at name c_at ".toml", md:nothing, 1); "" } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err } }
 u:w_rong "missing"
 u:w_rong "whole"
+
+# The rest of the market's gear on foot (F72, D97): a world carrying
+# two potions of agility, two scrolls of smoke, a potion of strength
+# and a scroll of stealth.
+u:a_ll := { z -> (((md:nothing md:s_et ("gear.agility", 2)) md:s_et ("gear.smoke", 2)) md:s_et ("gear.strength", 1)) md:s_et ("gear.stealth", 1) }
+u:g_uard := { (_, _, _, (_, _, (_, g))) -> g }
+## Where you stand, x and y, to a tenth of a tile.
+u:a_t := { (_, _, n, _) -> (f_loat f_loor 0.5 + 10.0 * 2 t_ake n) / 10.0 }
+# The keys F and X are taken where towers shoot.
+(e_nclose "key f") m_ember? rm:l_egal geared
+# A potion of strength is drunk as the walk starts: 3 more health for
+# that walk, and the caption says so. A scroll of stealth is read too:
+# the towers see you a tile closer (reach 4 is 3) and miss a quarter
+# of their shots. Without them: 8 health, reach 4, no misses.
+kitted := u:c_amp u:a_ll 0
+vw:c_aption rm:v_iew kitted
+u:h_ealth kitted
+f_irst u:g_uard kitted
+13 s_elect u:g_uard kitted
+f_irst u:g_uard geared
+13 s_elect u:g_uard geared
+u:g_auge kitted
+# F drinks a potion of agility: you run 1.5 times as fast for 4 s. Held
+# W 2 s, with it and without; F again while it lasts says so, and once
+# it is over the second one is drunk.
+fast := u:f_rom (e_nclose "key f", kitted)
+vw:c_aption rm:v_iew fast
+u:a_t u:f_rom (u:h_old ("87", 40), fast)
+u:a_t u:f_rom (u:h_old ("87", 40), kitted)
+vw:c_aption rm:v_iew u:f_rom (e_nclose "key f", fast)
+u:g_auge fast
+twice := u:f_rom ((u:t_icks 100) c_at e_nclose "key f", fast)
+vw:c_aption rm:v_iew twice
+vw:c_aption rm:v_iew u:f_rom ((u:t_icks 100) c_at e_nclose "key f", twice)
+# X reads a scroll of smoke, where your calling has none: the towers
+# cannot see you for 4 s. X again while it hangs says so.
+smoked := u:f_rom (e_nclose "key x", kitted)
+vw:c_aption rm:v_iew smoked
+vw:c_aption rm:v_iew u:f_rom (e_nclose "key x", smoked)
+u:g_auge smoked
+# Carrying only a scroll of smoke, read 3.5 s up the road (as a tower
+# would rise), then walking on and standing in their reach: the towers
+# rise and shoot later, the health 6 s on with it and without.
+u:w_alked := { first -> (e_nclose "choose 2 87") c_at (u:t_icks 70) c_at first c_at (u:t_icks 50) c_at (e_nclose "choose 3 87") c_at u:t_icks 60 }
+lone := u:c_amp md:nothing md:s_et ("gear.smoke", 1)
+u:h_ealth u:f_rom (u:w_alked e_nclose "key x", lone)
+u:h_ealth u:f_rom (u:w_alked e_nclose "key m", lone)
+# Nothing carried, F and X say so.
+vw:c_aption rm:v_iew u:f_rom (e_nclose "key f", bare)
+vw:c_aption rm:v_iew u:f_rom ("key x" "key x", bare)
+# The gauge's second row: the Agility and Smoke buttons.
+w := rm:v_iew kitted
+w vw:g_auge 850.0 200.0
+w vw:g_auge 960.0 200.0
+vw:c_aption rm:v_iew u:f_rom (e_nclose "click 850 200", kitted)
+vw:c_aption rm:v_iew u:f_rom (e_nclose "click 960 200", kitted)
+# Every one used is gone from the world: strength and stealth as the
+# walk starts, agility and smoke as they are used.
+(left2, changes2, _) := rm:o_utcome u:f_rom (e_nclose "key x", fast)
+_ := t:l_ines md:l_ines md:nothing md:a_fter (left2, changes2, md:nothing)
+# A miss share of 1 or more is a message.
+u:w_rong "miss"

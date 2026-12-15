@@ -89,7 +89,7 @@ first := vw:c_aption mk:v_iew mk:n_ew (file, u:g_old 100, 1)
 # The picture: every good's line and where it is spent, the gold, the
 # painting.
 pic := vw:p_icture mk:v_iew mk:n_ew (file, u:g_old 100, 1)
-'{ x -> (d_isclose x) st:i_nfix? pic } e_ach "The market" "100 gold" "Scroll of smoke" "art/block-castle-bazaar.jpg" "On foot: a smoke screen"
+'{ x -> (d_isclose x) st:i_nfix? pic } e_ach "The market" "100 gold" "Scroll of smoke" "art/block-castle-bazaar.jpg" "reads one, the towers blind"
 
 # Every good bought once, as a world: what the market sets, a gear name
 # each.

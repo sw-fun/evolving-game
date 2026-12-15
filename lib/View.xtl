@@ -365,7 +365,7 @@ l:m_any := { (stage, models, clips, pieces, caption) ->
 ## over the flat group (so over a 3D view too), and the words after the
 ## = ("=Health 5 of 8.") are red in the caption while it is above 0;
 ## no part of the scene or the text. A mode fades it, once: no strobe.
-## A model that begins with $ is a walker's gauge ("$5 8 1 2 0 1 0": see
+## A model that begins with $ is a walker's gauge ("$5 8 1 2 0 1 0 2 0 1 0": see
 ## h:g_augeOf): drawn at the picture's top right under the sound strip,
 ## over a 3D view too, with buttons a click on is the mode's
 ## (vw:g_auge); no part of the scene or the text.
@@ -582,17 +582,19 @@ l:p_anel := { (stage, models, _, _, _) p ->
 ### The gauge
 
 ## A walker's gauge, from the model "$HEALTH MOST ARMOR SHIELDS UP KITS
-## HEALING": your health of the most you have, the armor and shields you
-## carry, the hits the shield raised still takes (0 for none up), the
-## health kits you carry, and 1 while one heals you; nothing for a view
-## without one.
+## HEALING AGILITY FAST SMOKE SMOKED": your health of the most you have,
+## the armor and shields you carry, the hits the shield raised still
+## takes (0 for none up), the health kits you carry, 1 while one heals
+## you, the potions of agility you carry, 1 while one makes you run
+## faster, the scrolls of smoke you carry, and 1 while smoke blinds the
+## towers; nothing for a view without one.
 h:g_augeOf := { models ->
   said := "$" h:m_arked models
   0 = t_ally said ? 0 r_eshape 0.0
   n_umbers said
 }
 ## The gauge's place and size: under the sound strip, at the picture's
-## top right, as wide (168 of its units) and 82 high.
+## top right, as wide (168 of its units) and 116 high.
 h:g_augeAt := { frame ->
   (x, y, s) := h:p_lace ("", frame)
   (x, y + s * 40.0, s)
@@ -606,24 +608,35 @@ h:s_hieldWords := { (up, shields) ->
   up > 0.0 ? @ f_ormat< "Shield up: {f_loor up} hits"
   @ f_ormat< "Shields {f_loor shields}"
 }
+## The Run button's words: running fast, or the potions carried.
+h:r_unWords := { (potions, fast) ->
+  fast > 0.0 ? "Running..."
+  @ f_ormat< "Run (F): {f_loor potions}"
+}
+## The Smoke button's words: smoke hangs, or the scrolls carried.
+h:s_mokeWords := { (scrolls, smoked) ->
+  smoked > 0.0 ? "Smoke..."
+  @ f_ormat< "Smoke (X): {f_loor scrolls}"
+}
 ## The Kit button's words: healing, or the kits carried.
 h:k_itWords := { (kits, healing) ->
   healing > 0.0 ? "Healing..."
   @ f_ormat< "Kit (H): {f_loor kits}"
 }
-## A button of the gauge: a box that a click on is the mode's (class
-## sound: the page hands a click on it to the program over a 3D view
-## too), lit while what it does is going on.
-h:g_augeButton := { (name, at, lit, what) ->
-  "<g class=\"sound\" data-gear=\"" c_at name c_at "\"><rect x=\"" c_at (f_ormat at) c_at "\" y=\"54\" width=\"80\" height=\"28\" rx=\"5\" fill=\"" c_at (d_isclose (1 + lit) s_elect "#2b2e3d" "#6b5a2e") c_at "\" stroke=\"#a8a08a\"/>" c_at (h:g_augeWords (f_ormat at + 40, "73", "14", "middle", what)) c_at "</g>"
+## A button of the gauge, (name, x, y, lit, words): a box that a click
+## on is the mode's (class sound: the page hands a click on it to the
+## program over a 3D view too), lit while what it does is going on.
+h:g_augeButton := { (name, at, y, lit, what) ->
+  "<g class=\"sound\" data-gear=\"" c_at name c_at "\"><rect x=\"" c_at (f_ormat at) c_at "\" y=\"" c_at (f_ormat y) c_at "\" width=\"80\" height=\"28\" rx=\"5\" fill=\"" c_at (d_isclose (1 + lit) s_elect "#2b2e3d" "#6b5a2e") c_at "\" stroke=\"#a8a08a\"/>" c_at (h:g_augeWords (f_ormat at + 40, f_ormat y + 19, "13", "middle", what)) c_at "</g>"
 }
 ## The gauge's SVG over the picture (and over a 3D view): the health in
 ## words and as a red bar, the armor and the shields (or the shield up
-## and the hits it still takes), and the Shield (R) and Kit (H)
-## buttons; nothing for a view without one.
+## and the hits it still takes), the Shield (R) and Kit (H) buttons,
+## and under them the Run (F) and Smoke (X) buttons; nothing for a view
+## without one.
 h:g_augeSvg := { (models, place) ->
   g := h:g_augeOf models
-  7 > t_ally g ? ""
+  11 > t_ally g ? ""
   (x, y, s) := place
   health := f_irst g
   most := 2 s_elect g
@@ -632,27 +645,31 @@ h:g_augeSvg := { (models, place) ->
   up := 5 s_elect g
   kits := 6 s_elect g
   healing := 7 s_elect g
+  run := h:r_unWords ((8 s_elect g), 9 s_elect g)
+  smoke := h:s_mokeWords ((10 s_elect g), 11 s_elect g)
   wide := 168.0 * 0.0 m_ax 1.0 m_in health / 1.0 m_ax most
   shield := h:s_hieldWords (up, shields)
   kit := h:k_itWords (kits, healing)
   bar := "<rect x=\"0\" y=\"18\" width=\"168\" height=\"8\" rx=\"3\" fill=\"#3a1f1f\"/><rect class=\"health\" x=\"0\" y=\"18\" width=\"" c_at (f_ormat h:f_ine wide) c_at "\" height=\"8\" rx=\"3\" fill=\"#e0503c\"/>"
   words := (h:g_augeWords ("0", "13", "13", "start", @ f_ormat< "Health {f_loor health} of {f_loor most}")) c_at bar c_at h:g_augeWords ("0", "44", "13", "start", @ f_ormat< "Armor {f_loor armor}, {shield}")
-  buttons := (h:g_augeButton ("shield", 0, f_loor f_loat up > 0.0, "Shield (R)")) c_at h:g_augeButton ("kit", 88, f_loor healing, kit)
-  "<g class=\"gauge\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect x=\"-4\" y=\"-4\" width=\"176\" height=\"90\" rx=\"8\" fill=\"#14151c\" fill-opacity=\"0.6\"/>" c_at words c_at buttons c_at "</g>"
+  row := (h:g_augeButton ("shield", 0, 54, f_loor f_loat up > 0.0, "Shield (R)")) c_at h:g_augeButton ("kit", 88, 54, f_loor healing, kit)
+  buttons := row c_at (h:g_augeButton ("run", 0, 88, f_loor 9 s_elect g, run)) c_at h:g_augeButton ("smoke", 88, 88, f_loor 11 s_elect g, smoke)
+  "<g class=\"gauge\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect x=\"-4\" y=\"-4\" width=\"176\" height=\"124\" rx=\"8\" fill=\"#14151c\" fill-opacity=\"0.6\"/>" c_at words c_at buttons c_at "</g>"
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Num i) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> i
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => ((a, Float, b, c, d, e), Box Char, f, g, h) -> Float -> Int
 ## Which of the gauge's buttons a picture point is on: view vw:g_auge
-## (px, py), 1 the Shield, 2 the Kit, or 0 for none (and for a view
-## with no gauge).
+## (px, py), 1 the Shield, 2 the Kit, 3 Run, 4 Smoke, or 0 for none
+## (and for a view with no gauge).
 l:g_auge := { (stage, models, _, _, _) p ->
-  7 > t_ally h:g_augeOf models ? 0
+  11 > t_ally h:g_augeOf models ? 0
   (_, frame, _, _, _, _) := stage
   (x, y, s) := h:g_augeAt frame
   u := ((f_irst p) - x) / s
   v := ((2 s_elect p) - y) / s
-  (v < 54.0) | v > 82.0 ? 0
-  (u >= 0.0) & u <= 80.0 ? 1
-  (u >= 88.0) & u <= 168.0 ? 2
+  row := (2 * f_loor v >= 88.0) + 1
+  (v < 54.0) | (v > 116.0) | (v > 82.0) & v < 88.0 ? 0
+  (u >= 0.0) & u <= 80.0 ? row
+  (u >= 88.0) & u <= 168.0 ? row + 1
   0
 }
 ## A view's own drawing, or an empty text: a model that begins with <

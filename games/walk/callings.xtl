@@ -124,12 +124,14 @@ cast := (e_nclose "choose 2 87") c_at (u:t_icks 70) c_at (e_nclose "key x") c_at
 # ... and after it clears, the caption counts down to ready.
 after := u:f_rom (cast, witch)
 vw:c_aption rm:v_iew after
-# X again while it recharges does nothing.
-(u:g_uard after) m_atch u:g_uard u:f_rom (e_nclose "key x", after)
-# Another calling's X does nothing either, and its caption says nothing
-# of smoke.
+# X again while it recharges casts nothing (the guard the same but for
+# what X says): carrying no scroll of smoke (D97), it says so.
+(36 t_ake u:g_uard after) m_atch 36 t_ake u:g_uard u:f_rom (e_nclose "key x", after)
+"no scroll of smoke" st:o_ccurrences vw:c_aption rm:v_iew u:f_rom (e_nclose "key x", after)
+# Another calling's X casts nothing either, and its caption says
+# nothing of smoke until X is pressed.
 plain := u:c_amp (1, 3)
-(u:g_uard plain) m_atch u:g_uard u:f_rom (e_nclose "key x", plain)
+(36 t_ake u:g_uard plain) m_atch 36 t_ake u:g_uard u:f_rom (e_nclose "key x", plain)
 "smoke" st:o_ccurrences vw:c_aption rm:v_iew plain
 
 # A Thief's faster run: Shift and W held two seconds from the entrance,
