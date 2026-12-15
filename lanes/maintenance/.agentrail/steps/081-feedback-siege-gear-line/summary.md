@@ -1,0 +1,1 @@
+F71 fixed (D95): the siege's caption on lines of its own: stats, gear carried, the creep chosen and what was said, a wave judged; each inside the 848-wide picture. gear.xtl prints the longest line (300 to 109, red first); browser check on the lines; blessed defense attack/free/gear, castle play/why-check (reviewed). Gate ok; published.
