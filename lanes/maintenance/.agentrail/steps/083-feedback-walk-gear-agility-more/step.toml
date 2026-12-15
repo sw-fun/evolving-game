@@ -1,8 +1,9 @@
 number = 83
 slug = "feedback-walk-gear-agility-more"
-status = "in-progress"
+status = "completed"
 description = "F72 and D91, second: on foot, the potion of agility a key and a button giving..."
 role = "production"
 context_files = []
 created_at = "2026-12-11T14:10:14"
-commits = []
+completed_at = "2026-12-15T13:59:19"
+commits = ["27848240e415833ba1f3ca5ded1f0dd21955069a"]
