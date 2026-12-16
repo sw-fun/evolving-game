@@ -240,6 +240,7 @@ flat.parentElement.addEventListener('click', (e) => {
   if (e.target.closest?.('.sound')) return;
   if (solid && !document.body.classList.contains('drawn')) return;
   pictured(e);
+  e.told = true;
 });
 // The sound strip is taken on the press: the picture is drawn again every
 // tick, and a click whose press and release land on two drawings of it is
@@ -370,8 +371,10 @@ let refused = '';
 const refuse = () => { if (refused) feed(refused); refused = ''; };
 document.addEventListener('pointerlockchange', () => { refused = ''; });
 document.addEventListener('pointerlockerror', refuse);
+// A click the picture took (a card's, going on into a walk) is not
+// also the walk's (F75).
 el('stage').addEventListener('click', (e) => {
-  if (!eyed || !solid || e.target.closest?.('.sound')) return;
+  if (e.told || !eyed || !solid || e.target.closest?.('.sound')) return;
   const r = view.getBoundingClientRect(), locked = !!document.pointerLockElement;
   const u = locked ? 0 : (e.clientX - r.left - r.width / 2) / r.height;
   const v = locked ? 0 : (e.clientY - r.top - r.height / 2) / r.height;

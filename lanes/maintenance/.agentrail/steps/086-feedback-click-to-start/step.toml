@@ -1,6 +1,6 @@
 number = 86
 slug = "feedback-click-to-start"
-status = "pending"
+status = "in-progress"
 description = "F75: the long bridge says click to start, but a click does not start it (spac..."
 role = "production"
 context_files = []

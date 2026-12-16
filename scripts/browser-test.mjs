@@ -803,8 +803,11 @@ if (capture) {
   const img = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(root, "images/look/bridge-card.png"), Buffer.from(img.data, "base64"));
 }
-await space();
-check((await caption()).startsWith("Row 30, column 11, facing north."), "space goes on to the walk across");
+// F75: the card says a click goes on, and a real click on it does.
+check((await caption()).includes("Space or a click: go on."), "the card says a click goes on");
+await click(600, 400);
+await sleep(300);
+check((await caption()).startsWith("Row 30, column 11, facing north."), "a click on the card goes on to the walk across");
 await hold(2500, (c) => /^Row (1\d|2\d), column 11/.test(c));
 check(/^Row (1\d|2\d), column 11/.test(await caption()), "W held walks you onto the bridge");
 // The mouse: a click on the 3D view a little below its middle is the

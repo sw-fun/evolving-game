@@ -197,8 +197,8 @@ the next. This is the game the others are parts of.
   nothing changed.
 
 - **Cards.** A walk whose scenario names a painting (`art`) opens with
-  a card of it ([`Overture.xtl`](Overture.xtl), `card`): space goes
-  on, B goes back. The long bridge opens with the bridge painting, the
+  a card of it ([`Overture.xtl`](Overture.xtl), `card`): space or a
+  click goes on, B goes back. The long bridge opens with the bridge painting, the
   city with the keep.
 - **The long bridge.** The walk across the bridge to the castle's gate
   (the scenario `../walk/crossing.toml`). Its troll keeps it: it opens

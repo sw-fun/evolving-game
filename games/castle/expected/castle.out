@@ -669,10 +669,12 @@ outcome: won
   brings resource.gold 1
   brings resource.xp 15
 outcome: lost
-The long bridge. The crossing to the castle, over the chasm, under the storm: the way from the country to the inside. Space: go on. B or Esc: back to the map.
+The long bridge. The crossing to the castle, over the chasm, under the storm: the way from the country to the inside. Space or a click: go on. B or Esc: back to the map.
 outcome: won
-The long bridge. The crossing to the castle, over the chasm, under the storm: the way from the country to the inside. Space: go on. B or Esc: back to the map.
+The long bridge. The crossing to the castle, over the chasm, under the storm: the way from the country to the inside. Space or a click: go on. B or Esc: back to the map.
 outcome: left
+The long bridge. The crossing to the castle, over the chasm, under the storm: the way from the country to the inside. Space or a click: go on. B or Esc: back to the map.
+outcome: won
 ..........:..........
 ..........:..........
 ##########G##########
@@ -1390,7 +1392,7 @@ outcome: won
   changes fact.walked-in 1
   brings resource.gold 1
   brings resource.xp 15
-The road through the fields. Out of the forest at sunset and along the winding road between the fields and their walls, to the town's gate. Space: go on. B or Esc: back to the map.
+The road through the fields. Out of the forest at sunset and along the winding road between the fields and their walls, to the town's gate. Space or a click: go on. B or Esc: back to the map.
 18 4
 Row 3, column 13, facing north. You are there.
 outcome: won

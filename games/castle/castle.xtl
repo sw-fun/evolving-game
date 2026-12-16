@@ -198,11 +198,12 @@ _ := u:s_ay rm:o_utcome u:c_amp (e_nclose "choose 2 16") c_at (u:k_ept ("68", 20
 _ := u:s_ay rm:o_utcome u:c_amp u:k_ept ("87", 400)
 _ := u:s_ay rm:o_utcome u:c_ampAt (4, (u:k_ept ("87", 120)) c_at (600 r_eshape e_nclose "tick 0.05") c_at e_nclose "key b")
 
-# The long bridge opens with a card (the bridge painting): space goes
-# on, B goes back; it brings nothing itself.
+# The long bridge opens with a card (the bridge painting): space or a
+# click goes on, B goes back; it brings nothing itself.
 u:c_ard := { lines -> u:l_ast 'ov:v_iew 'ov:l_egal 'ov:s_tatus 'ov:s_tep md:r_eplay (lines, ov:n_ew (file, md:nothing md:s_et ("campaign.go", 9), 1)) }
 _ := u:s_ay ov:o_utcome u:c_ard 1 r_eshape e_nclose "key space"
 _ := u:s_ay ov:o_utcome u:c_ard 1 r_eshape e_nclose "key b"
+_ := u:s_ay ov:o_utcome u:c_ard 1 r_eshape e_nclose "click 600 400"
 # Then the walk across can be won: W held fifteen seconds takes you from
 # the south bank over the bridge to the castle's gate.
 u:a_cross := { lines -> u:l_ast 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep md:r_eplay (lines, rm:n_ew ("../walk/crossing.toml", md:nothing, 1)) }

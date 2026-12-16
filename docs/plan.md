@@ -2650,6 +2650,15 @@ defaults drawn from the repositories above.
   a river across the whole width over a moat round the city. Proven by
   `lib/test.xtl` (the battlefield's water from x -24 to 44) and the
   browser test (the summer siege's scene).
+- D100. A click starts what waits to start (feedback F75; step 086).
+  The card before a place (`Overture.xtl`: the long bridge, the city,
+  the road through the fields) goes on with space or a click, and says
+  so; the first screen already went on with any key or a click. Other
+  screens that take space (the placeholder's "call it done", the hall
+  of deeds and the scoreboard's "back", the market's "done") are not
+  waits to start and keep their keys: a stray click must not end them.
+  Proven by `games/castle/castle.xtl` (a click on the long bridge's
+  card goes on) and the browser test (a real click on that card).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
