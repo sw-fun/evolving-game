@@ -1621,7 +1621,8 @@ defaults drawn from the repositories above.
   (`games/castle/market.toml`): a name, the world's name it is kept
   under, a price, the most carried, and a line saying where it is
   spent, every list checked (a message naming the file and the field).
-  - The goods: armor 50 gold (`gear.armor`, D37's: in the next siege
+  - The goods (D98 later made armor 55 and strength 50): armor 50
+    gold (`gear.armor`, D37's: in the next siege
     as the attacker every hit on every creep does 1 less a piece; worn
     out by it), a shield 40 (`gear.shield`), a potion of strength 35
     (`gear.strength`), a health kit 30 (`gear.healthkit`, D37's: the
@@ -2630,6 +2631,15 @@ defaults drawn from the repositories above.
   ends. F and X with nothing to do say why, in other words when pressed
   again; X is now answered where towers shoot even for a calling with
   no smoke.
+- D98. The market's gear, third part (feedback F72, D91; step 084):
+  armor 50 to 55 gold and a potion of strength 35 to 50, the goods
+  bought most worth more (market-check asserts armor dearer than a
+  shield, strength dearer than a kit and an agility potion, and both
+  still within D61's measure: at most a fifth of the least won
+  battle). Each line saying where a good is spent says what it now
+  does (D96, D97), plainly, in at most 100 letters so it fits the
+  panel: stealth "towers see you less far and miss more", smoke "X
+  makes a smoke screen that blinds the towers a few seconds".
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

@@ -29,15 +29,15 @@ how = ["1 to 8, a click, or Enter on the chosen line: buy.   Space or B: done."]
 # D79): drunk there, the maze is passed, not won, and brings nothing.
 names = ["Armor", "Shield", "Potion of strength", "Health kit", "Potion of agility", "Scroll of stealth", "Scroll of smoke", "Potion of invincibility"]
 gear = ["gear.armor", "gear.shield", "gear.strength", "gear.healthkit", "gear.agility", "gear.stealth", "gear.smoke", "gear.invincible"]
-costs = ["50", "40", "35", "30", "35", "45", "40", "55"]
+costs = ["55", "40", "50", "30", "35", "45", "40", "55"]
 most = ["3", "3", "3", "3", "5", "3", "3", "1"]
 spent = [
-  "Your next siege as the attacker: each hit on a creep does 1 less a piece, worn out by it. Second maze: takes a catch.",
-  "On foot, where towers shoot: R (or the gauge's Shield button) raises one, it takes the next few hits, then breaks. Second maze: takes a catch.",
-  "On foot, where towers shoot: drunk as a walk starts, it gives you more health for that walk.",
-  "In a siege as the attacker: H makes every creep on the road whole, a kit a press. Second maze: takes a catch.",
-  "On foot, where towers shoot: F (or the gauge's Run button) drinks one, you run faster for a few seconds; one a burst.",
-  "On foot, where towers shoot: read as a walk starts, towers see you from closer and miss more for that walk.",
-  "On foot, where towers shoot: X (or the gauge's Smoke button) reads one, the towers blind for a few seconds; one a screen.",
-  "Second maze: P drinks it, and the chaser cannot catch you for a while; the maze is passed, not won (no prize).",
+  "Attacking a siege: each hit on your creeps does 1 less, until worn out. Second maze: takes a catch.",
+  "On foot near towers: R raises it, and it takes the next few hits. Second maze: takes a catch.",
+  "On foot near towers: drunk as you set out, more health for that walk.",
+  "Near towers: H heals you over a few seconds. Attacking: H heals creeps. Second maze: takes a catch.",
+  "On foot near towers: F makes you run faster for a few seconds.",
+  "On foot near towers: read as you set out, towers see you less far and miss more.",
+  "On foot near towers: X makes a smoke screen that blinds the towers a few seconds.",
+  "Second maze: P drinks it, and the chaser cannot catch you for a while; passed, not won (no prize).",
 ]

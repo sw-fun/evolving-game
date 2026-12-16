@@ -347,16 +347,18 @@ the next. This is the game the others are parts of.
   on it goes there, as does the Market line of a game's home. The
   goods, with their prices (each between a
   twentieth and a fifth of what a won battle brings at most): armor
-  (50 gold), a shield (40), a potion of strength (35), a health kit
-  (30), a potion of agility (35), a scroll of stealth (45), a scroll
-  of smoke (40), at most three of each carried, and a potion of
-  invincibility (55), one carried. Each is kept in the
+  (55 gold), a shield (40), a potion of strength (50), a health kit
+  (30), a potion of agility (35, five carried), a scroll of stealth
+  (45), a scroll of smoke (40), at most three of each of the others
+  carried, and a potion of invincibility (55), one carried. Each is kept in the
   world under its gear name (`gear.armor`, `gear.shield`,
   `gear.strength`, `gear.healthkit`, `gear.agility`, `gear.stealth`,
   `gear.smoke`, `gear.invincible`), and its line says where it is spent: armor and health
   kits in a siege as the attacker, as the dungeon's are; the potion of
   invincibility in the second maze, which it passes rather than wins;
-  the others on foot. A shield, armor and a health kit also each take one catch in
+  the others on foot where towers shoot (R, H, F and X, or the
+  gauge's buttons; strength and stealth as the walk starts). Each line
+  fits the panel (at most 100 letters). A shield, armor and a health kit also each take one catch in
   the second maze. 1 to 8, a click on a line, or Enter on the line chosen (Up and
   Down choose) buys one; space or B is done, and Esc leaves the same
   way: the gold left and the goods are kept either way. Every key
