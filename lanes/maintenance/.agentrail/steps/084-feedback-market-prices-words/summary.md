@@ -1,0 +1,1 @@
+F72 third part, now fixed (D98): armor 55 and strength 50 gold (still at most a fifth of the least battle), every market line plain and at most 100 letters, asserted in market-check. Gate green (5 known reds), home and market browser section passes.
