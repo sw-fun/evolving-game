@@ -1,0 +1,1 @@
+F73 fixed (D99): the river's water surface runs on across the 24-tile band round the board in every smooth stage (summer, snow, storm sieges both sides); lib/test asserts -24..44, browser test checks the summer siege's scene. Gate green (5 known reds).
