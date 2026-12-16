@@ -1,0 +1,1 @@
+F75 fixed (D100): the card before a place (Overture.xtl) goes on with a click as well as space and says so; the page no longer passes a card's click on to the walk it opens. Failing golden first (castle.xtl), browser test with a real click on the long bridge's card. Gate green with the 5 known reds.
