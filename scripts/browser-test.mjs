@@ -1106,6 +1106,11 @@ await page("window.game.feed('key enter'), 1");
 check((await caption()).startsWith("Marra of the Heron, captain of the ford They come up the road") && await page("document.querySelector('#flat svg g.banner')?.dataset.kingdom === '1'"), `before the first siege the Lowlands' captain speaks, under the banner (${(await caption()).slice(0, 60)})`);
 await page("window.game.feed('key space'), 1");
 check((await caption()).startsWith("Gold 100, lives 10, wave 0 of 5."), "a key goes on, and Enter on the first level plays it: Castle Defense in summer");
+// F73, D99: the river under the bridge runs on past the board's edge in
+// the scene the 3D player is given (its water surface from x -24 to 44,
+// the 20 tiles of the board and the ground round it), not stopping short.
+const river = await page("(() => { const m = /water\\(nums\\('([^']*)'/.exec(document.querySelector('#flat svg metadata').textContent); if (!m) return null; const v = m[1].split(' ').map(Number).filter((_, i) => i % 3 === 0); return [Math.min(...v), Math.max(...v)]; })()");
+check(river && river[0] === -24 && river[1] === 44, `the summer siege's river runs past the board, west and east (${river})`);
 await page("document.getElementById('leave').click(), 1");
 check((await caption()).startsWith("Defend Fordhall"), "Map (Esc) leaves the level for the road");
 {

@@ -202,7 +202,9 @@ l:s_tage := { map ->
 ## The same with its ground smooth (lib/Terrain): the scene's ground is
 ## one terrain mesh under grass, worn to dirt on roads; round it a band
 ## of ground 24 tiles wide and then ground to the horizon, so the map
-## does not float; the river is a water surface that flows; tiles are
+## does not float; the river is a water surface that flows, on across
+## that band where it reaches the map's edge (F73: never stopping
+## short); tiles are
 ## left only for the built kinds. A piece stands on the surface, not
 ## on a step. The flat
 ## picture and the click's way back to a tile are a stage's.
@@ -214,7 +216,7 @@ l:s_mooth := { map ->
   land := (tr:c_all map) c_at "ground('ground', 'grass', 'dirt', nums('" c_at (f_ormat tr:w_orn map) c_at "', 1))\n"
   round := (tr:c_allAround (map, far)) c_at "ground('around', 'grass', 'dirt', nums('" c_at (f_ormat ((3 + f_irst rc) * 3 + 2 s_elect rc) r_eshape 0.0) c_at "', 1))\n"
   beyond := "beyond(0.0, 'grass', '" c_at (d_isclose f_irst h:tops) c_at "', nums('" c_at (f_ormat (0.0 - f_loat far) c_at (0.0 - f_loat far) c_at (f_loat far + 2 s_elect rc) c_at f_loat far + f_irst rc) c_at "', 4)[0])\n"
-  river := tr:c_allWater (map, 0, 0.35 0.0, "#3f6f8f")
+  river := tr:c_allWater (map, far, 0.35 0.0, "#3f6f8f")
   (map, frame, tiles, depths, land c_at round c_at beyond c_at river c_at t:j_oin 3 5 7 s_elect calls, 1)
 }
 # :: (Any a, Num b, Num c) => ((a, Int, b), Float) -> ((a, Int, b), Float, Box Char, Float, Char, c)
@@ -230,7 +232,7 @@ l:w_inter := { (map, amount) ->
   far := 24
   land := (tr:c_allSnow (map, far)) c_at "ground('ground', 'snow', 'dirt', nums('" c_at (f_ormat h:f_ine 1.0 m_in 1.8 * tr:w_orn map) c_at "', 1))\nground('around', 'snow', 'snow', nums('" c_at (f_ormat ((3 + f_irst rc) * 3 + 2 s_elect rc) r_eshape 0.0) c_at "', 1))\n"
   beyond := "beyond(0.0, 'snow', '#f2f5f9', nums('" c_at (f_ormat (0.0 - f_loat far) c_at (0.0 - f_loat far) c_at (f_loat far + 2 s_elect rc) c_at f_loat far + f_irst rc) c_at "', 4)[0])\n"
-  river := tr:c_allWater (map, 0, 0.25 0.0, "#2c3f52")
+  river := tr:c_allWater (map, far, 0.25 0.0, "#2c3f52")
   falls := "particles('snow', nums('" c_at (f_ormat h:f_ine (0.5 * f_loat 2 s_elect rc) c_at (0.5 * f_loat f_irst rc) c_at 8.0) c_at "', 3)[0], " c_at (f_ormat h:w_hole 400.0 * amount) c_at ", nums('0.3 0.1', 2)[0], 1)\n"
   w := f_ormat h:w_hole 3 s_elect frame
   h := f_ormat h:w_hole 4 s_elect frame

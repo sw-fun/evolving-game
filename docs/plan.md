@@ -2640,6 +2640,16 @@ defaults drawn from the repositories above.
   does (D96, D97), plainly, in at most 100 letters so it fits the
   panel: stealth "towers see you less far and miss more", smoke "X
   makes a smoke screen that blinds the towers a few seconds".
+- D99. The river runs past the board (feedback F73, D91; step 085).
+  Under the summer, snow and storm bridges, defending and attacking
+  (every smooth stage: `vw:s_mooth`, `vw:w_inter`), the river's water
+  surface goes on across the 24-tile band of ground round the map
+  wherever it reaches the map's edge, as `lib/Terrain`'s band already
+  carries its bed (`tr:c_allWater` given the band's width, not 0). The
+  flat picture's river already crossed the whole board. The user chose
+  a river across the whole width over a moat round the city. Proven by
+  `lib/test.xtl` (the battlefield's water from x -24 to 44) and the
+  browser test (the summer siege's scene).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

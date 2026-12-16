@@ -505,6 +505,22 @@ tr:w_orn small
 4 t_ake wc
 2 t_ake wt
 
+# The river runs on past the map's edge, as far as the ground round it
+# (24 tiles), in summer and in snow (feedback F73, D99): the battlefield's
+# river, 20 tiles wide from west to east, flows from x -24 to 44 (its
+# water surface's least and most x), not stopping at the map's edge.
+## The least and most x of a scene's water surface.
+u:w_aterSpan := { sc ->
+  at := "water(nums('" st:f_ind sc
+  q := ((f_irst at) + 11) d_rop sc
+  v := n_umbers ((f_irst "'" st:f_ind q) - 1) t_ake q
+  xs := ((3 * r_ange (t_ally v) d_iv 3) - 2) s_elect v
+  ('m_in r_/ xs) c_at 'm_ax r_/ xs
+}
+battle := w:r_ead "../world/battlefield.toml"
+u:w_aterSpan vw:s_cene vw:e_mpty (vw:s_mooth battle, "Summer")
+u:w_aterSpan vw:s_cene vw:e_mpty (vw:w_inter (battle, 0.8), "Snow")
+
 # An eye in a view: where you stand and look. The scene has an eye call
 # after its camera (x z y: half a tile above the ground it stands on;
 # the heading and a pitch of -10 degrees; a lens of 60; the tick), the
