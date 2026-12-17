@@ -1,0 +1,1 @@
+F74 fixed (D101): village 'walled' in hill-fort.toml; lib/Village vg:w_alled carries the map's wall on round the town (x -3.5..24.5, z 16.5..33.5, 89 pieces). Failing check in defense.xtl first; browser check and look image hill-fort.png. Gate green, 5 known reds.
