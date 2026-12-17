@@ -7,6 +7,7 @@ l:b_locked : (Any a, Any b, Truthy c) => ((a, Int, b), Int, Float, Float, Float,
 l:reach : Float
 l:depth : Float
 l:b_are : (Any a, Any b, Num c, Truthy c) => ((a, Int, b), Int, Float, Float, Float, Int) -> c
+l:w_alled : (Any a, Any b) => ((a, Int, b), Int, Float, Float, Float, Int) -> Float
 l:models : Box Char
 l:c_olors : Num a => (Int, a) -> Float
 l:c_alls : (Any a, Num b) => ((a, Int, b), Int, Float, Float, Float, Int) -> Char

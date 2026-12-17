@@ -107,9 +107,11 @@ number from 0 to 1 is a message naming the file and the field.
 Behind each wall stands a town: the castle's village behind the
 bridges (`village = ["seed 7", "wide 35", "deep 21"]`), and behind the
 hill fort its own, smaller and from another seed (`village = ["seed
-13", "wide 25", "deep 15"]`), so the fort's road climbs to a town and
-not to a wall with nothing behind it. `defense.xtl` counts its houses,
-keep and chimney smoke.
+13", "wide 25", "deep 15", "walled"]`), so the fort's road climbs to a
+town and not to a wall with nothing behind it. `walled` carries the
+map's wall on past its edges and all round the town, so the town stands
+inside one wall. `defense.xtl` counts its houses, keep and chimney
+smoke, and checks that the wall's run holds the town's.
 
 [`effects.toml`](effects.toml), named by every level: what the
 difficulty chosen (Novice to Impossible) and the character's calling

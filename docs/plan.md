@@ -2659,6 +2659,18 @@ defaults drawn from the repositories above.
   waits to start and keep their keys: a stray click must not end them.
   Proven by `games/castle/castle.xtl` (a click on the long bridge's
   card goes on) and the browser test (a real click on that card).
+- D101. The hill fort's wall runs round its town (feedback F74; step
+  087). Its map's wall is one row of twenty tiles, while its town
+  (D80) is twenty-five wide and stands past the map's edges, so in 3D
+  the wall read as a lone piece. A scenario's village may say
+  `walled`: the map's wall row is carried on past the map's edges to
+  a tile and more beyond the town's buildings, and from its ends a wall
+  runs along each side of the town and across its far end
+  (`vg:w_alled`, stood as the village is). Only the hill fort says it
+  now; the castle's village behind the bridges keeps its open sides.
+  Proven by `games/defense/defense.xtl` (the wall's run, x -3.5 to 24.5
+  and z 16.5 to 33.5, holds the town's) and the browser test (the
+  scene's wall, and the look image `images/look/hill-fort.png`).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

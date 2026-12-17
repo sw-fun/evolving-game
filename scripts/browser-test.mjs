@@ -1391,6 +1391,14 @@ const pathLuma = async (place) => {
   // F58: the hill fort's path no longer ends at a wall with nothing
   // behind it: its own town stands there, houses and chimney smoke
   check(await page("(() => { const t = document.querySelector('#flat svg metadata').textContent; return /tiles\\('house'/.test(t) && t.includes(\"particles('smoke'\"); })()"), "behind the hill fort's wall stands its town: houses and smoke in its scene");
+  // F74: and its wall runs on past the map's edges all round the town,
+  // lengths of wall stood beyond the map's own wall row
+  check(await page("(() => { const t = document.querySelector('#flat svg metadata').textContent; return (t.match(/tiles\\('wall'/g) || []).length === 2 && /tiles\\('wall', '[^']*', nums\\('-3\\.5 16\\.5 /.test(t); })()"), "and the hill fort's wall runs round its town, from past the map's west edge");
+  if (capture) {
+    await sleep(600);
+    const img = await send("Page.captureScreenshot", { format: "png" });
+    writeFileSync(join(root, "images/look/hill-fort.png"), Buffer.from(img.data, "base64"));
+  }
 }
 // A road that branches (the storm, the castle's sixth place): each
 // enemy takes the road or a track cutting the corner of the road's

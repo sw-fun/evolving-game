@@ -27,8 +27,9 @@ light = ["lift 1.0"]
 
 # What stands behind the fort's wall: its own town, made from a seed, so
 # many tiles wide and deep (lib/Village): not the castle's village (seed
-# 7), and lit as the hour above.
-village = ["seed 13", "wide 25", "deep 15"]
+# 7), and lit as the hour above; walled: the fort's wall runs on from
+# the map's edges all round the town.
+village = ["seed 13", "wide 25", "deep 15", "walled"]
 
 # What you start with.
 start = ["gold 100", "lives 10"]

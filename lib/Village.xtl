@@ -233,6 +233,42 @@ l:b_are := { (map, seed, wide, deep, south, ways) ->
   at := inside r_eplicate col + cols * row - 1
   ('+ r_/ stops & n_ot drawn) c_at '+ r_/ n_ot at s_elect stops
 }
+# :: (Any a, Any b) => ((a, Int, b), Int, Float, Float, Float, Int) -> Float
+## A village's wall all round it (F74), as l:s_tood takes rows: (map,
+## seed, wide, deep, south, ways) to a table, a row a length of wall
+## (x, z, 1, hx, hz). The map's own wall row is carried on, past the
+## map's edges, a tile and more beyond the village's buildings either
+## way; from its ends a wall runs along each side of the village and
+## across its far end, so the town stands inside one wall. A length
+## faces as the map's own wall does, so the merlons are all on one face.
+l:w_alled := { (map, seed, wide, deep, south, ways) ->
+  lots := l:b_ehind (map, seed, wide, deep, south, ways)
+  x := f_irst_2 lots
+  cols := f_loat 2 s_elect w:s_ize map
+  s := 1.0 - 2.0 * f_loat n_ot h:t_urned map
+  near := (f_loat f_irst w:g_ate map) - 0.5
+  west := 0.5 + f_loat f_loor ('m_in r_/ x) - 1.5
+  east := 0.5 + f_loat f_loor ('m_ax r_/ x) + 1.5
+  far := s h:f_ar 2 s_elect_2 lots
+  along := west + f_loat (r_ange 1 + f_loor east - west) - 1
+  past := ((along < 0.0) | along > cols) r_eplicate along
+  n := (f_loor a_bs far - near) - 1
+  sides := near + s * f_loat r_ange n
+  a := t_ally past
+  b := t_ally along
+  xs := past c_at along c_at (n r_eshape west) c_at n r_eshape east
+  zs := (a r_eshape near) c_at (b r_eshape far) c_at sides c_at sides
+  hx := ((a + b) r_eshape 0.0) c_at (n r_eshape s) c_at n r_eshape 0.0 - s
+  hz := (a r_eshape 1.0) c_at (b r_eshape -1.0) c_at (2 * n) r_eshape 0.0
+  k := t_ally xs
+  o_\ (5 c_at k) r_eshape xs c_at zs c_at (k r_eshape 1.0) c_at hx c_at hz
+}
+## The line of a village's far wall, s h:f_ar z: a tile and more
+## beyond its farthest building, south (s 1) or north (s -1).
+h:f_ar := { s z ->
+  0.0 < s ? 0.5 + f_loat f_loor 1.5 + 'm_ax r_/ z
+  0.5 + f_loat f_loor ('m_in r_/ z) - 1.5
+}
 # :: Box Char
 ## The models a village is stood with: its five kinds (as l:l_ots
 ## numbers them), then the houses and the hall of other colors

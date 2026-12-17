@@ -14,6 +14,7 @@
 "md:" u_se< "Mode"
 "st:" u_se< "Strings"
 "t:" u_se< "Text"
+"vg:" u_se< "Village"
 "w:" u_se< "World"
 
 scenario := "defend.toml"
@@ -114,8 +115,32 @@ df:c_ount fort
 # Behind its wall stands the fort's own village (lib/Village, another
 # seed than the castle's), lit as its hour, as the bridges have theirs:
 # how often the scene names houses and the keep, and chimney smoke.
-(_, _, _, _, scene, _) := md:s_tage "hill-fort.toml"
+(hill, _, _, _, scene, _) := md:s_tage "hill-fort.toml"
 '{ w -> (d_isclose w) st:o_ccurrences scene } e_ach "'house" "'keep'" "particles('smoke'"
+# Its wall runs round the town (F74): the wall's pieces in the scene,
+# west to east and north to south (x, z: least and most) and how many,
+# then the town's lots' run; the wall's run holds the town's.
+u:w_allAt := { sc i ->
+  p := (i - 1) d_rop sc
+  q := (5 + f_irst "nums('" st:f_ind p) d_rop p
+  v := n_umbers ((f_irst "'" st:f_ind q) - 1) t_ake q
+  r := (2 + f_irst "', " st:f_ind q) d_rop q
+  k := f_loor f_irst n_umbers ((f_irst ")" st:f_ind r) - 1) t_ake r
+  x := (1 + (k * r_ange (t_ally v) d_iv k) - k) s_elect v
+  z := (2 + (k * r_ange (t_ally v) d_iv k) - k) s_elect v
+  ('m_in r_/ x) c_at ('m_ax r_/ x) c_at ('m_in r_/ z) c_at ('m_ax r_/ z) c_at f_loat t_ally x
+}
+u:w_allRun := { sc ->
+  at := "tiles('wall', '" st:f_ind sc
+  r_un := { j -> '{ i -> j s_elect sc u:w_allAt i } e_ach at }
+  ('m_in r_/ r_un 1) c_at ('m_ax r_/ r_un 2) c_at ('m_in r_/ r_un 3) c_at ('m_ax r_/ r_un 4) c_at '+ r_/ r_un 5
+}
+run := u:w_allRun scene
+run
+lots := vg:b_ehind (hill, 13, 25.0, 15.0, -1.0, 0)
+town := ('m_in r_/ f_irst_2 lots) c_at ('m_ax r_/ f_irst_2 lots) c_at ('m_in r_/ 2 s_elect_2 lots) c_at 'm_ax r_/ 2 s_elect_2 lots
+f_ormat town
+((f_irst run) < f_irst town) & ((2 s_elect run) > 2 s_elect town) & (4 s_elect run) > 4 s_elect town
 u:h_eld := { lines ->
   (_, s) := 'df:l_egal 'df:s_tatus 'df:s_tep md:r_esult (lines, fort)
   s
