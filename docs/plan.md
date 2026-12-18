@@ -2671,6 +2671,16 @@ defaults drawn from the repositories above.
   Proven by `games/defense/defense.xtl` (the wall's run, x -3.5 to 24.5
   and z 16.5 to 33.5, holds the town's) and the browser test (the
   scene's wall, and the look image `images/look/hill-fort.png`).
+- D102. The castle a siege shows is its holder's (the user,
+  2026-12-17). Whichever side you play, a siege shows the castle of the
+  kingdom that holds the place: Crimson the Cruel defending, or
+  Blue-blood the Pure attacking, sees the Craggy Coast's fortress;
+  Blue-blood defending, or Crimson attacking, sees the Lowlands' castle.
+  Today every siege shows the Lowlands' battlefield and castle, and the
+  Coast's is drawn nowhere in play (D92). Built in step 089, with D92's
+  crag ground. The mazes and the city get a story, a goal and play by
+  place, kingdom and side (the user, the same day); its design is asked
+  of the user when step 091 begins.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
