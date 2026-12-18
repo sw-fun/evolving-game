@@ -1,0 +1,8 @@
+number = 89
+slug = "feedback-sculta-textures-in-player"
+status = "pending"
+description = 'D103, second: textures for the Sculta pieces in the Three.js player ("three.j...'
+role = "production"
+context_files = []
+created_at = "2026-12-17T21:02:16"
+commits = []

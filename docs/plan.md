@@ -2677,10 +2677,28 @@ defaults drawn from the repositories above.
   Blue-blood the Pure attacking, sees the Craggy Coast's fortress;
   Blue-blood defending, or Crimson attacking, sees the Lowlands' castle.
   Today every siege shows the Lowlands' battlefield and castle, and the
-  Coast's is drawn nowhere in play (D92). Built in step 089, with D92's
+  Coast's is drawn nowhere in play (D92). Built in step 091, with D92's
   crag ground. The mazes and the city get a story, a goal and play by
   place, kingdom and side (the user, the same day); its design is asked
-  of the user when step 091 begins.
+  of the user when step 093 begins.
+- D103. The pieces: Sculta where possible, Three.js where needed,
+  Blender when required (the user, 2026-12-17). Sculta
+  (github.com/wrong-nebula/sculta, a pure-Rust headless modeler, much
+  faster than Blender; tried in softwarewrighter/try-sculta) builds the
+  pieces without clips from Sculta-Pipe that X_eTaL writes, as D5's
+  programs drive Blender today. Sculta writes UVs and keeps images,
+  but a script cannot put an image on a material, and it writes no
+  skeletons, skins or animations. So the textures the pieces wear
+  (D18's look: stone courses, planks, plaster, tiles, thatch) are laid
+  on in the Three.js player by the material's name, from their
+  description in X_eTaL; and the pieces with clips (creeps, walkers,
+  the cart, crows, banners' cloth) stay Blender-made, under Blender
+  5.3.0. Until X_eTaL-extensions has a `sculta` extension (try-sculta's
+  ask E1, ours too), a script runs `sculta eval --strict` on what the
+  programs write. Every piece at most 512 KB, the total under a budget
+  the gate checks (the user, 2026-12-14). Steps 088 (the Sculta
+  pieces), 089 (the textures in the player, then served), 090 (the
+  pieces with clips under Blender 5.3).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
