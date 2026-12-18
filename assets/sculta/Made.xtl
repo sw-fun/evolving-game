@@ -1,0 +1,55 @@
+## Made: the castle's pieces as Sculta scripts (docs/plan.md D103).
+## assets/Castle.xtl describes each piece; with this directory first on
+## the path its calls write Sculta-Pipe (Bpy.xtl here), and this turns
+## a piece's text into the files Sculta reads: its script, each skin
+## laid on a part turned into the part's material named for its
+## texture (the texture's first color, its roughness, and UVs for a
+## player to lay the texture on), and each OBJ its meshes load.
+##
+## Only the pieces without clips are made with Sculta; the others stay
+## Blender's (Sculta writes no animation).
+## Import: "mk:" u_se< "Made"
+
+"bp:" u_se< "Bpy"
+"cs:" u_se< "Castle"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+
+# :: Box Char
+## The pieces made with Sculta: those without clips, in Castle's order.
+l:pieces := (0 = '{ n -> t_ally cs:c_lips d_isclose n } e_ach cs:list) r_eplicate cs:list
+## The texture named NAME's line (Castle's l:texturelines), its words.
+h:t_exture := { name ->
+  hit := '{ l -> name m_atch d_isclose f_irst st:w_ords d_isclose l } e_ach cs:texturelines
+  st:w_ords d_isclose f_irst hit r_eplicate cs:texturelines
+}
+# :: Char -> Char
+## A skin line as Sculta's: skin("part", "texture"[, True]) to the part
+## given a material of the texture's name (turned: the name and
+## " turned", boards along a face, not across it), its first color and
+## its roughness, and UVs unwrapped.
+## >> "mk:" u_se< "Made"
+## >> mk:s_kin "skin(\"wall block\", \"stone\")"
+## wall_block = wall_block | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+l:s_kin := { line ->
+  q := "\"" st:s_plit line
+  part := bp:n_ame d_isclose 2 s_elect q
+  name := d_isclose 4 s_elect q
+  turned := "True" st:i_nfix? line
+  w := h:t_exture name
+  v := n_umbers " " st:j_oin 2 d_rop w
+  called := name c_at d_isclose (1 + turned) s_elect "" " turned"
+  part c_at " = " c_at part c_at " | mat(\"" c_at called c_at "\", color=(" c_at (", " st:j_oin '{ x -> e_nclose f_ormat x } e_ach bp:s_rgb 3 t_ake v) c_at "), roughness=" c_at (f_ormat 11 s_elect v) c_at ") | unwrap()"
+}
+# :: Char -> Char
+## A piece's Sculta script: Castle's description, every skin line
+## turned into Sculta's.
+l:s_cript := { name ->
+  lines := st:l_ines cs:m_odel name
+  t:j_oin '{ l -> e_nclose (h:l_ine d_isclose l) c_at "\n" } e_ach lines
+}
+## A line of the description as Sculta's: a skin turned, else as it is.
+h:l_ine := { line ->
+  "skin(" st:p_refix? line ? l:s_kin line
+  line
+}

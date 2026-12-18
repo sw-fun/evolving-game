@@ -1,0 +1,16 @@
+l:n_ame : Char -> Char
+l:s_rgb : Float -> Float
+l:p_iece : Char -> Char
+l:g_roup : (Any a, Any b, Any c) => (Char, a, b) -> c -> Char
+l:ungroup : Char
+l:k_eys : (Any a, Any b, Any c, Any d, Any e) => (Char, a, b, c, d) -> e -> Char
+l:c_lips : Char -> Char
+l:e_xportPiece : Char -> Char
+l:b_ox : (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+l:c_ylinder : (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+l:c_one : (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+l:s_phere : (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+l:t_orus : (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+l:o_ctahedronMesh : (Any a, Num b) => Float -> a -> (Float, b)
+l:m_esh : (Num a, Num b, Num c, Any d) => (Char, a, Float, b, c, Float, Float) -> d -> Char
+l:o_ctahedron : (Num a, Num b, Any c) => (Char, a, Float, b, Float, Float) -> c -> Char

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Test the assets without Blender: the bpy script assets/Castle.xtl
-# writes is assets/expected/pieces.out (run with the pinned xetal and
+# Test the assets without Blender or Sculta: the bpy script assets/Castle.xtl
+# writes is assets/expected/pieces.out, the Sculta scripts it writes
+# through assets/sculta/ are assets/expected/sculta.out (run with the pinned xetal and
 # the blender extension's Bpy.xtl, read from its clone at
 # EXTENSIONS_COMMIT; nothing of the extension is built), Castle.xtl's
 # types are expected/Castle.out, and the tracked pieces match their
@@ -21,6 +22,18 @@ for f in Castle pieces; do
   if [ -s "$tmp/err" ]; then echo "FAIL: assets/$f"; cat "$tmp/err"; fail=1
   elif diff -u "expected/$f.out" "$tmp/out" > "$tmp/diff"; then echo "ok: assets/$f"
   else echo "FAIL: assets/$f"; head -40 "$tmp/diff"; fail=1; fi
+done
+# the pieces without clips as Sculta scripts (docs/plan.md D103): the
+# same descriptions through assets/sculta/Bpy.xtl, first on the path
+# (sculta.out), and the types of its two libraries (sculta-Bpy.out,
+# sculta-Made.out)
+for f in pieces Bpy Made; do
+  g="sculta-$f"; [ "$f" = pieces ] && g=sculta
+  (cd sculta && XETAL_PATH="$root/assets/sculta:$XETAL_PATH" "$xetal" run --seed 1 "$f.xtl") > "$tmp/out" 2> "$tmp/err" || true
+  if [ "${XETAL_BLESS:-}" = 1 ]; then cp "$tmp/out" "expected/$g.out"; echo "blessed: assets/$g"
+  elif [ -s "$tmp/err" ]; then echo "FAIL: assets/$g"; cat "$tmp/err"; fail=1
+  elif diff -u "expected/$g.out" "$tmp/out" > "$tmp/diff"; then echo "ok: assets/$g"
+  else echo "FAIL: assets/$g"; head -40 "$tmp/diff"; fail=1; fi
 done
 head -1 expected/pieces.out > "$tmp/names"
 if [ "${XETAL_BLESS:-}" = 1 ]; then cp "$tmp/names" expected/names.txt; fi

@@ -464,11 +464,15 @@ at their pins; never edit them from here):
     `bin/xetal`, never a `xetal` on the PATH. Move a pin at a saga
     start or when an ask has landed, never mid-step, in a commit of
     its own with the goldens run again. Never edit a clone.
-12. Assets are described in X_eTaL and made through the blender
-    extension (plan D5, D13): the `.xtl`, `manifest.toml` and each
-    generated `.glb` of at most 256 KB with its preview
-    (`assets/pieces/`) are tracked; larger files and videos are not;
-    the gate checks sizes and hashes and never needs Blender. The
+12. Assets are described in X_eTaL and made with Sculta where it can
+    (the pieces without clips, `assets/sculta/`), textures laid on in
+    the Three.js player where Sculta cannot, and through the blender
+    extension only where required (the pieces with clips) (plan D5,
+    D13, D103): the `.xtl`, `manifest.toml` and each generated `.glb`
+    with its preview (`assets/pieces/`, at most 256 KB;
+    `assets/pieces-sculta/`, at most 512 KB, 4 MB together) are
+    tracked; larger files and videos are not; the gate checks sizes
+    and hashes and never needs Blender or Sculta. The
     look riffs on `docs/images/castle-siege.png` (plan D18). Third-party files are never committed: track only a
     fetch script with the source, license and checksum.
 13. A helper a second game needs moves to `lib/`. Write array-style

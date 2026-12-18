@@ -1,0 +1,534 @@
+=== ground
+# the piece ground
+ground_slab = box(1.0, 1.0, 0.1) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.05) | mat("ground_slab", color=(0.6422, 0.7858, 0.5926))
+
+=== water
+# the piece water
+water_slab = box(1.0, 1.0, 0.06) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.03) | mat("water_slab", color=(0.5371, 0.7354, 0.8808))
+
+=== bridge
+# the piece bridge
+bridge_deck = box(1.0, 1.0, 0.08) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.46) | mat("bridge_deck", color=(0.8036, 0.722, 0.5838))
+bridge_beam_1 = box(0.1, 1.0, 0.42) | rot(0.0, 0.0, 0.0) | move(-0.38, 0.0, 0.21) | mat("bridge_beam_1", color=(0.6652, 0.5838, 0.4614))
+bridge_beam_2 = box(0.1, 1.0, 0.42) | rot(0.0, 0.0, 0.0) | move(0.38, 0.0, 0.21) | mat("bridge_beam_2", color=(0.6652, 0.5838, 0.4614))
+bridge_rail_1 = box(0.05, 1.0, 0.05) | rot(0.0, 0.0, 0.0) | move(-0.46, 0.0, 0.66) | mat("bridge_rail_1", color=(0.6652, 0.5838, 0.4614))
+bridge_post_1_a = box(0.06, 0.06, 0.2) | rot(0.0, 0.0, 0.0) | move(-0.46, -0.4, 0.58) | mat("bridge_post_1_a", color=(0.6652, 0.5838, 0.4614))
+bridge_post_1_b = box(0.06, 0.06, 0.2) | rot(0.0, 0.0, 0.0) | move(-0.46, 0.4, 0.58) | mat("bridge_post_1_b", color=(0.6652, 0.5838, 0.4614))
+bridge_rail_2 = box(0.05, 1.0, 0.05) | rot(0.0, 0.0, 0.0) | move(0.46, 0.0, 0.66) | mat("bridge_rail_2", color=(0.6652, 0.5838, 0.4614))
+bridge_post_2_a = box(0.06, 0.06, 0.2) | rot(0.0, 0.0, 0.0) | move(0.46, -0.4, 0.58) | mat("bridge_post_2_a", color=(0.6652, 0.5838, 0.4614))
+bridge_post_2_b = box(0.06, 0.06, 0.2) | rot(0.0, 0.0, 0.0) | move(0.46, 0.4, 0.58) | mat("bridge_post_2_b", color=(0.6652, 0.5838, 0.4614))
+bridge_deck = bridge_deck | mat("planks", color=(0.8036, 0.722, 0.5838), roughness=0.8) | unwrap()
+bridge_beam_1 = bridge_beam_1 | mat("timber turned", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+bridge_beam_2 = bridge_beam_2 | mat("timber turned", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+bridge_rail_1 = bridge_rail_1 | mat("timber", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+bridge_rail_2 = bridge_rail_2 | mat("timber", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+
+=== wall
+# the piece wall
+wall_block = box(1.0, 1.0, 2.0) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.0) | mat("wall_block", color=(0.7977, 0.8153, 0.8379))
+wall_course = box(1.04, 1.04, 0.08) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.96) | mat("wall_course", color=(0.68, 0.6944, 0.722))
+wall_merlon_1 = box(0.3, 0.24, 0.24) | rot(0.0, 0.0, 0.0) | move(-0.33, -0.38, 2.12) | mat("wall_merlon_1", color=(0.7977, 0.8153, 0.8379))
+wall_merlon_2 = box(0.3, 0.24, 0.24) | rot(0.0, 0.0, 0.0) | move(0.33, -0.38, 2.12) | mat("wall_merlon_2", color=(0.7977, 0.8153, 0.8379))
+wall_block = wall_block | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+wall_course = wall_course | mat("darkstone", color=(0.68, 0.6944, 0.722), roughness=0.95) | unwrap()
+wall_merlon_1 = wall_merlon_1 | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+wall_merlon_2 = wall_merlon_2 | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+
+=== gate
+# the piece gate
+gate_post_1 = box(0.2, 1.0, 2.0) | rot(0.0, 0.0, 0.0) | move(-0.4, 0.0, 1.0) | mat("gate_post_1", color=(0.7977, 0.8153, 0.8379))
+gate_post_2 = box(0.2, 1.0, 2.0) | rot(0.0, 0.0, 0.0) | move(0.4, 0.0, 1.0) | mat("gate_post_2", color=(0.7977, 0.8153, 0.8379))
+gate_lintel = box(0.6, 1.0, 0.4) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.8) | mat("gate_lintel", color=(0.68, 0.6944, 0.722))
+gate_doors = box(0.6, 0.08, 1.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.1, 0.8) | mat("gate_doors", color=(0.6343, 0.5564, 0.4731))
+gate_bar = box(0.6, 0.03, 0.08) | rot(0.0, 0.0, 0.0) | move(0.0, 0.05, 0.8) | mat("gate_bar", color=(0.5371, 0.5371, 0.5657))
+gate_sill = box(0.6, 1.0, 0.04) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.02) | mat("gate_sill", color=(0.68, 0.6944, 0.722))
+gate_post_1 = gate_post_1 | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+gate_post_2 = gate_post_2 | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+gate_lintel = gate_lintel | mat("darkstone", color=(0.68, 0.6944, 0.722), roughness=0.95) | unwrap()
+gate_doors = gate_doors | mat("doorwood turned", color=(0.6343, 0.5564, 0.4731), roughness=0.75) | unwrap()
+gate_sill = gate_sill | mat("darkstone", color=(0.68, 0.6944, 0.722), roughness=0.95) | unwrap()
+
+=== house
+# the piece house
+house_walls = box(1.0, 0.8, 0.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.36) | mat("house_walls", color=(0.9357, 0.9163, 0.865))
+house_walls = house_walls | mat("plaster", color=(0.9357, 0.9163, 0.865), roughness=0.95) | unwrap()
+house_sill = box(1.06, 0.86, 0.08) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.04) | mat("house_sill", color=(0.6652, 0.5838, 0.4614))
+house_sill = house_sill | mat("timber", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+house_post_1 = box(0.06, 0.06, 0.6) | rot(0.0, 0.0, 0.0) | move(-0.5, -0.4, 0.36) | mat("house_post_1", color=(0.6652, 0.5838, 0.4614))
+house_post_2 = box(0.06, 0.06, 0.6) | rot(0.0, 0.0, 0.0) | move(0.5, -0.4, 0.36) | mat("house_post_2", color=(0.6652, 0.5838, 0.4614))
+house_door = box(0.2, 0.03, 0.4) | rot(0.0, 0.0, 0.0) | move(0.15, -0.41, 0.26) | mat("house_door", color=(0.6343, 0.5564, 0.4731))
+house_window = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.25, -0.41, 0.42) | mat("house_window", color=(0.4845, 0.4614, 0.4236))
+house_window_back_1 = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.25, 0.41, 0.42) | mat("house_window_back_1", color=(0.4845, 0.4614, 0.4236))
+house_window_back_2 = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(0.25, 0.41, 0.42) | mat("house_window_back_2", color=(0.4845, 0.4614, 0.4236))
+house_window_west = box(0.03, 0.18, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.51, 0.0, 0.42) | mat("house_window_west", color=(0.4845, 0.4614, 0.4236))
+house_window_east = box(0.03, 0.18, 0.16) | rot(0.0, 0.0, 0.0) | move(0.51, 0.0, 0.42) | mat("house_window_east", color=(0.4845, 0.4614, 0.4236))
+#obj house_roof.obj
+#v -0.6 -0.48 0.0
+#v 0.6 -0.48 0.0
+#v 0.6 0.48 0.0
+#v -0.6 0.48 0.0
+#v 0.0 -0.48 0.5
+#v 0.0 0.48 0.5
+#f 1 5 6
+#f 1 6 4
+#f 2 3 6
+#f 2 6 5
+#f 1 2 5
+#f 4 6 3
+#f 1 4 3
+#f 1 3 2
+house_roof = load("house_roof.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.66) | mat("house_roof", color=(0.7977, 0.5838, 0.4845))
+house_roof = house_roof | mat("thatch", color=(0.8095, 0.7484, 0.5838), roughness=0.97) | unwrap()
+house_chimney = box(0.14, 0.14, 0.5) | rot(0.0, 0.0, 0.0) | move(0.32, 0.2, 0.98) | mat("house_chimney", color=(0.68, 0.6944, 0.722))
+
+=== hall
+# the piece hall
+hall_ground = box(1.3, 1.0, 0.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.3) | mat("hall_ground", color=(0.7977, 0.8153, 0.8379))
+hall_ground = hall_ground | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+hall_upper = box(1.4, 1.1, 0.52) | rot(0.0, 0.0, 0.0) | move(0.0, -0.04, 0.86) | mat("hall_upper", color=(0.9357, 0.9163, 0.865))
+hall_upper = hall_upper | mat("plaster", color=(0.9357, 0.9163, 0.865), roughness=0.95) | unwrap()
+hall_beam = box(1.44, 1.14, 0.07) | rot(0.0, 0.0, 0.0) | move(0.0, -0.04, 0.6) | mat("hall_beam", color=(0.6652, 0.5838, 0.4614))
+hall_beam = hall_beam | mat("timber", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+hall_door = box(0.26, 0.03, 0.44) | rot(0.0, 0.0, 0.0) | move(0.0, -0.51, 0.26) | mat("hall_door", color=(0.6343, 0.5564, 0.4731))
+hall_window_1 = box(0.2, 0.03, 0.2) | rot(0.0, 0.0, 0.0) | move(-0.4, -0.6, 0.88) | mat("hall_window_1", color=(0.4845, 0.4614, 0.4236))
+hall_window_2 = box(0.2, 0.03, 0.2) | rot(0.0, 0.0, 0.0) | move(0.4, -0.6, 0.88) | mat("hall_window_2", color=(0.4845, 0.4614, 0.4236))
+hall_window_back_1 = box(0.2, 0.03, 0.2) | rot(0.0, 0.0, 0.0) | move(-0.4, 0.52, 0.88) | mat("hall_window_back_1", color=(0.4845, 0.4614, 0.4236))
+hall_window_back_2 = box(0.2, 0.03, 0.2) | rot(0.0, 0.0, 0.0) | move(0.4, 0.52, 0.88) | mat("hall_window_back_2", color=(0.4845, 0.4614, 0.4236))
+hall_window_west = box(0.03, 0.2, 0.2) | rot(0.0, 0.0, 0.0) | move(-0.71, -0.04, 0.88) | mat("hall_window_west", color=(0.4845, 0.4614, 0.4236))
+hall_window_east = box(0.03, 0.2, 0.2) | rot(0.0, 0.0, 0.0) | move(0.71, -0.04, 0.88) | mat("hall_window_east", color=(0.4845, 0.4614, 0.4236))
+#obj hall_roof.obj
+#v -0.8 -0.65 0.0
+#v 0.8 -0.65 0.0
+#v 0.8 0.65 0.0
+#v -0.8 0.65 0.0
+#v 0.0 -0.65 0.62
+#v 0.0 0.65 0.62
+#f 1 5 6
+#f 1 6 4
+#f 2 3 6
+#f 2 6 5
+#f 1 2 5
+#f 4 6 3
+#f 1 4 3
+#f 1 3 2
+hall_roof = load("hall_roof.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.12) | mat("hall_roof", color=(0.7977, 0.5838, 0.4845))
+hall_roof = hall_roof | mat("rooftile", color=(0.7977, 0.5564, 0.4614), roughness=0.85) | unwrap()
+hall_chimney = box(0.16, 0.16, 0.6) | rot(0.0, 0.0, 0.0) | move(-0.45, 0.3, 1.5) | mat("hall_chimney", color=(0.68, 0.6944, 0.722))
+
+=== stall
+# the piece stall
+stall_post_1 = box(0.05, 0.05, 0.8) | rot(0.0, 0.0, 0.0) | move(-0.45, -0.3, 0.4) | mat("stall_post_1", color=(0.6652, 0.5838, 0.4614))
+stall_post_2 = box(0.05, 0.05, 0.8) | rot(0.0, 0.0, 0.0) | move(0.45, -0.3, 0.4) | mat("stall_post_2", color=(0.6652, 0.5838, 0.4614))
+stall_post_3 = box(0.05, 0.05, 0.8) | rot(0.0, 0.0, 0.0) | move(-0.45, 0.3, 0.4) | mat("stall_post_3", color=(0.6652, 0.5838, 0.4614))
+stall_post_4 = box(0.05, 0.05, 0.8) | rot(0.0, 0.0, 0.0) | move(0.45, 0.3, 0.4) | mat("stall_post_4", color=(0.6652, 0.5838, 0.4614))
+stall_counter = box(0.95, 0.2, 0.06) | rot(0.0, 0.0, 0.0) | move(0.0, -0.22, 0.36) | mat("stall_counter", color=(0.8036, 0.722, 0.5838))
+stall_counter = stall_counter | mat("planks", color=(0.8036, 0.722, 0.5838), roughness=0.8) | unwrap()
+stall_awning = box(1.1, 0.85, 0.04) | rot(14.0, 0.0, 0.0) | move(0.0, -0.05, 0.84) | mat("stall_awning", color=(0.8543, 0.4845, 0.4366))
+stall_goods_1 = box(0.16, 0.14, 0.1) | rot(0.0, 0.0, 0.0) | move(-0.25, -0.22, 0.44) | mat("stall_goods_1", color=(0.8808, 0.7674, 0.4845))
+stall_goods_2 = box(0.2, 0.12, 0.08) | rot(0.0, 0.0, 0.0) | move(0.2, -0.22, 0.43) | mat("stall_goods_2", color=(0.6652, 0.7674, 0.5838))
+
+=== watch
+# the piece watch
+watch_shaft = cyl(1, 1, segs=12) | scale(0.45, 0.45, 2.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.3) | mat("watch_shaft", color=(0.7977, 0.8153, 0.8379))
+watch_shaft = watch_shaft | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+watch_ring = torus(0.5, 0.06, segs=16, rings=8) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 2.6) | mat("watch_ring", color=(0.68, 0.6944, 0.722))
+watch_cone = cone(0.56, 0.0, 0.9, segs=12) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 3.05) | mat("watch_cone", color=(0.7674, 0.5271, 0.4366))
+watch_pole = cyl(1, 1, segs=12) | scale(0.015, 0.015, 0.7) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 3.8) | mat("watch_pole", color=(0.5371, 0.5371, 0.5657))
+watch_flag = box(0.34, 0.02, 0.2) | rot(0.0, 0.0, 0.0) | move(0.18, 0.0, 4.0) | mat("watch_flag", color=(0.3959, 0.5564, 0.8434))
+watch_band = box(0.34, 0.03, 0.05) | rot(0.0, 0.0, 0.0) | move(0.18, 0.0, 4.0) | mat("watch_band", color=(0.9777, 0.886, 0.4366))
+
+=== keep
+# the piece keep
+keep_body = box(2.6, 2.6, 4.0) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 2.0) | mat("keep_body", color=(0.7977, 0.8153, 0.8379))
+keep_body = keep_body | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+keep_course = box(2.76, 2.76, 0.14) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 4.0) | mat("keep_course", color=(0.68, 0.6944, 0.722))
+keep_course = keep_course | mat("darkstone", color=(0.68, 0.6944, 0.722), roughness=0.95) | unwrap()
+keep_door = box(0.5, 0.04, 1.0) | rot(0.0, 0.0, 0.0) | move(0.0, -1.31, 0.5) | mat("keep_door", color=(0.6343, 0.5564, 0.4731))
+keep_turret_1 = cyl(1, 1, segs=12) | scale(0.42, 0.42, 4.8) | rot(0.0, 0.0, 0.0) | move(-1.3, -1.3, 2.4) | mat("keep_turret_1", color=(0.7977, 0.8153, 0.8379))
+keep_turret_1 = keep_turret_1 | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+keep_cap_1 = cone(0.5, 0.0, 0.7, segs=12) | rot(0.0, 0.0, 0.0) | move(-1.3, -1.3, 5.15) | mat("keep_cap_1", color=(0.7674, 0.5271, 0.4366))
+keep_turret_2 = cyl(1, 1, segs=12) | scale(0.42, 0.42, 4.8) | rot(0.0, 0.0, 0.0) | move(1.3, -1.3, 2.4) | mat("keep_turret_2", color=(0.7977, 0.8153, 0.8379))
+keep_turret_2 = keep_turret_2 | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+keep_cap_2 = cone(0.5, 0.0, 0.7, segs=12) | rot(0.0, 0.0, 0.0) | move(1.3, -1.3, 5.15) | mat("keep_cap_2", color=(0.7674, 0.5271, 0.4366))
+keep_turret_3 = cyl(1, 1, segs=12) | scale(0.42, 0.42, 4.8) | rot(0.0, 0.0, 0.0) | move(-1.3, 1.3, 2.4) | mat("keep_turret_3", color=(0.7977, 0.8153, 0.8379))
+keep_turret_3 = keep_turret_3 | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+keep_cap_3 = cone(0.5, 0.0, 0.7, segs=12) | rot(0.0, 0.0, 0.0) | move(-1.3, 1.3, 5.15) | mat("keep_cap_3", color=(0.7674, 0.5271, 0.4366))
+keep_turret_4 = cyl(1, 1, segs=12) | scale(0.42, 0.42, 4.8) | rot(0.0, 0.0, 0.0) | move(1.3, 1.3, 2.4) | mat("keep_turret_4", color=(0.7977, 0.8153, 0.8379))
+keep_turret_4 = keep_turret_4 | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+keep_cap_4 = cone(0.5, 0.0, 0.7, segs=12) | rot(0.0, 0.0, 0.0) | move(1.3, 1.3, 5.15) | mat("keep_cap_4", color=(0.7674, 0.5271, 0.4366))
+keep_pole = cyl(1, 1, segs=12) | scale(0.03, 0.03, 1.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 4.9) | mat("keep_pole", color=(0.5371, 0.5371, 0.5657))
+keep_banner = box(0.76, 0.03, 0.5) | rot(0.0, 0.0, 0.0) | move(0.4, 0.0, 5.3) | mat("keep_banner", color=(0.3959, 0.5564, 0.8434))
+keep_band = box(0.76, 0.04, 0.1) | rot(0.0, 0.0, 0.0) | move(0.4, 0.0, 5.3) | mat("keep_band", color=(0.9777, 0.886, 0.4366))
+
+=== cart
+# the piece cart
+cart_bed = box(0.8, 1.3, 0.08) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.3) | mat("cart_bed", color=(0.8036, 0.722, 0.5838))
+cart_bed = cart_bed | mat("planks", color=(0.8036, 0.722, 0.5838), roughness=0.8) | unwrap()
+cart_left = box(0.05, 1.3, 0.66) | rot(0.0, 0.0, 0.0) | move(-0.38, 0.0, 0.66) | mat("cart_left", color=(0.8036, 0.722, 0.5838))
+cart_left = cart_left | mat("planks", color=(0.8036, 0.722, 0.5838), roughness=0.8) | unwrap()
+cart_right = box(0.05, 1.3, 0.66) | rot(0.0, 0.0, 0.0) | move(0.38, 0.0, 0.66) | mat("cart_right", color=(0.8036, 0.722, 0.5838))
+cart_right = cart_right | mat("planks", color=(0.8036, 0.722, 0.5838), roughness=0.8) | unwrap()
+cart_back = box(0.8, 0.05, 0.66) | rot(0.0, 0.0, 0.0) | move(0.0, 0.63, 0.66) | mat("cart_back", color=(0.8036, 0.722, 0.5838))
+cart_back = cart_back | mat("planks", color=(0.8036, 0.722, 0.5838), roughness=0.8) | unwrap()
+cart_roof = box(0.9, 1.4, 0.05) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.02) | mat("cart_roof", color=(0.68, 0.5838, 0.4845))
+cart_ramp = box(0.7, 0.5, 0.04) | rot(-34.0, 0.0, 0.0) | move(0.0, -0.86, 0.16) | mat("cart_ramp", color=(0.8036, 0.722, 0.5838))
+cart_ramp = cart_ramp | mat("planks", color=(0.8036, 0.722, 0.5838), roughness=0.8) | unwrap()
+cart_band_1 = box(0.84, 0.05, 0.7) | rot(0.0, 0.0, 0.0) | move(0.0, -0.4, 0.66) | mat("cart_band_1", color=(0.5371, 0.5371, 0.5657))
+cart_band_2 = box(0.84, 0.05, 0.7) | rot(0.0, 0.0, 0.0) | move(0.0, 0.4, 0.66) | mat("cart_band_2", color=(0.5371, 0.5371, 0.5657))
+cart_wheel_1 = cyl(1, 1, segs=12) | scale(0.24, 0.24, 0.07) | rot(0.0, 90.0, 0.0) | move(-0.44, -0.42, 0.24) | mat("cart_wheel_1", color=(0.6652, 0.5838, 0.4614))
+cart_wheel_2 = cyl(1, 1, segs=12) | scale(0.24, 0.24, 0.07) | rot(0.0, 90.0, 0.0) | move(0.44, -0.42, 0.24) | mat("cart_wheel_2", color=(0.6652, 0.5838, 0.4614))
+cart_wheel_3 = cyl(1, 1, segs=12) | scale(0.24, 0.24, 0.07) | rot(0.0, 90.0, 0.0) | move(-0.44, 0.42, 0.24) | mat("cart_wheel_3", color=(0.6652, 0.5838, 0.4614))
+cart_wheel_4 = cyl(1, 1, segs=12) | scale(0.24, 0.24, 0.07) | rot(0.0, 90.0, 0.0) | move(0.44, 0.42, 0.24) | mat("cart_wheel_4", color=(0.6652, 0.5838, 0.4614))
+
+=== tent
+# the piece tent
+tent_wall = cyl(1, 1, segs=12) | scale(0.85, 0.85, 0.4) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.2) | mat("tent_wall", color=(0.8756, 0.8489, 0.7858))
+tent_roof = cone(0.95, 0.0, 1.1, segs=12) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.95) | mat("tent_roof", color=(0.9063, 0.8808, 0.8153))
+tent_door = box(0.36, 0.14, 0.6) | rot(0.0, 0.0, 0.0) | move(0.0, -0.8, 0.3) | mat("tent_door", color=(0.4366, 0.3959, 0.3492))
+tent_pole = cyl(1, 1, segs=12) | scale(0.02, 0.02, 0.3) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.6) | mat("tent_pole", color=(0.6652, 0.5838, 0.4614))
+tent_pennon = box(0.2, 0.015, 0.1) | rot(0.0, 0.0, 0.0) | move(0.1, 0.0, 1.68) | mat("tent_pennon", color=(0.8962, 0.41, 0.3492))
+
+=== campfire
+# the piece campfire
+campfire_ring = torus(0.34, 0.07, segs=16, rings=8) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.05) | mat("campfire_ring", color=(0.68, 0.6944, 0.722))
+campfire_log_1 = box(0.5, 0.09, 0.09) | rot(0.0, 0.0, 30.0) | move(0.0, 0.0, 0.1) | mat("campfire_log_1", color=(0.6652, 0.5838, 0.4614))
+campfire_log_2 = box(0.5, 0.09, 0.09) | rot(0.0, 0.0, -35.0) | move(0.0, 0.0, 0.12) | mat("campfire_log_2", color=(0.6652, 0.5838, 0.4614))
+campfire_log_3 = box(0.5, 0.09, 0.09) | rot(0.0, 0.0, 88.0) | move(0.0, 0.0, 0.14) | mat("campfire_log_3", color=(0.6652, 0.5838, 0.4614))
+campfire_flame = cone(0.16, 0.0, 0.42, segs=12) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.36) | mat("campfire_flame", color=(1.0, 0.7674, 0.3811), emissive=(1.0, 0.7674, 0.3811), emissive_strength=3.0)
+
+=== banner
+# the piece banner
+banner_pole = cyl(1, 1, segs=12) | scale(0.025, 0.025, 2.4) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.2) | mat("banner_pole", color=(0.6652, 0.5838, 0.4614))
+banner_yard = box(0.44, 0.02, 0.02) | rot(0.0, 0.0, 0.0) | move(0.2, 0.0, 2.3) | mat("banner_yard", color=(0.6652, 0.5838, 0.4614))
+banner_cloth = box(0.4, 0.02, 0.86) | rot(0.0, 0.0, 0.0) | move(0.2, 0.0, 1.85) | mat("banner_cloth", color=(0.8962, 0.41, 0.3492))
+
+=== house-ochre
+# the piece house-ochre
+house_ochre_walls = box(1.0, 0.8, 0.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.36) | mat("house_ochre_walls", color=(0.9261, 0.8323, 0.65))
+house_ochre_walls = house_ochre_walls | mat("plaster-ochre", color=(0.9261, 0.8323, 0.65), roughness=0.95) | unwrap()
+house_ochre_sill = box(1.06, 0.86, 0.08) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.04) | mat("house_ochre_sill", color=(0.6652, 0.5838, 0.4614))
+house_ochre_sill = house_ochre_sill | mat("timber", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+house_ochre_post_1 = box(0.06, 0.06, 0.6) | rot(0.0, 0.0, 0.0) | move(-0.5, -0.4, 0.36) | mat("house_ochre_post_1", color=(0.6652, 0.5838, 0.4614))
+house_ochre_post_2 = box(0.06, 0.06, 0.6) | rot(0.0, 0.0, 0.0) | move(0.5, -0.4, 0.36) | mat("house_ochre_post_2", color=(0.6652, 0.5838, 0.4614))
+house_ochre_door = box(0.2, 0.03, 0.4) | rot(0.0, 0.0, 0.0) | move(0.15, -0.41, 0.26) | mat("house_ochre_door", color=(0.6343, 0.5564, 0.4731))
+house_ochre_window = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.25, -0.41, 0.42) | mat("house_ochre_window", color=(0.4845, 0.4614, 0.4236))
+house_ochre_window_back_1 = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.25, 0.41, 0.42) | mat("house_ochre_window_back_1", color=(0.4845, 0.4614, 0.4236))
+house_ochre_window_back_2 = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(0.25, 0.41, 0.42) | mat("house_ochre_window_back_2", color=(0.4845, 0.4614, 0.4236))
+house_ochre_window_west = box(0.03, 0.18, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.51, 0.0, 0.42) | mat("house_ochre_window_west", color=(0.4845, 0.4614, 0.4236))
+house_ochre_window_east = box(0.03, 0.18, 0.16) | rot(0.0, 0.0, 0.0) | move(0.51, 0.0, 0.42) | mat("house_ochre_window_east", color=(0.4845, 0.4614, 0.4236))
+#obj house_ochre_roof.obj
+#v -0.6 -0.48 0.0
+#v 0.6 -0.48 0.0
+#v 0.6 0.48 0.0
+#v -0.6 0.48 0.0
+#v 0.0 -0.48 0.5
+#v 0.0 0.48 0.5
+#f 1 5 6
+#f 1 6 4
+#f 2 3 6
+#f 2 6 5
+#f 1 2 5
+#f 4 6 3
+#f 1 4 3
+#f 1 3 2
+house_ochre_roof = load("house_ochre_roof.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.66) | mat("house_ochre_roof", color=(0.7977, 0.5838, 0.4845))
+house_ochre_roof = house_ochre_roof | mat("rooftile", color=(0.7977, 0.5564, 0.4614), roughness=0.85) | unwrap()
+house_ochre_chimney = box(0.14, 0.14, 0.5) | rot(0.0, 0.0, 0.0) | move(0.32, 0.2, 0.98) | mat("house_ochre_chimney", color=(0.68, 0.6944, 0.722))
+
+=== house-rose
+# the piece house-rose
+house_rose_walls = box(1.0, 0.8, 0.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.36) | mat("house_rose_walls", color=(0.9163, 0.7736, 0.7484))
+house_rose_walls = house_rose_walls | mat("plaster-rose", color=(0.9163, 0.7736, 0.7484), roughness=0.95) | unwrap()
+house_rose_sill = box(1.06, 0.86, 0.08) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.04) | mat("house_rose_sill", color=(0.6652, 0.5838, 0.4614))
+house_rose_sill = house_rose_sill | mat("timber", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+house_rose_post_1 = box(0.06, 0.06, 0.6) | rot(0.0, 0.0, 0.0) | move(-0.5, -0.4, 0.36) | mat("house_rose_post_1", color=(0.6652, 0.5838, 0.4614))
+house_rose_post_2 = box(0.06, 0.06, 0.6) | rot(0.0, 0.0, 0.0) | move(0.5, -0.4, 0.36) | mat("house_rose_post_2", color=(0.6652, 0.5838, 0.4614))
+house_rose_door = box(0.2, 0.03, 0.4) | rot(0.0, 0.0, 0.0) | move(0.15, -0.41, 0.26) | mat("house_rose_door", color=(0.6343, 0.5564, 0.4731))
+house_rose_window = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.25, -0.41, 0.42) | mat("house_rose_window", color=(0.4845, 0.4614, 0.4236))
+house_rose_window_back_1 = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.25, 0.41, 0.42) | mat("house_rose_window_back_1", color=(0.4845, 0.4614, 0.4236))
+house_rose_window_back_2 = box(0.18, 0.03, 0.16) | rot(0.0, 0.0, 0.0) | move(0.25, 0.41, 0.42) | mat("house_rose_window_back_2", color=(0.4845, 0.4614, 0.4236))
+house_rose_window_west = box(0.03, 0.18, 0.16) | rot(0.0, 0.0, 0.0) | move(-0.51, 0.0, 0.42) | mat("house_rose_window_west", color=(0.4845, 0.4614, 0.4236))
+house_rose_window_east = box(0.03, 0.18, 0.16) | rot(0.0, 0.0, 0.0) | move(0.51, 0.0, 0.42) | mat("house_rose_window_east", color=(0.4845, 0.4614, 0.4236))
+#obj house_rose_roof.obj
+#v -0.6 -0.48 0.0
+#v 0.6 -0.48 0.0
+#v 0.6 0.48 0.0
+#v -0.6 0.48 0.0
+#v 0.0 -0.48 0.5
+#v 0.0 0.48 0.5
+#f 1 5 6
+#f 1 6 4
+#f 2 3 6
+#f 2 6 5
+#f 1 2 5
+#f 4 6 3
+#f 1 4 3
+#f 1 3 2
+house_rose_roof = load("house_rose_roof.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.66) | mat("house_rose_roof", color=(0.7977, 0.5838, 0.4845))
+house_rose_roof = house_rose_roof | mat("slate", color=(0.6343, 0.65, 0.6944), roughness=0.8) | unwrap()
+house_rose_chimney = box(0.14, 0.14, 0.5) | rot(0.0, 0.0, 0.0) | move(0.32, 0.2, 0.98) | mat("house_rose_chimney", color=(0.68, 0.6944, 0.722))
+
+=== hall-blue
+# the piece hall-blue
+hall_blue_ground = box(1.3, 1.0, 0.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.3) | mat("hall_blue_ground", color=(0.7977, 0.8153, 0.8379))
+hall_blue_ground = hall_blue_ground | mat("stone", color=(0.7977, 0.8153, 0.8379), roughness=0.92) | unwrap()
+hall_blue_upper = box(1.4, 1.1, 0.52) | rot(0.0, 0.0, 0.0) | move(0.0, -0.04, 0.86) | mat("hall_blue_upper", color=(0.7977, 0.8543, 0.8962))
+hall_blue_upper = hall_blue_upper | mat("plaster-blue", color=(0.7977, 0.8543, 0.8962), roughness=0.95) | unwrap()
+hall_blue_beam = box(1.44, 1.14, 0.07) | rot(0.0, 0.0, 0.0) | move(0.0, -0.04, 0.6) | mat("hall_blue_beam", color=(0.6652, 0.5838, 0.4614))
+hall_blue_beam = hall_blue_beam | mat("timber", color=(0.6652, 0.5838, 0.4614), roughness=0.85) | unwrap()
+hall_blue_door = box(0.26, 0.03, 0.44) | rot(0.0, 0.0, 0.0) | move(0.0, -0.51, 0.26) | mat("hall_blue_door", color=(0.6343, 0.5564, 0.4731))
+hall_blue_window_1 = box(0.2, 0.03, 0.2) | rot(0.0, 0.0, 0.0) | move(-0.4, -0.6, 0.88) | mat("hall_blue_window_1", color=(0.4845, 0.4614, 0.4236))
+hall_blue_window_2 = box(0.2, 0.03, 0.2) | rot(0.0, 0.0, 0.0) | move(0.4, -0.6, 0.88) | mat("hall_blue_window_2", color=(0.4845, 0.4614, 0.4236))
+hall_blue_window_back_1 = box(0.2, 0.03, 0.2) | rot(0.0, 0.0, 0.0) | move(-0.4, 0.52, 0.88) | mat("hall_blue_window_back_1", color=(0.4845, 0.4614, 0.4236))
+hall_blue_window_back_2 = box(0.2, 0.03, 0.2) | rot(0.0, 0.0, 0.0) | move(0.4, 0.52, 0.88) | mat("hall_blue_window_back_2", color=(0.4845, 0.4614, 0.4236))
+hall_blue_window_west = box(0.03, 0.2, 0.2) | rot(0.0, 0.0, 0.0) | move(-0.71, -0.04, 0.88) | mat("hall_blue_window_west", color=(0.4845, 0.4614, 0.4236))
+hall_blue_window_east = box(0.03, 0.2, 0.2) | rot(0.0, 0.0, 0.0) | move(0.71, -0.04, 0.88) | mat("hall_blue_window_east", color=(0.4845, 0.4614, 0.4236))
+#obj hall_blue_roof.obj
+#v -0.8 -0.65 0.0
+#v 0.8 -0.65 0.0
+#v 0.8 0.65 0.0
+#v -0.8 0.65 0.0
+#v 0.0 -0.65 0.62
+#v 0.0 0.65 0.62
+#f 1 5 6
+#f 1 6 4
+#f 2 3 6
+#f 2 6 5
+#f 1 2 5
+#f 4 6 3
+#f 1 4 3
+#f 1 3 2
+hall_blue_roof = load("hall_blue_roof.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.12) | mat("hall_blue_roof", color=(0.7977, 0.5838, 0.4845))
+hall_blue_roof = hall_blue_roof | mat("slate", color=(0.6343, 0.65, 0.6944), roughness=0.8) | unwrap()
+hall_blue_chimney = box(0.16, 0.16, 0.6) | rot(0.0, 0.0, 0.0) | move(-0.45, 0.3, 1.5) | mat("hall_blue_chimney", color=(0.68, 0.6944, 0.722))
+
+=== fortress
+# the piece fortress
+fortress_plinth = box(3.1, 2.9, 0.7) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.35) | mat("fortress_plinth", color=(0.41, 0.3959, 0.4236))
+fortress_plinth = fortress_plinth | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+fortress_body = box(2.7, 2.4, 3.3) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 2.3) | mat("fortress_body", color=(0.41, 0.3959, 0.4236))
+fortress_body = fortress_body | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+fortress_course = box(2.9, 2.6, 0.16) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 4.03) | mat("fortress_course", color=(0.41, 0.3959, 0.4236))
+fortress_course = fortress_course | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+fortress_merlon_front_1 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-1.25, -1.2, 4.25) | mat("fortress_merlon_front_1", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_front_2 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-0.75, -1.2, 4.25) | mat("fortress_merlon_front_2", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_front_3 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-0.25, -1.2, 4.25) | mat("fortress_merlon_front_3", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_front_4 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.25, -1.2, 4.25) | mat("fortress_merlon_front_4", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_front_5 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.75, -1.2, 4.25) | mat("fortress_merlon_front_5", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_front_6 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(1.25, -1.2, 4.25) | mat("fortress_merlon_front_6", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_back_1 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-1.25, 1.2, 4.25) | mat("fortress_merlon_back_1", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_back_2 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-0.75, 1.2, 4.25) | mat("fortress_merlon_back_2", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_back_3 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-0.25, 1.2, 4.25) | mat("fortress_merlon_back_3", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_back_4 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.25, 1.2, 4.25) | mat("fortress_merlon_back_4", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_back_5 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.75, 1.2, 4.25) | mat("fortress_merlon_back_5", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_back_6 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(1.25, 1.2, 4.25) | mat("fortress_merlon_back_6", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_west_1 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-1.35, -0.6, 4.25) | mat("fortress_merlon_west_1", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_west_2 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-1.35, 0.0, 4.25) | mat("fortress_merlon_west_2", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_west_3 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-1.35, 0.6, 4.25) | mat("fortress_merlon_west_3", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_east_1 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(1.35, -0.6, 4.25) | mat("fortress_merlon_east_1", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_east_2 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(1.35, 0.0, 4.25) | mat("fortress_merlon_east_2", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_east_3 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(1.35, 0.6, 4.25) | mat("fortress_merlon_east_3", color=(0.41, 0.3959, 0.4236))
+fortress_tower = box(1.4, 1.4, 3.1) | rot(0.0, 0.0, 0.0) | move(0.35, 0.35, 5.5) | mat("fortress_tower", color=(0.41, 0.3959, 0.4236))
+fortress_tower = fortress_tower | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+fortress_tower_course = box(1.6, 1.6, 0.14) | rot(0.0, 0.0, 0.0) | move(0.35, 0.35, 7.1) | mat("fortress_tower_course", color=(0.41, 0.3959, 0.4236))
+fortress_tower_course = fortress_tower_course | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+fortress_merlon_top_1 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-0.27, -0.27, 7.3) | mat("fortress_merlon_top_1", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_top_2 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.35, -0.27, 7.3) | mat("fortress_merlon_top_2", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_top_3 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.97, -0.27, 7.3) | mat("fortress_merlon_top_3", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_top_4 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-0.27, 0.97, 7.3) | mat("fortress_merlon_top_4", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_top_5 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.35, 0.97, 7.3) | mat("fortress_merlon_top_5", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_top_6 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.97, 0.97, 7.3) | mat("fortress_merlon_top_6", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_top_7 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(-0.27, 0.35, 7.3) | mat("fortress_merlon_top_7", color=(0.41, 0.3959, 0.4236))
+fortress_merlon_top_8 = box(0.22, 0.22, 0.28) | rot(0.0, 0.0, 0.0) | move(0.97, 0.35, 7.3) | mat("fortress_merlon_top_8", color=(0.41, 0.3959, 0.4236))
+fortress_turret_1 = cyl(1, 1, segs=12) | scale(0.45, 0.45, 5.0) | rot(0.0, 0.0, 0.0) | move(-1.35, -1.2, 2.5) | mat("fortress_turret_1", color=(0.41, 0.3959, 0.4236))
+fortress_turret_1 = fortress_turret_1 | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+fortress_ring_1 = torus(0.48, 0.05, segs=16, rings=8) | rot(0.0, 0.0, 0.0) | move(-1.35, -1.2, 5.0) | mat("fortress_ring_1", color=(0.2934, 0.2717, 0.2934))
+fortress_cap_1 = cone(0.55, 0.0, 1.4, segs=12) | rot(0.0, 0.0, 0.0) | move(-1.35, -1.2, 5.7) | mat("fortress_cap_1", color=(0.3959, 0.3811, 0.4236))
+fortress_turret_2 = cyl(1, 1, segs=12) | scale(0.45, 0.45, 5.0) | rot(0.0, 0.0, 0.0) | move(1.35, -1.2, 2.5) | mat("fortress_turret_2", color=(0.41, 0.3959, 0.4236))
+fortress_turret_2 = fortress_turret_2 | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+fortress_ring_2 = torus(0.48, 0.05, segs=16, rings=8) | rot(0.0, 0.0, 0.0) | move(1.35, -1.2, 5.0) | mat("fortress_ring_2", color=(0.2934, 0.2717, 0.2934))
+fortress_cap_2 = cone(0.55, 0.0, 1.4, segs=12) | rot(0.0, 0.0, 0.0) | move(1.35, -1.2, 5.7) | mat("fortress_cap_2", color=(0.3959, 0.3811, 0.4236))
+fortress_turret_3 = cyl(1, 1, segs=12) | scale(0.45, 0.45, 4.4) | rot(0.0, 0.0, 0.0) | move(-1.35, 1.2, 2.2) | mat("fortress_turret_3", color=(0.41, 0.3959, 0.4236))
+fortress_turret_3 = fortress_turret_3 | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+fortress_ring_3 = torus(0.48, 0.05, segs=16, rings=8) | rot(0.0, 0.0, 0.0) | move(-1.35, 1.2, 4.4) | mat("fortress_ring_3", color=(0.2934, 0.2717, 0.2934))
+fortress_cap_3 = cone(0.55, 0.0, 1.4, segs=12) | rot(0.0, 0.0, 0.0) | move(-1.35, 1.2, 5.1) | mat("fortress_cap_3", color=(0.3959, 0.3811, 0.4236))
+fortress_window_1 = box(0.14, 0.04, 0.34) | rot(0.0, 0.0, 0.0) | move(-0.6, -1.215, 2.2) | mat("fortress_window_1", color=(1.0, 0.7674, 0.4845), emissive=(1.0, 0.7674, 0.4845), emissive_strength=2.5)
+fortress_window_2 = box(0.14, 0.04, 0.34) | rot(0.0, 0.0, 0.0) | move(0.6, -1.215, 2.2) | mat("fortress_window_2", color=(1.0, 0.7674, 0.4845), emissive=(1.0, 0.7674, 0.4845), emissive_strength=2.5)
+fortress_window_3 = box(0.14, 0.04, 0.34) | rot(0.0, 0.0, 0.0) | move(-0.6, -1.215, 3.3) | mat("fortress_window_3", color=(1.0, 0.7674, 0.4845), emissive=(1.0, 0.7674, 0.4845), emissive_strength=2.5)
+fortress_window_4 = box(0.14, 0.04, 0.34) | rot(0.0, 0.0, 0.0) | move(0.6, -1.215, 3.3) | mat("fortress_window_4", color=(1.0, 0.7674, 0.4845), emissive=(1.0, 0.7674, 0.4845), emissive_strength=2.5)
+fortress_window_5 = box(0.16, 0.04, 0.42) | rot(0.0, 0.0, 0.0) | move(0.35, -0.365, 6.2) | mat("fortress_window_5", color=(1.0, 0.7674, 0.4845), emissive=(1.0, 0.7674, 0.4845), emissive_strength=2.5)
+fortress_window_6 = box(0.04, 0.14, 0.34) | rot(0.0, 0.0, 0.0) | move(1.365, 0.0, 2.8) | mat("fortress_window_6", color=(1.0, 0.7674, 0.4845), emissive=(1.0, 0.7674, 0.4845), emissive_strength=2.5)
+fortress_door = box(0.6, 0.05, 1.0) | rot(0.0, 0.0, 0.0) | move(0.0, -1.22, 1.15) | mat("fortress_door", color=(0.5371, 0.5371, 0.5657))
+fortress_pole = cyl(1, 1, segs=12) | scale(0.03, 0.03, 1.5) | rot(0.0, 0.0, 0.0) | move(0.35, 0.35, 7.9) | mat("fortress_pole", color=(0.5371, 0.5371, 0.5657))
+fortress_banner = box(0.75, 0.03, 0.45) | rot(0.0, 0.0, 0.0) | move(0.75, 0.35, 8.3) | mat("fortress_banner", color=(0.8095, 0.2717, 0.2934))
+fortress_band = box(0.75, 0.04, 0.1) | rot(0.0, 0.0, 0.0) | move(0.75, 0.35, 8.42) | mat("fortress_band", color=(0.2934, 0.2717, 0.2934))
+
+=== crag-tower
+# the piece crag-tower
+crag_tower_foot = cone(0.62, 0.5, 0.4, segs=12) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.2) | mat("crag_tower_foot", color=(0.41, 0.3959, 0.4236))
+crag_tower_shaft = cyl(1, 1, segs=12) | scale(0.48, 0.48, 3.0) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.5) | mat("crag_tower_shaft", color=(0.41, 0.3959, 0.4236))
+crag_tower_shaft = crag_tower_shaft | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+crag_tower_ring = torus(0.52, 0.07, segs=16, rings=8) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 3.0) | mat("crag_tower_ring", color=(0.2934, 0.2717, 0.2934))
+crag_tower_cone = cone(0.6, 0.0, 1.4, segs=12) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 3.7) | mat("crag_tower_cone", color=(0.3959, 0.3811, 0.4236))
+crag_tower_slit_1 = box(0.1, 0.06, 0.3) | rot(0.0, 0.0, 0.0) | move(0.0, -0.47, 1.5) | mat("crag_tower_slit_1", color=(1.0, 0.7674, 0.4845), emissive=(1.0, 0.7674, 0.4845), emissive_strength=2.5)
+crag_tower_slit_2 = box(0.1, 0.06, 0.3) | rot(0.0, 0.0, 0.0) | move(0.0, -0.47, 2.4) | mat("crag_tower_slit_2", color=(1.0, 0.7674, 0.4845), emissive=(1.0, 0.7674, 0.4845), emissive_strength=2.5)
+
+=== wall-coast
+# the piece wall-coast
+wall_coast_block = box(1.0, 1.0, 2.0) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.0) | mat("wall_coast_block", color=(0.41, 0.3959, 0.4236))
+wall_coast_block = wall_coast_block | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+wall_coast_course = box(1.04, 1.04, 0.08) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.96) | mat("wall_coast_course", color=(0.2934, 0.2717, 0.2934))
+wall_coast_merlon_1 = box(0.2, 0.24, 0.32) | rot(0.0, 0.0, 0.0) | move(-0.36, -0.38, 2.16) | mat("wall_coast_merlon_1", color=(0.41, 0.3959, 0.4236))
+wall_coast_merlon_2 = box(0.2, 0.24, 0.32) | rot(0.0, 0.0, 0.0) | move(0.0, -0.38, 2.16) | mat("wall_coast_merlon_2", color=(0.41, 0.3959, 0.4236))
+wall_coast_merlon_3 = box(0.2, 0.24, 0.32) | rot(0.0, 0.0, 0.0) | move(0.36, -0.38, 2.16) | mat("wall_coast_merlon_3", color=(0.41, 0.3959, 0.4236))
+
+=== gate-coast
+# the piece gate-coast
+gate_coast_post_1 = box(0.2, 1.0, 2.0) | rot(0.0, 0.0, 0.0) | move(-0.4, 0.0, 1.0) | mat("gate_coast_post_1", color=(0.41, 0.3959, 0.4236))
+gate_coast_post_1 = gate_coast_post_1 | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+gate_coast_post_2 = box(0.2, 1.0, 2.0) | rot(0.0, 0.0, 0.0) | move(0.4, 0.0, 1.0) | mat("gate_coast_post_2", color=(0.41, 0.3959, 0.4236))
+gate_coast_post_2 = gate_coast_post_2 | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+gate_coast_lintel = box(0.6, 1.0, 0.4) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.8) | mat("gate_coast_lintel", color=(0.41, 0.3959, 0.4236))
+gate_coast_lintel = gate_coast_lintel | mat("blackstone", color=(0.41, 0.3959, 0.4236), roughness=0.95) | unwrap()
+gate_coast_doors = box(0.6, 0.08, 1.6) | rot(0.0, 0.0, 0.0) | move(0.0, 0.1, 0.8) | mat("gate_coast_doors", color=(0.6343, 0.5564, 0.4731))
+gate_coast_doors = gate_coast_doors | mat("doorwood turned", color=(0.6343, 0.5564, 0.4731), roughness=0.75) | unwrap()
+gate_coast_bar_1 = box(0.03, 0.03, 1.6) | rot(0.0, 0.0, 0.0) | move(-0.21, -0.1, 0.8) | mat("gate_coast_bar_1", color=(0.2934, 0.2717, 0.2934))
+gate_coast_bar_2 = box(0.03, 0.03, 1.6) | rot(0.0, 0.0, 0.0) | move(-0.07, -0.1, 0.8) | mat("gate_coast_bar_2", color=(0.2934, 0.2717, 0.2934))
+gate_coast_bar_3 = box(0.03, 0.03, 1.6) | rot(0.0, 0.0, 0.0) | move(0.07, -0.1, 0.8) | mat("gate_coast_bar_3", color=(0.2934, 0.2717, 0.2934))
+gate_coast_bar_4 = box(0.03, 0.03, 1.6) | rot(0.0, 0.0, 0.0) | move(0.21, -0.1, 0.8) | mat("gate_coast_bar_4", color=(0.2934, 0.2717, 0.2934))
+gate_coast_bar_5 = box(0.6, 0.03, 0.03) | rot(0.0, 0.0, 0.0) | move(0.0, -0.1, 0.5) | mat("gate_coast_bar_5", color=(0.2934, 0.2717, 0.2934))
+gate_coast_bar_6 = box(0.6, 0.03, 0.03) | rot(0.0, 0.0, 0.0) | move(0.0, -0.1, 1.1) | mat("gate_coast_bar_6", color=(0.2934, 0.2717, 0.2934))
+gate_coast_shield = box(0.26, 0.04, 0.3) | rot(0.0, 0.0, 0.0) | move(0.0, -0.52, 1.8) | mat("gate_coast_shield", color=(0.8095, 0.2717, 0.2934))
+#obj gate_coast_mark.obj
+#v 0.1 0.0 0.0
+#v -0.1 0.0 0.0
+#v 0.0 0.03 0.0
+#v 0.0 -0.03 0.0
+#v 0.0 0.0 0.14
+#v 0.0 0.0 -0.14
+#f 1 3 5
+#f 3 2 5
+#f 2 4 5
+#f 4 1 5
+#f 3 1 6
+#f 2 3 6
+#f 4 2 6
+#f 1 4 6
+gate_coast_mark = load("gate_coast_mark.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, -0.545, 1.8) | mat("gate_coast_mark", color=(0.2934, 0.2717, 0.2934))
+
+=== longhouse
+# the piece longhouse
+longhouse_footing = box(0.86, 1.66, 0.06) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.03) | mat("longhouse_footing", color=(0.68, 0.6944, 0.722))
+longhouse_walls = box(0.8, 1.6, 0.46) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.29) | mat("longhouse_walls", color=(0.3811, 0.3133, 0.2478))
+longhouse_walls = longhouse_walls | mat("tar turned", color=(0.3811, 0.3133, 0.2478), roughness=0.8) | unwrap()
+#obj longhouse_roof.obj
+#v -0.52 -0.86 0.0
+#v 0.52 -0.86 0.0
+#v 0.52 0.86 0.0
+#v -0.52 0.86 0.0
+#v 0.0 -0.86 0.62
+#v 0.0 0.86 0.62
+#f 1 5 6
+#f 1 6 4
+#f 2 3 6
+#f 2 6 5
+#f 1 2 5
+#f 4 6 3
+#f 1 4 3
+#f 1 3 2
+longhouse_roof = load("longhouse_roof.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.52) | mat("longhouse_roof", color=(0.7977, 0.5838, 0.4845))
+longhouse_roof = longhouse_roof | mat("turf", color=(0.618, 0.6652, 0.4845), roughness=0.97) | unwrap()
+longhouse_gable_1 = box(0.05, 0.04, 0.42) | rot(0.0, 32.0, 0.0) | move(-0.08, -0.88, 1.18) | mat("longhouse_gable_1", color=(0.3811, 0.3133, 0.2478))
+longhouse_gable_2 = box(0.05, 0.04, 0.42) | rot(0.0, -32.0, 0.0) | move(0.08, -0.88, 1.18) | mat("longhouse_gable_2", color=(0.3811, 0.3133, 0.2478))
+longhouse_door = box(0.22, 0.03, 0.4) | rot(0.0, 0.0, 0.0) | move(0.0, -0.815, 0.24) | mat("longhouse_door", color=(0.6343, 0.5564, 0.4731))
+longhouse_shield_1 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(-0.415, -0.3, 0.32) | mat("longhouse_shield_1", color=(0.8095, 0.2717, 0.2934))
+longhouse_shield_2 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(-0.415, 0.3, 0.32) | mat("longhouse_shield_2", color=(0.2934, 0.2717, 0.2934))
+
+=== longship
+# the piece longship
+#obj longship_hull.obj
+#v 0.0 -1.6 0.78
+#v 0.0 1.6 0.78
+#v -0.38 -1.0 0.45
+#v 0.38 -1.0 0.45
+#v 0.0 -1.0 0.0
+#v -0.42 0.0 0.42
+#v 0.42 0.0 0.42
+#v 0.0 0.0 -0.05
+#v -0.38 1.0 0.45
+#v 0.38 1.0 0.45
+#v 0.0 1.0 0.0
+#f 1 3 5
+#f 3 6 8
+#f 3 8 5
+#f 6 9 11
+#f 6 11 8
+#f 9 2 11
+#f 1 5 4
+#f 4 8 7
+#f 4 5 8
+#f 7 11 10
+#f 7 8 11
+#f 10 11 2
+#f 1 4 3
+#f 3 4 7
+#f 3 7 6
+#f 6 7 10
+#f 6 10 9
+#f 9 10 2
+longship_hull = load("longship_hull.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.0) | mat("longship_hull", color=(0.3811, 0.3133, 0.2478))
+longship_hull = longship_hull | mat("tar", color=(0.3811, 0.3133, 0.2478), roughness=0.8) | unwrap()
+longship_stem = cone(0.05, 0.0, 0.38, segs=12) | rot(-35.0, 0.0, 0.0) | move(0.0, -1.7, 0.98) | mat("longship_stem", color=(0.3811, 0.3133, 0.2478))
+longship_stern = cone(0.05, 0.0, 0.38, segs=12) | rot(35.0, 0.0, 0.0) | move(0.0, 1.7, 0.98) | mat("longship_stern", color=(0.3811, 0.3133, 0.2478))
+longship_mast = cyl(1, 1, segs=12) | scale(0.035, 0.035, 2.0) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.4) | mat("longship_mast", color=(0.6652, 0.5838, 0.4614))
+longship_yard = box(1.5, 0.05, 0.05) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 2.25) | mat("longship_yard", color=(0.6652, 0.5838, 0.4614))
+longship_sail = box(1.36, 0.03, 1.1) | rot(0.0, 0.0, 0.0) | move(0.0, 0.06, 1.65) | mat("longship_sail", color=(0.8095, 0.2717, 0.2934))
+longship_stripe_1 = box(0.22, 0.04, 1.1) | rot(0.0, 0.0, 0.0) | move(-0.34, 0.06, 1.65) | mat("longship_stripe_1", color=(0.2934, 0.2717, 0.2934))
+longship_stripe_2 = box(0.22, 0.04, 1.1) | rot(0.0, 0.0, 0.0) | move(0.34, 0.06, 1.65) | mat("longship_stripe_2", color=(0.2934, 0.2717, 0.2934))
+longship_shield_west_1 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(-0.43, -0.7, 0.42) | mat("longship_shield_west_1", color=(0.8095, 0.2717, 0.2934))
+longship_shield_west_2 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(-0.43, -0.35, 0.42) | mat("longship_shield_west_2", color=(0.2934, 0.2717, 0.2934))
+longship_shield_west_3 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(-0.43, 0.0, 0.42) | mat("longship_shield_west_3", color=(0.9777, 0.886, 0.4366))
+longship_shield_west_4 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(-0.43, 0.35, 0.42) | mat("longship_shield_west_4", color=(0.2934, 0.2717, 0.2934))
+longship_shield_west_5 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(-0.43, 0.7, 0.42) | mat("longship_shield_west_5", color=(0.8095, 0.2717, 0.2934))
+longship_shield_east_1 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(0.43, -0.7, 0.42) | mat("longship_shield_east_1", color=(0.8095, 0.2717, 0.2934))
+longship_shield_east_2 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(0.43, -0.35, 0.42) | mat("longship_shield_east_2", color=(0.2934, 0.2717, 0.2934))
+longship_shield_east_3 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(0.43, 0.0, 0.42) | mat("longship_shield_east_3", color=(0.9777, 0.886, 0.4366))
+longship_shield_east_4 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(0.43, 0.35, 0.42) | mat("longship_shield_east_4", color=(0.2934, 0.2717, 0.2934))
+longship_shield_east_5 = cyl(1, 1, segs=12) | scale(0.11, 0.11, 0.03) | rot(0.0, 90.0, 0.0) | move(0.43, 0.7, 0.42) | mat("longship_shield_east_5", color=(0.8095, 0.2717, 0.2934))
+
+=== coins
+# the piece coins
+coins_1 = cyl(1, 1, segs=12) | scale(0.09, 0.09, 0.03) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.015) | mat("coins_1", color=(0.9777, 0.8808, 0.5064), emissive=(0.9777, 0.8808, 0.5064), emissive_strength=0.3)
+coins_2 = cyl(1, 1, segs=12) | scale(0.09, 0.09, 0.03) | rot(0.0, 0.0, 0.0) | move(0.01, 0.005, 0.045) | mat("coins_2", color=(0.9777, 0.8808, 0.5064), emissive=(0.9777, 0.8808, 0.5064), emissive_strength=0.3)
+coins_3 = cyl(1, 1, segs=12) | scale(0.09, 0.09, 0.03) | rot(0.0, 0.0, 0.0) | move(-0.005, 0.01, 0.075) | mat("coins_3", color=(0.9777, 0.8808, 0.5064), emissive=(0.9777, 0.8808, 0.5064), emissive_strength=0.3)
+coins_4 = cyl(1, 1, segs=12) | scale(0.09, 0.09, 0.03) | rot(0.0, 0.0, 0.0) | move(0.16, -0.06, 0.015) | mat("coins_4", color=(0.9777, 0.8808, 0.5064), emissive=(0.9777, 0.8808, 0.5064), emissive_strength=0.3)
+coins_5 = cyl(1, 1, segs=12) | scale(0.09, 0.09, 0.03) | rot(70.0, 0.0, 20.0) | move(-0.12, -0.12, 0.05) | mat("coins_5", color=(0.9777, 0.8808, 0.5064), emissive=(0.9777, 0.8808, 0.5064), emissive_strength=0.3)
+
+=== token
+# the piece token
+token_disc = cyl(1, 1, segs=12) | scale(0.13, 0.13, 0.035) | rot(90.0, 0.0, 0.0) | move(0.0, 0.0, 0.14) | mat("token_disc", color=(0.7674, 0.6262, 0.4492))
+token_boss = cyl(1, 1, segs=12) | scale(0.07, 0.07, 0.02) | rot(90.0, 0.0, 0.0) | move(0.0, -0.02, 0.14) | mat("token_boss", color=(1.0, 0.865, 0.3492), emissive=(1.0, 0.865, 0.3492), emissive_strength=0.3)
+token_foot = box(0.08, 0.06, 0.02) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.01) | mat("token_foot", color=(0.5838, 0.5371, 0.4845))
+
+=== rat
+# the piece rat
+rat_body = sphere(1, segs=12, rings=8) | scale(0.07, 0.13, 0.065) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.07) | mat("rat_body", color=(0.68, 0.6726, 0.6652))
+rat_head = sphere(1, segs=12, rings=8) | scale(0.045, 0.06, 0.045) | rot(0.0, 0.0, 0.0) | move(0.0, -0.15, 0.08) | mat("rat_head", color=(0.68, 0.6726, 0.6652))
+rat_ear_left = sphere(1, segs=12, rings=8) | scale(0.02, 0.008, 0.02) | rot(0.0, 0.0, 0.0) | move(-0.035, -0.13, 0.125) | mat("rat_ear_left", color=(0.9309, 0.7977, 0.7977))
+rat_ear_right = sphere(1, segs=12, rings=8) | scale(0.02, 0.008, 0.02) | rot(0.0, 0.0, 0.0) | move(0.035, -0.13, 0.125) | mat("rat_ear_right", color=(0.9309, 0.7977, 0.7977))
+rat_eye = box(0.035, 0.01, 0.01) | rot(0.0, 0.0, 0.0) | move(0.0, -0.205, 0.095) | mat("rat_eye", color=(0.2478, 0.2209, 0.2209))
+rat_tail = cyl(1, 1, segs=12) | scale(0.008, 0.008, 0.24) | rot(80.0, 0.0, 0.0) | move(0.0, 0.24, 0.03) | mat("rat_tail", color=(0.9309, 0.7977, 0.7977))
+
+=== dog
+# the piece dog
+dog_body = sphere(1, segs=12, rings=8) | scale(0.1, 0.2, 0.1) | rot(0.0, 0.0, 0.0) | move(0.0, 0.02, 0.3) | mat("dog_body", color=(0.7354, 0.6012, 0.4492))
+dog_head = sphere(1, segs=12, rings=8) | scale(0.07, 0.08, 0.07) | rot(0.0, 0.0, 0.0) | move(0.0, -0.22, 0.42) | mat("dog_head", color=(0.7354, 0.6012, 0.4492))
+dog_snout = sphere(1, segs=12, rings=8) | scale(0.035, 0.05, 0.035) | rot(0.0, 0.0, 0.0) | move(0.0, -0.3, 0.4) | mat("dog_snout", color=(0.6012, 0.4845, 0.3656))
+dog_ear_left = sphere(1, segs=12, rings=8) | scale(0.025, 0.015, 0.04) | rot(0.0, 0.0, 0.0) | move(-0.05, -0.2, 0.49) | mat("dog_ear_left", color=(0.6012, 0.4845, 0.3656))
+dog_ear_right = sphere(1, segs=12, rings=8) | scale(0.025, 0.015, 0.04) | rot(0.0, 0.0, 0.0) | move(0.05, -0.2, 0.49) | mat("dog_ear_right", color=(0.6012, 0.4845, 0.3656))
+dog_leg_1 = box(0.04, 0.04, 0.24) | rot(0.0, 0.0, 0.0) | move(-0.06, -0.12, 0.12) | mat("dog_leg_1", color=(0.6012, 0.4845, 0.3656))
+dog_leg_2 = box(0.04, 0.04, 0.24) | rot(0.0, 0.0, 0.0) | move(0.06, -0.12, 0.12) | mat("dog_leg_2", color=(0.6012, 0.4845, 0.3656))
+dog_leg_3 = box(0.04, 0.04, 0.24) | rot(0.0, 0.0, 0.0) | move(-0.06, 0.15, 0.12) | mat("dog_leg_3", color=(0.6012, 0.4845, 0.3656))
+dog_leg_4 = box(0.04, 0.04, 0.24) | rot(0.0, 0.0, 0.0) | move(0.06, 0.15, 0.12) | mat("dog_leg_4", color=(0.6012, 0.4845, 0.3656))
+dog_tail = cyl(1, 1, segs=12) | scale(0.015, 0.015, 0.14) | rot(-40.0, 0.0, 0.0) | move(0.0, 0.25, 0.38) | mat("dog_tail", color=(0.7354, 0.6012, 0.4492))
+

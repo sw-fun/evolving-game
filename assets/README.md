@@ -1,6 +1,8 @@
 # Assets
 
-The game's 3D pieces, described in X_eTaL and made by Blender.
+The game's 3D pieces, described in X_eTaL and made by Sculta where it
+can and by Blender where it must: a piece without clips is made both
+ways, a piece with clips (Sculta writes no animation) by Blender only.
 
 - [`Castle.xtl`](Castle.xtl): each piece as parts (boxes, spheres) and
   named clips, written as the Python Blender runs
@@ -15,6 +17,18 @@ The game's 3D pieces, described in X_eTaL and made by Blender.
 - [`pieces/`](pieces): what was made, tracked: a `.glb` a piece (at
   most 256 KB), its preview, and `manifest.toml` with every file's
   SHA-256.
+- [`sculta/`](sculta): the same descriptions written for
+  [Sculta](https://github.com/wrong-nebula/sculta): `Bpy.xtl` has the
+  calls `Castle.xtl` uses, each writing Sculta-Pipe (first on the
+  path, it stands in for the blender extension's); `Made.xtl` turns a
+  piece into its script, each texture a part wears into a material of
+  the texture's name and color, with UVs; `pieces.xtl` prints every
+  piece without clips as its script, for the test that needs no
+  Sculta and for the script that runs Sculta.
+- [`pieces-sculta/`](pieces-sculta): the pieces without clips made by
+  Sculta, tracked: a `.glb` a piece (at most 512 KB, all of them
+  together at most 4 MB), Sculta's preview of it, and `manifest.toml`.
+  They wear flat colors: the textures' names are on their materials.
 
 | Piece | Clips |
 | ----- | ----- |
@@ -30,9 +44,11 @@ The game's 3D pieces, described in X_eTaL and made by Blender.
 ```bash
 just extensions        # once: the blender and digest extensions
 just assets            # make the pieces again (needs Blender 5.1)
-scripts/test-assets.sh # check them without Blender (in the gate)
+just assets-sculta     # make the pieces without clips with Sculta (needs Sculta)
+scripts/test-assets.sh # check them without Blender or Sculta (in the gate)
 ```
 
 After changing `Castle.xtl`: `just assets`, look at the previews in
 `pieces/`, then `XETAL_BLESS=1 scripts/test-assets.sh` and review the
-diff of `expected/pieces.out`.
+diff of `expected/pieces.out` and `expected/sculta.out`; `just
+assets-sculta` makes the Sculta pieces again in a few seconds.

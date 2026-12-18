@@ -95,6 +95,8 @@ defaults drawn from the repositories above.
   describe every piece and its clips and drive Blender in batch; the
   world's larger shapes are worked out as arrays from a seed, as the
   neon city is.
+  Amended by D103: the same descriptions are written as Sculta-Pipe
+  too, and Sculta makes every piece without clips.
 - D6. Deterministic: the same scenario, seed and events give the same
   output, text for text. Time enters only as `tick` events, chance
   only through a seeded generator written in X_eTaL, so a list of
@@ -195,6 +197,10 @@ defaults drawn from the repositories above.
   one whose hash is not the manifest's. Blender is needed only to
   make assets, never by the gate, which checks the script X_eTaL
   writes (text) and the hashes.
+  Amended by D103: the pieces Sculta makes (`assets/pieces-sculta/`)
+  are at most 512 KB each and 4 MB together, both checked by the gate,
+  which checks their Sculta scripts as text too and never needs
+  Sculta.
 - D14. Evolving Game is a working title (the user); the repository is
   `sw-fun/evolving-game` on GitHub. The display name is one
   definition in one library, so a rename is a one-line change.
@@ -2699,6 +2705,18 @@ defaults drawn from the repositories above.
   the gate checks (the user, 2026-12-14). Steps 088 (the Sculta
   pieces), 089 (the textures in the player, then served), 090 (the
   pieces with clips under Blender 5.3).
+  As built in step 088: `assets/Castle.xtl` is unchanged but for its
+  textures written as data (`l:texturelines`, one line a texture, which
+  Blender bakes and a player can read) and its roofs closed underneath
+  (Sculta builds only closed solids). `assets/sculta/Bpy.xtl` has the
+  blender extension's calls that `Castle.xtl` uses, each writing
+  Sculta-Pipe; first on the path, it makes the same descriptions
+  Sculta's. A shape Sculta has no primitive for (a mesh) is written as
+  an OBJ it loads. A part's texture becomes its material's name and
+  color, with UVs unwrapped. The 27 pieces without clips build in a few
+  seconds, 0.6 MB together (Blender's same pieces are 2.8 MB, mostly
+  their baked textures); the page still serves Blender's until step
+  089 lays the textures on.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

@@ -1,0 +1,3 @@
+l:pieces : Box Char
+l:s_kin : Char -> Char
+l:s_cript : Char -> Char

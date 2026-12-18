@@ -1,0 +1,10 @@
+#!/usr/bin/env xetal
+## The castle's pieces without clips as Sculta scripts (docs/plan.md
+## D103), without Sculta: each piece's script after a line "=== NAME",
+## its meshes' OBJs in comment lines (#obj FILE, #v, #f). Run with
+## this directory first on the path (Bpy.xtl here, not the blender
+## extension's). Its output is the golden assets/expected/sculta.out;
+## scripts/assets-sculta.sh splits it into files and runs Sculta.
+"mk:" u_se< "Made"
+"t:" u_se< "Text"
+_ := t:l_ines '{ n -> e_nclose "=== " c_at (d_isclose n) c_at "\n" c_at mk:s_cript d_isclose n } e_ach mk:pieces

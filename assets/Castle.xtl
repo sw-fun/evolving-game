@@ -12,6 +12,7 @@
 ## Import: "cs:" u_se< "Castle"
 
 "bp:" u_se< "Bpy"
+"st:" u_se< "Strings"
 "t:" u_se< "Text"
 
 ### Colors (red green blue, 0 to 1)
@@ -49,13 +50,20 @@ glow := 1.0 0.55 0.2
 # :: Char
 ## Blender's side of the textures: texture(...) and skin(...).
 l:skins := @ i_nclude< "skins.py"
-## (name, kind, a, b, c, cells, rough) h:t_exture 0: Python baking a
-## texture a meter square, 256 pixels: kind is bricks (courses of
-## blocks colored a and b, mortar c, cells courses a meter), boards
-## (boards a and b, gaps c, cells boards a meter) or grain (a and b
-## mixed, cells its scale); rough is how dull the surface is (0 to 1).
-h:t_exture := { (name, kind, a, b, c, cells, rough) z ->
-  "texture(\"" c_at name c_at "\", \"" c_at kind c_at "\", " c_at (h:r_gb a) c_at ", " c_at (h:r_gb b) c_at ", " c_at (h:r_gb c) c_at ", " c_at (f_ormat cells) c_at ", " c_at (f_ormat rough) c_at ", 256)\n"
+## (name, kind, a, b, c, cells, rough) h:t_exture 0: a texture as a
+## line of words, its name, its kind and its eleven numbers: a texture
+## a meter square; kind is bricks (courses of blocks colored a and b,
+## mortar c, cells courses a meter), boards (boards a and b, gaps c,
+## cells boards a meter) or grain (a and b mixed, cells its scale);
+## rough is how dull the surface is (0 to 1). Blender bakes it
+## (l:textures); a player that lays textures on by a material's name
+## reads the same (docs/plan.md D103).
+h:t_exture := { (name, kind, a, b, c, cells, rough) z -> e_nclose name c_at " " c_at kind c_at " " c_at f_ormat a c_at b c_at c c_at cells c_at rough }
+## A texture's line as Python baking it, 256 pixels.
+h:b_ake := { line ->
+  w := st:w_ords line
+  v := n_umbers " " st:j_oin 2 d_rop w
+  "texture(\"" c_at (d_isclose f_irst w) c_at "\", \"" c_at (d_isclose 2 s_elect w) c_at "\", " c_at (h:r_gb 3 t_ake v) c_at ", " c_at (h:r_gb 3 t_ake 3 d_rop v) c_at ", " c_at (h:r_gb 3 t_ake 6 d_rop v) c_at ", " c_at (f_ormat 10 s_elect v) c_at ", " c_at (f_ormat 11 s_elect v) c_at ", 256)\n"
 }
 h:r_gb := { v -> "(" c_at (f_ormat f_irst v) c_at ", " c_at (f_ormat 2 s_elect v) c_at ", " c_at (f_ormat 3 s_elect v) c_at ")" }
 ## (part, texture) h:s_kin 0: Python laying a texture over a part, a
@@ -63,27 +71,30 @@ h:r_gb := { v -> "(" c_at (f_ormat f_irst v) c_at ", " c_at (f_ormat 2 s_elect v
 ## round (boards along a face, not across it).
 h:s_kin := { (part, name) z -> "skin(\"" c_at part c_at "\", \"" c_at name c_at "\")\n" }
 h:t_urned := { (part, name) z -> "skin(\"" c_at part c_at "\", \"" c_at name c_at "\", True)\n" }
-# :: Char
-## Python baking the textures the pieces wear: dressed stone in
-## courses, darker stone for lintels and copings, boards for a deck,
-## darker timber, a door's planks, plaster (white, ochre, rose and
+# :: Box Char
+## The textures the pieces wear, a line each (h:t_exture): dressed
+## stone in courses, darker stone for lintels and copings, boards for a
+## deck, darker timber, a door's planks, plaster (white, ochre, rose and
 ## pale blue), roof tiles, slate and thatch; and the Craggy Coast's
 ## black stone, tarred timber and turf.
-l:textures := ((("stone", "bricks", stone, 0.52 0.55 0.6, 0.33 0.34 0.36, 4.0, 0.92) h:t_exture 0) c_at
-  (("darkstone", "bricks", darkstone, 0.36 0.38 0.42, 0.25 0.26 0.28, 5.0, 0.95) h:t_exture 0) c_at
-  (("planks", "boards", plank, 0.52 0.4 0.24, 0.2 0.15 0.09, 5.0, 0.8) h:t_exture 0) c_at
-  (("timber", "boards", beam, 0.33 0.24 0.14, 0.14 0.1 0.06, 8.0, 0.85) h:t_exture 0) c_at
-  (("doorwood", "boards", door, 0.3 0.22 0.15, 0.1 0.07 0.05, 6.0, 0.75) h:t_exture 0) c_at
-  (("plaster", "grain", 0.86 0.82 0.72, 0.74 0.69 0.58, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
-  (("plaster-ochre", "grain", 0.84 0.66 0.38, 0.72 0.55 0.3, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
-  (("plaster-rose", "grain", 0.82 0.56 0.52, 0.7 0.46 0.42, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
-  (("plaster-blue", "grain", 0.6 0.7 0.78, 0.5 0.6 0.68, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0) c_at
-  (("slate", "bricks", 0.36 0.38 0.44, 0.3 0.32 0.38, 0.18 0.19 0.22, 9.0, 0.8) h:t_exture 0) c_at
-  (("rooftile", "bricks", 0.6 0.27 0.18, 0.5 0.22 0.15, 0.3 0.14 0.1, 7.0, 0.85) h:t_exture 0) c_at
-  (("thatch", "boards", 0.62 0.52 0.3, 0.52 0.43 0.24, 0.36 0.29 0.15, 14.0, 0.97) h:t_exture 0) c_at
-  (("blackstone", "bricks", blackstone, 0.1 0.095 0.11, 0.04 0.035 0.045, 4.0, 0.95) h:t_exture 0) c_at
-  (("tar", "boards", tar, 0.09 0.06 0.04, 0.03 0.02 0.015, 6.0, 0.8) h:t_exture 0) c_at
+l:texturelines := ((("stone", "bricks", stone, 0.52 0.55 0.6, 0.33 0.34 0.36, 4.0, 0.92) h:t_exture 0)  c_at
+  (("darkstone", "bricks", darkstone, 0.36 0.38 0.42, 0.25 0.26 0.28, 5.0, 0.95) h:t_exture 0)  c_at
+  (("planks", "boards", plank, 0.52 0.4 0.24, 0.2 0.15 0.09, 5.0, 0.8) h:t_exture 0)  c_at
+  (("timber", "boards", beam, 0.33 0.24 0.14, 0.14 0.1 0.06, 8.0, 0.85) h:t_exture 0)  c_at
+  (("doorwood", "boards", door, 0.3 0.22 0.15, 0.1 0.07 0.05, 6.0, 0.75) h:t_exture 0)  c_at
+  (("plaster", "grain", 0.86 0.82 0.72, 0.74 0.69 0.58, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0)  c_at
+  (("plaster-ochre", "grain", 0.84 0.66 0.38, 0.72 0.55 0.3, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0)  c_at
+  (("plaster-rose", "grain", 0.82 0.56 0.52, 0.7 0.46 0.42, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0)  c_at
+  (("plaster-blue", "grain", 0.6 0.7 0.78, 0.5 0.6 0.68, 0.5 0.5 0.5, 14.0, 0.95) h:t_exture 0)  c_at
+  (("slate", "bricks", 0.36 0.38 0.44, 0.3 0.32 0.38, 0.18 0.19 0.22, 9.0, 0.8) h:t_exture 0)  c_at
+  (("rooftile", "bricks", 0.6 0.27 0.18, 0.5 0.22 0.15, 0.3 0.14 0.1, 7.0, 0.85) h:t_exture 0)  c_at
+  (("thatch", "boards", 0.62 0.52 0.3, 0.52 0.43 0.24, 0.36 0.29 0.15, 14.0, 0.97) h:t_exture 0)  c_at
+  (("blackstone", "bricks", blackstone, 0.1 0.095 0.11, 0.04 0.035 0.045, 4.0, 0.95) h:t_exture 0)  c_at
+  (("tar", "boards", tar, 0.09 0.06 0.04, 0.03 0.02 0.015, 6.0, 0.8) h:t_exture 0)  c_at
   ("turf", "grain", 0.34 0.4 0.2, 0.44 0.37 0.22, 0.5 0.5 0.5, 10.0, 0.97) h:t_exture 0)
+# :: Char
+## Python baking them.
+l:textures := t:j_oin '{ line -> e_nclose h:b_ake d_isclose line } e_ach l:texturelines
 
 ### Keys
 
@@ -227,10 +238,11 @@ h:s_hieldBearer := { z ->
 ## castle, each on a base about a tile wide (the keep three), its door
 ## toward -y. They are made once and stood many times (lib/Village).
 ## A roof over a box: a ridge along y, half as wide as w and d say, its
-## eaves at height z and its ridge r above them: six triangles.
+## eaves at height z and its ridge r above them: eight triangles, closed
+## underneath (Sculta builds only closed solids).
 h:r_oof := { (name, w, d, z, r, skin) z0 ->
   v := 6 3 r_eshape (0.0 - w) c_at (0.0 - d) c_at 0.0 c_at w c_at (0.0 - d) c_at 0.0 c_at w c_at d c_at 0.0 c_at (0.0 - w) c_at d c_at 0.0 c_at 0.0 c_at (0.0 - d) c_at r c_at 0.0 c_at d c_at r
-  f := 6 3 r_eshape 0 4 5  0 5 3  1 2 5  1 5 4  0 1 4  3 5 2
+  f := 8 3 r_eshape 0 4 5  0 5 3  1 2 5  1 5 4  0 1 4  3 5 2  0 3 2  0 2 1
   ((name, 0.0 0.0 c_at z, v, f, flat, 0.6 0.3 0.2, 0.0) bp:m_esh 0) c_at (name, skin) h:s_kin 0
 }
 ## A pane of glass, dark, set in a wall: (name, at, size) h:p_ane 0.

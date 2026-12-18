@@ -84,6 +84,10 @@ invariants:
 assets:
     scripts/assets.sh
 
+# Make the castle's pieces without clips with Sculta into assets/pieces-sculta (needs Sculta)
+assets-sculta:
+    scripts/assets-sculta.sh
+
 # Encode the castle's music (the user's phrase WAVs, MUSIC_SOURCE) as Ogg Opus into assets/music (needs ffmpeg)
 music:
     scripts/music.sh

@@ -1,0 +1,175 @@
+# The castle's pieces without clips, made by X_eTaL writing Sculta-Pipe
+# (assets/sculta/, assets/Castle.xtl; scripts/assets-sculta.sh). Do not edit: it is written.
+title = "Evolving Game: the castle's pieces made with Sculta"
+library = "assets/Castle.xtl"
+license = "MIT"
+sculta = "sculta 0.4.8-dev"
+format = "glTF 2.0, binary (.glb)"
+units = "meters: one tile is 1 by 1; the origin at the middle of the base, on the ground"
+up = "+Y in glTF (+Z in Sculta)"
+front = "+Z in glTF (-Y in Sculta)"
+preview = "PIECE.png: 256 by 256, Sculta's own render, from the front a little to the right and above"
+most-bytes = 524288
+most-total = 4194304
+
+[pieces.banner]
+glb = "banner.glb"
+glb-sha256 = "26073b07f785893b944dac27fa84ac454624c0663c0cde4e458e6d6b0786a795"
+preview = "banner.png"
+preview-sha256 = "4b7a29b1c24a20b4e59da4dee500f4bd01fe7a647afee889f9f8c9ef2b754db3"
+
+[pieces.bridge]
+glb = "bridge.glb"
+glb-sha256 = "82928621f550d9db8e123c63036621a98f28386de26f8f961a43d11cf9e0f28e"
+preview = "bridge.png"
+preview-sha256 = "f3042beb4999329be0026c606bcd3f7f0b3346b78439f82774fec316bf9c3207"
+
+[pieces.campfire]
+glb = "campfire.glb"
+glb-sha256 = "20538fa5fdab89e518d2a52abd953b41c658362e0a0b4b628043f0109f2dfd6c"
+preview = "campfire.png"
+preview-sha256 = "bf34e89d35738b761af5409d53caf1416cc84c85f0471e1a6d285c15b636f69c"
+
+[pieces.cart]
+glb = "cart.glb"
+glb-sha256 = "9a9264ec763883ba0591c2db9744a24bbe347b67e708b7d0c236f6dc5f72a9c7"
+preview = "cart.png"
+preview-sha256 = "e4fb4cdfd06fb1ed9f086aff395843c6f81ceea7f67a7fc73908d48d7559eaac"
+
+[pieces.coins]
+glb = "coins.glb"
+glb-sha256 = "88a0912a87eb69918a93699391e8bff79c11ef9287511939368929e1ab05a1df"
+preview = "coins.png"
+preview-sha256 = "7c3356ac2b534839743f342f12366dc620dc603f1397b5c2422a24b95f40aabd"
+
+[pieces.crag-tower]
+glb = "crag-tower.glb"
+glb-sha256 = "69ba1f064b3756d11a64abce8dc35a50e7fe0c306ed07c5a6cafd82a458edbcd"
+preview = "crag-tower.png"
+preview-sha256 = "a1d32fbb4bd95e259543f6dd2968db04b7b80ead16a7ed1478cc4ecd372993a6"
+
+[pieces.dog]
+glb = "dog.glb"
+glb-sha256 = "f77268bf007cfc046e967d32c85fdb6c0c303a9b4bcec4ec437e4531ddc29924"
+preview = "dog.png"
+preview-sha256 = "c37262f3c37e9dc113d50963963e156923c79cc0718ebfca2a53f58869d9b834"
+
+[pieces.fortress]
+glb = "fortress.glb"
+glb-sha256 = "c3dd6f50e9fd1937355b0864c74cb6c7c3c4d9153da3c5fc69b399b6c6fffd98"
+preview = "fortress.png"
+preview-sha256 = "ad657e6f93c893967418470156a422014afae9ae3e4ceaef118b70d2f3c2b086"
+
+[pieces.gate-coast]
+glb = "gate-coast.glb"
+glb-sha256 = "043ae32f132a793968f7e44c0f96690975e81440e0ec0255e9f09aa748e0d472"
+preview = "gate-coast.png"
+preview-sha256 = "cf5254b66fb8607c597384be094263f6471b2682894b464bcadfc1b666735fe9"
+
+[pieces.gate]
+glb = "gate.glb"
+glb-sha256 = "f83e7fd3992f6ccaab752bb46b997e68607d660c714cbeccc5b8260f76f7a675"
+preview = "gate.png"
+preview-sha256 = "c2f614db7057e735f86c3b50b56ca2ef21f49e64d1f6dbbf352ef0f46628caff"
+
+[pieces.ground]
+glb = "ground.glb"
+glb-sha256 = "edfa549d3dea1e9dd29e94920e4fd3690ca1963ca5e534d8a8c09ba5a7971c5e"
+preview = "ground.png"
+preview-sha256 = "d4367e5c509af0bac1f28de85d031e898472065d66f419f95fd86821acaa0bf5"
+
+[pieces.hall-blue]
+glb = "hall-blue.glb"
+glb-sha256 = "ccef3a4a2540887db2e357241f42f7842206787983066f60bde0040f196342d7"
+preview = "hall-blue.png"
+preview-sha256 = "54efa7b80b23a088d981a06300c32c9f018b7c987a50fa3a69a6381d447c9c97"
+
+[pieces.hall]
+glb = "hall.glb"
+glb-sha256 = "fb9486c896598a2fa35c9287646f5c227f7e1f63a554ffa1c0658ee4c3d3a4ce"
+preview = "hall.png"
+preview-sha256 = "4d1deb1f6dfd009ee56e96e950bc665308f7e42e91a24d5f27cf066b7ff25b95"
+
+[pieces.house-ochre]
+glb = "house-ochre.glb"
+glb-sha256 = "1c01b969441d3aa5007292633b118989b764b533177815a83bff50c3cdb8daef"
+preview = "house-ochre.png"
+preview-sha256 = "afcdb4027e68d9bae6aa944826ed5a2b2b8405a50a0cba2d88043bd019ed37c7"
+
+[pieces.house-rose]
+glb = "house-rose.glb"
+glb-sha256 = "1966549c15cc3f62dcd4b3a5e9790d96025a65ebc2fa0ca7ef52df1b7b621717"
+preview = "house-rose.png"
+preview-sha256 = "38804386f19e4b7b7a740ada77f640ec4b1a214ecc5d93e5a726803b3b928137"
+
+[pieces.house]
+glb = "house.glb"
+glb-sha256 = "e43bd56a8204b3ee8b85b2eb7d4af43822b752f7807f4e22d79d23b4ff7c2396"
+preview = "house.png"
+preview-sha256 = "46c17d3009f62f99991837966e5f18796210a88804c3f582c2734aee5cf6e3eb"
+
+[pieces.keep]
+glb = "keep.glb"
+glb-sha256 = "d98ef86b9f1ae0e25fc9f8e78a59ba31c05f04e30020c233c60159266652ee30"
+preview = "keep.png"
+preview-sha256 = "34a5b85869594e3bba39766641d1553d8b3326176a6277ed28550d68606317f3"
+
+[pieces.longhouse]
+glb = "longhouse.glb"
+glb-sha256 = "90ff6c28923ac045d50904b5124adf932bae5dc1b8ca5fdca06ee9ef552a638d"
+preview = "longhouse.png"
+preview-sha256 = "b1de56e7cdab0457a0048eb5f62ac9553e1c307bded328b32ef1e883eb751dd4"
+
+[pieces.longship]
+glb = "longship.glb"
+glb-sha256 = "841fd81edebf250ca80f4b0460cf54dfd2ededc2c92f699ba2ad4b8a8c9d1896"
+preview = "longship.png"
+preview-sha256 = "17c892f521b42d20c0481f93f6aad8791efc0e484104e2a83cd405cb2c14d00f"
+
+[pieces.rat]
+glb = "rat.glb"
+glb-sha256 = "2a593f556a86b4790970d307da3af0bccf88acd99bd84c19729430610d60438f"
+preview = "rat.png"
+preview-sha256 = "252b8cd98a88dd5eecf33257cf650b7fcd155bc3ba26c30191ac2ee573daee0d"
+
+[pieces.stall]
+glb = "stall.glb"
+glb-sha256 = "af09b6c6c5ab5b9221fc150c329ff13dd0965cb1d3bf9e6324074e0ce7be8791"
+preview = "stall.png"
+preview-sha256 = "e3869e6acd9fc9afe087e70c910af309a6412b320055da29ad988cb97f5c0209"
+
+[pieces.tent]
+glb = "tent.glb"
+glb-sha256 = "4a783b4d6c3af93e02595209e309aa89caa50c98f7475689b46268c72c5e4efd"
+preview = "tent.png"
+preview-sha256 = "44f348aa6d9b699373e112e9a99bd1adffef5b8150fb59093a2b67814dec1f8f"
+
+[pieces.token]
+glb = "token.glb"
+glb-sha256 = "9cab85f6c29b99b54ef90a7169cc521798d2ed5cd7e8ae6154a0cda683fad229"
+preview = "token.png"
+preview-sha256 = "dbfe3660be07b141e7846a4aeef01b026bdac1e478d7090e7996dfc6476fb583"
+
+[pieces.wall-coast]
+glb = "wall-coast.glb"
+glb-sha256 = "45db4441c5bd5353e4504d8e635e6b3ab8db0c4db11df556697c7017a69967ba"
+preview = "wall-coast.png"
+preview-sha256 = "65e1e3e59173f0bf60b40671da7599cb8ce769e7889f9a4eb79d5d388e75d82a"
+
+[pieces.wall]
+glb = "wall.glb"
+glb-sha256 = "b95782503d78c1020e1ae3c740e548a84b4a18b9c92f5a28ddba0ef98415651d"
+preview = "wall.png"
+preview-sha256 = "7cc6367aef183d6368c4b8415db92fc1af774b17bc74e068dd40f39f7a579c7f"
+
+[pieces.watch]
+glb = "watch.glb"
+glb-sha256 = "96a2ca84c218119eeb42779daf43b4fa3a834ad696f59638ae2a8d41c76bfde0"
+preview = "watch.png"
+preview-sha256 = "81455f7ef08bc504565e08b8a52ee353c00b597375f0a2efdb7703a26f8047dd"
+
+[pieces.water]
+glb = "water.glb"
+glb-sha256 = "c57585e85273ec7005600c619e3d4b33bc63c50a727d0055c16b6aaf02a9e705"
+preview = "water.png"
+preview-sha256 = "bb94956457aa76d48b3f9160675204945dff500c7bb5e9f99c2c72e31b08878e"

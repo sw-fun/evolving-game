@@ -1,6 +1,6 @@
 number = 88
 slug = "feedback-pieces-sculta"
-status = "pending"
+status = "in-progress"
 description = 'D103 (the user, 2026-12-17: "prefer Sculta where possible, plus three.js wher...'
 role = "production"
 context_files = []

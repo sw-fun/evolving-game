@@ -1,0 +1,134 @@
+## Bpy, written for Sculta (docs/plan.md D103): the calls of the blender
+## extension's Bpy.xtl that assets/Castle.xtl describes its pieces
+## with, each writing Sculta-Pipe (github.com/wrong-nebula/sculta) in
+## place of Blender's Python, so the same descriptions make a piece
+## either way. Which is made is the search path's: this directory
+## before the extension's lib/ makes the pieces with Sculta
+## (assets/sculta-pieces.xtl), the extension's alone with Blender.
+##
+## A part is one line, a Sculta part named as the part (a space or a
+## dash an underscore): its shape at the origin, scaled, turned (x, then
+## y, then z degrees, as Blender turns it), moved to its middle and
+## given a material of its own name, its color as Blender's (linear,
+## written as Sculta reads it, sRGB) and its glow. Sculta's axes are
+## Blender's: z up, the front toward -y, a meter a unit.
+##
+## Only pieces without clips are made with Sculta (Sculta writes no
+## skeleton, keys or animation): a group, its keys and its clips write
+## a comment saying so, which no piece made with Sculta has. A shape no
+## Sculta primitive makes (bp:m_esh, an octahedron) is written as an
+## OBJ, in comment lines the maker writes out as a file (assets/
+## sculta/Made.xtl), and loaded.
+## Import: "bp:" u_se< "Bpy" (with this directory first on the path)
+
+"st:" u_se< "Strings"
+
+# :: Char -> Char
+## A part's name as Sculta takes it: a space or a dash an underscore.
+## >> "bp:" u_se< "Bpy"
+## >> bp:n_ame "house-ochre walls"
+## house_ochre_walls
+l:n_ame := { name -> ("-" "_") st:r_eplace (" " "_") st:r_eplace name }
+## A number to four places, so the text is the same on every machine.
+h:f_ine := { v -> (f_loat f_loor 0.5 + 10000.0 * v) / 10000.0 }
+## Numbers as Sculta's arguments: a comma between.
+h:a_rgs := { v -> ", " st:j_oin '{ x -> e_nclose f_ormat x } e_ach h:f_ine r_avel f_loat v }
+# :: Float -> Float
+## Blender's linear color as sRGB, which Sculta reads.
+## >> "bp:" u_se< "Bpy"
+## >> bp:s_rgb 0.0 0.002 0.5 1.0
+## 0.0 0.0258 0.7354 1.0
+l:s_rgb := { c ->
+  low := f_loat c <= 0.0031308
+  h:f_ine (low * 12.92 * c) + (1.0 - low) * (1.055 * c ^ 1.0 / 2.4) - 0.055
+}
+## A glow, none for 0.
+h:g_low := { (rgb, emit) ->
+  0.0 >= emit ? ""
+  ", emissive=(" c_at (h:a_rgs l:s_rgb rgb) c_at "), emissive_strength=" c_at f_ormat h:f_ine emit
+}
+## The end of every part: turned, moved, its material.
+h:e_nd := { (name, at, turn, rgb, emit) ->
+  glow := h:g_low (rgb, emit)
+  " | rot(" c_at (h:a_rgs turn) c_at ") | move(" c_at (h:a_rgs at) c_at ") | mat(\"" c_at (l:n_ame name) c_at "\", color=(" c_at (h:a_rgs l:s_rgb rgb) c_at ")" c_at glow c_at ")\n"
+}
+## A part: its name, its shape, and the end.
+h:p_art := { (name, shape, at, turn, rgb, emit) -> (l:n_ame name) c_at " = " c_at shape c_at h:e_nd (name, at, turn, rgb, emit) }
+
+# :: Char -> Char
+## bp:p_iece name: a comment starting the piece (each piece is a script
+## of its own).
+l:p_iece := { name -> "# the piece " c_at name c_at "\n" }
+# :: (Any a, Any b, Any c) => (Char, a, b) -> c -> Char
+## A group: Sculta's pieces have none (they have no clips).
+l:g_roup := { (name, at, turn) z -> "# a group (" c_at name c_at "): not made with Sculta\n" }
+# :: Char
+## The groups' end.
+l:ungroup := "# the groups' end\n"
+# :: (Any a, Any b, Any c, Any d, Any e) => (Char, a, b, c, d) -> e -> Char
+## A part's keys: Sculta writes no animation.
+l:k_eys := { (part, clip, what, times, values) z -> "# keys of " c_at part c_at ": not made with Sculta\n" }
+# :: Char -> Char
+## A piece's clips: none, made with Sculta.
+l:c_lips := { name -> "# no clips: " c_at name c_at "\n" }
+# :: Char -> Char
+## The piece's end: written by the maker, not the script.
+l:e_xportPiece := { name -> "# the end of " c_at name c_at "\n" }
+
+# :: (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+## (name, at, size, turn, rgb, emit) bp:b_ox 0: a box size wide, deep
+## and tall (x y z), its middle at at.
+## >> "bp:" u_se< "Bpy"
+## >> ("wall block", 0.0 0.0 1.0, 1.0 1.0 2.0, 0.0 0.0 0.0, 0.6 0.63 0.67, 0.0) bp:b_ox 0
+## wall_block = box(1.0, 1.0, 2.0) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 1.0) | mat("wall_block", color=(0.7977, 0.8153, 0.8379))
+l:b_ox := { (name, at, size, turn, rgb, emit) z -> h:p_art (name, "box(" c_at (h:a_rgs size) c_at ")", at, turn, rgb, emit) }
+# :: (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+## A 12-sided cylinder, size its radius across x and y and its height
+## (r r h).
+l:c_ylinder := { (name, at, size, turn, rgb, emit) z -> h:p_art (name, "cyl(1, 1, segs=12) | scale(" c_at (h:a_rgs size) c_at ")", at, turn, rgb, emit) }
+# :: (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+## A 12-sided cone (or frustum): size its bottom radius, top radius and
+## height.
+l:c_one := { (name, at, size, turn, rgb, emit) z -> h:p_art (name, "cone(" c_at (h:a_rgs size) c_at ", segs=12)", at, turn, rgb, emit) }
+# :: (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+## A sphere of 12 segments and 8 rings, size its radii along x y z.
+l:s_phere := { (name, at, size, turn, rgb, emit) z -> h:p_art (name, "sphere(1, segs=12, rings=8) | scale(" c_at (h:a_rgs size) c_at ")", at, turn, rgb, emit) }
+# :: (Num a, Num b, Num c, Any d) => (Char, a, b, c, Float, Float) -> d -> Char
+## A ring lying flat, size its radius and its tube's radius (R r).
+l:t_orus := { (name, at, size, turn, rgb, emit) z -> h:p_art (name, "torus(" c_at (h:a_rgs size) c_at ", segs=16, rings=8)", at, turn, rgb, emit) }
+# :: (Any a, Num b) => Float -> a -> (Float, b)
+## An octahedron's corners and faces, size its reach each way.
+l:o_ctahedronMesh := { size z ->
+  v := (6 3 r_eshape 1.0 0.0 0.0  -1.0 0.0 0.0  0.0 1.0 0.0  0.0 -1.0 0.0  0.0 0.0 1.0  0.0 0.0 -1.0) * 6 3 r_eshape size
+  f := 8 3 r_eshape 0 2 4  2 1 4  1 3 4  3 0 4  2 0 5  1 2 5  3 1 5  0 3 5
+  (v, f)
+}
+# :: (Num a, Num b, Num c, Any d) => (Char, a, Float, b, c, Float, Float) -> d -> Char
+## A part of any shape, (name, at, corners, faces, turn, rgb, emit)
+## bp:m_esh 0: the corners (n by 3, about its middle) and faces (rows of
+## corner numbers from 0), written as an OBJ in comment lines (#obj
+## NAME.obj, then #v and #f lines), loaded from that file.
+## >> "bp:" u_se< "Bpy"
+## >> ("tip", 0.0 0.0 0.0, 4 3 r_eshape 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0, 4 3 r_eshape 0 2 1 0 1 3 0 3 2 1 2 3, 0.0 0.0 0.0, 1.0 1.0 1.0, 0.0) bp:m_esh 0
+## #obj tip.obj
+## #v 0.0 0.0 0.0
+## #v 1.0 0.0 0.0
+## #v 0.0 1.0 0.0
+## #v 0.0 0.0 1.0
+## #f 1 3 2
+## #f 1 2 4
+## #f 1 4 3
+## #f 2 3 4
+## tip = load("tip.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.0) | mat("tip", color=(1.0, 1.0, 1.0))
+l:m_esh := { (name, at, v, f, turn, rgb, emit) z ->
+  file := (l:n_ame name) c_at ".obj"
+  r_ows := { (tag, m) -> '{ i -> e_nclose "#" c_at tag c_at " " c_at f_ormat i s_elect m } e_ach r_ange f_irst s_hape m }
+  lines := (r_ows ("v", h:f_ine v)) c_at r_ows ("f", f + 1)
+  "#obj " c_at file c_at "\n" c_at (d_isclose '{ a b -> e_nclose (d_isclose a) c_at "\n" c_at d_isclose b } r_/ lines) c_at "\n" c_at h:p_art (name, "load(\"" c_at file c_at "\", yup=false)", at, turn, rgb, emit)
+}
+# :: (Num a, Num b, Any c) => (Char, a, Float, b, Float, Float) -> c -> Char
+## An octahedron (a crystal), size its reach each way: a mesh.
+l:o_ctahedron := { (name, at, size, turn, rgb, emit) z ->
+  (v, f) := size l:o_ctahedronMesh 0
+  (name, at, v, f, turn, rgb, emit) l:m_esh 0
+}
