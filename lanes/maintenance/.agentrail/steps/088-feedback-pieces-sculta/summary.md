@@ -1,0 +1,1 @@
+D103 first: the 27 pieces without clips made with Sculta from the same Castle.xtl descriptions (assets/sculta/Bpy.xtl writes Sculta-Pipe; Made.xtl names materials for textures, UVs; scripts/assets-sculta.sh runs sculta). 0.6 MB vs Blender's 2.8 MB. Goldens sculta.out and types; gate checks 512 KB each, 4 MB total. Roofs closed. Page still serves Blender pieces until step 089.
