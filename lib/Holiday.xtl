@@ -32,8 +32,10 @@ h:f_ail := { (file, field) what -> "bad-holidays" []S_IGNAL file c_at ": " c_at 
 # :: Box Char
 ## The holiday pieces, as assets/Holiday.xtl names them.
 l:models := "snowman" "christmas-tree" "candy-cane" "snowflake" "sleigh" "elf" "reindeer" "santa" "santas-village"
+# :: Box Char
 ## The marks a picture may have.
 l:kinds := "snowflake" "tree"
+# :: Char -> Box Char
 ## The flags on (none without the file).
 l:o_n := { file -> file h:l_ist "on" }
 # :: Box Char
@@ -75,7 +77,7 @@ h:o_wn := { (scenario, flag, names) ->
 h:w_anted := { (flags, scenario, suffix, names) ->
   h:j_oined '{ f -> (h:e_ntries (l:file, (d_isclose f) c_at "-" c_at suffix, names)) c_at h:o_wn (scenario, d_isclose f, names) } m_ap flags
 }
-# :: (Char, Char, (Char, Int, Int), Int) -> Char
+# :: Truthy a => (Char, Char, (Char, Int, Int), a) -> Char
 ## The holiday pieces a place stands, as a scene's lines (lib/Village's
 ## vg:s_tood): (scenario, mode, map, taken), what the flags on want for
 ## the scenario's mode and the scenario itself, each on a tile of open

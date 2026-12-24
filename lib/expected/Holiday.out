@@ -1,0 +1,8 @@
+l:file : Char
+l:models : Box Char
+l:kinds : Box Char
+l:o_n : Char -> Box Char
+l:on : Box Char
+l:s_cenery : Truthy a => (Char, Char, (Char, Int, Int), a) -> Char
+l:m_arksOf : Box Char -> Char
+l:marks : Char
