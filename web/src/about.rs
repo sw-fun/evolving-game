@@ -10,10 +10,12 @@ pub fn text(path: &str) -> Option<&'static str> {
     FILES.iter().find(|(k, _)| *k == path).map(|(_, t)| *t)
 }
 
-/// The paths, in order: the sources a page may show.
+/// The paths, by name (case ignored): the sources a page may show.
 #[must_use]
 pub fn paths() -> Vec<&'static str> {
-    FILES.iter().map(|(k, _)| *k).collect()
+    let mut all: Vec<&'static str> = FILES.iter().map(|(k, _)| *k).collect();
+    all.sort_by_key(|k| k.to_lowercase());
+    all
 }
 
 /// Where the game's source is.
