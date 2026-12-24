@@ -7,7 +7,7 @@
 ## Sculta-Pipe, which Bob runs (scripts/assets-holiday.sh). The models'
 ## tubes are rods (a cylinder from one point to another), their fur,
 ## glass and scenes (the fields, the sky, the camera) left out. Each is
-## described in the model's own metres, Z up, facing -Y, and drawn at a
+## described in the model's own meters, Z up, facing -Y, and drawn at a
 ## scale of its own (k), about a tile; colors are written as the models
 ## give them (sRGB) and turned linear here, as Castle.xtl's are.
 ## Import: "hd:" u_se< "Holiday"
