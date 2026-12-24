@@ -1,6 +1,6 @@
-number = 90
+number = 92
 slug = "feedback-pieces-bob"
-status = "pending"
+status = "blocked"
 description = "D104 (the user, 2026-12-24): Bob (~/github/Bndrwe/bob, built for ARM from sou..."
 role = "production"
 context_files = []

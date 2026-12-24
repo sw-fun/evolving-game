@@ -2745,6 +2745,28 @@ defaults drawn from the repositories above.
   X_eTaL-shaders (textures as shader functions in X_eTaL); and
   X_eTaL-graphics (its WebGPU renderer). Step 089's page shim stays
   until a texture travels in the `.glb`.
+  Installed: Bob 1.3 from its release (`bob-macos-arm64`, checked
+  against the release's SHA256SUMS) as `~/.local/bin/bob`.
+- D105. Bob makes every piece (the user, 2026-12-24): the 36, the ones
+  with clips too (Bob writes named clips: `clips("idle", "walk", ...)`),
+  so Blender retires from making pieces. X_eTaL paints the textures as
+  arrays and writes them as PNG through X_eTaL-extensions' `image`
+  extension; Bob puts each on its material (`texture=`, `tscale=1`).
+  Bob 1.3 leaves the image out of the `.glb` unless a part is unwrapped,
+  and an unwrapped part's UVs span it once, not a meter; so a script of
+  ours packs each `.glb` (box UVs in meters, as `assets/skins.py` lays
+  them, and the PNG), an ask of Bob's until it does so itself. Each
+  piece at most 512 KB, 4 MB together. Steps 092 (the still pieces,
+  the textures) and 093 (the clips), after the holiday steps.
+- D106. Holiday decorations, gated by flags (the user, 2026-12-24):
+  the user's own holiday models (the try-sculta repository, since
+  renamed for all three engines: `models/holiday`, MIT: candy cane, Christmas tree, elf,
+  reindeer, Santa, Santa's village, sleigh, snowflake, snowman) are
+  described in X_eTaL and made by Bob (step 090), and stand in the
+  levels by a flag, a holiday or season each, so seasons can have
+  different elements (step 091). A flag is on by a setting or a flag
+  given at start, never the clock (D6); off, everything is as before.
+  These go first, before D105's steps (the user's choice).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

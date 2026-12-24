@@ -1,0 +1,1 @@
+BLOCKED: On hold at the user's choice (2026-12-24): the holiday steps go first; no code of it was committed (Bob trials only in scratch). Reopen after the holiday decorations.
