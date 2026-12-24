@@ -2717,6 +2717,34 @@ defaults drawn from the repositories above.
   seconds, 0.6 MB together (Blender's same pieces are 2.8 MB, mostly
   their baked textures); the page still serves Blender's until step
   089 lays the textures on.
+  As built in step 089: `assets/sculta/textures.xtl` prints the
+  texture lines (the golden `assets/expected/sculta-textures.out`), and
+  the page serves them as `models/textures.txt` with the Sculta pieces
+  in place of Blender's. Until the board player lays textures on by
+  name (X_eTaL-extensions ask), `web/static/skins.js` wraps its glTF
+  loader: each material named for a texture ("NAME turned": the other
+  way round) gets that texture, painted on a 256-pixel canvas a meter
+  wide as `assets/skins.py` bakes it (courses of blocks or boards with
+  mortar, worn by noise and lifted; or two colors mixed by noise), laid
+  over each face in meters along its own two directions, as skins.py
+  does. No relief map yet (Blender bakes one). Sculta's own ask (an
+  image on `mat()`) is `docs/sculta-asks.md`, for the user to file.
+- D104. Bob is preferred to Sculta (the user, 2026-12-24): Bob
+  (github.com/bndrwe/bob, a modeler, lighter and renderer written in
+  Rattle, tried with the others in
+  softwarewrighter/try-sculta, since renamed for all three engines)
+  renders better than Sculta and builds faster than Blender. It also
+  writes skeletons and GLB files with named clips, and takes photo
+  textures, so it may make the pieces with clips too, and the textures
+  without the page painting them. On this Mac it is built from source
+  (bob/tools/macos: the community ARM64 Rattle fork at Bob's pinned
+  revision, then tools/macos/build.py) and installed as ~/.local/bin/bob.
+  Also weighed, with the user, in the Bob step: X_eTaL-extensions'
+  `image` extension (an X_eTaL array written as a PNG), so the textures
+  are painted by X_eTaL itself and handed to Bob as files;
+  X_eTaL-shaders (textures as shader functions in X_eTaL); and
+  X_eTaL-graphics (its WebGPU renderer). Step 089's page shim stays
+  until a texture travels in the `.glb`.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

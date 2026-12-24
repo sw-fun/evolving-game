@@ -3,7 +3,8 @@
 # trunk) and, beside it, the board player and Three.js of
 # X_eTaL-extensions, copied from its clone at EXTENSIONS_COMMIT into the
 # ignored web/ext (third-party files are never tracked), and the game's
-# pieces (assets/pieces/*.glb) copied into the ignored web/models. The site is
+# pieces (assets/pieces/*.glb, those of assets/pieces-sculta in their
+# place) copied into the ignored web/models. The site is
 # web/dist: self-contained, relative addresses only (docs/desktop.md).
 #   scripts/web.sh            # a release build
 #   scripts/web.sh --dev      # quicker to build, slower to run
@@ -28,9 +29,14 @@ cp "$root"/docs/images/*.jpg "$root"/docs/images/*.webp "$root/web/art/"
 # the music the page plays (music/SET-PHRASE.ogg: the user's own, MIT)
 rm -rf "$root/web/music"; mkdir -p "$root/web/music"
 cp "$root"/assets/music/*.ogg "$root/web/music/"
-# the pieces the board player loads by name (models/NAME.glb)
+# the pieces the board player loads by name (models/NAME.glb): those
+# made with Sculta (assets/pieces-sculta) in place of Blender's, and the
+# textures the page lays on them by material name (models/textures.txt,
+# web/static/skins.js; docs/plan.md D103)
 rm -rf "$root/web/models"; mkdir -p "$root/web/models"
 cp "$root"/assets/pieces/*.glb "$root/web/models/"
+cp "$root"/assets/pieces-sculta/*.glb "$root/web/models/"
+cp "$root/assets/expected/sculta-textures.out" "$root/web/models/textures.txt"
 mode=(--release); [ "${1:-}" = "--dev" ] && mode=()
 (cd "$root/web" && trunk build ${mode[@]+"${mode[@]}"} --public-url ./ >&2)
 echo "$root/web/dist"

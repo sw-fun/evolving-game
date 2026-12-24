@@ -28,7 +28,11 @@ ways, a piece with clips (Sculta writes no animation) by Blender only.
 - [`pieces-sculta/`](pieces-sculta): the pieces without clips made by
   Sculta, tracked: a `.glb` a piece (at most 512 KB, all of them
   together at most 4 MB), Sculta's preview of it, and `manifest.toml`.
-  They wear flat colors: the textures' names are on their materials.
+  They wear flat colors: the textures' names are on their materials,
+  and the page lays the textures on by those names. These are the
+  pieces the page serves.
+- [`sculta/textures.xtl`](sculta/textures.xtl): the textures as the
+  page reads them, a line each (`Castle.xtl`'s `l:texturelines`).
 
 | Piece | Clips |
 | ----- | ----- |

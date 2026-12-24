@@ -37,6 +37,7 @@
 // stops the clock (for tests: events are then given by window.game.feed).
 import { board } from '../ext/board.js';
 import { music } from './music.js';
+import { laid } from './skins.js';
 
 const TICK = 0.05;
 const q = new URLSearchParams(location.search);
@@ -482,7 +483,7 @@ const ready = () => {
   el('build').textContent = `Build: ${wasm.build()}`;
   el('about-build').textContent = wasm.build();
   el('pins').textContent = wasm.pins().split('\n').join(', ');
-  window.game = { feed, start, said: () => said.slice(-20), program: () => program, picture: () => wasm.picture(), printed: () => wasm.printed(), player: () => player, music: () => tunes.state(), debug: () => (debugOn ? debugBox.textContent : ''), recover, report, stuck: () => (banner.hidden ? '' : banner.textContent) };
+  window.game = { feed, start, said: () => said.slice(-20), program: () => program, picture: () => wasm.picture(), printed: () => wasm.printed(), player: () => player, skins: () => laid, music: () => tunes.state(), debug: () => (debugOn ? debugBox.textContent : ''), recover, report, stuck: () => (banner.hidden ? '' : banner.textContent) };
   start();
   if (q.has('sources')) sources();
   if (q.has('help')) help();

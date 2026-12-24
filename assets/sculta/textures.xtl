@@ -1,0 +1,11 @@
+#!/usr/bin/env xetal
+## The textures the Sculta pieces wear, a line each, for the player that
+## lays them on by a material's name (docs/plan.md D103): assets/Castle.xtl's
+## l:texturelines as they are, NAME KIND then a b c (colors, linear),
+## cells and rough. A part made with skin(part, NAME) has the material
+## NAME; laid the other way round, "NAME turned". Its output is the
+## golden assets/expected/sculta-textures.out; scripts/web.sh serves it
+## as models/textures.txt.
+"cs:" u_se< "Castle"
+"t:" u_se< "Text"
+_ := t:l_ines cs:texturelines
