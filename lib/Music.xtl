@@ -24,6 +24,9 @@
 ## bridge), how long each version's phrases are and how many bars, and
 ## the volume from 0 to 1 (0 is silence). A plan is chosen once, when a place is
 ## entered, not every tick.
+## While a holiday's flag is on (lib/Holiday's hy:on, passed to
+## mu:l_ineIn) whose links the file has (links-FLAG), those links name
+## the bridges in place of the year's; the plan is the same.
 ## Import: "mu:" u_se< "Music"
 
 "md:" u_se< "Mode"
@@ -92,12 +95,26 @@ l:f_irst := { (file, (from, ended), set) ->
 ## The bridge from one set to another: (file, from, to), the name the
 ## file's links give it ("FROM TO BRIDGE"; fade, the change with no
 ## bridge), or "" for none (and for the same set).
-l:b_ridge := { (file, from, to) ->
+l:b_ridge := { (file, from, to) -> l:b_ridgeIn (file, 0 t_ake e_nclose "", from, to) }
+# :: (Char, Box Char, Char, Char) -> Char
+## The same with holiday flags on (lib/Holiday's hy:on): (file, flags,
+## from, to), the bridge the links of the first flag the file has
+## links for name (links-FLAG, in place of links).
+l:b_ridgeIn := { (file, flags, from, to) ->
   from m_atch to ? ""
-  links := '{ r -> e_nclose st:w_ords d_isclose r } e_ach file md:l_ist "links"
+  links := '{ r -> e_nclose st:w_ords d_isclose r } e_ach h:l_inks (file, flags)
   fits := '{ l -> (from m_atch d_isclose f_irst d_isclose l) & to m_atch d_isclose 2 s_elect d_isclose l } e_ach links
   0 = '+ r_/ 0 c_at fits ? ""
   d_isclose 3 s_elect d_isclose f_irst fits r_eplicate links
+}
+## The links while some flags are on: (file, flags), the list
+## links-FLAG of the first flag the file has one for; links when it
+## has none (or no flag is on).
+h:l_inks := { (file, flags) ->
+  fields := '{ f -> e_nclose "links-" c_at d_isclose f } e_ach flags
+  had := '{ f -> file md:h_as d_isclose f } e_ach fields
+  0 = '+ r_/ 0 c_at had ? file md:l_ist "links"
+  file md:l_ist d_isclose f_irst had r_eplicate fields
 }
 ## A bridge's line for the page: bridge('NAME', seconds, lead-in,
 ## handoff); fade() for the change with no bridge (the old phrase fades
@@ -308,22 +325,28 @@ l:p_lan := { (file, set, seed) -> (l:n_umbers (file, set, seed)) s_elect l:t_oke
 ## defeat), the bridge to it from the set left (or the fade, a change
 ## with no bridge), if the file links one,
 ## and how long each version's phrases are and how many bars they have.
-l:l_ine := { (file, kind, seed, came) ->
+l:l_ine := { (file, kind, seed, came) -> l:l_ineIn (file, 0 t_ake e_nclose "", kind, seed, came) }
+# :: (Char, Box Char, Char, Int, (Char, Int)) -> Char
+## The same with holiday flags on (lib/Holiday's hy:on): (file, flags,
+## kind, seed, came), the bridges those of the first flag's links the
+## file has (links-FLAG); the plan the same.
+l:l_ineIn := { (file, flags, kind, seed, came) ->
   (from, _) := came
   set := l:f_or (file, kind)
   first := l:f_irst (file, came, set)
   was := h:w_as (file, from)
   plan := " " st:j_oin (h:n_umbersFrom (file, set, seed, first)) s_elect l:t_okens file
   long := '{ x -> e_nclose h:l_ong (file, d_isclose x) } e_ach l:s_ets file
-  ready := u_nique (h:r_eady (file, first)) c_at h:r_eady (file, set)
-  "music('" c_at set c_at "', '" c_at plan c_at "')\n" c_at (h:b_ridgeLine (file, l:b_ridge (file, was, first))) c_at (h:r_eadyLine ready) c_at t:j_oin long
+  links := h:l_inks (file, flags)
+  ready := u_nique (h:r_eady (links, first)) c_at h:r_eady (links, set)
+  "music('" c_at set c_at "', '" c_at plan c_at "')\n" c_at (h:b_ridgeLine (file, l:b_ridgeIn (file, flags, was, first))) c_at (h:r_eadyLine ready) c_at t:j_oin long
 }
 ## The sounds a change from a set could need, for the page to have them
 ## before it is asked (a bridge fetched only when named came late): each
 ## bridge the file links from the set, and the first phrase (A) of each
-## set it links to.
-h:r_eady := { (file, from) ->
-  links := '{ r -> e_nclose st:w_ords d_isclose r } e_ach file md:l_ist "links"
+## set it links to: (the links, the set).
+h:r_eady := { (list, from) ->
+  links := '{ r -> e_nclose st:w_ords d_isclose r } e_ach list
   fits := '{ l -> from m_atch d_isclose f_irst d_isclose l } e_ach links
   mine := fits r_eplicate links
   names := '{ l -> e_nclose d_isclose 3 s_elect d_isclose l } e_ach mine

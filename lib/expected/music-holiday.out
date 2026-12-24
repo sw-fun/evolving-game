@@ -1,0 +1,26 @@
+calm to explore: riddle, winter-holidays holly-jingle
+calm to sinister: fade, winter-holidays holly-god-rest
+calm to battle: call-to-arms, winter-holidays holly-herald
+explore to calm: fade, winter-holidays holly-tannenbaum
+sinister to calm: release, winter-holidays holly-silent
+battle to victory: to-victory, winter-holidays holly-joy
+battle to defeat: fall, winter-holidays holly-bells
+battle to calm: release, winter-holidays holly-silent
+battle to explore: release, winter-holidays holly-silent
+battle to sinister: fall, winter-holidays holly-bells
+sinister to explore: release, winter-holidays holly-silent
+explore to sinister: fall, winter-holidays holly-bells
+explore to battle: call-to-arms, winter-holidays holly-herald
+victory to battle: call-to-arms, winter-holidays holly-herald
+victory to explore: riddle, winter-holidays holly-jingle
+1
+1
+1
+bridge('holly-joy', 11.125, 0.625, 8.125)
+ready('bridge-holly-herald', 'bridge-holly-jingle', 'battle-A', 'explore-A', 'bridge-holly-god-rest', 'sinister-A')
+seconds('calm', 26.666667, 8)
+bridge('holly-jingle', 12.5, 1.25, 10.0)
+bridge('holly-herald', 13.0, 1.25, 10.0)
+bridge('holly-god-rest', 13.0, 1.25, 10.0)
+bridge('holly-tannenbaum', 10.5, 1.25, 7.5)
+1

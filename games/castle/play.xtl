@@ -30,6 +30,7 @@
 "rd:" u_se< "Roads"
 "wr:" u_se< "Warren"
 "wc:" u_se< "Warchest"
+"hy:" u_se< "Holiday"
 "md:" u_se< "Mode"
 "mu:" u_se< "Music"
 "rm:" u_se< "Roaming"
@@ -133,7 +134,7 @@ u:p_lace := { (kind, world) ->
 ## panel shows of it: status('KIND', 'PLACE', 'PROFILE').
 u:t_une := { (kind, world) ->
   said := "status('" c_at kind c_at "', '" c_at (u:p_lace (kind, world)) c_at "', '" c_at (u:n_ame world) c_at "')\n"
-  ((mu:l_ine (music, kind, world md:g_et "stat.won", (u:c_ame world, world md:g_et "music.ended"))) c_at said, u:s_ounded world)
+  ((mu:l_ineIn (music, hy:on, kind, world md:g_et "stat.won", (u:c_ame world, world md:g_et "music.ended"))) c_at said, u:s_ounded world)
 }
 ## A world at the game's sound: its own where it has one (the save's,
 ## put in it by fr:o_ut, or what the strip changed since); else the kept

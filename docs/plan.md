@@ -2778,6 +2778,18 @@ defaults drawn from the repositories above.
   `--strict`), the same bytes every run: 9 pieces, 0.8 MB, the largest
   130 KB. The page serves them (models/NAME.glb); step 091 stands them
   in the levels.
+- D107. Holiday music at the changes of set, by the same flags (the
+  user, 2026-12-24): while a flag is on whose links the music file has
+  (`links-FLAG` in `games/castle/music.toml`), its bridges play in
+  place of the year's (`lib/Music`'s `l_ineIn` and `b_ridgeIn` take
+  the flags; the castle passes `hy:on`); the sets, phrases and plans
+  are unchanged, and with no such flag on the lines are byte for byte
+  as before (`lib/expected/music-holiday.out`, `music-plan.out`). The
+  winter holidays' seven bridges are windows of the user's holiday
+  clips (music-pipe-rs's video beds, public-domain melodies), cut, put
+  in D and brought to -20 LUFS by `scripts/music-holiday.sh`
+  (`scripts/music-holiday.txt`); the two changes that fade the rest of
+  the year (calm to sinister, explore to calm) have one too.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
