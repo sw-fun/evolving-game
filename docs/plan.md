@@ -5,12 +5,18 @@ normative) and the user's direction since. This document is the
 roadmap; where it and the research disagree, this document governs
 (the research proposes a Rust engine; the user chose X_eTaL, D4).
 
-Development is driven by agentrail sagas: one active saga in
-`.agentrail/`, finished or superseded sagas archived to
+Development is driven by agentrail sagas: the roadmap's saga in
+`.agentrail/` (defend-the-bridge), and beside it the maintenance lane
+in `lanes/maintenance/.agentrail/` (`agentrail --saga lanes/maintenance`),
+where the testers' feedback and the user's requests since 2026-11-27
+are worked; finished or superseded sagas are archived to
 `.agentrail-archive/`. Each saga delivers one demonstrable milestone,
 playable or runnable by the user. Every step is strict TDD (Red /
-Green / Refactor) and ends with the gate (`just gate`) and a commit
-before `agentrail complete`.
+Green / Refactor). Since 2026-12-24 (the user) a change goes live
+after quick checks (a type check of the changed X_eTaL, the goldens it
+touches, the page built, the browser test's sections it touches), and
+the full gate (`just gate`) runs after the publish; a red gate is
+fixed forward, first.
 
 ## The goal
 
@@ -45,7 +51,47 @@ by hand and never edited from here.
 | `../../softwarewrighter/X_eTaL-extensions`, `extensions/blender` | how assets are made: an X_eTaL program describes each piece as parts and named clips (`lib/Bpy.xtl`, `demos/Td.xtl`), drives Blender in batch, and gets back a `.glb` a piece with its clips, preview pictures, and a manifest of hashes (`demos/game-assets.xtl`, `demos/td-models.xtl`) |
 | the same, `extensions/three` and `demos/NeonCity.xtl` | how a world is built and shown: a city worked out as arrays from a seed, written as a scene (one call a line, tables of numbers), and drawn in a browser by a Three.js player that decides nothing, with X_eTaL running as WebAssembly in the page; ride, fly or walk through it |
 | the same, `extensions/scene` (the `voxels-*` demos) and `../../softwarewrighter/avoxelgame-fork` | a world as an array of cells: exposed faces by rotations, walking in the first person, digging and building, water and light as whole-array rules |
+| `../../softwarewrighter/X_eTaL-libraries` | the shared libraries other X_eTaL repositories use (Strings, Random, Bits), pinned at `LIBRARIES_COMMIT` |
+| `../../Bndrwe/bob` | Bob, a headless modeler and path tracer: the pieces as Sculta-Pipe scripts X_eTaL prints, made into `.glb` files with previews (D104, D105); installed from its release |
+| `../../wrong-nebula/sculta` | Sculta, the modeler of the still pieces (D103), the textures laid on by the page by material name until Bob carries them |
+| `../../softwarewrighter/music-pipe-rs` | the user's music: the sets of phrases, their tempos and the bridges, and the holiday clips the holiday bridges are cut from (D107) |
 | `softwarewrighter/snowflow_demo-fork` | the ownership rule for a larger browser world: X_eTaL owns the procedural world and the gameplay, Rust owns platform access and nothing else; sources pinned; component workspaces for the Rust that is needed |
+
+## Where it stands (2026-12-24)
+
+The combined game came first in practice: `games/castle` is the castle
+as one game, played in the browser and at the terminal (`just play
+castle`). A splash, then the front door (Front, Slots: a profile, a
+calling, a kingdom and a side, how hard), the roads and the realm's map
+(Roads, Atlas, Venues), and the places, each a mode on the shared
+libraries:
+
+- Castle Defense and the sieges (`games/defense`: defense and attack,
+  the bridges, the storm, the hill fort), with War and Rally for the
+  war between the two kingdoms (Kingdoms);
+- on foot (`games/walk`: the walk, roaming the city, the camp, the
+  crossing and the fields; finds, gear, the callings);
+- the gate maze (X_eTaL-games' Walls), the second maze and its
+  raycaster (Passage), the dungeon (Depths, Warren);
+- the idle games, earned in play: the treasury (Hoard) and the war
+  chest (Warchest); the hall of deeds (Deeds, Ledger, Scoreboard); the
+  market (Market); characters who talk (Talk); the music (Music,
+  Overture).
+
+The pieces are described in X_eTaL and made by Sculta (the still ones,
+D103), Blender (those with clips) and now Bob (the holiday pieces,
+D104 to D106; all pieces by Bob is next, D105). The winter holidays'
+decorations and music are on behind a flag (D106, D107) until the user
+turns it off.
+
+The roadmap's saga, defend-the-bridge, is open at its step 17 (sides
+everywhere), with balance, polish and its docs after; the maintenance
+lane, at its step 91, has carried most of the work since 2026-11-27.
+Next in the lane: the holiday music closed, the pieces by Bob with
+X_eTaL-painted textures, the pieces with clips by Bob (Blender
+retired), the coast castle on its crags, the market's trade and the
+mazes' and city's stories by side. The games listed below after Castle
+Defense (Rune Keep to Siege Commander) are not begun.
 
 ## The games, in build order
 
@@ -2902,18 +2948,26 @@ keep them.
 - **Save.** The world state, the campaign position and, for a level
   in progress, the scenario, seed and events so far.
 
-## Layout (planned)
+## Layout (as built)
 
 ```
 XETAL_COMMIT EXTENSIONS_COMMIT GAMES_COMMIT LIBRARIES_COMMIT   the pins (D11)
 lib/           shared X_eTaL libraries (.xtl) and macro libraries (.xtlm):
-               Game, Sim, Rng, World, Mode, View, Campaign
+               Sim, Rng, World, Mode, View, Village, Camp, Music,
+               Holiday and the rest; their tests and expected/
 games/<slug>/  one game: <Name>.xtl (rules), <slug>.xtl (scripted),
-               play.xtl, *.toml (data and levels), expected/, README.md
-world/         the castle: zones.toml and a TOML map a zone (tiles, heights)
-campaign/      the combined game: its library, levels, quests, world map
-assets/        X_eTaL describing the pieces and the castle; pieces/ (the
-               small .glb files and previews) and manifest.toml
+               play.xtl, *.toml (data and levels), expected/, README.md:
+               walk, defense, and castle (the combined game, in place of
+               the planned campaign/)
+world/         the castle: zones.toml, a TOML map a zone (tiles,
+               heights), realm.toml, callings.toml, holidays.toml
+assets/        X_eTaL describing the pieces; pieces/ (Blender),
+               pieces-sculta/ (Sculta), pieces-holiday/ (Bob), each
+               with previews and manifest.toml; music/ (Ogg Opus,
+               SHA256SUMS)
+tests/         the headless checks that judge (D58): invariants/,
+               bots/
+lanes/         the maintenance lane's saga
 web/           the page: the extensions' WebAssembly evaluator and Three.js
                player, put together for this game (as little as can be)
 scripts/       what the just recipes call
@@ -3046,7 +3100,7 @@ goldens, the flat picture's version).
 | 9  | world-view    | a mode with a camera that walks or flies, and one small world from a seed to try it on (a street of the town, or the snow before the walls); `lib/View`'s world scene |
 | 10 | look-docs     | the captures side by side with step 1's, the measures, the live demo, the retrospective, the next saga confirmed |
 
-## Saga 3 -- defend-the-bridge (Castle Defense, first playable)  [ACTIVE]
+## Saga 3 -- defend-the-bridge (Castle Defense, first playable)  [ACTIVE, at step 17; the maintenance lane beside it]
 
 | #  | Step slug       | Delivers |
 | -- | --------------- | -------- |
