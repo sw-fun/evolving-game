@@ -1,0 +1,8 @@
+number = 90
+slug = "feedback-pieces-bob"
+status = "pending"
+description = "D104 (the user, 2026-12-24): Bob (~/github/Bndrwe/bob, built for ARM from sou..."
+role = "production"
+context_files = []
+created_at = "2026-12-24T09:08:27"
+commits = []

@@ -1,0 +1,1 @@
+The page serves the Sculta pieces with their textures laid on in the player by material name: assets/sculta/textures.xtl prints the texture table (golden), web/static/skins.js (workaround named in the extensions ask) paints and lays them; browser check and look images; docs/sculta-asks.md; D104 Bob preferred and step 090 (Bob) inserted. Gate green.
