@@ -68,6 +68,35 @@ bridge-call-to-arms = ["seconds 11.057", "lead 1.667", "handoff 8.333"]
 bridge-riddle = ["seconds 11.75", "lead 1.25", "handoff 8.75"]
 links = ["battle victory to-victory", "battle defeat fall", "battle calm release", "battle explore release", "battle sinister fall", "sinister calm release", "sinister explore release", "explore sinister fall", "calm battle call-to-arms", "explore battle call-to-arms", "victory battle call-to-arms", "calm explore riddle", "victory explore riddle", "calm sinister fade", "explore calm fade"]
 
+# The holidays' bridges: while a flag is on (world/holidays.toml's on,
+# lib/Holiday) whose links the file has (links-FLAG), its links are
+# used in place of links (the first such flag's); the sets, phrases
+# and plans are the same. Each holiday bridge is cut from one of the
+# user's holiday clips (music-pipe-rs's video beds, public-domain
+# melodies, docs/music-credits.md) by scripts/music-holiday.sh, put
+# in D where the clip is not, its lead-in a fade-in, its handoff where
+# it lands on D (or, holly-jingle, on its dominant A, as the year's
+# bridges end), its tail fading under the new A:
+#   holly-joy        Joy to the World, its first line      to victory
+#   holly-bells      Carol of the Bells, in D minor        to defeat, sinister
+#   holly-herald     Hark! The Herald Angels Sing          to battle
+#   holly-jingle     Jingle Bells, swing, its last line    to explore
+#   holly-silent     Silent Night, its first line          to calm, explore
+#   holly-tannenbaum O Tannenbaum on a music box           explore to calm
+#   holly-god-rest   God Rest Ye Merry, Gentlemen, minor   calm to sinister
+# The jolly ones go into a battle or a walk, the gentle ones out to
+# calm, the minor ones down to sinister and defeat; the two changes
+# that fade the rest of the year have a bridge of their own.
+holiday-bridges = ["holly-joy", "holly-bells", "holly-herald", "holly-jingle", "holly-silent", "holly-tannenbaum", "holly-god-rest"]
+bridge-holly-joy = ["seconds 11.125", "lead 0.625", "handoff 8.125"]
+bridge-holly-bells = ["seconds 13", "lead 1.25", "handoff 10"]
+bridge-holly-herald = ["seconds 13", "lead 1.25", "handoff 10"]
+bridge-holly-jingle = ["seconds 12.5", "lead 1.25", "handoff 10"]
+bridge-holly-silent = ["seconds 10.5", "lead 1.25", "handoff 7.5"]
+bridge-holly-tannenbaum = ["seconds 10.5", "lead 1.25", "handoff 7.5"]
+bridge-holly-god-rest = ["seconds 13", "lead 1.25", "handoff 10"]
+links-winter-holidays = ["battle victory holly-joy", "battle defeat holly-bells", "battle calm holly-silent", "battle explore holly-silent", "battle sinister holly-bells", "sinister calm holly-silent", "sinister explore holly-silent", "explore sinister holly-bells", "calm battle holly-herald", "explore battle holly-herald", "victory battle holly-herald", "calm explore holly-jingle", "victory explore holly-jingle", "calm sinister holly-god-rest", "explore calm holly-tannenbaum"]
+
 # A set's phrases, the same four in every set: A establishes (where a
 # round starts), B is the bed (the quietest), C develops, D turns round
 # to A. For each phrase: how many times in a row it plays (repeats-P:

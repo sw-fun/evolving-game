@@ -1,0 +1,42 @@
+#!/usr/bin/env xetal
+## The music director (lib/Music) with a holiday's flag on and off
+## (world/holidays.toml's on; lib/Holiday): while a flag is on whose
+## links the music file has (links-FLAG), its bridges play at the
+## changes of set in place of the year's; a flag the file has no links
+## for, or none on, and the music is as it always was.
+"mu:" u_se< "Music"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+
+file := "../games/castle/music.toml"
+none := 0 t_ake e_nclose ""
+winter := 1 r_eshape e_nclose "winter-holidays"
+# Every change of set the castle makes (as lib/music-plan.xtl lists
+# them): the set left, the first set of the new plan, the bridge with
+# no flag on and the bridge with winter-holidays on.
+u:c_hange := { pair ->
+  (from, to) := (d_isclose f_irst st:w_ords pair, d_isclose 2 s_elect st:w_ords pair)
+  e_nclose from c_at " to " c_at to c_at ": " c_at (mu:b_ridge (file, from, to)) c_at ", winter-holidays " c_at mu:b_ridgeIn (file, winter, from, to)
+}
+pairs := "calm explore" "calm sinister" "calm battle" "explore calm" "sinister calm" "battle victory" "battle defeat" "battle calm"
+_ := t:l_ines '{ p -> u:c_hange d_isclose p } e_ach pairs
+# The changes the castle does not make yet, the same.
+later := "battle explore" "battle sinister" "sinister explore" "explore sinister" "explore battle" "victory battle" "victory explore"
+_ := t:l_ines '{ p -> u:c_hange d_isclose p } e_ach later
+# The same set: no bridge, flag or none.
+0 = t_ally mu:b_ridgeIn (file, winter, "calm", "calm")
+# No flag on, and a flag the file has no links for: the lines are the
+# year's, the same as mu:l_ine's.
+(mu:l_ineIn (file, none, "roads", 1, ("defense", 1))) m_atch mu:l_ine (file, "roads", 1, ("defense", 1))
+(mu:l_ineIn (file, 1 r_eshape e_nclose "summer", "roam", 1, ("roads", 0))) m_atch mu:l_ine (file, "roam", 1, ("roads", 0))
+# The map's lines after a battle won with winter-holidays on: the
+# holiday bridge to victory with its length, lead-in and handoff, and
+# what the page fetches ahead (the holiday bridges from calm).
+_ := t:l_ines 3 t_ake 1 d_rop st:l_ines mu:l_ineIn (file, winter, "roads", 1, ("defense", 1))
+# Into a walk, a battle and a dungeon from the road, and out of a walk.
+_ := t:l_ines 1 t_ake 1 d_rop st:l_ines mu:l_ineIn (file, winter, "roam", 1, ("roads", 0))
+_ := t:l_ines 1 t_ake 1 d_rop st:l_ines mu:l_ineIn (file, winter, "defense", 1, ("roads", 0))
+_ := t:l_ines 1 t_ake 1 d_rop st:l_ines mu:l_ineIn (file, winter, "dungeon", 1, ("roads", 0))
+_ := t:l_ines 1 t_ake 1 d_rop st:l_ines mu:l_ineIn (file, winter, "roads", 1, ("roam", 3))
+# The plan with the flag on is the year's plan: only the bridges change.
+(f_irst st:l_ines mu:l_ineIn (file, winter, "roads", 1, ("defense", 1))) m_atch f_irst st:l_ines mu:l_ine (file, "roads", 1, ("defense", 1))
