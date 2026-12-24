@@ -1,0 +1,1 @@
+The nine holiday pieces described in X_eTaL (assets/Holiday.xtl) and made by Bob through the Sculta-Pipe writer; golden first (red, then written); sizes and hashes in the gate; served by the page; previews compared by eye with the user's renders (star scale fixed). Gate green.
