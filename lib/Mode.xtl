@@ -45,6 +45,7 @@
 ## Import: "md:" u_se< "Mode"
 
 "cp:" u_se< "Camp"
+"hy:" u_se< "Holiday"
 "sk:" u_se< "Sky"
 "rg:" u_se< "Rng"
 "sm:" u_se< "Sim"
@@ -380,7 +381,7 @@ l:s_tage := { file -> l:s_tageIn (file, l:nothing) }
 l:s_tageIn := { (file, world) ->
   map := l:m_ap file
   snow := 0.0 m_ax 1.0 m_in h:w_eather file
-  stage := (file, map) h:c_amp (file, map, world) h:v_illage h:g_round (map, snow)
+  stage := (file, map, world) h:h_oliday (file, map) h:c_amp (file, map, world) h:v_illage h:g_round (map, snow)
   n_ot file l:h_as "time" ? stage
   vw:l_it (stage, l:l_ight file)
 }
@@ -460,6 +461,14 @@ h:v_illage := { (file, map, world) stage ->
   laid := h:l_aid (file, map, world)
   0.0 > file l:r_ule ("village", "walled") ? vw:d_ressed (stage, vg:c_alls laid)
   vw:d_ressed (stage, (vg:c_alls laid) c_at vg:s_tood (map, vg:w_alled laid, e_nclose "wall"))
+}
+## A stage with the holiday pieces the flags on want for the scenario's
+## mode and the scenario itself (lib/Holiday), on open ground its
+## village does not take; as it was when no flag is on.
+h:h_oliday := { (file, map, world) stage ->
+  calls := hy:s_cenery (file, d_isclose f_irst file l:l_ist "mode", map, (file, map, world) h:v_illageOn 0)
+  0 = t_ally calls ? stage
+  vw:d_ressed (stage, calls)
 }
 ## A stage with the scenario's camp on its map, if it says one (camp =
 ## ["seed 3", "fires 6"]: lib/Camp).

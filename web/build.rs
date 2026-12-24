@@ -50,6 +50,7 @@ const DATA: &[(&str, &str)] = &[
     ("../defense/effects.toml", "games/defense/effects.toml"),
     ("raycaster.toml", "games/castle/raycaster.toml"),
     ("../../world/realm.toml", "world/realm.toml"),
+    ("../../world/holidays.toml", "world/holidays.toml"),
     ("../defense/level-1.toml", "games/defense/level-1.toml"),
     ("../defense/defend.toml", "games/defense/defend.toml"),
     ("../defense/level-3.toml", "games/defense/level-3.toml"),

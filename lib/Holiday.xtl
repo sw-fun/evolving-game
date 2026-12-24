@@ -1,0 +1,111 @@
+## Holiday: decorations by flag (docs/plan.md D106). Each holiday or
+## season is a flag; world/holidays.toml says which are on (on = [...])
+## and, for each, what shows:
+##   FLAG-MODE   the pieces a mode's places stand on open ground, away
+##               from the road: a piece made with Bob (assets/Holiday.xtl,
+##               models/NAME.glb) and how many ("snowman 2")
+##   FLAG-marks  the marks drawn on every picture (lib/View): small
+##               snowflakes that turn, a tree ("snowflake 3")
+## and a scenario may stand more of its own (its list FLAG). A flag that
+## is off shows nothing, and with none on every picture and scene is as
+## it was. The file is read once, from a game's folder
+## (../../world/holidays.toml); a program run elsewhere (the libraries'
+## tests) has none. A bad entry is the file's error, naming the field.
+## Import: "hy:" u_se< "Holiday"
+
+"rg:" u_se< "Rng"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vg:" u_se< "Village"
+"w:" u_se< "World"
+
+# :: Char
+## Where the flags are, from a game's folder.
+l:file := "../../world/holidays.toml"
+h:h_as := { file field -> '{ @ -> _ := file []L_IST field; 0 = 0 } []T_RAP '{ err -> []R_ECOVER 0 = 1 } }
+## A list of a file, none when the file or the list is not there.
+h:l_ist := { file field ->
+  n_ot file h:h_as field ? 0 t_ake e_nclose ""
+  file []L_IST field
+}
+h:f_ail := { (file, field) what -> "bad-holidays" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+# :: Box Char
+## The holiday pieces, as assets/Holiday.xtl names them.
+l:models := "snowman" "christmas-tree" "candy-cane" "snowflake" "sleigh" "elf" "reindeer" "santa" "santas-village"
+## The marks a picture may have.
+l:kinds := "snowflake" "tree"
+## The flags on (none without the file).
+l:o_n := { file -> file h:l_ist "on" }
+# :: Box Char
+## The flags on where a game runs.
+l:on := l:o_n l:file
+
+## One entry, "NAME N", as (which of names, how many): a name not among
+## them, or a count that is not a whole number from 0, is the file's
+## error.
+h:e_ntry := { (file, field, names) e ->
+  w := st:w_ords e
+  2 != t_ally w ? (file, field) h:f_ail "\"" c_at e c_at "\": a name and how many are wanted (\"snowman 2\")"
+  k := names i_ndexOf e_nclose d_isclose f_irst w
+  k > t_ally names ? (file, field) h:f_ail "\"" c_at e c_at "\": no such piece or mark (" c_at (" " st:j_oin names) c_at ")"
+  n := f_irst n_umbers d_isclose 2 s_elect w
+  (n < 0.0) | n != f_loat f_loor n ? (file, field) h:f_ail "\"" c_at e c_at "\": how many is a whole number from 0"
+  (f_loat k) c_at n
+}
+## Boxed numbers joined into one vector (none from none).
+h:j_oined := { boxes ->
+  0 = t_ally boxes ? 0 r_eshape 0.0
+  d_isclose '{ a b -> e_nclose (d_isclose a) c_at d_isclose b } r_/ boxes
+}
+## A list's wants: which of names, once for each one wanted (a snowman
+## twice for "snowman 2"); none without the list.
+h:e_ntries := { (file, field, names) ->
+  list := file h:l_ist field
+  0 = t_ally list ? 0 r_eshape 0.0
+  table := ((t_ally list) c_at 2) r_eshape h:j_oined '{ e -> (file, field, names) h:e_ntry d_isclose e } m_ap list
+  (f_loor 2 s_elect_2 table) r_eplicate f_irst_2 table
+}
+## A scenario's own wants for a flag (none for no scenario).
+h:o_wn := { (scenario, flag, names) ->
+  0 = t_ally scenario ? 0 r_eshape 0.0
+  h:e_ntries (scenario, flag, names)
+}
+## The wants of the flags on: the holidays file's FLAG-SUFFIX, then the
+## scenario's FLAG, flag after flag.
+h:w_anted := { (flags, scenario, suffix, names) ->
+  h:j_oined '{ f -> (h:e_ntries (l:file, (d_isclose f) c_at "-" c_at suffix, names)) c_at h:o_wn (scenario, d_isclose f, names) } m_ap flags
+}
+# :: (Char, Char, (Char, Int, Int), Int) -> Char
+## The holiday pieces a place stands, as a scene's lines (lib/Village's
+## vg:s_tood): (scenario, mode, map, taken), what the flags on want for
+## the scenario's mode and the scenario itself, each on a tile of open
+## ground (ground, more than two tiles from the road, not taken: a
+## village's, a camp's), the tiles chosen by chance from a seed of its
+## own, the same every time; as many as there are such tiles. Nothing
+## when no flag is on or none is wanted.
+l:s_cenery := { (scenario, mode, map, taken) ->
+  kinds := h:w_anted (l:on, scenario, mode, l:models)
+  0 = t_ally kinds ? ""
+  open := ((1 = w:t_iles map) & n_ot map w:a_long 2) & n_ot taken
+  is := w_here r_avel open
+  0 = t_ally is ? ""
+  order := rg:o_rder (1225, 31) rg:w_ords r_ange t_ally is
+  n := (t_ally kinds) m_in t_ally is
+  at := (n t_ake order) s_elect is
+  cols := 2 s_elect w:s_ize map
+  x := (f_loat 1 + (at - 1) m_od cols) - 0.5
+  z := (f_loat 1 + (at - 1) d_iv cols) - 0.5
+  rows := o_\ (5 c_at n) r_eshape x c_at z c_at (n t_ake kinds) c_at (n r_eshape 0.0) c_at n r_eshape 1.0
+  vg:s_tood (map, rows, l:models)
+}
+# :: Box Char -> Char
+## The marks the flags want on every picture, a word each ("snowflake
+## snowflake tree"), for lib/View; empty when none is.
+l:m_arksOf := { flags ->
+  k := h:w_anted (flags, "", "marks", l:kinds)
+  0 = t_ally k ? ""
+  " " st:j_oin '{ i -> d_isclose (f_loor i) s_elect l:kinds } m_ap k
+}
+# :: Char
+## The marks where a game runs.
+l:marks := l:m_arksOf l:on

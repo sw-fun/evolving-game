@@ -556,6 +556,13 @@ with `.venv/bin/python` (or `uv run`); never the system `python3`.
 `agentrail complete` of a step that touches the page, and before
 `just publish`.
 
+Live first, the full gate after (the user, 2026-12-24): before a
+deploy run only quick checks (a type check of the changed `.xtl`, the
+goldens of the games and libraries the change touches, `just web`,
+the cut browser run of the sections it touches), commit, push and
+publish so the user sees the change live; then run `just gate` in the
+background. A red gate after a deploy is fixed forward, first thing.
+
 ## User-facing docs: what and how, never when or plans
 
 The README and each game's README say WHAT exists and HOW to use it.

@@ -54,6 +54,10 @@ enemy-fields = ["name", "hp", "speed", "armor", "bounty", "letter"]
 won-facts = ["fact.hill-fort-held"]
 lost-facts = ["zone.hill-fort.gate-breached"]
 
+# The winter holidays (world/holidays.toml, lib/Holiday): what this place
+# stands of its own while the flag is on.
+winter-holidays = ["santas-village 1", "sleigh 1"]
+
 # A tower: what it costs, how far it reaches (tiles), the damage of a
 # shot, the seconds between shots, how far round its target a shot also
 # hurts (0: the target alone), and the seconds a hit slows an enemy to

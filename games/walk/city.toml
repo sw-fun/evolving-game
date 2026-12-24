@@ -63,6 +63,10 @@ finds = ["gold", "purse", "tower", "creep", "rat", "dog"]
 find-fields = ["says", "name", "amount", "back", "mark", "shape"]
 deck = ["gold", "gold", "gold", "purse", "tower", "creep", "rat", "rat", "dog", "dog"]
 
+# The winter holidays (world/holidays.toml, lib/Holiday): what this place
+# stands of its own while the flag is on.
+winter-holidays = ["santa 1", "reindeer 2"]
+
 [find.gold]
 says = "Coins in the gutter: 10 gold."
 name = "resource.gold"

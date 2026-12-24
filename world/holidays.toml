@@ -1,0 +1,17 @@
+# The holidays' decorations (docs/plan.md D106; lib/Holiday.xtl). Each
+# holiday or season is a flag; the flags in `on` show, the others do
+# not ("on = []" for none). For each flag:
+#   FLAG-MODE   the pieces each place of that mode stands on open ground
+#               away from the road: a piece made with Bob
+#               (assets/Holiday.xtl) and how many
+#   FLAG-marks  the marks on every picture: snowflakes that turn, trees
+# and a scenario may say more of its own, in its list FLAG.
+# The pieces: snowman, christmas-tree, candy-cane, snowflake, sleigh,
+# elf, reindeer, santa, santas-village. The marks: snowflake, tree.
+on = ["winter-holidays"]
+
+winter-holidays-defense = ["christmas-tree 2", "snowman 2", "candy-cane 2"]
+winter-holidays-attack = ["christmas-tree 2", "snowman 1", "elf 2", "candy-cane 1"]
+winter-holidays-roam = ["christmas-tree 2", "snowman 2", "elf 2", "candy-cane 2", "reindeer 1"]
+winter-holidays-walk = ["christmas-tree 1", "snowman 1"]
+winter-holidays-marks = ["snowflake 3", "tree 1"]
