@@ -10,11 +10,12 @@ pub fn text(path: &str) -> Option<&'static str> {
     FILES.iter().find(|(k, _)| *k == path).map(|(_, t)| *t)
 }
 
-/// The paths, by name (case ignored): the sources a page may show.
+/// The paths, by name (case ignored, and what a leading ../ climbs
+/// out of not counted): the sources a page may show.
 #[must_use]
 pub fn paths() -> Vec<&'static str> {
     let mut all: Vec<&'static str> = FILES.iter().map(|(k, _)| *k).collect();
-    all.sort_by_key(|k| k.to_lowercase());
+    all.sort_by_key(|k| k.rsplit("../").next().unwrap_or(k).to_lowercase());
     all
 }
 
