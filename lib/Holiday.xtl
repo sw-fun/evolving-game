@@ -77,6 +77,10 @@ h:o_wn := { (scenario, flag, names) ->
 h:w_anted := { (flags, scenario, suffix, names) ->
   h:j_oined '{ f -> (h:e_ntries (l:file, (d_isclose f) c_at "-" c_at suffix, names)) c_at h:o_wn (scenario, d_isclose f, names) } m_ap flags
 }
+## The tiles within two of a map's road (lib/World's w:a_long), none
+## on a map whose road runs from no entrance to the gate (a city's
+## streets).
+h:n_earRoad := { map -> '{ @ -> map w:a_long 2 } []T_RAP '{ err -> []R_ECOVER (w:s_ize map) r_eshape 0 } }
 # :: Truthy a => (Char, Char, (Char, Int, Int), a) -> Char
 ## The holiday pieces a place stands, as a scene's lines (lib/Village's
 ## vg:s_tood): (scenario, mode, map, taken), what the flags on want for
@@ -88,7 +92,7 @@ h:w_anted := { (flags, scenario, suffix, names) ->
 l:s_cenery := { (scenario, mode, map, taken) ->
   kinds := h:w_anted (l:on, scenario, mode, l:models)
   0 = t_ally kinds ? ""
-  open := ((1 = w:t_iles map) & n_ot map w:a_long 2) & n_ot taken
+  open := ((1 = w:t_iles map) & n_ot h:n_earRoad map) & n_ot taken
   is := w_here r_avel open
   0 = t_ally is ? ""
   order := rg:o_rder (1225, 31) rg:w_ords r_ange t_ally is
