@@ -697,11 +697,12 @@ h:c_ontrol := { legal_ view_ s e ->
 }
 # :: (Any a, Any b, Num c, Num d) => ((a, Box Char, Box Char, Float, b), (c, d, e, f), Char) -> (a, Box Char, Box Char, Float, b)
 ## A view with the sound's strip and the music: the tune (the music's
-## lines, lib/Music, or nothing) and the loudness, as a page reads them.
+## lines, lib/Music, or nothing) and the loudness, as a page reads them;
+## and the holiday's marks, when a flag on wants some (lib/Holiday).
 l:d_ressed := { (v, sound, tune) ->
   (level, mute, contrast, look) := sound
   heard := vw:w_ith (v, "~" c_at tune c_at "volume(" c_at (f_ormat l:v_olume sound) c_at ")", "", 8 r_eshape 0.0)
-  vw:w_ith (heard, "^" c_at (f_ormat level) c_at " " c_at (f_ormat mute) c_at " " c_at (f_ormat contrast) c_at " " c_at f_ormat look, "", 8 r_eshape 0.0)
+  vw:w_ithMarks (vw:w_ith (heard, "^" c_at (f_ormat level) c_at " " c_at (f_ormat mute) c_at " " c_at (f_ormat contrast) c_at " " c_at f_ormat look, "", 8 r_eshape 0.0), hy:marks)
 }
 
 ### The loop

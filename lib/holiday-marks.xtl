@@ -1,0 +1,42 @@
+#!/usr/bin/env xetal
+## The holiday's marks on every picture (lib/Holiday's hy:marks, drawn
+## by lib/View): small snowflakes that turn and a tree, along the
+## picture's top edge, over the play and never in its way (clicks go
+## through them); a picture a game drew itself (a menu) has them too.
+## With no marks every picture is as it was.
+"hy:" u_se< "Holiday"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+"vw:" u_se< "View"
+"w:" u_se< "World"
+
+# Run from here there is no holidays file: no flag is on and no marks,
+# whatever the flags asked for.
+t_ally hy:m_arksOf 1 r_eshape e_nclose "winter-holidays"
+t_ally hy:marks
+# A view dressed as every mode's is (lib/Mode), and with marks: three
+# snowflakes and a tree.
+map := w:r_ead "fixtures/small.toml"
+plain := md:d_ressed (vw:e_mpty (vw:s_tage map, "Marked"), (6, 0, 0, 0), "")
+marked := vw:w_ithMarks (plain, "snowflake snowflake snowflake tree")
+u:a_fter := { (mark, text) -> d_isclose 2 s_elect mark st:s_plit text }
+u:b_efore := { (mark, text) -> d_isclose f_irst mark st:s_plit text }
+u:m_arks := { svg -> "<g class=\"marks\"" c_at u:b_efore ("<g class=\"sound\"", u:a_fter ("<g class=\"marks\"", svg)) }
+# The marks: each in its place along the top, turning, the tree's star
+# twinkling; under the strip in the picture's order, over the board.
+u:m_arks vw:p_icture marked
+# No marks, and the view is as it was: its picture byte for byte.
+(vw:p_icture plain) m_atch vw:p_icture vw:w_ithMarks (plain, "")
+# The marks are no part of the scene or the text.
+(vw:s_cene plain) m_atch vw:s_cene marked
+(vw:t_ext plain) m_atch vw:t_ext marked
+"<g class=\"marks\"" st:i_nfix? vw:p_icture plain
+# A picture a game drew itself (a menu): the marks before its end, with
+# the strip; as wide a picture, as big marks.
+drawn := md:d_ressed (vw:d_rawn (vw:s_tage map, "<svg viewBox=\"0 0 1200 800\"><rect/></svg>", "Drawn"), (6, 0, 0, 0), "")
+d := vw:p_icture vw:w_ithMarks (drawn, "snowflake tree")
+120 t_ake u:a_fter ("<rect/>", d)
+-6 t_ake d
+"translate(39.0 39.0) scale(1.725)" st:i_nfix? d
+(vw:p_icture drawn) m_atch vw:p_icture vw:w_ithMarks (drawn, "")

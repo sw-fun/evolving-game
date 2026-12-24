@@ -371,6 +371,10 @@ l:m_any := { (stage, models, clips, pieces, caption) ->
 ## h:g_augeOf): drawn at the picture's top right under the sound strip,
 ## over a 3D view too, with buttons a click on is the mode's
 ## (vw:g_auge); no part of the scene or the text.
+## A model that begins with ? is the holiday's marks, its words
+## ("?snowflake snowflake tree": vw:w_ithMarks): drawn along the
+## picture's top edge, over a 3D view and a game's own drawing too;
+## no part of the scene or the text.
 ## The model "eye" is not a thing to draw but where you look from: its
 ## place and heading, its pitch in degrees where a piece has its
 ## clip's time, and the tick's length last. The scene is then seen
@@ -378,6 +382,15 @@ l:m_any := { (stage, models, clips, pieces, caption) ->
 ## flat picture and the text mark where you stand.
 l:w_ith := { ((stage, models, clips, pieces, caption), model, clip, numbers) ->
   (stage, models c_at e_nclose model, clips c_at e_nclose clip, pieces c_at 1 8 r_eshape numbers, caption)
+}
+# :: (Any a, Any b) => ((a, Box Char, Box Char, Float, b), Char) -> (a, Box Char, Box Char, Float, b)
+## A view with the holiday's marks (lib/Holiday's hy:marks, words such
+## as "snowflake snowflake tree"): small snowflakes that turn and trees,
+## along its picture's top edge; the view as it was for no marks.
+l:w_ithMarks := { (view, marks) ->
+  0 = t_ally marks ? view
+  (stage, models, clips, pieces, caption) := view
+  (stage, models c_at e_nclose "?" c_at marks, clips c_at e_nclose "", pieces c_at 1 8 r_eshape 0.0, caption)
 }
 # :: (Any a, Any b, Any c) => (a, b, c) -> (a, Box b, Box Char, Float, c)
 ## A view that is a picture already drawn: (stage, svg, caption). The
@@ -408,7 +421,7 @@ l:t_ext := { (stage, models, _, every, caption) ->
 
 ## Which of a view's pieces are things standing on the board: not a
 ## burst (a model that begins with a star), which only a scene shows.
-h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!&=+$" } e_ach models }
+h:s_olid := { models -> '{ m -> n_ot (f_irst (d_isclose m) c_at " ") m_ember? "*#<~^%@!&=+$?" } e_ach models }
 ## The text after a mark, of the first model that begins with it, or an
 ## empty text.
 h:m_arked := { mark models ->
@@ -538,12 +551,42 @@ h:p_anelSvg := { (models, place) ->
   r_ow := { i -> "<g data-row=\"" c_at (f_ormat i) c_at "\"><rect x=\"20\" y=\"" c_at (f_ormat 34 + 46 * i) c_at "\" width=\"380\" height=\"38\" rx=\"6\" fill=\"" c_at (d_isclose (1 + i = row) s_elect "#2b2e3d" "#6b5a2e") c_at "\" stroke=\"#a8a08a\"/><text x=\"36\" y=\"" c_at (f_ormat 59 + 46 * i) c_at "\" text-anchor=\"start\" font-size=\"18\" fill=\"#e8e6df\">" c_at (d_isclose i s_elect rows) c_at "</text></g>" }
   "<g class=\"sound panel\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect width=\"420\" height=\"316\" rx=\"10\" fill=\"#14151c\" fill-opacity=\"0.92\" stroke=\"#a8a08a\"/><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-size=\"20\" fill=\"#e8e6df\">Paused: settings</text>" c_at (t:j_oin '{ i -> e_nclose r_ow i } e_ach r_ange 5) c_at "</g>"
 }
-## A picture a game drew itself with the music's metadata, the sound's
-## strip and the panel put in, just before its end.
+## One snowflake's arm, of a flake ten units across from its middle:
+## the arm and two pairs of twigs.
+h:arm := "<path d=\"M0 0V-10M0-6l-2.6-2.6M0-6l2.6-2.6M0-3l-1.8-1.8M0-3l1.8-1.8\"/>"
+## A snowflake ten units across from its middle: six arms, pale.
+h:flake := "<g fill=\"none\" stroke=\"#e8f4ff\" stroke-width=\"1.4\" stroke-linecap=\"round\">" c_at (t:j_oin '{ k -> e_nclose "<g transform=\"rotate(" c_at (f_ormat 60 * k - 1) c_at ")\">" c_at h:arm c_at "</g>" } e_ach r_ange 6) c_at "<circle r=\"1.6\" fill=\"#cfe6ff\"/></g>"
+## A tree ten units across from its middle: three tiers of green on a
+## trunk, a star on top that twinkles.
+h:tree := "<rect x=\"-1.5\" y=\"7\" width=\"3\" height=\"3\" fill=\"#7a4a24\"/><polygon points=\"0,-2 -8,7 8,7\" fill=\"#1f6f3a\"/><polygon points=\"0,-6 -6,2 6,2\" fill=\"#2a8546\"/><polygon points=\"0,-9 -4,-3 4,-3\" fill=\"#36a055\"/><polygon points=\"0,-13 0.8,-10.8 3,-10.8 1.2,-9.4 1.9,-7.2 0,-8.5 -1.9,-7.2 -1.2,-9.4 -3,-10.8 -0.8,-10.8\" fill=\"#ffd54a\"><animate attributeName=\"opacity\" values=\"1;0.45;1\" dur=\"3s\" repeatCount=\"indefinite\"/></polygon>"
+## The i-th mark's SVG, (word, i, s): along the top from the left, 44
+## of a picture's 800 units apart, every other one a little lower, 18
+## to 28 units across (s as many picture units to one of them); a
+## snowflake turns, slow, every other one the other way.
+h:m_arkSvg := { (word, i, s) ->
+  x := s * 26.0 + 44.0 * f_loat i - 1
+  y := s * 26.0 + 10.0 * f_loat (i - 1) m_od 2
+  k := s * (18.0 + 5.0 * f_loat i m_od 3) / 20.0
+  at := "<g transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine k) c_at ")\">"
+  n_ot word m_atch "snowflake" ? at c_at h:tree c_at "</g>"
+  to := d_isclose (1 + i m_od 2) s_elect "-360" "360"
+  spin := "<animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0\" to=\"" c_at to c_at "\" dur=\"" c_at (f_ormat 7 + 3 * i m_od 3) c_at "s\" repeatCount=\"indefinite\"/>"
+  at c_at "<g>" c_at spin c_at h:flake c_at "</g></g>"
+}
+## The holiday's marks (a model "?WORDS") over a picture w wide, (models,
+## w): a group clicks go through; nothing without them.
+h:m_arksSvg := { (models, w) ->
+  words := st:w_ords "?" h:m_arked models
+  0 = t_ally words ? ""
+  s := 1.0 m_ax w / 800.0
+  "<g class=\"marks\" pointer-events=\"none\" opacity=\"0.9\">" c_at (t:j_oin '{ i -> e_nclose h:m_arkSvg (d_isclose i s_elect words, i, s) } e_ach r_ange t_ally words) c_at "</g>"
+}
+## A picture a game drew itself with the music's metadata, the holiday's
+## marks, the sound's strip and the panel put in, just before its end.
 h:w_ithSound := { (drawn, models) ->
   svg := h:d_arkened (drawn, models)
   frame := 0.0 0.0 0.0 0.0
-  more := (h:t_une models) c_at (h:s_tripSvg (models, h:p_lace (svg, frame))) c_at h:p_anelSvg (models, h:p_anelAt (svg, frame))
+  more := (h:t_une models) c_at (h:m_arksSvg (models, f_irst h:w_h (svg, frame))) c_at (h:s_tripSvg (models, h:p_lace (svg, frame))) c_at h:p_anelSvg (models, h:p_anelAt (svg, frame))
   0 = t_ally more ? svg
   n_ot "</svg>" m_atch -6 t_ake svg ? svg c_at more
   (-6 d_rop svg) c_at more c_at "</svg>"
@@ -1014,7 +1057,7 @@ l:p_icture := { view ->
   words := t:j_oin '{ i -> e_nclose "<text x=\"" c_at (f_ormat h:w_hole h:edge) c_at "\" y=\"" c_at (f_ormat h:w_hole ((4 s_elect frame) - h:edge) - 20.0 * f_loat (t_ally said) - i) c_at "\" font-size=\"16\" fill=\"#e8e6df\">" c_at ((red, a) h:r_eddened d_isclose f_irst (i - 1) d_rop said) c_at "</text>" } e_ach r_ange t_ally said
   front := head c_at "<metadata id=\"scene\">"
   middle := "</metadata>" c_at (h:t_une models) c_at (h:f_ilter lift) c_at back c_at h:f_latOpen lift
-  after := "</g>" c_at (h:h_urtSvg (a, w, h)) c_at (h:l_abels (stage, models, pieces)) c_at words c_at (h:m_iniSvg (models, pieces)) c_at (h:s_tripSvg (models, h:p_lace ("", frame))) c_at (h:g_augeSvg (models, h:g_augeAt frame)) c_at (h:p_anelSvg (models, h:p_anelAt ("", frame))) c_at "</svg>"
+  after := "</g>" c_at (h:h_urtSvg (a, w, h)) c_at (h:l_abels (stage, models, pieces)) c_at words c_at (h:m_iniSvg (models, pieces)) c_at (h:m_arksSvg (models, 3 s_elect frame)) c_at (h:s_tripSvg (models, h:p_lace ("", frame))) c_at (h:g_augeSvg (models, h:g_augeAt frame)) c_at (h:p_anelSvg (models, h:p_anelAt ("", frame))) c_at "</svg>"
   (front c_at l:s_cene view) c_at (middle c_at (t:j_oin order s_elect all) c_at (h:l_anternSvg (stage, models, pieces)) c_at h:f_lashSvg (models, pieces, w, h, lift)) c_at after
 }
 ## A flash's wash over the flat picture (a model that begins with !, its
@@ -1174,7 +1217,7 @@ h:p_ieceCall := { (model, clip, y, y2, n, lift) ->
   model m_atch "eye" ? h:e_yeCall (y, n)
   "#" m_atch 1 t_ake model ? ""
   (f_irst model) m_ember? "!+" ? h:c_lear (1 d_rop model, lift)
-  (f_irst model) m_ember? "~^%@&=" ? ""
+  (f_irst model) m_ember? "~^%@&=?" ? ""
   "*" m_atch 1 t_ake model ? h:b_urstCall (1 d_rop model, y, n)
   from := (2 t_ake n) c_at y c_at 2 t_ake 2 d_rop n
   to := (2 t_ake 5 d_rop n) c_at y2
