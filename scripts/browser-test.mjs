@@ -178,7 +178,7 @@ check(!(await page("document.getElementById('help').open")), "Escape closes it")
 await page("document.getElementById('open-about').click(), 1");
 check(await page("document.getElementById('about').open"), "the About button opens a dialog");
 const about = await page("document.getElementById('about').textContent.replace(/\\s+/g, ' ')");
-check(["X_eTaL", "WebAssembly", "Three.js", "Blender", "JuliaMono", "decides nothing"].every((w) => about.includes(w)), "it says what runs here, what draws it and whose work it stands on");
+check(["X_eTaL", "WebAssembly", "Three.js", "Bob", "Sculta", "Blender", "JuliaMono", "decides nothing", "holidays", "why I use X_eTaL"].every((w) => about.includes(w)), "it says what runs here, what draws it and whose work it stands on");
 for (const pin of ["XETAL", "EXTENSIONS", "GAMES", "LIBRARIES"]) {
   const sha = readFileSync(join(root, `${pin}_COMMIT`), "utf8").slice(0, 7);
   check(about.includes(sha), `it names the pin ${pin}_COMMIT (${sha})`);

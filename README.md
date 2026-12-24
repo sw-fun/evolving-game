@@ -271,7 +271,7 @@ agentrail plan            # the saga's plan
 
 ## Links
 
-- Blog: [Software Wrighter Lab](https://software-wrighter-lab.github.io/)
+- Blog: [Why I use X_eTaL](https://blog.softwarewrighter.com/2026/12/04/why-i-use-xetal/)
 - Discord: [Join the community](https://discord.com/invite/Ctzk5uHggZ)
 - YouTube: [Software Wrighter](https://www.youtube.com/@SoftwareWrighter)
 
