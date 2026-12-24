@@ -2767,6 +2767,17 @@ defaults drawn from the repositories above.
   different elements (step 091). A flag is on by a setting or a flag
   given at start, never the clock (D6); off, everything is as before.
   These go first, before D105's steps (the user's choice).
+  As built in step 090: `assets/Holiday.xtl` describes the nine
+  pieces again as the parts the blender extension's calls know (boxes,
+  cylinders, cones, spheres, rings, and meshes for the roofs); the
+  models' tubes are rods (a cylinder from point to point, a ball at each
+  bend), their fur, glass and scenes left out, each at a scale of its
+  own, about a tile. `assets/sculta/holiday.xtl` prints them through
+  `assets/sculta/Bpy.xtl` (the golden `assets/expected/holiday.out`),
+  and Bob 1.3 builds them unchanged (`scripts/assets-holiday.sh`,
+  `--strict`), the same bytes every run: 9 pieces, 0.8 MB, the largest
+  130 KB. The page serves them (models/NAME.glb); step 091 stands them
+  in the levels.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

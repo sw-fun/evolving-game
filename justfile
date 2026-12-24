@@ -88,6 +88,10 @@ assets:
 assets-sculta:
     scripts/assets-sculta.sh
 
+# make the holiday pieces with Bob into assets/pieces-holiday (needs bob)
+assets-holiday:
+    scripts/assets-holiday.sh
+
 # Encode the castle's music (the user's phrase WAVs, MUSIC_SOURCE) as Ogg Opus into assets/music (needs ffmpeg)
 music:
     scripts/music.sh

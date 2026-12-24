@@ -37,6 +37,8 @@ rm -rf "$root/web/models"; mkdir -p "$root/web/models"
 cp "$root"/assets/pieces/*.glb "$root/web/models/"
 cp "$root"/assets/pieces-sculta/*.glb "$root/web/models/"
 cp "$root/assets/expected/sculta-textures.out" "$root/web/models/textures.txt"
+# the holiday pieces, made with Bob (assets/pieces-holiday; D106)
+cp "$root"/assets/pieces-holiday/*.glb "$root/web/models/"
 mode=(--release); [ "${1:-}" = "--dev" ] && mode=()
 (cd "$root/web" && trunk build ${mode[@]+"${mode[@]}"} --public-url ./ >&2)
 echo "$root/web/dist"

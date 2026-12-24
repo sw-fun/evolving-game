@@ -2,7 +2,9 @@
 """Check the tracked pieces without Blender or Sculta: every piece
 assets/Castle.xtl names has its .glb and preview in assets/pieces, and
 every piece without clips its .glb and preview made with Sculta in
-assets/pieces-sculta (docs/plan.md D103); each file's SHA-256 is its
+assets/pieces-sculta (docs/plan.md D103), and every holiday piece
+assets/Holiday.xtl names its .glb and preview made with Bob in
+assets/pieces-holiday (D106); each file's SHA-256 is its
 manifest's, no .glb is over the manifest's most-bytes, the .glb files of
 a manifest that says most-total are under it together, a .glb is a
 glTF 2 binary, and nothing else is in either directory.
@@ -16,19 +18,24 @@ import tomllib
 root = pathlib.Path(__file__).resolve().parent.parent
 
 
-def sculta_names():
-    out = (root / "assets" / "expected" / "sculta.out").read_text()
+def printed_names(golden):
+    out = (root / "assets" / "expected" / golden).read_text()
     return [line.split()[1] for line in out.splitlines() if line.startswith("=== ")]
+
+
+def sculta_names():
+    return printed_names("sculta.out")
 
 
 def main():
     names = (root / "assets" / "expected" / "names.txt").read_text().split()
-    wrong = check(root / "assets" / "pieces", names) + check(root / "assets" / "pieces-sculta", sculta_names())
+    holiday = printed_names("holiday.out")
+    wrong = check(root / "assets" / "pieces", names) + check(root / "assets" / "pieces-sculta", sculta_names()) + check(root / "assets" / "pieces-holiday", holiday)
     for w in wrong:
         print(f"check-assets: {w}")
     if wrong:
         return 1
-    print(f"check-assets: ok ({len(names)} pieces, {len(sculta_names())} made with Sculta)")
+    print(f"check-assets: ok ({len(names)} pieces, {len(sculta_names())} made with Sculta, {len(holiday)} holiday pieces made with Bob)")
     return 0
 
 

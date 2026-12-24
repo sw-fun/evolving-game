@@ -31,6 +31,15 @@ ways, a piece with clips (Sculta writes no animation) by Blender only.
   They wear flat colors: the textures' names are on their materials,
   and the page lays the textures on by those names. These are the
   pieces the page serves.
+- [`Holiday.xtl`](Holiday.xtl): the holiday pieces (a snowman, a
+  Christmas tree, candy canes, a snowflake, a sleigh, an elf, a
+  reindeer, Santa and Santa's village), ported from the user's own
+  holiday models as parts the same calls know; `sculta/holiday.xtl`
+  prints them as scripts, which [Bob](https://github.com/bndrwe/bob)
+  builds (`just assets-holiday`).
+- [`pieces-holiday/`](pieces-holiday): the holiday pieces made by Bob,
+  tracked: a `.glb` a piece (at most 512 KB, all of them together at
+  most 4 MB), Bob's preview of it, and `manifest.toml`.
 - [`sculta/textures.xtl`](sculta/textures.xtl): the textures as the
   page reads them, a line each (`Castle.xtl`'s `l:texturelines`).
 

@@ -1,0 +1,11 @@
+#!/usr/bin/env xetal
+## The holiday pieces (docs/plan.md D106) as Bob scripts, without Bob:
+## each piece's script after a line "=== NAME", its meshes' OBJs in
+## comment lines (#obj FILE, #v, #f), as pieces.xtl prints the castle's.
+## Run with this directory first on the path (Bpy.xtl here: it writes
+## Sculta-Pipe, which Bob reads as it is). Its output is the golden
+## assets/expected/holiday.out; scripts/assets-holiday.sh splits it into
+## files and runs Bob.
+"hd:" u_se< "Holiday"
+"t:" u_se< "Text"
+_ := t:l_ines '{ n -> e_nclose "=== " c_at (d_isclose n) c_at "\n" c_at hd:m_odel d_isclose n } e_ach hd:list

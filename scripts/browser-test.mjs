@@ -144,6 +144,7 @@ check(count && count.terrains === 2 && count.terrainTriangles > 1600 && count.wa
   `the scene is drawn: the ground and the band round it, ground beyond, the river, the light, 22 built tiles, the walker (${JSON.stringify(count)})`);
 check(await until("window.game.player().count().models === 1", 8000), "the walker is its model (models/walker.glb), not a plain shape");
 check(await until("window.game.skins().parts > 0 && window.game.skins().textures.includes('stone')", 8000), `the pieces made with Sculta wear their textures, laid on by material name (${JSON.stringify(await page("window.game.skins()"))})`);
+check(await page("Promise.all(['snowman', 'christmas-tree', 'candy-cane', 'snowflake', 'sleigh', 'elf', 'reindeer', 'santa', 'santas-village'].map((m) => fetch(`models/${m}.glb`).then((r) => r.ok))).then((all) => all.every(Boolean))"), "the page serves the holiday pieces made with Bob (models/NAME.glb)");
 check((await caption()).startsWith("Row 20, column 4; 37 steps to walk, 0 walked. Space stops and starts"), "the walker starts at the entrance, and the program says how to play");
 await page("window.game.feed('tick 1'), window.game.feed('tick 1'), 1");
 check((await caption()).includes("5 walked"), "two seconds of ticks walk it five tiles");

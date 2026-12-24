@@ -27,9 +27,10 @@ done
 # same descriptions through assets/sculta/Bpy.xtl, first on the path
 # (sculta.out), and the types of its two libraries (sculta-Bpy.out,
 # sculta-Made.out), and the textures a player lays on by a material's
-# name (sculta-textures.out, served as models/textures.txt)
-for f in pieces Bpy Made textures; do
-  g="sculta-$f"; [ "$f" = pieces ] && g=sculta
+# name (sculta-textures.out, served as models/textures.txt), and the
+# holiday pieces (assets/Holiday.xtl, made by Bob: holiday.out)
+for f in pieces Bpy Made textures holiday; do
+  g="sculta-$f"; [ "$f" = pieces ] && g=sculta; [ "$f" = holiday ] && g=holiday
   (cd sculta && XETAL_PATH="$root/assets/sculta:$XETAL_PATH" "$xetal" run --seed 1 "$f.xtl") > "$tmp/out" 2> "$tmp/err" || true
   if [ "${XETAL_BLESS:-}" = 1 ]; then cp "$tmp/out" "expected/$g.out"; echo "blessed: assets/$g"
   elif [ -s "$tmp/err" ]; then echo "FAIL: assets/$g"; cat "$tmp/err"; fail=1

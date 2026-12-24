@@ -1,0 +1,385 @@
+## Holiday: the holiday pieces (docs/plan.md D106), the user's own
+## models (the try-sculta repository, since renamed for all three
+## engines: models/holiday, MIT) described again as parts the blender
+## extension's calls know (bp:b_ox, bp:c_ylinder, bp:c_one, bp:s_phere,
+## bp:t_orus), so the same writer that makes the castle's pieces makes
+## these: assets/sculta/Bpy.xtl, first on the path, writes them as
+## Sculta-Pipe, which Bob runs (scripts/assets-holiday.sh). The models'
+## tubes are rods (a cylinder from one point to another), their fur,
+## glass and scenes (the fields, the sky, the camera) left out. Each is
+## described in the model's own metres, Z up, facing -Y, and drawn at a
+## scale of its own (k), about a tile; colors are written as the models
+## give them (sRGB) and turned linear here, as Castle.xtl's are.
+## Import: "hd:" u_se< "Holiday"
+
+"bp:" u_se< "Bpy"
+"t:" u_se< "Text"
+
+# :: Float
+h:pi := 4.0 * a_tan 1.0
+flat := 0.0 0.0 0.0
+## A color as the models write it (sRGB) made linear.
+h:l_in := { c -> ((c + 0.055) / 1.055) ^ 2.4 }
+snow := h:l_in 0.93 0.95 0.98
+coal := h:l_in 0.08 0.08 0.08
+carrot := h:l_in 0.88 0.44 0.11
+felt := h:l_in 0.1 0.1 0.12
+red := h:l_in 0.78 0.16 0.16
+deep := h:l_in 0.7 0.09 0.12
+twig := h:l_in 0.29 0.19 0.13
+pine := h:l_in 0.12 0.35 0.18
+bark := h:l_in 0.35 0.23 0.13
+gold := h:l_in 0.95 0.76 0.33
+blue := h:l_in 0.11 0.31 0.66
+green := h:l_in 0.18 0.49 0.31
+navy := h:l_in 0.16 0.31 0.62
+bulb := h:l_in 1.0 0.82 0.48
+candy := h:l_in 0.82 0.06 0.17
+cream := h:l_in 0.96 0.95 0.92
+ice := h:l_in 0.9 0.95 1.0
+silver := h:l_in 0.8 0.8 0.82
+paint := h:l_in 0.65 0.07 0.11
+leather := h:l_in 0.23 0.12 0.08
+sack := h:l_in 0.48 0.35 0.23
+tunic := h:l_in 0.12 0.48 0.23
+belt := h:l_in 0.16 0.1 0.07
+face := h:l_in 0.95 0.78 0.65
+cheek := h:l_in 0.91 0.54 0.5
+eye := h:l_in 0.07 0.07 0.07
+hair := h:l_in 0.54 0.29 0.12
+shoe := h:l_in 0.48 0.11 0.11
+fur := h:l_in 0.42 0.27 0.14
+pale := h:l_in 0.79 0.65 0.49
+hoof := h:l_in 0.16 0.13 0.11
+bone := h:l_in 0.85 0.78 0.64
+black := h:l_in 0.08 0.08 0.08
+brick := h:l_in 0.54 0.29 0.21
+wall := h:l_in 0.61 0.16 0.13
+moss := h:l_in 0.18 0.37 0.24
+wood := h:l_in 0.29 0.17 0.1
+door := h:l_in 0.35 0.2 0.13
+lamp := h:l_in 1.0 0.89 0.66
+iron := h:l_in 0.11 0.11 0.11
+
+### Parts at a piece's scale
+
+## (name, at, size, turn, rgb, emit) h:b_ox k: the extension's call
+## with at and size scaled by k; the same for the other shapes.
+h:s_caled := { (name, at, size, turn, rgb, emit) k -> (name, k * at, k * size, turn, rgb, emit) }
+h:b_ox := { part k -> (part h:s_caled k) bp:b_ox 0 }
+h:c_yl := { part k -> (part h:s_caled k) bp:c_ylinder 0 }
+h:c_one := { part k -> (part h:s_caled k) bp:c_one 0 }
+h:b_all := { part k -> (part h:s_caled k) bp:s_phere 0 }
+h:r_ing := { part k -> (part h:s_caled k) bp:t_orus 0 }
+## The angle of (x, z) from +Z toward +X, in radians.
+h:a_ngle := { x z ->
+  z > 0.0 ? a_tan x / z
+  s := 1.0 - 2.0 * f_loat x < 0.0
+  z < 0.0 ? (a_tan x / z) + s * h:pi
+  s * h:pi / 2.0
+}
+## (name, a, b, r, rgb) h:r_od k: a rod of radius r from a to b, a
+## cylinder turned from Z by X and then Y (as Blender turns): X by
+## -asin of the way's y, Y by its angle in the XZ plane.
+h:r_od := { (name, a, b, r, rgb) k ->
+  d := b - a
+  long := s_qrt '+ r_/ d * d
+  u := d / long
+  y := 2 s_elect u
+  tx := 0.0 - y h:a_ngle s_qrt 1.0 - y * y
+  ty := (f_irst u) h:a_ngle 3 s_elect u
+  turn := (180.0 / h:pi) * tx c_at ty c_at 0.0
+  (name, 0.5 * a + b, r c_at r c_at long, turn, rgb, 0.0) h:c_yl k
+}
+## A rod through points, a ball at each bend.
+h:l_imb := { (name, points, r, rgb) k ->
+  n := f_irst s_hape points
+  rods := t:j_oin '{ i -> e_nclose (name c_at " " c_at f_ormat i, i s_elect points, (i + 1) s_elect points, r, rgb) h:r_od k } e_ach r_ange n - 1
+  bends := t:j_oin '{ i -> e_nclose (name c_at " bend " c_at f_ormat i, i s_elect points, r c_at r c_at r, flat, rgb, 0.0) h:b_all k } e_ach 1 + r_ange n - 2
+  rods c_at bends
+}
+## A point on a circle of radius r at angle a degrees, at height z.
+h:r_ound := { (r, a, z) z1 -> (r * c_os a * h:pi / 180.0) c_at (r * s_in a * h:pi / 180.0) c_at z }
+## Left or right, by a side's sign.
+h:w_hich := { s -> d_isclose (1 + s < 0.0) s_elect "left" "right" }
+## Points of one side (x as given) for the side s: x times s.
+h:m_irror := { points s -> points * (s_hape points) r_eshape s c_at 1.0 1.0 }
+
+### The pieces
+
+## A snowman: three snowballs, coal eyes and buttons, a carrot nose, a
+## top hat with a red band, a scarf and twig arms. 0.85 m.
+h:s_nowman := { z ->
+  k := 0.5
+  buttons := t:j_oin '{ i -> e_nclose ("snowman button " c_at f_ormat i, 0.0 c_at (-0.3 * c_os (i s_elect -25.0 0.0 25.0) * h:pi / 180.0) c_at 0.94 + 0.3 * s_in (i s_elect -25.0 0.0 25.0) * h:pi / 180.0, 0.03 0.03 0.03, flat, coal, 0.0) h:b_all k } e_ach r_ange 3
+  ((bp:p_iece "snowman") c_at
+    (("snowman base", 0.0 0.0 0.36, 0.42 0.42 0.42, flat, snow, 0.0) h:b_all k) c_at
+    (("snowman middle", 0.0 0.0 0.94, 0.31 0.31 0.31, flat, snow, 0.0) h:b_all k) c_at
+    (("snowman head", 0.0 0.0 1.38, 0.21 0.21 0.21, flat, snow, 0.0) h:b_all k) c_at
+    (("snowman eye left", 0.075 -0.19 1.45, 0.025 0.025 0.025, flat, coal, 0.0) h:b_all k) c_at
+    (("snowman eye right", -0.075 -0.19 1.45, 0.025 0.025 0.025, flat, coal, 0.0) h:b_all k) c_at
+    buttons c_at
+    (("snowman nose", 0.0 -0.28 1.38, 0.035 0.004 0.2, 90.0 0.0 0.0, carrot, 0.0) h:c_one k) c_at
+    (("snowman hat brim", 0.0 0.01 1.5625, 0.2 0.2 0.025, -8.0 0.0 0.0, felt, 0.0) h:c_yl k) c_at
+    (("snowman hat crown", 0.0 0.03 1.68, 0.13 0.13 0.26, -8.0 0.0 0.0, felt, 0.0) h:c_yl k) c_at
+    (("snowman hat band", 0.0 0.02 1.605, 0.134 0.134 0.05, -8.0 0.0 0.0, deep, 0.0) h:c_yl k) c_at
+    (("snowman scarf", 0.0 0.0 1.2, 0.2 0.045, flat, red, 0.0) h:r_ing k) c_at
+    (("snowman scarf end", 0.1 -0.2 1.04, 0.1 0.04 0.32, 0.0 -12.0 8.0, red, 0.0) h:b_ox k) c_at
+    (("snowman arm left", 3 3 r_eshape 0.27 0.0 1.0  0.5 -0.03 1.15  0.68 -0.05 1.32, 0.016, twig) h:l_imb k) c_at
+    ("snowman arm right", 3 3 r_eshape -0.27 0.0 1.0  -0.52 -0.02 1.08  -0.72 -0.05 1.1, 0.016, twig) h:l_imb k)
+}
+
+## A Christmas tree: four tiers, red, gold and blue baubles, warm
+## bulbs, a gold star and presents underneath. 1.2 m.
+h:t_ier := { i -> i s_elect 4 3 r_eshape 0.95 0.35 0.95  0.76 0.85 0.85  0.57 1.3 0.75  0.38 1.72 0.62 }
+## A point on tier i's side, f of the way up, at a degrees, d out.
+h:o_nTier := { (i, f, a, d) z ->
+  t := h:t_ier i
+  r := ((f_irst t) * 1.0 - f) + d
+  (r, a, (2 s_elect t) + f * 3 s_elect t) h:r_ound 0
+}
+## A present and its ribbons, turned a degrees.
+h:g_ift := { (name, x, y, w, d, h, a, rgb) k -> ((name, x c_at y c_at h / 2.0, w c_at d c_at h, 0.0 0.0 c_at a, rgb, 0.0) h:b_ox k) c_at (("ribbon " c_at name, x c_at y c_at h / 2.0, (w + 0.01) c_at 0.05 c_at h + 0.01, 0.0 0.0 c_at a, gold, 0.0) h:b_ox k) c_at ("ribbon across " c_at name, x c_at y c_at h / 2.0, 0.05 c_at (d + 0.01) c_at h + 0.01, 0.0 0.0 c_at a, gold, 0.0) h:b_ox k }
+h:c_hristmasTree := { z ->
+  k := 0.5
+  tiers := t:j_oin '{ i -> e_nclose ("tree tier " c_at f_ormat i, 0.0 0.0 c_at (2 s_elect h:t_ier i) + 0.5 * 3 s_elect h:t_ier i, (f_irst h:t_ier i) c_at (0.05 * f_loat i < 4) c_at 3 s_elect h:t_ier i, flat, pine, 0.0) h:c_one k } e_ach r_ange 4
+  baubles := t:j_oin '{ i -> e_nclose t:j_oin '{ j -> e_nclose ("tree bauble " c_at (f_ormat i) c_at " " c_at f_ormat j, (i, 0.12, (20.0 * f_loat i) + (360.0 / f_loat i s_elect 9 8 6 4) * f_loat j, 0.05) h:o_nTier 0, 0.055 0.055 0.055, flat, (1 + j m_od 3) s_elect 3 3 r_eshape deep c_at gold c_at blue, 0.0) h:b_all k } e_ach r_ange i s_elect 9 8 6 4 } e_ach r_ange 4
+  bulbs := t:j_oin '{ i -> e_nclose t:j_oin '{ j -> e_nclose ("tree bulb " c_at (f_ormat i) c_at " " c_at f_ormat j, (i, 0.52, (10.0 * f_loat i) + (360.0 / f_loat 12 - 2 * i) * f_loat j, 0.02) h:o_nTier 0, 0.025 0.025 0.025, flat, bulb, 3.0) h:b_all k } e_ach r_ange 12 - 2 * i } e_ach r_ange 4
+  ((bp:p_iece "christmas-tree") c_at
+    (("tree stand", 0.0 0.0 0.06, 0.32 0.32 0.12, flat, h:l_in 0.62 0.11 0.11, 0.0) h:c_yl k) c_at
+    (("tree trunk", 0.0 0.0 0.35, 0.09 0.09 0.5, flat, bark, 0.0) h:c_yl k) c_at
+    tiers c_at baubles c_at bulbs c_at
+    ((("tree star", 0.0 0.0 2.42, 0.15 0.04 0.15, flat, gold, 2.0) h:s_caled k) bp:o_ctahedron 0) c_at
+    (("gift one", 0.75, -0.35, 0.34, 0.3, 0.26, 20.0, green) h:g_ift k) c_at
+    (("gift two", -0.7, -0.45, 0.42, 0.36, 0.22, -15.0, deep) h:g_ift k) c_at
+    (("gift three", 0.15, -0.85, 0.28, 0.28, 0.3, 40.0, navy) h:g_ift k) c_at
+    ("gift four", -0.25, 0.85, 0.36, 0.3, 0.24, 10.0, green) h:g_ift k)
+}
+
+## Candy canes: two red and white striped sticks with hooks, in a snow
+## mound. 0.6 m.
+h:c_ane := { (name, at, s, turn) k ->
+  bands := t:j_oin '{ i -> e_nclose (name c_at " band " c_at f_ormat i, at + s * 0.0 0.0 c_at 0.05 + 0.1 * f_loat i - 1, s * 0.042 0.042 0.1, turn, (1 + i m_od 2) s_elect 2 3 r_eshape candy c_at cream, 0.0) h:c_yl k } e_ach r_ange 9
+  hook := t:j_oin '{ i -> e_nclose (name c_at " hook " c_at f_ormat i, at + s * (0.13 - 0.13 * c_os 22.5 * (f_loat i - 1) * h:pi / 180.0) c_at 0.0 c_at 0.9 + 0.13 * s_in 22.5 * (f_loat i - 1) * h:pi / 180.0, s * 0.045 0.045 0.045, turn, (1 + i m_od 2) s_elect 2 3 r_eshape cream c_at candy, 0.0) h:b_all k } e_ach r_ange 9
+  bands c_at hook
+}
+h:c_andyCane := { z ->
+  k := 0.6
+  ((bp:p_iece "candy-cane") c_at
+    (("candy cane tall", 0.0 0.0 0.0, 1.0, flat) h:c_ane k) c_at
+    (("candy cane short", 0.2 0.12 0.0, 0.72, 0.0 0.0 160.0) h:c_ane k) c_at
+    ("candy cane mound", 0.1 0.06 0.0, 0.34 0.34 0.15, flat, snow, 0.0) h:b_all k)
+}
+
+## A snowflake ornament: six arms, each a spine with two pairs of
+## branches, and a hexagonal middle, hung from a silver thread. 0.3 m
+## across, its middle 0.6 m up.
+## A point of the snowflake's arm turned a degrees in its plane (XZ),
+## about its middle (0.0 0.0 1.2): x along the arm, z across it.
+h:t_urnY := { p a ->
+  r := a * h:pi / 180.0
+  x := ((f_irst p) * c_os r) - (3 s_elect p) * s_in r
+  w := ((f_irst p) * s_in r) + (3 s_elect p) * c_os r
+  x c_at 0.0 c_at 1.2 + w
+}
+h:a_rm := { i k ->
+  a := 60.0 * f_loat i - 1
+  spine := ("snowflake arm " c_at f_ormat i, 0.25 0.0 0.0 h:t_urnY a, 0.5 0.03 0.05, 0.0 c_at (0.0 - a) c_at 0.0, ice, 0.5) h:b_ox k
+  xs := 0.16 0.16 0.28 0.28
+  ls := 0.12 0.12 0.16 0.16
+  ss := 1.0 -1.0 1.0 -1.0
+  twigs := t:j_oin '{ j -> e_nclose ("snowflake twig " c_at (f_ormat i) c_at " " c_at f_ormat j, (((j s_elect xs) + 0.25 * j s_elect ls) c_at 0.0 c_at (j s_elect ss) * 0.433 * j s_elect ls) h:t_urnY a, (j s_elect ls) c_at 0.03 0.035, 0.0 c_at (0.0 - a + 60.0 * j s_elect ss) c_at 0.0, ice, 0.5) h:b_ox k } e_ach r_ange 4
+  spine c_at twigs
+}
+h:s_nowflake := { z ->
+  k := 0.5
+  ((bp:p_iece "snowflake") c_at
+    (t:j_oin '{ i -> e_nclose i h:a_rm k } e_ach r_ange 6) c_at
+    (("snowflake middle", 0.0 0.0 1.2, 0.12 0.12 0.04, 90.0 0.0 0.0, ice, 0.5) h:c_yl k) c_at
+    (("snowflake loop", 0.0 0.0 1.74, 0.03 0.006, 0.0 90.0 0.0, silver, 0.0) h:r_ing k) c_at
+    ("snowflake thread", 0.0 0.0 2.16, 0.004 0.004 0.8, flat, silver, 0.0) h:c_yl k)
+}
+
+## Santa's sleigh: a red body with a high front and gold trim, gold
+## runners curled at the nose, a sack and presents. 1.1 m long.
+h:s_leighSide := { s k ->
+  n := h:w_hich s
+  ((("sleigh runner " c_at n, (4 3 r_eshape 0.38 0.95 0.06  0.38 -0.8 0.04  0.38 -1.25 0.2  0.38 -1.15 0.5) h:m_irror s, 0.03, gold) h:l_imb k) c_at
+  (("sleigh strut front " c_at n, (s * 0.38) c_at 0.6 0.02, (s * 0.4) c_at 0.6 0.4, 0.022, gold) h:r_od k) c_at
+  (("sleigh strut back " c_at n, (s * 0.38) c_at -0.5 0.02, (s * 0.4) c_at -0.5 0.4, 0.022, gold) h:r_od k) c_at
+  (("sleigh trim " c_at n, (4 3 r_eshape 0.465 0.75 0.95  0.465 0.55 0.62  0.465 -0.55 0.62  0.465 -0.85 1.15) h:m_irror s, 0.018, gold) h:l_imb k) c_at
+  ("sleigh side " c_at n, (s * 0.42) c_at -0.05 0.72, 0.08 1.5 0.5, flat, paint, 0.0) h:b_ox k)
+}
+h:s_leigh := { z ->
+  k := 0.45
+  ((bp:p_iece "sleigh") c_at
+    (1.0 h:s_leighSide k) c_at (-1.0 h:s_leighSide k) c_at
+    (("sleigh floor", 0.0 -0.05 0.45, 0.9 1.5 0.1, flat, paint, 0.0) h:b_ox k) c_at
+    (("sleigh back", 0.0 0.7 0.7, 0.9 0.1 0.6, flat, paint, 0.0) h:b_ox k) c_at
+    (("sleigh front", 0.0 -0.85 0.88, 0.9 0.1 0.6, -25.0 0.0 0.0, paint, 0.0) h:b_ox k) c_at
+    (("sleigh seat", 0.0 0.45 0.56, 0.78 0.38 0.12, flat, leather, 0.0) h:b_ox k) c_at
+    (("sleigh seat back", 0.0 0.6 0.8, 0.78 0.1 0.42, flat, leather, 0.0) h:b_ox k) c_at
+    (("sleigh sack", 0.0 0.3 0.85, 0.36 0.29 0.4, flat, sack, 0.0) h:b_all k) c_at
+    (("sleigh present red", 0.2 -0.3 0.6, 0.3 0.26 0.3, 0.0 0.0 25.0, red, 0.0) h:b_ox k) c_at
+    (("sleigh present green", -0.18 -0.25 0.65, 0.28 0.26 0.4, 0.0 0.0 -15.0, green, 0.0) h:b_ox k) c_at
+    ("sleigh present blue", 0.24 -0.3 0.84, 0.22 0.2 0.18, 0.0 0.0 10.0, navy, 0.0) h:b_ox k)
+}
+
+## An elf: green tunic, gold-buckled belt, red and white stockings,
+## curled shoes, pointed ears and a pointed hat. 0.75 m.
+h:e_lfSide := { s k ->
+  n := h:w_hich s
+  hs := 0.09 0.15 0.21 0.27 0.33
+  ((("elf arm " c_at n, (3 3 r_eshape 0.15 0.0 0.7  0.21 -0.03 0.56  0.19 -0.11 0.47) h:m_irror s, 0.04, tunic) h:l_imb k) c_at
+  (("elf hand " c_at n, (s * 0.19) c_at -0.11 0.47, 0.035 0.035 0.035, flat, face, 0.0) h:b_all k) c_at
+  (("elf leg " c_at n, (3 3 r_eshape 0.07 0.0 0.42  0.08 -0.01 0.23  0.08 0.0 0.05) h:m_irror s, 0.04, red) h:l_imb k) c_at
+  (t:j_oin '{ j -> e_nclose ("elf stripe " c_at n c_at " " c_at f_ormat j, (s * 0.08) c_at -0.004 c_at j s_elect hs, (2 r_eshape 0.036 + 0.012 * ((j s_elect hs) - 0.06) / 0.3) c_at 0.028, flat, cream, 0.0) h:c_yl k } e_ach r_ange 5) c_at
+  (("elf shoe " c_at n, (3 3 r_eshape 0.08 0.04 0.03  0.08 -0.08 0.04  0.08 -0.13 0.1) h:m_irror s, 0.03, shoe) h:l_imb k) c_at
+  (("elf ear " c_at n, (s * 0.12) c_at 0.0 0.89, 0.035 0.004 0.13, 0.0 c_at (s * 70.0) c_at 0.0, face, 0.0) h:c_one k) c_at
+  (("elf cheek " c_at n, (s * 0.055) c_at -0.083 0.83, 0.022 0.022 0.022, flat, cheek, 0.0) h:b_all k) c_at
+  ("elf eye " c_at n, (s * 0.035) c_at -0.095 0.875, 0.014 0.014 0.014, flat, eye, 0.0) h:b_all k)
+}
+h:e_lf := { z ->
+  k := 0.75
+  ((bp:p_iece "elf") c_at
+    (("elf tunic", 0.0 0.0 0.56, 0.16 0.13 0.2, flat, tunic, 0.0) h:b_all k) c_at
+    (("elf skirt", 0.0 0.0 0.44, 0.17 0.14 0.12, flat, tunic, 0.0) h:c_one k) c_at
+    (("elf collar", 0.0 0.0 0.72, 0.12 0.03, flat, red, 0.0) h:r_ing k) c_at
+    (("elf belt", 0.0 0.0 0.4825, 0.152 0.122 0.045, flat, belt, 0.0) h:c_yl k) c_at
+    (("elf buckle", 0.0 -0.123 0.4825, 0.06 0.02 0.055, flat, gold, 0.0) h:b_ox k) c_at
+    (("elf head", 0.0 0.0 0.85, 0.1 0.1 0.11, flat, face, 0.0) h:b_all k) c_at
+    (("elf nose", 0.0 -0.105 0.84, 0.022 0.022 0.022, flat, face, 0.0) h:b_all k) c_at
+    (("elf hair", 0.0 0.015 0.88, 0.11 0.1 0.09, flat, hair, 0.0) h:b_all k) c_at
+    (("elf hat", 0.0 0.03 1.09, 0.11 0.008 0.34, -15.0 0.0 0.0, tunic, 0.0) h:c_one k) c_at
+    (("elf hat brim", 0.0 0.01 0.935, 0.105 0.022, flat, red, 0.0) h:r_ing k) c_at
+    (("elf bell", 0.0 0.12 1.25, 0.025 0.025 0.025, flat, gold, 0.0) h:b_all k) c_at
+    (1.0 h:e_lfSide k) c_at -1.0 h:e_lfSide k)
+}
+
+## A reindeer in harness: a brown body, a pale chest, slender legs with
+## dark hooves, antlers, a short tail and a red strap with gold bells.
+## 1.0 m at the antlers.
+h:l_eg := { i k ->
+  x := i s_elect 0.12 -0.12 0.12 -0.12
+  y := i s_elect 0.4 0.4 -0.32 -0.32
+  points := 3 3 r_eshape (x c_at y c_at 0.78) c_at (x c_at (y - 0.02) c_at 0.45) c_at x c_at (y + 0.02) c_at 0.1
+  (("reindeer leg " c_at f_ormat i, points, 0.045, fur) h:l_imb k) c_at ("reindeer hoof " c_at f_ormat i, x c_at (y + 0.02) c_at 0.04, 0.036 0.036 0.08, flat, hoof, 0.0) h:c_yl k
+}
+h:a_ntler := { s k ->
+  n := h:w_hich s
+  ((("reindeer antler " c_at n, (4 3 r_eshape 0.05 -0.62 1.42  0.16 -0.58 1.55  0.24 -0.5 1.72  0.26 -0.4 1.85) h:m_irror s, 0.018, bone) h:l_imb k) c_at
+  (("reindeer tine low " c_at n, (s * 0.16) c_at -0.58 1.56, (s * 0.12) c_at -0.7 1.68, 0.01, bone) h:r_od k) c_at
+  (("reindeer tine high " c_at n, (s * 0.23) c_at -0.52 1.7, (s * 0.18) c_at -0.6 1.83, 0.009, bone) h:r_od k) c_at
+  (("reindeer ear " c_at n, (s * 0.1) c_at -0.6 1.42, 0.04 0.01 0.09, 0.0 c_at (s * 70.0) c_at 0.0, fur, 0.0) h:c_one k) c_at
+  ("reindeer eye " c_at n, (s * 0.065) c_at -0.74 1.37, 0.016 0.016 0.016, flat, eye, 0.0) h:b_all k)
+}
+h:r_eindeer := { z ->
+  k := 0.55
+  as := -60.0 -30.0 0.0 30.0 60.0
+  bells := t:j_oin '{ i -> e_nclose ("reindeer bell " c_at f_ormat i, (0.15 * s_in (i s_elect as) * h:pi / 180.0) c_at (-0.47 - 0.085 * c_os (i s_elect as) * h:pi / 180.0) c_at 1.05 - 0.096 * c_os (i s_elect as) * h:pi / 180.0, 0.03 0.03 0.03, flat, gold, 0.0) h:b_all k } e_ach r_ange 5
+  ((bp:p_iece "reindeer") c_at
+    (("reindeer body", 0.0 0.02 0.89, 0.19 0.48 0.19, flat, fur, 0.0) h:b_all k) c_at
+    (("reindeer neck", 0.0 -0.38 0.95, 0.0 -0.56 1.26, 0.1, fur) h:r_od k) c_at
+    (("reindeer head", 0.0 -0.66 1.33, 0.1 0.14 0.1, flat, fur, 0.0) h:b_all k) c_at
+    (("reindeer muzzle", 0.0 -0.7 1.31, 0.0 -0.84 1.26, 0.065, fur) h:r_od k) c_at
+    (("reindeer nose", 0.0 -0.895 1.265, 0.035 0.035 0.035, flat, h:l_in 0.1 0.07 0.06, 0.0) h:b_all k) c_at
+    (("reindeer chest", 0.0 -0.45 0.9, 0.135 0.105 0.165, flat, pale, 0.0) h:b_all k) c_at
+    (("reindeer tail", 0.0 0.63 0.98, 0.05 0.01 0.1, -110.0 0.0 0.0, cream, 0.0) h:c_one k) c_at
+    (("reindeer strap", 0.0 -0.18 0.9, 0.205 0.022, 0.0 90.0 0.0, paint, 0.0) h:r_ing k) c_at
+    (("reindeer collar", 0.0 -0.47 1.05, 0.15 0.02, -40.0 0.0 0.0, paint, 0.0) h:r_ing k) c_at
+    bells c_at
+    (t:j_oin '{ i -> e_nclose i h:l_eg k } e_ach r_ange 4) c_at
+    (1.0 h:a_ntler k) c_at -1.0 h:a_ntler k)
+}
+
+## Santa: a round red suit trimmed with white, a black belt with a gold
+## buckle, a white beard, a floppy hat with a pompom, black boots and
+## mittens. 0.9 m.
+h:s_antaSide := { s k ->
+  n := h:w_hich s
+  ((("santa arm " c_at n, (3 3 r_eshape 0.3 0.0 1.36  0.42 -0.08 1.12  0.4 -0.25 1.0) h:m_irror s, 0.09, deep) h:l_imb k) c_at
+  (("santa leg " c_at n, (3 3 r_eshape 0.13 0.0 0.82  0.15 -0.02 0.45  0.15 0.0 0.2) h:m_irror s, 0.11, deep) h:l_imb k) c_at
+  (("santa cuff " c_at n, (s * 0.39) c_at -0.21 1.02, 0.095 0.035, 0.0 90.0 0.0, cream, 0.0) h:r_ing k) c_at
+  (("santa mitten " c_at n, (s * 0.4) c_at -0.29 0.98, 0.075 0.075 0.075, flat, black, 0.0) h:b_all k) c_at
+  (("santa boot top " c_at n, (s * 0.15) c_at 0.0 0.3, 0.105 0.04, flat, cream, 0.0) h:r_ing k) c_at
+  (("santa boot " c_at n, (s * 0.15) c_at 0.0 0.14, 0.1 0.1 0.24, flat, black, 0.0) h:c_yl k) c_at
+  (("santa toe " c_at n, (s * 0.15) c_at 0.03 0.07, (s * 0.15) c_at -0.16 0.07, 0.08, black) h:r_od k) c_at
+  (("santa eye " c_at n, (s * 0.05) c_at -0.135 1.7, 0.016 0.016 0.016, flat, eye, 0.0) h:b_all k) c_at
+  ("santa moustache " c_at n, (s * 0.045) c_at -0.155 1.61, 0.045 0.045 0.03, flat, cream, 0.0) h:b_all k)
+}
+h:s_anta := { z ->
+  k := 0.5
+  ((bp:p_iece "santa") c_at
+    (("santa suit", 0.0 -0.03 1.02, 0.42 0.36 0.42, flat, deep, 0.0) h:b_all k) c_at
+    (("santa chest", 0.0 0.0 1.36, 0.32 0.26 0.16, flat, deep, 0.0) h:b_all k) c_at
+    (("santa hem", 0.0 -0.03 0.74, 0.33 0.045, flat, cream, 0.0) h:r_ing k) c_at
+    (("santa belt", 0.0 -0.03 0.965, 0.43 0.365 0.09, flat, black, 0.0) h:c_yl k) c_at
+    (("santa buckle", 0.0 -0.4 0.965, 0.15 0.04 0.12, flat, gold, 0.0) h:b_ox k) c_at
+    (("santa head", 0.0 -0.01 1.66, 0.14 0.14 0.16, flat, face, 0.0) h:b_all k) c_at
+    (("santa nose", 0.0 -0.155 1.64, 0.035 0.035 0.035, flat, face, 0.0) h:b_all k) c_at
+    (("santa beard", 0.0 -0.08 1.5, 0.16 0.11 0.18, flat, cream, 0.0) h:b_all k) c_at
+    (("santa hat", 0.06 0.01 1.94, 0.16 0.02 0.4, 0.0 35.0 0.0, deep, 0.0) h:c_one k) c_at
+    (("santa hat trim", 0.0 0.0 1.78, 0.155 0.04, flat, cream, 0.0) h:r_ing k) c_at
+    (("santa pompom", 0.25 0.01 1.98, 0.06 0.06 0.06, flat, cream, 0.0) h:b_all k) c_at
+    (1.0 h:s_antaSide k) c_at -1.0 h:s_antaSide k)
+}
+
+## Santa's village: a workshop and two cottages with snowy roofs and
+## chimneys, lit windows, snowy pines, a striped pole with a gold ball
+## and lamp posts. 2.5 m across. A roof is a low four-sided cone.
+h:c_ottage := { (name, x, y, w, d, h, r, color) k ->
+  (((name c_at " walls", x c_at y c_at h / 2.0, w c_at d c_at h, flat, color, 0.0) h:b_ox k) c_at
+  ((name c_at " roof", x c_at y c_at h, (w + 0.5) c_at (d + 0.4) c_at r, flat, snow, 0.0) h:r_oof k) c_at
+  ((name c_at " chimney", (x + w * 0.25) c_at y c_at h + r * 0.6, 0.4 0.4 c_at r, flat, brick, 0.0) h:b_ox k) c_at
+  ((name c_at " door", x c_at (y - d / 2.0) c_at 0.6, 0.7 0.1 1.2, flat, door, 0.0) h:b_ox k) c_at
+  (name c_at " window", (x - w * 0.28) c_at (y - d / 2.0) c_at h * 0.55, 0.5 0.08 0.5, flat, lamp, 1.5) h:b_ox k)
+}
+## A roof: a pyramid on the walls, closed underneath, size its width,
+## depth and height; at is the middle of its base.
+h:r_oof := { (name, at, size, turn, rgb, emit) k ->
+  w := 0.5 * k * f_irst size
+  d := 0.5 * k * 2 s_elect size
+  v := 5 3 r_eshape (0.0 - w) c_at (0.0 - d) c_at 0.0 c_at w c_at (0.0 - d) c_at 0.0 c_at w c_at d c_at 0.0 c_at (0.0 - w) c_at d c_at 0.0 c_at 0.0 c_at 0.0 c_at k * 3 s_elect size
+  f := 6 3 r_eshape 0 1 4  1 2 4  2 3 4  3 0 4  0 3 2  0 2 1
+  (name, k * at, v, f, turn, rgb, emit) bp:m_esh 0
+}
+h:p_ine := { i k ->
+  x := i s_elect -1.8 2.2 -5.2 5.6
+  y := i s_elect -2.4 -2.8 2.6 2.0
+  s := i s_elect 1.0 0.8 1.2 1.1
+  tiers := t:j_oin '{ j -> e_nclose ("village pine " c_at (f_ormat i) c_at " " c_at f_ormat j, x c_at y c_at s * 0.9 + 0.55 * f_loat j - 1, (s * 0.9 - 0.2 * f_loat j - 1) c_at 0.0 c_at s * 1.1, flat, pine, 0.0) h:c_one k } e_ach r_ange 3
+  tiers c_at (("village pine snow " c_at f_ormat i, x c_at y c_at s * 2.21, (s * 0.32) c_at 0.0 c_at s * 0.42, flat, snow, 0.0) h:c_one k) c_at ("village pine trunk " c_at f_ormat i, x c_at y c_at 0.1, 0.12 0.12 0.6, flat, bark, 0.0) h:c_yl k
+}
+h:l_amp := { i k ->
+  x := i s_elect -2.4 2.4
+  (("village lamp post " c_at f_ormat i, x c_at -0.4 0.8, 0.05 0.05 2.0, flat, iron, 0.0) h:c_yl k) c_at ("village lamp " c_at f_ormat i, x c_at -0.4 1.95, 0.16 0.16 0.16, flat, lamp, 4.0) h:b_all k
+}
+h:s_antasVillage := { z ->
+  k := 0.25
+  bands := t:j_oin '{ i -> e_nclose ("village pole band " c_at f_ormat i, 0.0 -1.8 c_at -0.15 + 0.3 * f_loat i, 0.12 0.12 0.3, flat, (1 + i m_od 2) s_elect 2 3 r_eshape candy c_at cream, 0.0) h:c_yl k } e_ach r_ange 10
+  ((bp:p_iece "santas-village") c_at
+    (("village workshop", 0.0, 1.5, 4.2, 3.0, 2.3, 1.6, wall) h:c_ottage k) c_at
+    (("village cottage west", -3.6, -0.6, 2.2, 2.6, 1.5, 1.2, moss) h:c_ottage k) c_at
+    (("village cottage east", 3.6, -0.4, 2.4, 2.2, 1.6, 1.2, wall) h:c_ottage k) c_at
+    (t:j_oin '{ i -> e_nclose i h:p_ine k } e_ach r_ange 4) c_at
+    bands c_at
+    (("village pole ball", 0.0 -1.8 3.2, 0.22 0.22 0.22, flat, gold, 0.0) h:b_all k) c_at
+    t:j_oin '{ i -> e_nclose i h:l_amp k } e_ach r_ange 2)
+}
+
+# :: Box Char
+## The holiday pieces, by name (each a model of its own file,
+## models/NAME.glb).
+l:list := "snowman" "christmas-tree" "candy-cane" "snowflake" "sleigh" "elf" "reindeer" "santa" "santas-village"
+## A piece's description, by name.
+l:m_odel := { name ->
+  name m_atch "snowman" ? h:s_nowman 0
+  name m_atch "christmas-tree" ? h:c_hristmasTree 0
+  name m_atch "candy-cane" ? h:c_andyCane 0
+  name m_atch "snowflake" ? h:s_nowflake 0
+  name m_atch "sleigh" ? h:s_leigh 0
+  name m_atch "elf" ? h:e_lf 0
+  name m_atch "reindeer" ? h:r_eindeer 0
+  name m_atch "santa" ? h:s_anta 0
+  h:s_antasVillage 0
+}
