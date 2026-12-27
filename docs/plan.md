@@ -3069,9 +3069,44 @@ What it taught: ask the sibling early and build this side first (the
 asks landed faster than the steps that wanted them); look at every
 page before publishing; never chain a publish behind a pipe.
 
+Since, the carried work as built (checked 2026-12-26):
+
+- Particles: built in Saga 3 and the lane, not as a step of their
+  own: `particles(...)` lines from `lib/View.xtl` (snow, smoke, fire,
+  dust), a burst where a shot lands (a model beginning with `*`:
+  dust for an arrow, fire, a splash for ice; `games/defense`), chimney
+  smoke (`lib/Village.xtl`), the camp's fires and smoke
+  (`lib/Camp.xtl`). No arrow is drawn in flight (unverified beyond
+  `games/defense/README.md`).
+- Figures: the walker, the towers and the enemies have clips (idle,
+  walk, fire, hit) keyed on grouped rigid parts in `assets/Castle.xtl`,
+  made through Blender; no armature or skinned rig is used. No crows,
+  no ambling horse and cart (the cart is a still piece).
+- Cloth: the kingdoms' banners (`banner-lowlands`, `banner-coast`,
+  D62, D70) have an idle clip in which the cloth sways, keyed, not
+  simulated; tents are still pieces.
+- The river past the edge: done (D99, lane step 085). The wall past
+  the edge: the hill fort's wall carried round its town (D101, lane
+  step 087); elsewhere the wall still ends at the map's edge
+  (unverified for every map).
+- The winter camp as a world: done, a free roam on foot (D44,
+  `world/camp.toml`); the town as a world: the city walked on foot
+  (D35, D83, `world/city.toml`) and the village behind the wall
+  (`lib/Village.xtl`).
+- `docs/games.md`: not written. Sending unchanging lines once: not
+  built (open in Saga 3's polish step, 020).
+
 The steps as planned (the first six, and the seventh in part, were
 done):
 
+As recorded in the archive (`.agentrail-archive/the-look-*`), the
+steps actually done were look-targets, terrain, materials, light,
+page-chrome (not in this table), look-on (with water that flows: the
+table's step 5 in part; reflections and foam unverified) and
+world-view (the table's step 9 in part: the camera that walks and the
+mode roam; the small world from a seed was not built then). The
+table's particles, cloth, figures and look-docs, and a game-designs
+step, were left pending when the saga closed.
 
 The user, 2026-11-16: "go on to step 9, then start The look". Goal
 (see The look, and A showcase): the scene there is stops looking like
@@ -3102,6 +3137,21 @@ goldens, the flat picture's version).
 
 ## Saga 3 -- defend-the-bridge (Castle Defense, first playable)  [ACTIVE, at step 17; the maintenance lane beside it]
 
+As built (checked 2026-12-26; `agentrail status`): of the six planned
+steps, 1 to 3 are done (saga steps 001, 002, 004) and 4 to 6 are not
+begun (019 balance, 020 polish, 021 docs); step 017, both sides for
+the other games, is the open one. Inserted at the user's asking and
+done: snow (003), the castle map (005), saves (006), the village
+(007), the defender's camera (008), the city maze (009), the front
+door (010), the character (011), home and sides (012), the level
+maps (013), the menu bar (014), difficulty and effects (015), the
+attacker's side (016, D20), the war chest (018), music (022, 026,
+D21), sound controls (023), the approach from the tower (024), the
+debug panel (025, D23), the bridge troll (027, 029, D24) and
+housekeeping (028). Since 2026-11-27 most work has gone to the
+maintenance lane (D25), which has done some of what steps 4 and 5
+planned (below).
+
 | #  | Step slug       | Delivers |
 | -- | --------------- | -------- |
 | 1  | defense-rules   | `games/defense`: the mode `defense` (`Defending.xtl`) on the shared libraries: enemies walk the battlefield's road in waves, towers built on grass shoot the enemy furthest along in range (towers against enemies as one table), damage, armor, splash and slow, gold and lives, won and lost; towers, enemies and waves as data; scripted goldens (a level won, a level lost) |
@@ -3111,6 +3161,31 @@ goldens, the flat picture's version).
 | 5  | defense-polish  | what playing it shows is missing: upgrades or selling, a wave preview, sound if the audio extension allows, the river and wall past the edge |
 | 6  | defense-docs    | README, architecture, `docs/games.md` begun with this game as built, the retrospective |
 
+As built, step by step:
+
+- 1 [DONE] `games/defense/Defending.xtl`, `defend.toml`, `defense.xtl`
+  with goldens won and lost; more levels since (`level-1.toml`, the
+  storm `level-3.toml` with a branching road, D32; `hill-fort.toml`)
+  and the attacker's mode (`Attacking.xtl`, `attack-1.toml`,
+  `attack-2.toml`, D20, D48) and the AI's plan (`Opponent.xtl`, D74).
+- 2 [DONE] playable in the page, built by click; the caption on lines
+  of its own since (D95); the board seen from above or turned (D85).
+- 3 [DONE] the towers and enemies made through Blender with clips
+  (keyed grouped parts, no armatures); bursts where shots land, not
+  arrows in flight. The still pieces are made by Sculta since D103;
+  all pieces by Bob is planned (D104, D105).
+- 4 [NOT BEGUN as a step] No program yet plays many seeded games of
+  a level and tunes its waves. Related, in the lane: the headless
+  checks that judge (`tests/invariants`, `tests/bots`, D58), the
+  attack's measures and economy (D48, `games/defense/attack-check.xtl`),
+  difficulty (D60), a pass bought for an unbeatable level (D79).
+- 5 [PARTLY BUILT, in the lane] the river past the edge (D99) and the
+  hill fort's wall round its town (D101) are done; upgrading or
+  selling, a wave preview and smaller pictures (unchanging lines sent
+  once) are not built; the towers' shots are still silent (F49 left
+  open on the sound ask, lane step 071; the page plays only music).
+- 6 [NOT BEGUN] `games/defense/README.md` exists and is kept current;
+  `docs/games.md` is not written.
 
 Goal: the research's first milestone, playable in the browser and at
 the command line: one map, one road, three tower types (archer, fire,
@@ -3124,9 +3199,24 @@ described in `assets/` with idle, fire, walk and hit clips; the
 toolbar and wave display; many seeded games run headless to balance;
 the level in the live demo; docs and retrospective.
 
-## Saga 3b -- a-year (the campaign as a year and a hero's journey, D26)
+## Saga 3b -- a-year (the campaign as a year and a hero's journey, D26)  [NOT BEGUN; its cast begun in the lane, D31]
 
 Planned with the user 2026-11-27; its steps are written when it starts.
+
+As built (checked 2026-12-26): no calendar, season machinery, Fall
+battle, setbacks deck or journey arc exists in the code. Built ahead
+of it in the maintenance lane: characters who talk (D24, D31, D68),
+Grubb the threshold's guardian on the long bridge (D28, D43), a
+prankster in the gate maze and a sarcastic guard at a camp (lane
+steps 022, 023), the kingdoms' "why we fight" talks as data (D69,
+`games/castle/talks.toml`), the market's merchant (D63); the city's
+merchant and the dungeon's hint-giver are pending (lane steps 024,
+025, stranded behind the cursor). The bridges already carry seasons'
+names (summer, snow) and the storm has its weather and lightning
+(lane step 065; lightning at will in the fields, D82). Lane step 003
+(the storm bridge's visibility) is reserved for this saga. The
+holiday flags (`world/holidays.toml`, D106, D107) are by flag, not by
+a calendar.
 
 1. The calendar: the world's day and season, moved by every place
    played; shown on the map and the home screen; goldens of a year.
@@ -3150,7 +3240,11 @@ Planned with the user 2026-11-27; its steps are written when it starts.
 7. Balance the year (it can be finished; setbacks hurt but do not
    trap), the README and the retrospective.
 
-## Saga 4 -- rune-keep (first puzzles)
+## Saga 4 -- rune-keep (first puzzles)  [NOT BEGUN]
+
+Not begun. Rune Keep is on the realm's map as a placeholder venue
+(`games/castle/castle.toml`, `venue.rune-keep`, kind `placeholder`,
+`games/castle/Sketch.xtl`); no network, puzzle data or solver exists.
 
 Goal: a handful of puzzles in the inner keep: activate colored runes
 in the right order and route magical energy between towers, gates and
@@ -3164,7 +3258,25 @@ conduits, portals, glowing); ten puzzles of rising difficulty; docs
 and retrospective. The mode protocol is revised here if a game
 without a clock strains it.
 
-## Saga 5 -- campaign-shell (the combined game, first version)
+## Saga 5 -- campaign-shell (the combined game, first version)  [PARTLY BUILT, differently: games/castle]
+
+As built (checked 2026-12-26): the combined game came first, as
+`games/castle` (Saga 3's castle-map step and after), not as this
+saga. Built: the world state carried between places (`lib/World.xtl`,
+`games/castle/play.xtl`); venues as data with what opens them
+(`castle.toml`, `Venues.xtl`, `Unlock.xtl`); the realm's map
+(`Atlas.xtl`, `world/realm.toml`) and the level maps as graphs that
+grow (`Roads.xtl`, `levels.toml`, D40, D86); quests and achievements
+(`Deeds.xtl`, `Ledger.xtl`, D41, D55); game slots, profiles and the
+two kingdoms (`Front.xtl`, `Slots.xtl`, `Kingdoms.xtl`, D62, D66) and
+the war between them (`War.xtl`, `Rally.xtl`, `Scoreboard.xtl`, D73,
+D74); saves in the browser's storage. Differs from the plan: at the
+command line nothing is kept (no save file); `world/zones.toml` lists
+the five zones and six places more, but only the battlefield of the
+five has a map; there is no Rune Keep, so no puzzle powers a level's
+towers; a mini-game launched from inside a level is not built (the
+nearest is a talk opened from a walk, D31); no `campaign/` directory
+exists.
 
 Goal: one game containing the first two. A world map of the five
 zones; a short campaign in which a Rune Keep puzzle powers the towers
@@ -3178,7 +3290,12 @@ map screen, the castle seen whole; a mini-game entry (a small
 scenario launched from inside a level); the first campaign; docs and
 retrospective.
 
-## Saga 6 -- castle-defense-2 (the distinctive mechanic)
+## Saga 6 -- castle-defense-2 (the distinctive mechanic)  [NOT BEGUN]
+
+Not begun: walls have no hit points, nothing is repaired, there are
+no siege engines or flying units. Related and built otherwise: roads
+that branch (D32) and the attacker's choice at a fork (D81), more
+levels (the storm, the hill fort, D80, D101).
 
 Enemies destroy walls and open new invasion routes: wall cells with
 hit points, the road found again by the flood whenever a wall falls,
@@ -3186,21 +3303,33 @@ repair between waves, siege engines and dragons (flying units that
 ignore walls), the outer walls and courtyard zones, more levels in
 the campaign.
 
-## Saga 7 -- castle-world (the castle from a seed)
+## Saga 7 -- castle-world (the castle from a seed)  [NOT BEGUN; parts built elsewhere]
+
+Not begun as a saga. From seeds already: the village behind the wall
+(`lib/Village.xtl`) and a city for each game (D83), the besiegers'
+camp (`lib/Camp.xtl`), the rising towers of the winter camp (D44).
+The two kingdoms' castles are map files, not seeded (D70,
+`world/castle-lowlands.toml`, `world/castle-coast.toml`); the coast
+castle on its crags is pending (D92, lane step 095). No camera rides
+or flies between levels.
 
 The whole castle and its surroundings worked out as arrays from a
 seed, as the neon city is: terrain, cliffs, walls, towers and
 dressing; the authored maps set into it; the camera riding and flying
 over it between levels.
 
-## Saga 8 -- dragonfire-tactics
+## Saga 8 -- dragonfire-tactics  [NOT BEGUN]
+
+Not begun; a placeholder venue (`venue.tactics`) on the map.
 
 Turn-based squads on the grid: turns and action points, heroes,
 mages, archers and dragons, elemental terrain as cellular rules (fire
 spreads, ice blocks movement, lightning chains, wind bends
 projectiles), an opponent, tactics levels in the campaign.
 
-## Saga 9 -- siege-automata
+## Saga 9 -- siege-automata  [NOT BEGUN]
+
+Not begun; a placeholder venue (`venue.automata`) on the map.
 
 Programmable defenses in three control modes: manual, rule-based
 (conditions and actions chosen in the interface, kept as tables) and
@@ -3209,31 +3338,50 @@ the table of creeps in reach). Programs are world state, so a defense
 programmed here is the one a Castle Defense level runs. Challenge
 levels scored against identical seeded waves.
 
-## Saga 10 -- siege-engineer
+## Saga 10 -- siege-engineer  [NOT BEGUN]
+
+Not begun; a placeholder venue (`venue.engineer`) on the map.
 
 Catapults, trebuchets and ballistae: ballistics for every shot at
 once (angle, counterweight, projectile type), structures with
 supports, damage and collapse, limited-ammunition puzzles, and siege
 engines in the other modes using the same rules.
 
-## Saga 11 -- shattered-kingdom
+## Saga 11 -- shattered-kingdom  [NOT BEGUN]
+
+Not begun. Walking on foot is built for other places (`games/walk`:
+the battlefield, the camp, the city, the crossing, the fields; seen
+through your eyes, D45) and the second maze is a raycaster
+(`Passage.xtl`); there are no tunnels, digging, artifacts or portals,
+and no world before and after the siege.
 
 The castle walked in the first person: all five zones, tunnels and
 secrets, artifacts and portals, digging, and the same world before,
 during and after the siege, the zones as the earlier games left them.
 
-## Saga 12 -- siege-commander
+## Saga 12 -- siege-commander  [NOT BEGUN]
+
+Not begun; a placeholder venue (`venue.commander`) on the map. Built
+otherwise: both sides of a siege (D20) and an AI that plans the other
+side (D74), turn by turn over the kingdoms' places, not in real time.
 
 Real-time strategy, attacker or defender: selection and orders,
 groups and formations, elevation affecting sight, range and movement,
 capturing bridges, breaching walls, opponents for both sides.
 
-## Saga 13 -- desktop: three builds by the machine (D93)
+## Saga 13 -- desktop: three builds by the machine (D93)  [NOT BEGUN]
+
+Not begun (checked 2026-12-26): no `detail.toml`, no
+`GRAPHICS_COMMIT`, no `desktop/`. The design is written
+(`docs/desktop.md`) and its asks filed, all open
+(`docs/xetal-graphics-asks.md`). The lane's step 088 is done
+(2026-12-17), but the lane went on (steps 089 to 097), so the saga
+has not started.
 
 Revised 2026-12-12 (D93; the design is `docs/desktop.md`): the web
 build made light, the Tauri build as the fallback, and a native build
-on X_eTaL-graphics as the full game. It runs after the maintenance
-lane's step 088. Steps, each TDD with the gate:
+on X_eTaL-graphics as the full game. It was to run after the
+maintenance lane's step 088. Steps, each TDD with the gate:
 
 1. measure: the frame and tick times now (Chrome, Safari, the web
    views; X_eTaL natively at the command line for each mode), the
@@ -3272,18 +3420,17 @@ lane's step 088. Steps, each TDD with the gate:
     the preview against the full game as the user decides.
 13. retro: the frame times of each build on each system, the asks'
     state, the retrospective.
-
-## The look (asked for by the user, 2026-11-16; proposed as the next saga)
+## The look (asked for by the user, 2026-11-16; run as Saga 2, closed early)  [PARTLY BUILT]
 
 The user, of the first live demo: "when will the quality of the game
 be improved? better graphics? less sims-like, more realistic, better
 textures, particle systems". Nothing in the sagas below does that:
 they build games on the look Saga 1 ends with, which is the sibling
 repositories' (flat colors, boxes, no light to speak of). The honest
-answer is a saga of its own, and the proposal is to run it next,
-before Saga 3, on the one scene there is (the bridge and the walk), so
-every game after it is built on the better look and not repainted
-later. What it would hold, each a step with its own measure:
+answer is a saga of its own, and the proposal (2026-11-16) was to run
+it next, before Saga 3, on the one scene there is (the bridge and the
+walk), so every game after it is built on the better look and not
+repainted later. What it would hold, each a step with its own measure:
 
 - **Art direction first.** The reference picture (D18), or a few
   pictures of the look wanted, and one sentence of it. Without it
@@ -3314,10 +3461,49 @@ Most of this is the player's (X_eTaL-extensions' board player: asks,
 bevels, textures, baking, rigs), with the scene vocabulary growing in
 `lib/View`; the rules do not change, and the flat picture stays. The
 measures: the frame rate on a middling laptop, the site's size, and a
-capture the user compares with the reference. Open: whether it runs
-next, and how far "realistic" goes (Open questions).
+capture the user compares with the reference. Open: how far
+"realistic" goes (Open questions); whether it ran next was settled by
+running it as Saga 2, closed early on 2026-11-16 ("start Castle
+Defense now, do the look work as needed").
 
-## A showcase: worlds to walk and fly (the user, 2026-11-16)
+As built (see Saga 2, D13, D46, D47, D85, D99, D103 to D105):
+
+- Art direction: `docs/look.md` (the targets, test scenes, budgets
+  and calls). The references are the user's paintings in
+  `docs/images/` (`block-bridge-far.jpg` and the other `block-*`
+  pictures, shown on the places' cards); `castle-siege.png` (D18) is
+  still not in the repository.
+- Ground: `lib/Terrain.xtl` (the map's heights as one `terrain` mesh,
+  the road worn to dirt, a band of ground round the map, ground to the
+  horizon); walls, gate and bridge drawn from their models.
+- Materials: five textures described in `assets/Castle.xtl` and baked
+  by Blender (`assets/skins.py`) into the wall, gate and bridge; since
+  D103 the still pieces are Sculta's (`assets/pieces-sculta/`), their
+  textures laid on in the player by material name; Bob made the
+  holiday pieces (D104, D106) and is to make every piece (D105).
+  Piece sizes are checked by `scripts/check-assets.py` (256 KB, D13;
+  512 KB and 4 MB together for Sculta's, D103).
+- Light: `lib/Sky` (sun, sky light and haze from a scenario's hour,
+  shadows drawn by the player); dark places lifted (D46) and a higher
+  contrast setting (D47).
+- Water: the river as a surface that flows and foams, running on past
+  the board under the bridges (D99).
+- Particles: `lib/View` writes `particles` calls: chimney smoke in the
+  town (`lib/Village.xtl`), fire and smoke at the camp's fires
+  (`lib/Camp.xtl`), bursts where shots land (`*fire`, `*smoke`,
+  `*dust`, `*splash`, `*embers`). Falling snow is written but not
+  drawn (an open ask, `docs/xetal-extensions-asks.md`). No arrows'
+  trails.
+- Figures: the walker and the creeps are Blender pieces with clips
+  (idle, walk, hit; `assets/pieces/manifest.toml`); whether they have
+  the proportions and weight asked for is unverified. No horse, cart
+  that moves, or crows.
+- Camera: the eye on foot (W A S D and the mouse) and the board seen
+  from high above or turned (V, O; D85).
+- Measures: the frame rate is still not measured on real hardware
+  (`docs/look.md`); the site's size is budgeted there.
+
+## A showcase: worlds to walk and fly (the user, 2026-11-16)  [PARTLY BUILT]
 
 The user: the game is a showcase. It needs aspects, modes, games
 within games, side quests and mini-games, and some of them are to be
@@ -3376,7 +3562,28 @@ level; then the winter approach and the town as worlds of their own,
 before the larger games. The Shattered Kingdom (game 6) becomes the
 sum of these worlds, not a late start from nothing.
 
-## Inside the castle: the maze and the dungeon (the user, 2026-11-16)
+As built (see D33 to D35, D44, D80, D83, D94): the order was kept
+(The look in part, Castle Defense, then the walks). The worlds are
+walked, not flown, on the board's player with an eye (`games/walk`:
+`Roaming.xtl`, `roam.toml`, the mode `roam`), each a mode with an
+outcome:
+
+- The siege in winter is the winter camp (`games/walk/camp.toml`,
+  `lib/Camp.xtl`): snow on the ground and in the sky, tents and fires
+  with smoke, towers rising as you roam (D44). No footprints, no
+  endless snow field, nothing from snowflow_demo-fork.
+- The town from a seed is `lib/Village.xtl` (houses, halls, a row of
+  market stalls, watch towers and the keep along winding streets, from
+  a seed), walked as the city (`games/walk/city.toml`, D35), a new
+  city each game (D83), with finds (D94); the hill fort has its own
+  town (D80). No shanty town. The venue "The town" on the castle's
+  map is still a placeholder (`games/castle/castle.toml`).
+- Life: chimney and camp smoke, the kingdoms' banners swaying (their
+  `idle` clip, D70). Tent flaps, carts that amble and crows are not
+  built.
+- The Shattered Kingdom is not begun.
+
+## Inside the castle: the maze and the dungeon (the user, 2026-11-16)  [PARTLY BUILT; the maze as the campaign's map SUPERSEDED by D40]
 
 The user wants two games of X_eTaL-games reused and made the castle's:
 its Maze (a maze seen from inside, `games/maze`, `Walls.xtl`, with a
@@ -3436,7 +3643,37 @@ dungeon), then the dungeon, then the other games as exits are added.
 That makes the castle one place to walk into as soon as there are two
 games, which is what the user asked the showcase to be.
 
-## Weather, and the bridge between games (the user, 2026-11-17)
+As built (2026-11-17, commit 4d1cd9a; see D36 to D38, D52 to D54,
+D77, D78, D79, D84, D87, D88): the three are modes in `games/castle`
+wrapping X_eTaL-games' libraries used as they are at the pin: the
+gate maze (`Warren.xtl`, Walls, `maze.toml`), the dungeon
+(`Depths.xtl`, Crawl, `dungeon.toml`) and the second maze
+(`Passage.xtl`, Rays, `raycaster.toml`). What differs:
+
+- They are not the campaign's map: the campaign is the castle's map
+  and each side's level map (`Roads.xtl`, `levels.toml`, D40), on
+  which the gate maze, the dungeon and the second maze are levels
+  joined to the others. A maze has one way out (D36), an outcome; its
+  exits are not doors into other modes.
+- Each draws its own picture (`vw:d_rawn`, flat), not a 3D scene
+  through the eye; the second maze has the castle's stone and a
+  chaser (D38, D87).
+- Treasure: the dungeon's gold comes out with you, and its gear and
+  tokens are spent in the next siege (D37, D78); the gate maze's dead
+  ends hold finds (`maze.toml`, D84) and the market's gear is used in
+  the second maze (D88). The monsters are X_eTaL-games' (rats,
+  goblins), not guards' ghosts.
+- The portcullis and the stair are words on the venues' cards
+  (`castle.toml`), not scenes. The dungeon's card shows its painting
+  (`undercroft.toml`, `block-damp-torches.jpg`).
+- No ask of X_eTaL-games was needed so far: `docs/xetal-games-asks.md`
+  was never started (asks of X_eTaL-games' `lib/` go in
+  `docs/xetal-libraries-asks.md`). The three take their chance from
+  the program's seed, not `lib/Rng`, and their generated levels are
+  not proven completable by a golden here (rule 9; owed, unverified
+  whether `tests/invariants` now covers it).
+
+## Weather, and the bridge between games (the user, 2026-11-17)  [PARTLY BUILT: snow and lightning; rain, cloud and fog not begun]
 
 **Weather.** The user: "consider adding weather effects, like snow
 first, lightning later, rain, clouds, fog". It is the sky's idea
@@ -3449,6 +3686,17 @@ the same). Order: snow (which the siege in winter needs), then rain,
 cloud and fog, then lightning. Weather that is only seen first;
 weather that changes a game's rules (snow slows, rain puts out fire,
 fog shortens a tower's reach) is a rule of that game, added after.
+
+As built: snow (2026-11-17, commit 3b4f109): a scenario says
+`weather = ["snow 0.8"]`; `lib/Sky` gives the snowing sky, the ground
+takes snow's texture, and the falling flakes are written as
+`particles('snow')`, which the player does not draw yet (an open ask,
+`docs/xetal-extensions-asks.md`). Used by the snow bridge
+(`games/defense/defend.toml`), the snow siege (`attack-2.toml`), the
+winter camp and the battlefield on foot. Rain, cloud and fog as
+weather are not begun: the storm bridge (`level-3.toml`) is dusk and
+dry (F57 found it never had weather; F9 is kept for the year saga's
+showers, D26). No weather changes a rule.
 
 **Lightning** came first where it was needed (F2, maintenance step
 002: the fields at dusk were too dark; the user's answer, lightning
@@ -3465,7 +3713,9 @@ flash as a `!` model: its light's calls written after the stage's
 (the player counts the later line, and the stage's comes back when
 the flash's line goes), and a cold white wash over the flat picture.
 No thunder yet: the page's music player plays only the music's
-phrases and bridges, not a one-shot sound.
+phrases and bridges, not a one-shot sound. Since D82 lightning can
+also be called with L (`summon`), with a lantern, in the fields
+(`games/walk/fields.toml`); no other scenario has lightning.
 
 **The bridge.** The user's picture, `block-bridge-far.jpg`: a long
 mossy bridge of stone blocks over a chasm of waterfalls under a storm,
@@ -3481,7 +3731,16 @@ bridge like this, not a plank over a stream. The picture is the user's to publis
 `docs/images/block-bridge-far.jpg`: the art reference (D18) until the
 first one named there is added.
 
-## Levels, three walkers' views, and landmarks (the user, 2026-11-17)
+As built (2026-11-17, commit 70ceb4c; D100): the long bridge is a
+walk (`games/walk/crossing.toml`, the venue "The long bridge", won at
+the gate), with the bridge painting on its card before it
+(`games/castle/Overture.xtl`); every place whose scenario names a
+painting has such a card. The walk has no mist or lightning
+(unverified whether it crosses a chasm in its map). A scene between
+games showing what was won is not built: a game ends back on the
+map. Defend the Bridge is still fought over a river.
+
+## Levels, three walkers' views, and landmarks (the user, 2026-11-17)  [PARTLY BUILT: levels and the three games; landmarks not begun]
 
 **Castle Defense needs levels**: "some with grass, some with snow,
 some with violent thunderstorms". A level is a scenario (data): its
@@ -3493,16 +3752,32 @@ the weather each needs: grass (done), snow (done but for the flakes),
 then rain and a storm with lightning (not done: a darker sky, rain as
 particles, a flash and a clap timed from the seed).
 
+As built (see D40, D46, D48, D80, D101): the levels are venues of
+`games/castle/castle.toml` on each side's level map
+(`games/castle/levels.toml`, D40), not a list the program walks in
+order: Defend the Bridge in summer (`games/defense/level-1.toml`), in
+snow (`defend.toml`) and in the storm (`level-3.toml`: dusk, lifted
+by D46, no rain or lightning), the hill fort on a map of its own
+(`hill-fort.toml`, D80, D101), and the attacker's sieges in summer
+and snow (`attack-1.toml`, `attack-2.toml`, D48). The gold kept is
+carried in the world (`resource.gold`, added to a level's start in
+`games/defense/Defending.xtl`). Rain and the storm's lightning are
+still not done; the flakes still do not fall (see Weather).
+
 **The bridge art** is not in the game yet (the user asked where it is
 used): it is the reference picture in `docs/images/`. Its first use
 is the scene between two levels or two games (what was won, where you
-go next); see Weather, and the bridge between games.
+go next); see Weather, and the bridge between games. (Since
+2026-11-17 it is on the long bridge's card; the scene between games
+is not built.)
 
 **Three games of X_eTaL-games are to be reused**, not two: the Dungeon
 (top-down), the Maze (stepped, a drawn view from inside) and the
 Raycaster (smooth, walls cast as columns). "The two mazes look
 different (and should remain distinct)": each keeps its own way of
-seeing, and each is a mode in the series of connected games.
+seeing, and each is a mode in the series of connected games. Done:
+the gate maze, the dungeon and the second maze (see Inside the
+castle), each drawn as its original is.
 
 **Landmarks in both mazes**, so that a place can be known again:
 torches of different kinds and states on some walls (bright, dim,
@@ -3514,14 +3789,29 @@ on the mini map only once seen, and can matter to play later (a torch
 lit or put out is a state; a dark section is harder; a painting can
 be a clue). In X_eTaL-games' libraries a wall is a wall: landmarks are
 an ask of that repository (a wall's decoration as data its views
-draw), and the castle's modes supply the decorations.
+draw), and the castle's modes supply the decorations. Not begun: no
+maze has landmarks and the ask was not written (the gate maze's card
+names torches, paintings and cobwebs, `castle.toml`, but none is
+drawn; it has a glow near the way out, D36, and finds, D84).
 
 Order, proposed: Castle Defense's levels next (they need only what
 exists, plus rain and lightning); then the series: the gate, the
 first maze with its landmarks, the stair down to the dungeon, the
-second maze beyond it; the bridge scene between each.
+second maze beyond it; the bridge scene between each. As it went:
+the levels and the three games were built (the storm without rain or
+lightning), joined on the level maps; the gate, the stair, the
+landmarks and the bridge scene between them were not.
+## The castle as one game: venues, a map, and what is made from a seed (the user, 2026-11-17)  [PARTLY BUILT]
 
-## The castle as one game: venues, a map, and what is made from a seed (the user, 2026-11-17)
+State (checked 2026-12-26 against the code and the sagas' records):
+the framework, the places taken and walked, the idle games, the menus
+and the approach are built (`games/castle`, `games/walk`,
+`games/defense`); each item below says its state. Not begun: the ways
+between the games as doors in the world, both sides of the mazes, the
+dungeon and the city (Saga 3 step 17; the lane's step 097), the
+treasury's upgrades, golden coin and prestige, Rune Keep and the four
+new games (placeholders still), and the castle's levels made from one
+seed (Saga 7).
 
 The user: "maybe we need schematic placeholders for a more well
 connected game that has clear ways to navigate from sub-game to
@@ -3556,6 +3846,16 @@ The framework (`games/castle`, Saga 3's castle-map step):
   gold kept at the bridge is the next level's to spend; a bridge held
   opens the crossing.
 
+  [DONE] As built (defend-the-bridge step 005, castle-map): venues in
+  `games/castle/castle.toml`, the placeholder mode `Sketch.xtl`
+  (`placeholder`; still The town, Rune Keep, Dragonfire Tactics, Siege
+  Automata, Siege Engineer and Siege Commander), the realm's map
+  `Atlas.xtl` (`map`, over `world/realm.toml`), the program
+  `games/castle/play.xtl`. Differs: since the menus (below) and D40
+  players travel by each side's level graph (`Roads.xtl`,
+  `levels.toml`); the realm's map is the debug overview (D shows and
+  opens every place).
+
 - **Experience, quests, achievements, and a board** (the user,
   2026-11-17: "in addition to gold during TD game, we need some
   overall score, like XP, and or quests completed (or both)";
@@ -3568,6 +3868,12 @@ The framework (`games/castle`, Saga 3's castle-map step):
   program awards them after every game; the map shows gold and
   experience and says when deeds are new; the hall of deeds, a venue
   known from the start, shows them all.
+  [DONE] As built: `games/castle/Deeds.xtl` (the awarding),
+  `Ledger.xtl` (the hall, `board`), the deeds in `castle.toml`; since
+  D41 the hall has sections (Common, Defender, Attacker) and the
+  attacker's deeds, D55 a siege's marks, D73 a scoreboard
+  (`Scoreboard.xtl`). The experience of other places as built: 20
+  for either maze, 25 for the dungeon, 5 for the treasury.
 
 - **The village behind the wall** (the user, 2026-11-17: "there is
   nothing past the wall/gate. There should be a sprawling village
@@ -3581,10 +3887,20 @@ The framework (`games/castle`, Saga 3's castle-map step):
   battlefield show the same one. It is scenery so far (models stood
   many times, chimney smoke). Still to do: snow on its roofs, flags
   that wave, walking its streets.
+  [PARTLY BUILT] As built (step 007, village): `lib/Village.xtl`, its
+  chance through `lib/Rng`. Its streets are walked since the city
+  (below; D35, D83); the hill fort has a town of its own (D80, D101).
+  Not built: snow on its roofs (none found in `assets/Castle.xtl` or
+  `lib/Village.xtl`); its watch towers' flags do not move (the `watch`
+  piece has no clips). Banners that sway (an `idle` clip) exist on the
+  two kingdoms' castles (`lib/Castles.xtl`, D70), not yet shown in a
+  siege (D92, D102).
 - **The siege cart** (the user, 2026-11-17: "the creeps appear out of
   thin air. Better: have a siege engine (a cart with sides?) that
   they emerge from"): a war wagon stands at the start of the road in
   Castle Defense, its open end and ramp toward the road.
+  [DONE] As built: the `cart` piece (`assets/pieces/cart.glb`); since
+  D29 it holds sixty creeps (the attack scenarios' `cart 60`).
 - **Ways between the games, proposed** (the user asked how one gets
   to the city, the rogue-like and the two mazes; not yet decided by
   the user): the gate reached on foot opens onto the same village at
@@ -3592,6 +3908,12 @@ The framework (`games/castle`, Saga 3's castle-map step):
   gatehouse door is the first maze (the portcullis drops); a stair
   down from the maze is the dungeon; an exit from the dungeon is the
   second maze. The map stays as the overview and the debug jump.
+  [PARTLY BUILT, as order only] Still not decided by the user (no
+  decision in the register). What is built is the order in which the
+  places become known (`castle.toml`'s `from`: the long bridge, then
+  the city, the gate maze, the dungeon, the second maze), not doors in
+  the world: every place is left back to the side's level graph
+  (`play.xtl`, `Roads.xtl`), and the city ends at the keep's door.
 
 - **Breadth before polish** (the user, 2026-11-17: "pick a path that
   reveals more parts of the game, even if each is not
@@ -3605,6 +3927,15 @@ The framework (`games/castle`, Saga 3's castle-map step):
   originals do, take their chance from the program's seed (not
   lib/Rng), and have no landmarks yet; their generated levels are not
   yet proven completable by a golden here (rule 9; owed).
+  [PARTLY BUILT] As built: the three taken games, the city, the camp,
+  the long bridge and the treasury (each below); Rune Keep and the
+  four new games are not begun (placeholders in `castle.toml`). Since
+  then the gate maze and the second maze take their chance through
+  `lib/Rng` (`Warren.xtl`, D36; `Passage.xtl`, D38) and are proven
+  completable by solver goldens (`maze-check.xtl`, `chase-check.xtl`);
+  the dungeon (`Depths.xtl`) still uses X_eTaL-games' own chance, and
+  no solver golden for its way out was found (`gear-check.xtl` sets
+  you down beside it): rule 9 still owed there. Landmarks: none found.
 
 - **The city inside the gate, first version**: the village of the same
   seed stood on a map of its own (`world/city.toml`; the scenario's
@@ -3614,6 +3945,15 @@ The framework (`games/castle`, Saga 3's castle-map step):
   the long bridge and before the gate maze. Owed: doors and stalls as
   the entrances of the games, carts, crows, people, a caption of its
   own; the tick there costs more than the budget.
+  [SUPERSEDED by the city-maze step, D35, D83, D94] As built: the city
+  is a maze of the village's houses (below, Menus), walked with
+  `Roaming` (`games/walk/city.toml`: `south 21`, `vary`, `ways 8`, a
+  city for each game with shortcuts, D83), its buildings stopping you
+  short of their walls (D35), finds, rats and dogs in its dead ends
+  (D94); the holiday pieces stand in it while the flag is on (D106).
+  Its tick is held within the 50 ms budget by
+  `tests/invariants/budget.xtl` (D58). Still not built: doors and
+  stalls as the games' entrances, carts, crows, people.
 
 - **The winter camp, first version**: `lib/Camp` lays a camp out from
   a seed (cook fires either side of the road, a ring of tents about
@@ -3623,6 +3963,13 @@ The framework (`games/castle`, Saga 3's castle-map step):
   flaps that wave (a piece's clip needs the time each tick, which
   scenery lines do not carry), crows, people, falling snow (the
   extensions ask).
+  [DONE, changed by D44, D60] As built: `lib/Camp.xtl`,
+  `games/walk/camp.toml`. Since D44 it is a free roam among towers
+  that rise and shoot, the attacker's first level, its difficulty by
+  D60. The owed items are still owed: the banners do not wave, no
+  crows or people, and falling snow is still an open ask in
+  `docs/xetal-extensions-asks.md` (the ground, sky and haze are
+  snow's).
 
 - **The long bridge, first version**: a card first (`Overture`, the
   mode `card`: the bridge painting, `docs/images/block-bridge-far.jpg`,
@@ -3631,6 +3978,14 @@ The framework (`games/castle`, Saga 3's castle-map step):
   day) to the castle's gate. Owed: the chasm and cliffs of the
   painting, the storm (rain, lightning), and the painting used again
   between other games.
+  [DONE, its owed items partly] As built: `Overture.xtl` (`card`),
+  `games/walk/crossing.toml`, `world/crossing.toml`; since D28 and
+  D43 the bridge troll (`troll.toml`) gates it (`fact.troll-way`).
+  The chasm, cliffs and storm on the bridge are not built (no
+  `lightning` in `crossing.toml`); lightning was built for the fields
+  instead (`games/walk/storm.xtl`, D82). Cards of other paintings
+  open the city, the fields and the dungeon; the bridge painting is
+  used again behind the war chest (`warchest.toml`).
 
 - **The treasury (the Idler), first version**: `Hoard` (the mode
   `idle`, `games/castle/treasury.toml`): coins by the second, mints
@@ -3639,6 +3994,9 @@ The framework (`games/castle`, Saga 3's castle-map step):
   places won since the last visit (time enters only as ticks, D6), not
   in hours away. (Since D30 coins come only from the places won; since
   D57 they come in by the second again, up to the visit's.)
+  [DONE] As built: `games/castle/Hoard.xtl`, `treasury.toml`; since
+  D27 hidden until the first bridge is held, unlocked on a card
+  (`Unlock.xtl`), and since D59 a coin on the level maps.
 - **The treasury as an idle game** (the user, 2026-11-18, asking what
   else from Cookie Clicker could be had, then "y, go" to the order
   proposed): a ladder of things to buy (mint, counting house, merchant
@@ -3649,6 +4007,10 @@ The framework (`games/castle`, Saga 3's castle-map step):
   upgrades and a golden coin (chance from the seed, lib/Rng), then
   prestige (give up the treasury for a lasting multiplier). All of it
   is data in `games/castle/treasury.toml`.
+  [PARTLY BUILT] As built: the ladder, coins by hand, renown and
+  relics (commit "the treasury grows", `treasury.toml`). Not begun:
+  upgrades, the golden coin and prestige (none in `Hoard.xtl` or
+  `treasury.toml`, nor in the git log).
 - **The war chest, the attacker's idle game** (the menus decision
   below: "the attacker gets a war chest of its own"): `Warchest` (the
   mode `chest`, `games/castle/warchest.toml`) is Hoard's game on a file
@@ -3667,8 +4029,13 @@ The framework (`games/castle`, Saga 3's castle-map step):
   gold), `md:a_fter` puts it in the world, and Castle
   Defense starts a level with the world's gold (a golden: 7 + 10 + 10
   = 27; since D30, a place won: 7 + 15 + 20 = 42; since D57, half a
-  minute watched in each: 7 + 45 + 60 = 112). It is the attack road's last place (`levels.toml`), where the
-  treasury stood with its attack version coming.
+  minute watched in each: 7 + 45 + 60 = 112). It was the attack
+  road's last place (`levels.toml`), where the treasury stood with its
+  attack version coming.
+  [DONE] As built (step 018, attacker-idle): `Warchest.xtl`,
+  `warchest.toml`. Differs since: neither idle game is a level of a
+  road any more; the war chest is unlocked by the first bridge
+  stormed (D27) and is a coin on either side's level map (D59).
 - **The look wanted, a second reference** (the user, 2026-11-17: "for
   example of the kind of improved graphics I want the game to have"):
   a painted bazaar below a castle (`docs/images/block-castle-bazaar.jpg`;
@@ -3678,6 +4045,10 @@ The framework (`games/castle`, Saga 3's castle-map step):
   rays; a street of tents and awnings in many colors, hanging rugs,
   lanterns, sacks and pots; crowds of robed people, camels and
   donkeys; banners on every tower.
+  [REFERENCE; its look not built] The painting is used as a painting:
+  behind the attacker's level map (`Roads.xtl`) and the market
+  (`market.toml`). The 3D city does not yet look like it; the castle
+  on its crag is the lane's next work (D92, the coast castle).
 
 - **The paintings in the game** (the user, 2026-11-18: add the keep
   and the treasury paintings "to images used in this game (or to be
@@ -3688,6 +4059,12 @@ The framework (`games/castle`, Saga 3's castle-map step):
   keep before the city), and the treasury's picture lies over its
   painting. Each is also the brief for the models and generated views
   that should come to look like it.
+  [DONE as cards and backdrops] As built: `art` in `city.toml` (the
+  keep), `crossing.toml` (the bridge), `fields.toml` (the view from
+  the tower), `undercroft.toml` (the damp torches); `picture` in
+  `treasury.toml`, `warchest.toml` and `market.toml`; the keep behind
+  the defender's level map. No model or generated view made to look
+  like a painting was found.
 
 - **Menus, characters and sides** (the user, 2026-11-18, asking for a
   revamp of the main menu, then "yes to all" to the proposal):
@@ -3711,6 +4088,12 @@ The framework (`games/castle`, Saga 3's castle-map step):
     (`settings.mute`, 0 or 1), both in the front door's outcome so
     the profile keeps them; the music player reads those two names.
     The page passes the key ? through (web/static/app.js).
+    Since D90 the sound is one for the whole game, not a profile's:
+    the save's `sound.music` and `sound.mute`, `front.toml`'s `sound`
+    (volume 1, muted) when none is kept; Settings show and set it.
+    Since D66 the front door also has game slots (`Slots.xtl`) and a
+    kingdom to serve (`Kingdoms.xtl`, D62); D22 a settings panel
+    that pauses play.
   - Callings: Soldier, Merchant, Spy, Thief, Witch/Warlock (the title
     the player's choice: Witch, Warlock or Mage), Engineer and Herald.
     Each gives a small bonus on each side, as data. Any calling plays
@@ -3745,6 +4128,21 @@ The framework (`games/castle`, Saga 3's castle-map step):
   The steps, in order: defender-camera, city-maze, front-door,
   character, home-and-sides, level-maps, attack-defense,
   sides-everywhere, attacker-idle.
+  [PARTLY BUILT] As built: all those steps are done (defend-the-bridge
+  008 to 016 and 018; the menu bar 014 and the effects 015 inserted)
+  but sides-everywhere (step 017, still pending). The callings,
+  pronouns, titles and cloaks are `front.toml`'s; the build is a
+  seven-step slider (`Front.xtl`); the callings' advantages are data
+  in `world/callings.toml` and grow with experience (D61, D65).
+  Differs: the level maps are a graph that grows, not numbered roads
+  (D40), with no numbers shown (D49, D51), and are the kingdoms' lands
+  (D72); the attacker's Castle Defense is the mode `attack` (D20).
+  Both sides are built for Castle Defense and the idle games, and the
+  walks have the attacker's camp and fields; the gate maze, the
+  dungeon, the second maze and the city play the same for either side
+  (step 017; the lane's step 097, their stories by side, D102, asks
+  the user's design first). The city's walk is now 35 to 97 steps,
+  a city for each game (D83), not seed 7's 53.
 
 - **Difficulty and callings in the games** (the user's menus,
   2026-11-18; built 2026-11-21): a game's effects are data. Castle
@@ -3759,6 +4157,12 @@ The framework (`games/castle`, Saga 3's castle-map step):
   an empty world are unchanged. Novice's "cannot lose" is 90 lives
   more and enemies at half strength. The other games take their
   effects the same way as each gets both sides.
+  [DONE for Castle Defense; elsewhere in part] As built (step 015):
+  `games/defense/effects.toml` as described. Elsewhere the difficulty
+  is each mode's own data, not an effects file: the camp's health and
+  hurt (D60), the second maze's chaser (D87); the callings' advantages
+  on foot and wherever things are bought come from
+  `world/callings.toml` (D65).
 
 - **The dungeon's painting** (the user, 2026-11-21: "use
   block-damp-torches.jpg for a splash screen before a dungeon level.
@@ -3767,6 +4171,9 @@ The framework (`games/castle`, Saga 3's castle-map step):
   shows it on a card before the dungeon, as before the walks. The
   maze walls' look is a later look step (`docs/look.md`, The
   paintings).
+  [PARTLY BUILT] The card is built (`undercroft.toml`'s `art`); the
+  maze walls' look is not begun (the second maze's walls are four
+  shades of gray stone, D38).
 
 - **The approach, from the tower** (the user, 2026-11-22, with the
   painting `docs/images/block-view-from-tower.jpg`: "try to construct
@@ -3821,6 +4228,16 @@ The framework (`games/castle`, Saga 3's castle-map step):
   battlefield's); the forest, hedges, fort and town are drawn as the
   map's tiles and a village from a seed, not yet as the painting shows
   them.
+  [DONE] As built (step 024, approach): `games/walk/fields.toml`,
+  `world/fields.toml`, `games/defense/hill-fort.toml`,
+  `world/hill-fort.toml`, two venues in `castle.toml`. The first rough
+  edge is fixed: the hill fort's scenario names its own facts
+  (`won-facts` `fact.hill-fort-held`, `lost-facts`
+  `zone.hill-fort.gate-breached`; commit 3acbc18). Since then the
+  hill fort has its own walled town (D80, D101) and the fields a
+  lantern and lightning (D82). Not built: a Castle Defense level on
+  the fields' road, a map for the wall-walk (`outer-walls` has none);
+  the town is still a placeholder.
 
 What the user's second message adds, each a later step on this
 framework, none blocking it:
@@ -3833,18 +4250,32 @@ framework, none blocking it:
   seeds. The hand-drawn battlefield stays as a fixture and a
   fallback. Castle Defense's levels become a set generated from one
   seed.
+  [PARTLY BUILT] Made from a seed: the village and the city (since
+  D83 each game's own, from `game.seed`), the camp, the hill fort's
+  and the fields' towns, and the taken games' mazes and dungeon.
+  Not begun: the battlefield's maps (still hand-drawn
+  `world/*.toml`) and Castle Defense's levels as a generated set
+  (Saga 7, castle-world).
 - **Something behind the gate.** During Castle Defense the castle is
   there to defend: the village and the castle's buildings behind the
   wall, their flags waving (cloth: X_eTaL-extensions' Bpy has it).
   They are scenery of the battlefield's zone, generated like the
   town.
+  [PARTLY BUILT] The village stands behind the wall in every Castle
+  Defense level (step 007, `lib/Village.xtl`); its flags do not wave
+  (see the village above). The kingdoms' castles with swaying banners
+  (D70) are not yet the ones a siege shows (D102).
 - **Inside the gate, a city to walk.** The medieval neon city (see A
   showcase): once through the gate you navigate its streets on foot
   to find the entrances to the mini-games. So the venues inside the
   walls are doors in that city, and the schematic map is how you
   travel until the city exists, and a map you carry after.
+  [PARTLY BUILT] The city is walked (above), but its doors are not
+  the games' entrances: one travels by the level graphs (D40), and the
+  realm's map is the debug overview. The medieval neon city of the
+  showcase is not begun.
 
-## Idler (asked for by the user, 2026-11-15; not in the research)
+## Idler (asked for by the user, 2026-11-15; not in the research)  [PARTLY BUILT, differently: the treasury and the war chest]
 
 An idle game: the castle earns while you do something else, or
 nothing. It may be a mode of its own (a level you sit in), a side
@@ -3867,7 +4298,29 @@ questions). What the seams already give it:
 Where it goes in the order is open; it is small, and it would give
 the campaign shell (Saga 5) something to do between levels.
 
-## Characters who talk: a state machine and a strategy (the user, 2026-11-24, 2026-11-26)
+As built (see D27, D30, D57, D59; roadmap saga step 018 for the
+second one): two idle games, each a mode of its own played between
+places from the profile's home and the level map, not in the
+background of another mode. The treasury (`games/castle/Hoard.xtl`,
+the mode `idle`, `treasury.toml`) is the defender's; the war chest
+(`games/castle/Warchest.xtl`, the mode `chest`, `warchest.toml`, the
+treasury's game on another file) is the attacker's. Both are hidden
+until the first bridge held or stormed and are then a reward, said on
+a card (`Unlock.xtl`, D27) and shown as a coin on the side's level map
+(D59). What they earn is the world's gold (`resource.gold`), which the
+other games spend, as planned. What differs from the plan: time away
+is not one long tick and the page does not say how long it was
+closed; "away" is counted in places won elsewhere since the last
+visit (D30), and the coffers fill by the second while watched, up to
+that visit's coins and a small purse (D57), so waiting never
+out-earns playing. No golden pins one tick of an hour against an
+hour of ticks; `games/castle/idle-check.xtl` and the invariants'
+`tests/invariants/idle.xtl` (D58) measure the earnings instead. No
+mode yet runs beside another. The campaign shell came as
+`games/castle` (see Where it stands), and the idle games are what it
+offers between levels.
+
+## Characters who talk: a state machine and a strategy (the user, 2026-11-24, 2026-11-26)  [PARTLY BUILT: Grubb and the shared machinery; the decision model not begun]
 
 The user first asked for a "Jeva or Laya-like in-browser model to
 implement NCPs during the game, like a bridge troll", then (2026-11-26)
@@ -3924,23 +4377,65 @@ satisfaction is needed to cross it; there is no fighting him.
   function, `troll.toml` holds both the tree and the strategy, and
   `talk-check.xtl` proves every ending and every rule.
 
-## Later
+As built (see D24, D28, D31, D42, D43, D68): Grubb is the venue
+`troll` in `games/castle/castle.toml`, his tree and strategy
+`games/castle/troll.toml`, proven by `games/castle/talk-check.xtl`;
+since then his toll follows the purse and he deals his riddles (D28),
+the talk shows the gold carried (D42), and the toll comes in tiers with
+a sneak (D43). `Talk.xtl` and `Strategy.xtl` moved to `lib/`, and
+`lib/Cast.xtl` puts characters on a walk's cells (D68), proven only on
+a fixture (`games/castle/meet-check.xtl`, `fixtures/bridge-grubb.toml`):
+no walk on main is cast yet. D31 widened the cast to every kind of
+place and temper: a prankster in the gate maze (Tumble the jester,
+maintenance step 022) and a sarcastic guard at the winter camp
+(Sergeant Grudge, step 023) are done on the branch `wip/npcs`, not
+merged to main; the city's merchant (step 024) and the dungeon's
+hint-giver (step 025, partly done on that branch) are pending. The
+market (D63) sells gear, but as a mode of its own, not a talk. The
+other talks on main are the kings' and captains' cards (D69,
+`games/castle/talks.toml`, `Rally.xtl`): lines without answers, not
+dialog trees. The decision model: not begun.
+
+## Later  [PARTLY BUILT: the music only]
 
 - Two players comparing defense programs against identical waves.
+  Not begun (Siege Automata, which it needs, is not begun; the match
+  against the AI, D74, is another thing).
 - Sound and music (the audio extension: samples computed in X_eTaL).
+  Built differently, the music only (D21, D90, D107): the user's own
+  recorded phrases and bridges as Ogg Opus (`assets/music/`), chosen
+  and planned by X_eTaL (`lib/Music.xtl`, `games/castle/music.toml`)
+  and played by this repository's `web/static/music.js` until the
+  extensions' web side exists (an open ask in
+  `docs/xetal-extensions-asks.md`). No samples are computed in X_eTaL,
+  and there are no one-shot sounds yet (asked there too).
 - Videos of the games made with the blender extension's `Video.xtl`.
-- A level editor in the browser.
+  Not begun.
+- A level editor in the browser. Not begun.
 
-## Cross-cutting (insert as steps when due)
+## Cross-cutting (insert as steps when due)  [PARTLY BUILT]
 
 - Speed: a timing of every game's scripted run, tracked, failing when
   one slows by more than a set fraction.
+  Partly: not as written (no scripted run is timed and tracked), but
+  the invariants' tick budget (`tests/invariants/budget.xtl`, D58: the
+  heaviest of twelve modes at most 50 ms a tick) is checked by the
+  gate, and a key is answered within 400 ms in every maze (D53).
 - Accessibility: keyboard play, colors that do not rely on hue alone,
   text size.
-- Touch input and a phone layout for the live demo.
-- A nightly run of every golden and a long balance simulation.
+  Partly: every mode is played by keys and every key is answered,
+  checked by `tests/invariants/keys.xtl` (D58, D67); a setting gives
+  dark places higher contrast (D47); lightning never flashes more than
+  three times a second (Weather). Colors without hue alone:
+  unverified. Text size: not begun.
+- Touch input and a phone layout for the live demo. Not begun as a
+  step (the page takes pointer events, `web/static/app.js`; whether a
+  tap plays as a click on a phone is unverified).
+- A nightly run of every golden and a long balance simulation. Not
+  begun: the gate runs on the developer's machine, and the one
+  workflow (`.github/workflows/pages.yml`) only deploys the site.
 
-## Open questions (for the user)
+## Open questions (for the user)  [STILL OPEN: 1 to 8; 2 partly answered; 9 answered]
 
 Answered on 2026-11-15 and recorded above: the title (D14), the
 repository (D14), the order (Castle Defense first), the player (D7),
@@ -3954,14 +4449,23 @@ Still open:
 
 1. The art reference file: `docs/images/castle-siege.png` is not in
    the repository yet; the user is to add it (Saga 1 step 8 reads it).
+   (Still absent, 2026-12-26; Saga 1 is done.)
 2. The Idler (see its section): a mode of its own, a side quest, a
    game in the background of the others, or several of these; what
    it earns and what spends it; its name; and where it comes in the
    order.
+   Partly answered: the user, 2026-11-27, made the idle games a
+   reward, hidden until an early place is won (D27), and asked for
+   one for each side (2026-11-18, roadmap saga step 018); the
+   treasury and the war chest are built as modes of their own (see
+   the Idler's section). Still open: a game in the background, and
+   its name (the treasury and the war chest are the names in use;
+   whether the user chose them is not recorded).
 
 3. The look (Saga 2, running): what "realistic" is to mean here; a
    reference picture, or a few, decides it (step 1 works from the
-   user's words until there is one).
+   user's words until there is one). (Saga 2 was closed early,
+   2026-11-16: the look is worked as needed.)
 
 8. The castle as one game (see its section): the venues' list and
    order as first drawn (`games/castle/castle.toml`); whether the
@@ -3985,7 +4489,7 @@ Still open:
 9. Talking characters (see Characters who talk): answered 2026-11-26:
    a state machine and a strategy per character now; a Jev-like or
    Laya-like decision model (canned choices, no words generated) maybe
-   later.
+   later (D24).
 
 Settled since: the repository exists and is public, and GitHub Pages
 is enabled on it, deploying from GitHub Actions (the user,
