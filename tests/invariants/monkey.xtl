@@ -118,6 +118,7 @@ fails! := fails! + 'df:v_iew 'df:l_egal 'df:s_tatus 'df:s_tep u:m_onkey ("defens
 fails! := fails! + 'ak:v_iew 'ak:l_egal 'ak:s_tatus 'ak:s_tep u:m_onkey ("siege", ak:help, 13, ak:n_ew ("../defense/attack-1.toml", md:nothing, 20))
 fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:m_onkey ("on-foot", rm:help, 14, rm:n_ew ("../walk/roam.toml", md:nothing, 2))
 fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:m_onkey ("camp", rm:help, 15, rm:n_ew ("../walk/camp.toml", md:nothing, 4))
+fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:m_onkey ("city", rm:help, 21, rm:n_ew ("../walk/city.toml", md:nothing, 18))
 fails! := fails! + 'wr:v_iew 'wr:l_egal 'wr:s_tatus 'wr:s_tep u:m_onkey ("gate-maze", wr:help, 16, wr:n_ew (file, md:nothing, 10))
 fails! := fails! + 'dp:v_iew 'dp:l_egal 'dp:s_tatus 'dp:s_tep u:m_onkey ("dungeon", dp:help, 17, dp:n_ew (file, md:nothing, 13))
 fails! := fails! + 'ps:v_iew 'ps:l_egal 'ps:s_tatus 'ps:s_tep u:m_onkey ("second-maze", ps:help, 18, ps:n_ew (file, md:nothing, 14))

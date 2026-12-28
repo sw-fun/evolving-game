@@ -89,6 +89,7 @@ fails! := fails! + 'df:v_iew 'df:l_egal 'df:s_tatus 'df:s_tep u:c_heck ("defense
 fails! := fails! + 'ak:v_iew 'ak:l_egal 'ak:s_tatus 'ak:s_tep u:c_heck ("siege", ak:help, ak:n_ew ("../defense/attack-1.toml", md:nothing, 20))
 fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:c_heck ("on-foot", rm:help, rm:n_ew ("../walk/roam.toml", md:nothing, 2))
 fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:c_heck ("camp", rm:help, rm:n_ew ("../walk/camp.toml", md:nothing, 4))
+fails! := fails! + 'rm:v_iew 'rm:l_egal 'rm:s_tatus 'rm:s_tep u:c_heck ("city", rm:help, rm:n_ew ("../walk/city.toml", md:nothing, 18))
 fails! := fails! + 'wr:v_iew 'wr:l_egal 'wr:s_tatus 'wr:s_tep u:c_heck ("gate-maze", wr:help, wr:n_ew (file, md:nothing, 10))
 fails! := fails! + 'dp:v_iew 'dp:l_egal 'dp:s_tatus 'dp:s_tep u:c_heck ("dungeon", dp:help, dp:n_ew (file, md:nothing, 13))
 fails! := fails! + 'ps:v_iew 'ps:l_egal 'ps:s_tatus 'ps:s_tep u:c_heck ("second-maze", ps:help, ps:n_ew (file, md:nothing, 14))

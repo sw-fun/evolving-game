@@ -2836,6 +2836,14 @@ defaults drawn from the repositories above.
   in D and brought to -20 LUFS by `scripts/music-holiday.sh`
   (`scripts/music-holiday.txt`); the two changes that fade the rest of
   the year (calm to sinister, explore to calm) have one too.
+- D108. On foot a mode takes only the keys that do something (the
+  user, 2026-12-28, after the city crash reports): Enter and B only
+  once you are shot down, X only where your calling has a smoke screen
+  or towers shoot (a scroll of smoke); before, walking, they were taken
+  and changed nothing. The city is in the seeded monkey and the keys
+  check (`tests/invariants/`), and the on-foot and camp keys checks are
+  binding (their known-red lines gone); `games/walk/expected/roam.out`
+  pins the list.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

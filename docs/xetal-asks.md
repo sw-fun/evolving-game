@@ -31,6 +31,11 @@ texts of 170 characters take 11 ms. Before the workaround a walk's
 tick (the fields, the city) spent most of its 35 to 60 ms joining the
 tiles' texts and concatenating the picture; most venues on foot in
 the page now take 15 to 35 ms a tick, still mostly copying.
+Measured again in the city (with the holiday pieces): its picture is
+about 294 KB and takes 22 ms at the command line, of which joining
+its 58 bands of tiles is about 9 ms, concatenating the picture about
+8 ms, and the scene about 5 ms; in the page the city's tick is about
+38 ms of its 50 ms budget.
 
 Repro (at the command line, `[]TS` for the time):
 

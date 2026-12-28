@@ -965,15 +965,19 @@ l:s_tep := { (zone, stage, n, kept) e ->
   (f_irst at) = 3.0 ? (zone, stage, n h:k_ey (f_loor 2 s_elect at, 0.0), kept)
   (zone, stage, n, kept)
 }
-# :: (Any a, Any b, Any c, Any d, Any e) => (a, b, Float, (c, d, (e, Float))) -> Box Char
+# :: (Any a, Num b, Any c, Any d, Num e, Truthy f, Any g, Any h, Any i, Num j, Num k, Truthy k) => (Char, ((a, Int, b), Float, c, d, Char, e), Float, (f, (Char, (Float, (Box Char, g, h, i, j, Box Char, Box Char), k, Char, Float)), (Float, Float))) -> Box Char
 ## The events it takes: time, keys down and up, the pointer, M for
 ## the mini map, clicks on the picture and on the eye's view, and,
-## shot down, Enter and B; L while there are strikes left to call; G
-## where a bribe is offered; R, H and F where towers shoot.
+## shot down, Enter and B (only then: walking they would say nothing);
+## X where your calling has a smoke screen or towers shoot (a scroll);
+## L while there are strikes left to call; G where a bribe is offered;
+## R, H and F where towers shoot.
 l:l_egal := { s ->
   (_, _, n, (_, _, (_, g))) := s
-  some := "tick S" "choose A N" "move X Y" "key m" "key x" "click X Y" "down X Y" "key enter" "key b"
-  all := some c_at ((f_loor 0.0 < 23 s_elect g) r_eshape e_nclose "key g") c_at (3 * f_loor 0.0 < 31 s_elect g) r_eshape "key r" "key h" "key f"
+  some := "tick S" "choose A N" "move X Y" "key m" "click X Y" "down X Y"
+  fallen := (2 * f_loor h:d_own s) r_eshape "key enter" "key b"
+  smoke := (f_loor (0.0 < 17 s_elect g) | 0.0 < 31 s_elect g) r_eshape e_nclose "key x"
+  all := some c_at fallen c_at smoke c_at ((f_loor 0.0 < 23 s_elect g) r_eshape e_nclose "key g") c_at (3 * f_loor 0.0 < 31 s_elect g) r_eshape "key r" "key h" "key f"
   (h:own >= t_ally n) | 0.0 = 19 s_elect n ? all
   all c_at e_nclose "key l"
 }
