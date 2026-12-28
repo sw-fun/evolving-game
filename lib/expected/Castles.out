@@ -5,6 +5,6 @@ l:r_ead : Char -> ((Char, Int, Int), Float, Box Char, Box Char, (Float, Char), B
 l:p_roblem : Char -> Char
 l:f_ile : Char -> Char -> Char
 l:b_anner : Char -> Char
-l:v_iew : (Any a, Num b, Num c) => ((a, Int, b), Float, Box Char, Box Char, (Float, Char), Box Char, Float) -> (((a, Int, b), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, a)
+l:v_iew : (Num a, Num b) => ((Never, Int, a), Float, Box Char, Box Char, (Float, Char), Box Char, Float) -> (((Never, Int, a), Float, Box Char, Float, Char, b), Box Char, Box Char, Float, Never)
 l:p_icture : Char -> Char -> Char
 l:s_cene : Char -> Char -> Char

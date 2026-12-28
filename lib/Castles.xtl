@@ -166,7 +166,7 @@ h:e_ight := { (models, pieces) ->
   smoke := f_loat '{ m -> "*" m_atch 1 t_ake d_isclose m } e_ach models
   o_\ (8 c_at n) r_eshape x c_at z c_at (3 s_elect_2 pieces) c_at (4 s_elect_2 pieces) c_at (5.0 * smoke) c_at x c_at z c_at smoke * 400.0 + f_loat r_ange n
 }
-# :: (Any a, Num b, Num c) => ((a, Int, b), Float, Box Char, Box Char, (Float, Char), Box Char, Float) -> (((a, Int, b), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, a)
+# :: (Num a, Num b) => ((Never, Int, a), Float, Box Char, Box Char, (Float, Char), Box Char, Float) -> (((Never, Int, a), Float, Box Char, Float, Char, b), Box Char, Box Char, Float, Never)
 ## A castle's view (lib/View): its stage (its map's flat picture, its
 ## ground and built tiles in the scene, lit by its hour) and every piece
 ## standing in it, banners waving (their clip idle); the caption is its

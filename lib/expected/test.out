@@ -110,7 +110,7 @@ fixtures/bad-heights-shape.toml: heights: 2 4 rows and columns, the tiles have 3
 fixtures/bad-heights-digit.toml: heights: row 2, column 3: x is not a digit
 fixtures/bad-empty.toml: tiles: no rows
 fixtures/bad-no-tiles.toml: tiles: no such list at the top level
-[]T_ABLE: fixtures/nowhere.toml: No such file or directory (os error 2)
+[]T_ABLE: ./fixtures/nowhere.toml: No such file or directory (os error 2)
 11
 bad-map
 battlefield
@@ -133,7 +133,7 @@ The inner keep
 0
 fixtures/bad-road.toml: tiles: the entrance at row 1, column 1 has no road to the gate
 1
-[]T_ABLE: fixtures/nowhere.toml: No such file or directory (os error 2)
+[]T_ABLE: ./fixtures/nowhere.toml: No such file or directory (os error 2)
 1
 Battlefield
 20 20
@@ -241,7 +241,7 @@ fixtures/bad-scenario-mode.toml: mode: no such list at the top level
 fixtures/bad-scenario-title.toml: title: no such list at the top level
 fixtures/bad-scenario-zone.toml: zone: fixtures/zones-small.toml: zones: there is no zone moat
 fixtures/bad-scenario-map.toml: zone: fixtures/bad-road.toml: tiles: the entrance at row 1, column 1 has no road to the gate
-[]T_ABLE: fixtures/nowhere.toml: No such file or directory (os error 2)
+[]T_ABLE: ./fixtures/nowhere.toml: No such file or directory (os error 2)
 fixtures/bad-scenario-rule.toml: loss: many is not a number
  84.0 48.494897320791694
 164.0   88.4948973207917

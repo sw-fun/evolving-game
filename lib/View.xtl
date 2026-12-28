@@ -30,11 +30,12 @@
 ## top is under it.
 ## Import: "vw:" u_se< "View"
 
-"t:" u_se< "Text"
 "sk:" u_se< "Sky"
 "st:" u_se< "Strings"
 "tr:" u_se< "Terrain"
 "w:" u_se< "World"
+## Texts joined into one, each copied once (e_nlist); none is "".
+h:j_oin := { b -> 0 = t_ally b ? ""; e_nlist b }
 
 ### The picture's numbers
 
@@ -187,7 +188,7 @@ h:p_arts := { map ->
   tiles := '{ i -> e_nclose frame h:t_ileSvg (i s_elect rows, i s_elect cols, i s_elect kinds, i s_elect heights) } e_ach far
   depth := far s_elect rows + cols
   bands := 1 + r_ange (-1 + '+ r_/ rc)
-  joined := '{ d -> e_nclose t:j_oin (depth = d) r_eplicate tiles } e_ach bands
+  joined := '{ d -> e_nclose h:j_oin (depth = d) r_eplicate tiles } e_ach bands
   calls := '{ k -> e_nclose (rows, cols, kinds, heights) h:t_ilesCall k } e_ach r_ange t_ally w:kinds
   (frame, joined, f_loat bands, calls)
 }
@@ -196,7 +197,7 @@ h:p_arts := { map ->
 ## it: drawing a tick then costs only the pieces.
 l:s_tage := { map ->
   (frame, tiles, depths, calls) := h:p_arts map
-  (map, frame, tiles, depths, t:j_oin calls, 0)
+  (map, frame, tiles, depths, h:j_oin calls, 0)
 }
 # :: (Any a, Num b, Num c) => (a, Int, b) -> ((a, Int, b), Float, Box Char, Float, Char, c)
 ## The same with its ground smooth (lib/Terrain): the scene's ground is
@@ -217,7 +218,7 @@ l:s_mooth := { map ->
   round := (tr:c_allAround (map, far)) c_at "ground('around', 'grass', 'dirt', nums('" c_at (f_ormat ((3 + f_irst rc) * 3 + 2 s_elect rc) r_eshape 0.0) c_at "', 1))\n"
   beyond := "beyond(0.0, 'grass', '" c_at (d_isclose f_irst h:tops) c_at "', nums('" c_at (f_ormat (0.0 - f_loat far) c_at (0.0 - f_loat far) c_at (f_loat far + 2 s_elect rc) c_at f_loat far + f_irst rc) c_at "', 4)[0])\n"
   river := tr:c_allWater (map, far, 0.35 0.0, "#3f6f8f")
-  (map, frame, tiles, depths, land c_at round c_at beyond c_at river c_at t:j_oin 3 5 7 s_elect calls, 1)
+  (map, frame, tiles, depths, land c_at round c_at beyond c_at river c_at h:j_oin 3 5 7 s_elect calls, 1)
 }
 # :: (Any a, Num b, Num c) => ((a, Int, b), Float) -> ((a, Int, b), Float, Box Char, Float, Char, c)
 ## The smooth stage in snow: (map, amount), amount from 0 to 1. The
@@ -237,7 +238,7 @@ l:w_inter := { (map, amount) ->
   w := f_ormat h:w_hole 3 s_elect frame
   h := f_ormat h:w_hole 4 s_elect frame
   over := "<rect width=\"" c_at w c_at "\" height=\"" c_at h c_at "\" fill=\"#f2f5f9\" fill-opacity=\"" c_at (f_ormat h:f_ine 0.45 * amount) c_at "\"/>"
-  (map, frame, tiles c_at e_nclose over, depths c_at 999999.0, land c_at beyond c_at river c_at falls c_at t:j_oin 3 5 7 s_elect calls, 1)
+  (map, frame, tiles c_at e_nclose over, depths c_at 999999.0, land c_at beyond c_at river c_at falls c_at h:j_oin 3 5 7 s_elect calls, 1)
 }
 # :: (Any a, Any b, Any c, Any d, Any f) => ((a, b, c, d, e, f), e) -> (a, b, c, d, e, f)
 ## A stage with more in its scene: (stage, lines), scene lines put after
@@ -268,7 +269,7 @@ l:b_uilt := { (map, models) ->
   n := t_ally kinds
   rows := 1 + ((r_ange n) - 1) d_iv 2 s_elect rc
   cols := 1 + ((r_ange n) - 1) m_od 2 s_elect rc
-  t:j_oin '{ j -> e_nclose (rows, cols, kinds, heights, d_isclose j s_elect models) h:t_ilesAs j s_elect 3 5 7 } e_ach 1 2 3
+  h:j_oin '{ j -> e_nclose (rows, cols, kinds, heights, d_isclose j s_elect models) h:t_ilesAs j s_elect 3 5 7 } e_ach 1 2 3
 }
 # :: (Any a, Num b, Any c, Any d) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, c, Float, d) -> Float -> Int
 ## The label under a picture point: view vw:l_abelled (px, py), which
@@ -327,7 +328,7 @@ l:e_mpty := { (stage, caption) -> (stage, 0 t_ake e_nclose "", 0 t_ake e_nclose 
 # :: (Any a, Any b, Any c) => (a, b, Char, Float, c) -> (a, Box b, Box Char, Float, c)
 ## A view of one piece: (stage, model, clip, its eight numbers, caption).
 l:o_ne := { (stage, model, clip, numbers, caption) -> (stage, 1 r_eshape e_nclose model, 1 r_eshape e_nclose clip, 1 8 r_eshape numbers, caption) }
-# :: (Any a, Any e) => (a, b, c, d, e) -> (a, b, c, d, e)
+# :: (Never, a, b, c, Never) -> (Never, a, b, c, Never)
 ## A view of many pieces: (stage, models, clips, pieces, caption), a
 ## model and a clip a piece (lists of texts) and its eight numbers a
 ## row. As many of each as there are pieces, or it is an error.
@@ -539,7 +540,7 @@ h:p_anelText := { models ->
   row := h:p_anelRow models
   0 = row ? ""
   rows := h:p_anelRows models
-  "\nPaused: settings (Up Down, Left Right, Enter)" c_at t:j_oin '{ i -> e_nclose "\n" c_at (d_isclose (1 + i = row) s_elect "  " "> ") c_at d_isclose i s_elect rows } e_ach r_ange 5
+  "\nPaused: settings (Up Down, Left Right, Enter)" c_at h:j_oin '{ i -> e_nclose "\n" c_at (d_isclose (1 + i = row) s_elect "  " "> ") c_at d_isclose i s_elect rows } e_ach r_ange 5
 }
 ## The panel's SVG over the picture: a dark box, its title, a row a
 ## line (the chosen one lit); nothing when it is closed.
@@ -549,13 +550,13 @@ h:p_anelSvg := { (models, place) ->
   rows := h:p_anelRows models
   (x, y, s) := place
   r_ow := { i -> "<g data-row=\"" c_at (f_ormat i) c_at "\"><rect x=\"20\" y=\"" c_at (f_ormat 34 + 46 * i) c_at "\" width=\"380\" height=\"38\" rx=\"6\" fill=\"" c_at (d_isclose (1 + i = row) s_elect "#2b2e3d" "#6b5a2e") c_at "\" stroke=\"#a8a08a\"/><text x=\"36\" y=\"" c_at (f_ormat 59 + 46 * i) c_at "\" text-anchor=\"start\" font-size=\"18\" fill=\"#e8e6df\">" c_at (d_isclose i s_elect rows) c_at "</text></g>" }
-  "<g class=\"sound panel\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect width=\"420\" height=\"316\" rx=\"10\" fill=\"#14151c\" fill-opacity=\"0.92\" stroke=\"#a8a08a\"/><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-size=\"20\" fill=\"#e8e6df\">Paused: settings</text>" c_at (t:j_oin '{ i -> e_nclose r_ow i } e_ach r_ange 5) c_at "</g>"
+  "<g class=\"sound panel\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect width=\"420\" height=\"316\" rx=\"10\" fill=\"#14151c\" fill-opacity=\"0.92\" stroke=\"#a8a08a\"/><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-size=\"20\" fill=\"#e8e6df\">Paused: settings</text>" c_at (h:j_oin '{ i -> e_nclose r_ow i } e_ach r_ange 5) c_at "</g>"
 }
 ## One snowflake's arm, of a flake ten units across from its middle:
 ## the arm and two pairs of twigs.
 h:arm := "<path d=\"M0 0V-10M0-6l-2.6-2.6M0-6l2.6-2.6M0-3l-1.8-1.8M0-3l1.8-1.8\"/>"
 ## A snowflake ten units across from its middle: six arms, pale.
-h:flake := "<g fill=\"none\" stroke=\"#e8f4ff\" stroke-width=\"1.4\" stroke-linecap=\"round\">" c_at (t:j_oin '{ k -> e_nclose "<g transform=\"rotate(" c_at (f_ormat 60 * k - 1) c_at ")\">" c_at h:arm c_at "</g>" } e_ach r_ange 6) c_at "<circle r=\"1.6\" fill=\"#cfe6ff\"/></g>"
+h:flake := "<g fill=\"none\" stroke=\"#e8f4ff\" stroke-width=\"1.4\" stroke-linecap=\"round\">" c_at (h:j_oin '{ k -> e_nclose "<g transform=\"rotate(" c_at (f_ormat 60 * k - 1) c_at ")\">" c_at h:arm c_at "</g>" } e_ach r_ange 6) c_at "<circle r=\"1.6\" fill=\"#cfe6ff\"/></g>"
 ## A tree ten units across from its middle: three tiers of green on a
 ## trunk, a star on top that twinkles.
 h:tree := "<rect x=\"-1.5\" y=\"7\" width=\"3\" height=\"3\" fill=\"#7a4a24\"/><polygon points=\"0,-2 -8,7 8,7\" fill=\"#1f6f3a\"/><polygon points=\"0,-6 -6,2 6,2\" fill=\"#2a8546\"/><polygon points=\"0,-9 -4,-3 4,-3\" fill=\"#36a055\"/><polygon points=\"0,-13 0.8,-10.8 3,-10.8 1.2,-9.4 1.9,-7.2 0,-8.5 -1.9,-7.2 -1.2,-9.4 -3,-10.8 -0.8,-10.8\" fill=\"#ffd54a\"><animate attributeName=\"opacity\" values=\"1;0.45;1\" dur=\"3s\" repeatCount=\"indefinite\"/></polygon>"
@@ -579,7 +580,7 @@ h:m_arksSvg := { (models, w) ->
   words := st:w_ords "?" h:m_arked models
   0 = t_ally words ? ""
   s := 1.0 m_ax w / 800.0
-  "<g class=\"marks\" pointer-events=\"none\" opacity=\"0.9\">" c_at (t:j_oin '{ i -> e_nclose h:m_arkSvg (d_isclose i s_elect words, i, s) } e_ach r_ange t_ally words) c_at "</g>"
+  "<g class=\"marks\" pointer-events=\"none\" opacity=\"0.9\">" c_at (h:j_oin '{ i -> e_nclose h:m_arkSvg (d_isclose i s_elect words, i, s) } e_ach r_ange t_ally words) c_at "</g>"
 }
 ## A picture a game drew itself with the music's metadata, the holiday's
 ## marks, the sound's strip and the panel put in, just before its end.
@@ -736,7 +737,7 @@ h:l_abels := { (stage, models, pieces) ->
   which := h:w_ritten models
   p := (stage, h:l_ook models) l:p_laced h:a_nchors (stage, models, pieces)
   words := which r_eplicate models
-  t:j_oin '{ i -> e_nclose (i s_elect p) h:l_abel 1 d_rop d_isclose f_irst (i - 1) d_rop words } e_ach r_ange t_ally words
+  h:j_oin '{ i -> e_nclose (i s_elect p) h:l_abel 1 d_rop d_isclose f_irst (i - 1) d_rop words } e_ach r_ange t_ally words
 }
 ## A label's SVG at its point: its words; words that begin with ! pulse
 ## (the ! not written): their opacity rises and falls slowly, once in
@@ -881,9 +882,9 @@ l:m_ini := { (stage, closed) ->
   x := s * f_loat (starts - 1) m_od cols
   y := s * f_loat (starts - 1) d_iv cols
   w := s * f_loat 1 + ends - starts
-  streets := t:j_oin '{ j -> r_un (j s_elect x, j s_elect y, j s_elect w, "street", "#2b2d42") } e_ach r_ange t_ally starts
+  streets := h:j_oin '{ j -> r_un (j s_elect x, j s_elect y, j s_elect w, "street", "#2b2d42") } e_ach r_ange t_ally starts
   g := (w_here gate) - 1
-  doors := t:j_oin '{ j -> r_un (s * f_loat j m_od cols, s * f_loat j d_iv cols, s, "door", "#2a9d8f") } e_ach g
+  doors := h:j_oin '{ j -> r_un (s * f_loat j m_od cols, s * f_loat j d_iv cols, s, "door", "#2a9d8f") } e_ach g
   ground := "<rect x=\"-4\" y=\"-4\" width=\"" c_at (f_ormat h:f_ine 8.0 + s * f_loat cols) c_at "\" height=\"" c_at (f_ormat h:f_ine 8.0 + s * f_loat f_irst rc) c_at "\" rx=\"4\" fill=\"#c8c2b0\" fill-opacity=\"0.9\"/>"
   "@" c_at (f_ormat h:f_ine s) c_at " " c_at ground c_at streets c_at doors
 }
@@ -896,7 +897,7 @@ l:m_iniMarks := { (mini, x, y, colors) ->
   gap := f_irst w_here mini = f_irst " "
   s := f_irst n_umbers 1 d_rop (gap - 1) t_ake mini
   m_ark := { j -> e_nclose "<circle class=\"find mark\" cx=\"" c_at (f_ormat h:f_ine s * j s_elect x) c_at "\" cy=\"" c_at (f_ormat h:f_ine s * j s_elect y) c_at "\" r=\"" c_at (f_ormat h:f_ine 0.45 * s) c_at "\" fill=\"" c_at (d_isclose j s_elect colors) c_at "\" stroke=\"#1a1410\" stroke-width=\"" c_at (f_ormat h:f_ine 0.12 * s) c_at "\"/>" }
-  mini c_at t:j_oin 'm_ark e_ach r_ange t_ally x
+  mini c_at h:j_oin 'm_ark e_ach r_ange t_ally x
 }
 ## The mini map's SVG at the picture's top left, or nothing for a view
 ## without one: the map its model drew, and the piece on it, a dot and
@@ -938,7 +939,7 @@ h:r_ect := { (x, y, w, tall, fill) -> "<rect x=\"" c_at (f_ormat h:w_hole x) c_a
 h:t_eeth := { (x, y, w, fill) ->
   n := 2 m_ax f_loor w / 7.0
   gap := (w - 4.0) / f_loat n - 1
-  t:j_oin '{ i -> e_nclose h:r_ect (x + gap * f_loat i - 1, y - 4.0, 4.0, 4.0, fill) } e_ach r_ange n
+  h:j_oin '{ i -> e_nclose h:r_ect (x + gap * f_loat i - 1, y - 4.0, 4.0, 4.0, fill) } e_ach r_ange n
 }
 ## Each shape from (px, py, half width, height, wall, roof).
 h:k_eepSvg := { (px, py, hw, tall, wall, roof) ->
@@ -1054,11 +1055,11 @@ l:p_icture := { view ->
   said := st:l_ines caption
   a := h:h_urtAt (models, pieces)
   red := "=" h:m_arked models
-  words := t:j_oin '{ i -> e_nclose "<text x=\"" c_at (f_ormat h:w_hole h:edge) c_at "\" y=\"" c_at (f_ormat h:w_hole ((4 s_elect frame) - h:edge) - 20.0 * f_loat (t_ally said) - i) c_at "\" font-size=\"16\" fill=\"#e8e6df\">" c_at ((red, a) h:r_eddened d_isclose f_irst (i - 1) d_rop said) c_at "</text>" } e_ach r_ange t_ally said
+  words := h:j_oin '{ i -> e_nclose "<text x=\"" c_at (f_ormat h:w_hole h:edge) c_at "\" y=\"" c_at (f_ormat h:w_hole ((4 s_elect frame) - h:edge) - 20.0 * f_loat (t_ally said) - i) c_at "\" font-size=\"16\" fill=\"#e8e6df\">" c_at ((red, a) h:r_eddened d_isclose f_irst (i - 1) d_rop said) c_at "</text>" } e_ach r_ange t_ally said
   front := head c_at "<metadata id=\"scene\">"
   middle := "</metadata>" c_at (h:t_une models) c_at (h:f_ilter lift) c_at back c_at h:f_latOpen lift
   after := "</g>" c_at (h:h_urtSvg (a, w, h)) c_at (h:l_abels (stage, models, pieces)) c_at words c_at (h:m_iniSvg (models, pieces)) c_at (h:m_arksSvg (models, 3 s_elect frame)) c_at (h:s_tripSvg (models, h:p_lace ("", frame))) c_at (h:g_augeSvg (models, h:g_augeAt frame)) c_at (h:p_anelSvg (models, h:p_anelAt ("", frame))) c_at "</svg>"
-  (front c_at l:s_cene view) c_at (middle c_at (t:j_oin order s_elect all) c_at (h:l_anternSvg (stage, models, pieces)) c_at h:f_lashSvg (models, pieces, w, h, lift)) c_at after
+  h:j_oin (e_nclose front) c_at (e_nclose l:s_cene view) c_at (e_nclose middle) c_at (order s_elect all) c_at (e_nclose h:l_anternSvg (stage, models, pieces)) c_at (e_nclose h:f_lashSvg (models, pieces, w, h, lift)) c_at e_nclose after
 }
 ## A flash's wash over the flat picture (a model that begins with !, its
 ## t how bright), last in the flat group: over the tiles, the pieces and
@@ -1255,5 +1256,5 @@ l:s_cene := { (stage, models, clips, pieces, _) ->
   soon := n d_rop both
   lift := h:l_ifted (ground, models)
   calls := '{ i -> e_nclose h:p_ieceCall (d_isclose f_irst (i - 1) d_rop models, d_isclose f_irst (i - 1) d_rop clips, i s_elect now, i s_elect soon, i s_elect pieces, lift) } e_ach r_ange t_ally pieces
-  ((size c_at camera) c_at h:c_lear (ground, lift)) c_at t:j_oin calls
+  ((size c_at camera) c_at h:c_lear (ground, lift)) c_at h:j_oin calls
 }
