@@ -1,8 +1,9 @@
 number = 93
 slug = "feedback-city-stress"
-status = "in-progress"
+status = "completed"
 description = "The user reports crashes, especially in the city. Stress the city in a browse..."
 role = "production"
 context_files = []
 created_at = "2026-12-28T12:28:54"
-commits = []
+completed_at = "2026-12-28T12:32:01"
+commits = ["f78785ae85c4eeaf4670ea2c4090185e00d2106e"]
