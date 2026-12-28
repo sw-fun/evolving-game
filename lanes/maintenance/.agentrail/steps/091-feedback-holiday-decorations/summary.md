@@ -1,0 +1,1 @@
+Holiday decorations behind the winter-holidays flag (D106): lib/Holiday.xtl places pieces from world/holidays.toml (per mode, per scenario), spinning snowflake and tree marks on the menus (lib/View), the city's a_long crash fixed (4e6c2ea), assets/Holiday.xtl in Sources, Sources sorted, About and plan.md brought up to date. Published through dca08b4.
