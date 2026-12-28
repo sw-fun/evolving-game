@@ -1,0 +1,1 @@
+The user (2026-12-28): move every repository to the latest X_eTaL, paying the cost now: respell the names X_eTaL now rejects (step_, legal_, view_, status_, outcome_ ... as s_tep, l_egal ...; X_eTaL step 233, D253), ask X_eTaL-extensions, X_eTaL-libraries and X_eTaL-games for commits pinned to one latest X_eTaL, then move the four pins there.

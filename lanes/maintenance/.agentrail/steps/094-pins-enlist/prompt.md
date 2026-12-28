@@ -1,0 +1,1 @@
+The user (2026-12-28): move the four pins to X_eTaL bcdd3530 (extensions eef1178c, libraries 1125938, games dc45100, all pinned to it), the goldens run again, and join texts with e_nlist (raze) in lib/Text's t:j_oin and lib/View's picture; measure the city's tick.
