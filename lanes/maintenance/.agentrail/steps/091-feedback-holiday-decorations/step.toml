@@ -1,6 +1,6 @@
 number = 91
 slug = "feedback-holiday-decorations"
-status = "pending"
+status = "in-progress"
 description = "The user (2026-12-24): holiday decorations in the levels, with step 090's pie..."
 role = "production"
 context_files = []
