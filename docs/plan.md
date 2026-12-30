@@ -2844,6 +2844,25 @@ defaults drawn from the repositories above.
   check (`tests/invariants/`), and the on-foot and camp keys checks are
   binding (their known-red lines gone); `games/walk/expected/roam.out`
   pins the list.
+- D109. A 3D map of the land in place of the levels map (the user,
+  2026-12-29): the two kingdoms as one live model, the valley castle
+  (Fordhall) and its city, the craggy coast castle (Skerryhold) on its
+  cliffs, and the roads between the places through forests and over
+  gorges. Shown by the Three.js player from a fixed direction: it zooms
+  and flies, never turns. Made by Bloodshot (`../../anomalyco/bloodshot`,
+  as tried in the user's 3D engines trial repository): the land is
+  data written by X_eTaL (the ground one height function, the forests,
+  the roads and bridges, the places), Bloodshot sculpts and textures it,
+  bakes its light where it can and exports it as GLB in regions, at most
+  4 MB in all (its own budget beside the pieces'; the gate checks sizes
+  and hashes and never needs Bloodshot). A region not yet unlocked is
+  under low cloud that parts when it opens; a road into the cloud shows
+  where a path leads. Your banner walks the roads from place to place
+  (the arrows follow a road, a click walks there) and the camera follows
+  it; a defender starts near their own castle, an attacker at the
+  enemy's. What opens what is still `levels.toml`'s mesh (D40). The
+  inspiration is the adventure-game island map as a kind of map; the
+  look is this game's own (D18).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

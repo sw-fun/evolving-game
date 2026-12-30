@@ -1,0 +1,1 @@
+D109: the whole land as X_eTaL data (the ground as one height function, the valley, the river and ford, the crags and sea stacks, the gorges; the forests; the roads and bridges; every place of levels.toml) and the Bloodshot film that makes it, exported as GLB regions within 4 MB, with goldens of the data and the gate's size and hash checks.

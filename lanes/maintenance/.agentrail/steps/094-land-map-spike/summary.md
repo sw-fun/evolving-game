@@ -1,0 +1,1 @@
+BLOCKED: X_eTaL's G13 (step 196) finds a library's relative data path beside the library; asked in docs/xetal-asks.md. Work so far on branch feat/pins-bcdd353.

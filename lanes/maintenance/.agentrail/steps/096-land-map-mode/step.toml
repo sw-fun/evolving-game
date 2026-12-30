@@ -1,0 +1,8 @@
+number = 96
+slug = "land-map-mode"
+status = "pending"
+description = "D109: the land map mode in place of Roads: the regions unlocked shown, the ot..."
+role = "production"
+context_files = []
+created_at = "2026-12-29T19:20:55"
+commits = []
