@@ -1,0 +1,128 @@
+#!/usr/bin/env xetal
+## The land map's spike (docs/plan.md D109, step 094): a small piece of
+## land written as JSON for Bloodshot's land film (assets/bloodshot/
+## land.blood). The ground is one height function of the grid's column
+## c and row r (2 m a cell): rolling hills, a gorge that winds north to
+## south, and a cliff with crags down to the sea in the east. Each
+## point's color comes from its height and slope (grass, rock, sand,
+## the road), darkened where the ground is hollow. A road runs from the
+## west to a small castle on the crag, over the gorge on a bridge;
+## trees stand on the gentle ground. Meters, y up.
+##   bin/xetal run assets/land/spike.xtl > work/land/spike.json
+"st:" u_se< "Strings"
+
+cols := 120
+rows := 80
+cell := 2.0
+n := cols * rows
+i := (r_ange n) - 1
+c := f_loat i m_od cols
+r := f_loat i d_iv cols
+
+## The ground before the sea: hills, the gorge, the crags by the cliff.
+hills := 6.0 + 3.0 * (s_in c / 13.0) * c_os r / 11.0
+gc := 50.0 + 8.0 * s_in r / 12.0
+gorge := 12.0 * e_xp n_eg ((c - gc) / 2.6) * (c - gc) / 2.6
+edge := 92.0 + 3.0 * s_in r / 7.0
+land := 1.0 / 1.0 + e_xp n_eg (edge - c) / 1.2
+crags := 7.0 * (e_xp n_eg ((c - 86.0) / 5.0) * (c - 86.0) / 5.0) * a_bs (s_in r * 0.9) * c_os c * 1.3
+h := (land * (hills + crags) - gorge) + ((1.0 - land) * -3.0)
+## Rounded to centimeters.
+y := (f_loat f_loor 0.5 + 100.0 * h) / 100.0
+
+## The height of a point beside each one (clamped at the edges).
+u:a_t := { (dc, dr) ->
+  cc := 0 m_ax (cols - 1) m_in (i m_od cols) + dc
+  rr := 0 m_ax (rows - 1) m_in (i d_iv cols) + dr
+  (1 + cc + cols * rr) s_elect y
+}
+dx := (u:a_t (1, 0)) - u:a_t (-1, 0)
+dz := (u:a_t (0, 1)) - u:a_t (0, -1)
+slope := (s_qrt (dx * dx) + dz * dz) / 2.0 * cell
+## Hollow ground (lower than its neighbors) is darker.
+hollow := 0.0 m_ax (((u:a_t (1, 0)) + (u:a_t (-1, 0)) + (u:a_t (0, 1)) + u:a_t (0, -1)) / 4.0) - y
+shade := 0.55 m_ax 1.0 - 0.18 * hollow
+
+## The road: from the west at row 40 to the castle at column 86, row
+## 30; a point within a cell and a half of its line is road, except in
+## the gorge (the bridge crosses it).
+rc0 := 4.0
+rr0 := 40.0
+rc1 := 84.0
+rr1 := 30.0
+t := 0.0 m_ax 1.0 m_in (((c - rc0) * rc1 - rc0) + (r - rr0) * rr1 - rr0) / ((rc1 - rc0) * rc1 - rc0) + (rr1 - rr0) * rr1 - rr0
+ox := c - rc0 + t * rc1 - rc0
+oz := r - rr0 + t * rr1 - rr0
+road := ((s_qrt (ox * ox) + oz * oz) < 1.5) & (gorge < 1.0) & land > 0.5
+
+## The colors: sand by the sea, grass on the gentle ground, rock on the
+## steep, the road's dirt; each shaded.
+u:m_ix := { (a, b, k) -> a + k * b - a }
+grass := 0.36 0.52 0.25
+rock := 0.52 0.50 0.47
+sand := 0.78 0.72 0.55
+dirt := 0.55 0.43 0.30
+steep := 0.0 m_ax 1.0 m_in (slope - 0.45) / 0.35
+low := 0.0 m_ax 1.0 m_in (1.2 - y) / 1.5
+u:c_olor := { k ->
+  base := u:m_ix (k s_elect grass, k s_elect rock, steep)
+  sandy := u:m_ix (base, k s_elect sand, low)
+  shade * sandy + (f_loat road) * (k s_elect dirt) - sandy
+}
+red := u:c_olor 1
+green := u:c_olor 2
+blue := u:c_olor 3
+## The colors a point at a time: r g b, r g b ...
+tints := r_avel o_\ (3 c_at n) r_eshape red c_at green c_at blue
+
+## Trees: on gentle grass, away from the road and the sea, where a hash
+## of the point says so.
+hash := (4.7 * s_in (c * 12.9898) + r * 78.233) * 43758.5453
+pick := hash - f_loat f_loor hash
+tree := (pick > 0.93) & (slope < 0.35) & (y > 2.0) & (n_ot road) & land > 0.9
+at := w_here tree
+## The castle on the crag: a keep and four towers, the ground's height
+## under it.
+top := (87 + 30 * cols) s_elect y
+
+## JSON.
+u:n_ums := { v -> "[" c_at (((e_nclose " ") c_at e_nclose ", ") st:r_eplace f_ormat v) c_at "]" }
+u:o_bj := { fields -> "{" c_at (", " st:j_oin fields) c_at "}" }
+u:l_ist := { items -> "[" c_at (", " st:j_oin items) c_at "]" }
+u:f_ield := { (name, value) -> e_nclose "\"" c_at name c_at "\": " c_at value }
+u:p_art := { (mesh, rgb, place, yaw, scale) -> e_nclose u:o_bj (u:f_ield ("mesh", f_ormat mesh)) c_at (u:f_ield ("rgb", u:n_ums rgb)) c_at (u:f_ield ("at", u:n_ums place)) c_at (u:f_ield ("yaw", f_ormat yaw)) c_at u:f_ield ("scale", u:n_ums scale) }
+## Meshes: 0 a tree's crown (a cone), 1 its trunk, 2 a box, 3 a tower.
+cone := u:o_bj (u:f_ield ("kind", "\"lathe\"")) c_at (u:f_ield ("segs", "10")) c_at u:f_ield ("profile", "[[0.0, 0.0], [1.6, 0.0], [0.0, 5.0]]")
+trunk := u:o_bj (u:f_ield ("kind", "\"cylinder\"")) c_at (u:f_ield ("r", "0.25")) c_at (u:f_ield ("h", "1.4")) c_at u:f_ield ("segs", "6")
+box := u:o_bj (u:f_ield ("kind", "\"box\"")) c_at u:f_ield ("size", "[1.0, 1.0, 1.0]")
+tower := u:o_bj (u:f_ield ("kind", "\"cylinder\"")) c_at (u:f_ield ("r", "1.0")) c_at (u:f_ield ("h", "1.0")) c_at u:f_ield ("segs", "16")
+meshes := u:l_ist (e_nclose cone) c_at (e_nclose trunk) c_at (e_nclose box) c_at e_nclose tower
+## A tree at a point: its trunk and its crown, sized by the hash.
+u:t_ree := { k ->
+  x := cell * k s_elect c
+  z := cell * k s_elect r
+  g := k s_elect y
+  s := 0.8 + 0.5 * (10.0 * k s_elect pick) - 9.3
+  (u:p_art (1, 0.36 0.26 0.17, x c_at g c_at z, 0.0, s c_at s c_at s)) c_at u:p_art (0, 0.16 0.33 0.18, x c_at (g + s * 1.2) c_at z, 0.0, s c_at s c_at s)
+}
+trees := '{ k -> e_nclose ", " st:j_oin u:t_ree k } e_ach at
+## The castle: walls, a keep, four towers.
+cx := 86.0 * cell
+cz := 30.0 * cell
+stone := 0.62 0.60 0.56
+roof := 0.45 0.20 0.17
+castle := (u:p_art (2, stone, cx c_at (top + 3.0) c_at cz, 0.0, 16.0 6.0 16.0)) c_at (u:p_art (2, stone, cx c_at (top + 8.0) c_at cz, 0.0, 7.0 10.0 7.0)) c_at '{ k -> u:p_art (3, stone, (cx + 8.0 * k s_elect -1.0 1.0 -1.0 1.0) c_at top c_at cz + 8.0 * k s_elect -1.0 -1.0 1.0 1.0, 0.0, 2.0 9.0 2.0) } e_ach r_ange 4
+## The bridge over the gorge, at the height of its rims where the road
+## crosses it, and the sea.
+bc := 51.0
+br := rr0 + (bc - rc0) * (rr1 - rr0) / rc1 - rc0
+rims := ((f_loor bc - 5.0) c_at f_loor bc + 5.0) + 1 + cols * f_loor br
+deck := 0.6 + 'm_ax r_/ rims s_elect y
+yaw := n_eg 180.0 * (a_tan (rr1 - rr0) / rc1 - rc0) / p_i @
+bridge := u:p_art (2, 0.48 0.36 0.24, (cell * bc) c_at deck c_at cell * br, yaw, 13.0 0.6 3.2)
+sea := u:p_art (2, 0.18 0.34 0.44, (cell * 108.0) c_at -1.2 c_at cell * 40.0, 0.0, 60.0 0.2 170.0)
+parts := u:l_ist trees c_at castle c_at bridge c_at sea
+
+view := u:o_bj (u:f_ield ("target", "[120.0, 2.0, 80.0]")) c_at (u:f_ield ("from", "[120.0, 190.0, 300.0]")) c_at (u:f_ield ("fov", "32.0")) c_at u:f_ield ("sun", "[-0.6, -1.0, -0.5]")
+whole := u:o_bj (u:f_ield ("title", "\"Land spike\"")) c_at (u:f_ield ("cell", f_ormat cell)) c_at (u:f_ield ("cols", f_ormat cols)) c_at (u:f_ield ("rows", f_ormat rows)) c_at (u:f_ield ("heights", u:n_ums y)) c_at (u:f_ield ("tints", u:n_ums (f_loat f_loor 0.5 + 1000.0 * tints) / 1000.0)) c_at (u:f_ield ("meshes", meshes)) c_at (u:f_ield ("parts", parts)) c_at u:f_ield ("view", view)
+_ := p_rint! whole

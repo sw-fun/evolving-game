@@ -1,0 +1,237 @@
+/// Land. Renders a piece of land that X_eTaL wrote (docs/plan.md D109):
+/// a terrain from a grid of heights with a color at each point, and parts
+/// (meshes with a color, placed, turned and scaled) standing on it, seen
+/// from a fixed direction under a sun and a sky. Silent, still.
+/// --set land=work/land/NAME.json; --export-glb NAME.glb --at f0 for the page.
+namespace bloodshot.land
+
+// ---- the land file (y is up, meters) -----------------------------------------------------
+
+@derive(std.Json)
+priv struct MeshDef {
+    kind: str
+    size: Vec<f64> = []
+    r: f64 = 0.5
+    h: f64 = 1.0
+    segs: u64 = 12
+    profile: Vec<Vec<f64>> = []
+    points: Vec<Vec<f64>> = []
+    depth: f64 = 0.1
+}
+
+@derive(std.Json)
+priv struct PartDef {
+    mesh: u64
+    rgb: Vec<f64> = []
+    rough: f64 = 0.8
+    at: Vec<f64> = []
+    yaw: f64 = 0.0
+    scale: Vec<f64> = []
+}
+
+@derive(std.Json)
+priv struct ViewDef {
+    target: Vec<f64> = []
+    from: Vec<f64> = []
+    fov: f64 = 30.0
+    sun: Vec<f64> = []
+}
+
+@derive(std.Json)
+priv struct LandDef {
+    title: str = "Land"
+    cell: f64 = 1.0
+    cols: u64 = 2
+    rows: u64 = 2
+    heights: Vec<f64> = []
+    tints: Vec<f64> = []
+    meshes: Vec<MeshDef> = []
+    parts: Vec<PartDef> = []
+    view: ViewDef = ViewDef {}
+}
+
+// ---- helpers -----------------------------------------------------------------------------
+
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+
+priv fn at(a: [f64], i: u64, d: f32) -> f32 { if i < a.len { a[i].to_f32() } else { d } }
+
+priv fn vec3(a: [f64], d: f32) -> bloodshot.V3 { v(at(a, 0, d), at(a, 1, d), at(a, 2, d)) }
+
+/// sRGB 0..1 to linear.
+priv fn linear(c: bloodshot.V3) -> bloodshot.V3 {
+    v(std.f32.pow(c.x, 2.2), std.f32.pow(c.y, 2.2), std.f32.pow(c.z, 2.2))
+}
+
+/// The height at a column and row of the grid, clamped to its edges.
+priv fn height(d: LandDef, c: i64, r: i64) -> f32 {
+    let cols = d.cols.to_i64()
+    let rows = d.rows.to_i64()
+    let cc = if c < 0 { 0 } else if c >= cols { cols - 1 } else { c }
+    let rr = if r < 0 { 0 } else if r >= rows { rows - 1 } else { r }
+    d.heights[(rr * cols + cc).to_u64()].to_f32()
+}
+
+/// The terrain: a vertex at each point of the grid (x east by column, z
+/// south by row, y its height), its normal from its neighbors' heights,
+/// two triangles a cell; and its paint, the point's color.
+priv fn terrain(d: LandDef) -> (bloodshot.Mesh3D, Vec<bloodshot.Paint3D>) {
+    let m = bloodshot.Mesh3D {}
+    let paint: Vec<bloodshot.Paint3D> = []
+    let s = d.cell.to_f32()
+    for r in 0..d.rows {
+        for c in 0..d.cols {
+            let ci = c.to_i64()
+            let ri = r.to_i64()
+            let p = v(c.to_f32() * s, height(d, ci, ri), r.to_f32() * s)
+            let dx = height(d, ci + 1, ri) - height(d, ci - 1, ri)
+            let dz = height(d, ci, ri + 1) - height(d, ci, ri - 1)
+            m.positions.push(p)
+            m.normals.push(v(0.0 - dx, 2.0 * s, 0.0 - dz).unit())
+            m.uvs.push(bloodshot.UV3D { u: c.to_f32() / d.cols.to_f32(), v: r.to_f32() / d.rows.to_f32() })
+            let k = 3 * (r * d.cols + c)
+            let tint = linear(v(at(d.tints.view_of(), k, 0.5), at(d.tints.view_of(), k + 1, 0.5), at(d.tints.view_of(), k + 2, 0.5)))
+            paint.push(bloodshot.Paint3D { tint, source: p })
+        }
+    }
+    for r in 0..(d.rows - 1) {
+        for c in 0..(d.cols - 1) {
+            let a = (r * d.cols + c).to_u32()
+            let b = a + 1u32
+            let e = a + d.cols.to_u32()
+            let f = e + 1u32
+            m.indices.push(a)
+            m.indices.push(e)
+            m.indices.push(b)
+            m.indices.push(b)
+            m.indices.push(e)
+            m.indices.push(f)
+        }
+    }
+    (m, paint)
+}
+
+priv fn build_mesh(d: MeshDef) -> bloodshot.Mesh3D {
+    if d.kind == "box" {
+        let s = vec3(d.size.view_of(), 1.0).mul(0.5)
+        let m = bloodshot.Mesh3D {}
+        m.push_box(s.mul(-1.0), s, 1.0)
+        return m
+    }
+    if d.kind == "cylinder" { return bloodshot.Mesh3D.cylinder(d.r.to_f32(), d.h.to_f32(), d.segs, true) }
+    if d.kind == "sphere" { return bloodshot.Mesh3D.icosphere(d.r.to_f32(), 2u32) }
+    if d.kind == "lathe" {
+        let prof: Vec<bloodshot.Profile3D> = []
+        for i in 0..d.profile.len() {
+            let p = d.profile[i].view_of()
+            prof.push(bloodshot.profile3d(at(p, 0, 0.0), at(p, 1, 0.0)))
+        }
+        return bloodshot.Mesh3D.lathe(prof.view_of(), d.segs)
+    }
+    if d.kind == "extrude" {
+        let pts: Vec<bloodshot.Point2> = []
+        for i in 0..d.points.len() {
+            let p = d.points[i].view_of()
+            pts.push(bloodshot.Point2 { x: at(p, 0, 0.0), y: at(p, 1, 0.0) })
+        }
+        return bloodshot.Mesh3D.extrude_polygon(pts.view_of(), [], bloodshot.ExtrudeOptions { depth: d.depth.to_f32() })
+    }
+    bloodshot.Mesh3D.icosphere(0.05, 1u32)
+}
+
+priv fn place(p: PartDef) -> bloodshot.Transform3D {
+    let s = vec3(p.scale.view_of(), 1.0)
+    bloodshot.Transform3D.at(vec3(p.at.view_of(), 0.0)).yaw(p.yaw.to_f32() * 0.017453292).scaled(s.x, s.y, s.z)
+}
+
+// ---- the film ----------------------------------------------------------------------------
+
+pub struct Rig {
+    priv def: LandDef
+    priv ground: bloodshot.MeshId
+    priv ids: Vec<bloodshot.MeshId> = []
+    priv panel: bloodshot.MeshId = bloodshot.MeshId { index: 0u32 }
+    priv spp: u32 = 24u32
+}
+
+priv fn camera(w: ViewDef) -> bloodshot.Camera3D {
+    let target = vec3(w.target.view_of(), 0.0)
+    let eye = vec3(w.from.view_of(), 10.0)
+    bloodshot.Camera3D { eye, target, fov_y_deg: w.fov.to_f32(), focus_distance: target.sub(eye).length() }
+}
+
+impl bloodshot.Painter for Rig {
+    fn draw(r: Rig, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut view: ui.View<bloodshot.PreviewMsg>) {
+        view.stack("land", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v => () }
+        let cam = camera(r.def.view)
+        stage.scene3d.begin_shutter(cam, cam, bloodshot.Trace3D {
+            sample_key: .Some(7u64), spp: r.spp, bounces: 5u32, denoise_passes: 2u32, exposure: 1.0
+            environment: v(0.50, 0.58, 0.70), zenith: v(0.32, 0.45, 0.72), dome_power: 1.0
+            ..bloodshot.Trace3D {}
+        })
+        let sun = vec3(r.def.view.sun.view_of(), 1.0).unit()
+        stage.scene3d.directional(r.panel, sun.mul(-1.0), 0.6, v(1.0, 0.95, 0.86).mul(3.2))
+        stage.scene3d.instance(r.ground, bloodshot.Transform3D {}, bloodshot.Material3D { albedo: v(1.0, 1.0, 1.0), roughness: 0.92 })
+        for i in 0..r.def.parts.len() {
+            let p = r.def.parts[i]
+            if p.mesh >= r.ids.len() { continue }
+            let col = linear(vec3(p.rgb.view_of(), 0.6))
+            stage.scene3d.instance(r.ids[p.mesh], place(p), bloodshot.Material3D { albedo: col, roughness: p.rough.to_f32() })
+        }
+        stage.set_cinema_grade(bloodshot.gpu.CinemaGrade.studio_neutral())
+    }
+}
+
+priv fn build_scene(path: str, spp: u32) -> bloodshot.Scene<Rig> needs { std.sys.Fs } fails { bloodshot.Error } {
+    let data = try { std.sys.Fs.read(path)? } catch {
+        std.sys.IoError { .. } => fail bloodshot.err(bloodshot.ErrorKind.Io, "cannot read '$path'")
+    }
+    let def = try { std.json.decode_bytes<LandDef>(data.view_of())? } catch {
+        std.json.Bad { at, .. } => fail bloodshot.err(bloodshot.ErrorKind.Io, "'$path': invalid land JSON at byte $at")
+    }
+    if def.heights.len() != def.cols * def.rows { fail bloodshot.err(bloodshot.ErrorKind.Io, "'$path': heights is not cols times rows") }
+    let g = bloodshot.Geometry3D {}
+    let (mesh, paint) = terrain(def)
+    let ground = g.painted_mesh(move mesh, paint.view_of())?
+    let ids: Vec<bloodshot.MeshId> = []
+    for i in 0..def.meshes.len() { ids.push(g.add(build_mesh(def.meshes[i]))) }
+    let panel = g.add(bloodshot.Mesh3D.panel())
+    let duration = bloodshot.ms(1000u64)
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Start")
+    seq.seek(duration)
+    let title = def.title.clone()
+    bloodshot.Scene<Rig> {
+        title, duration_ns: duration, geometry: move g
+        rig: Rig { def: move def, ground, ids: move ids, panel, spp }
+        spec: bloodshot.CanvasSpec { fps: bloodshot.Fps(30u32), ..bloodshot.CanvasSpec.hd1080p60() }
+        tl: seq.compile_timeline()?, audio: []
+    }
+}
+
+pub fn run(args: Vec<str>) -> u8 needs {
+    std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio, std.sys.Clock,
+    ui.WindowHost, bloodshot.Host, bloodshot.TextHost
+} {
+    let params = try { bloodshot.FilmParams.parse(args)? } catch { u => return cli.report(u) }
+    try {
+        params.apply_cli_overrides()?
+        let path = params.text(bloodshot.TextParam {
+            name: "land", domain: .Geo, initial: "work/land/spike.json", min_bytes: 1, max_bytes: 4096
+            help: "Land JSON written by X_eTaL (assets/land/)"
+        })?
+        let spp = params.integer(bloodshot.IntParam {
+            name: "spp", domain: .Look, initial: 24, min: 1, max: 1024, help: "Path samples per pixel"
+        })?
+        let .Some(opts) = params.finish()? else { return 0u8 }
+        bloodshot.run_scene_cli(build_scene(path, spp.to_u32())?, opts)
+    } catch {
+        e => { std.sys.Stdio.eprintln("Land: ${e.detail}"); 1u8 }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        run(std.os.args())
+    }
+}
