@@ -1,0 +1,1 @@
+Respelled the 9 names latest X_eTaL (D253) refuses in 11 files (g_ood l_egal n_ew o_utcome o_ver p_lace s_tatus s_tep v_iew); every program lexes clean under 23c71ea3; goldens, lib tests, invariants pass at 8c49bd8. Asked extensions/libraries/games for commits on the latest X_eTaL; the pin move itself is step 099 pins-latest-move.
