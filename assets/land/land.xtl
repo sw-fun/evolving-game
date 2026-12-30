@@ -11,7 +11,9 @@
 ## the king's road crosses on one bridge. The places are numbered 1 to
 ## 26 (13 a kingdom), each with a marker stone; what is played at each
 ## is chosen later.
-##   bin/xetal run assets/land/land.xtl > work/land/land.json
+##   cd assets/land && ../../bin/xetal run land.xtl > ../../work/land/land.json
+## (assets/land on XETAL_PATH, for Places.xtl)
+"pl:" u_se< "Places"
 "st:" u_se< "Strings"
 
 cell := 5.0
@@ -67,10 +69,12 @@ u:d_ist := { (xs, zs) ->
 }
 u:c_m := { v -> (f_loat f_loor 0.5 + 100.0 * v) / 100.0 }
 
-## ---- the places: 1-13 the Lowlands, 14-26 the Craggy Coast; 27
-## Fordhall, 28 Skerryhold, 29 the bridge of the king's road ----
-PX := 330.0 700.0 160.0 560.0 355.0 525.0 760.0 610.0 440.0 270.0 650.0 220.0 470.0 1420.0 1130.0 1480.0 1255.0 1425.0 1150.0 1340.0 1050.0 1200.0 1250.0 1370.0 1010.0 1150.0 440.0 1340.0 890.0
-PZ := 150.0 170.0 380.0 440.0 490.0 490.0 560.0 590.0 630.0 650.0 720.0 740.0 830.0 90.0 150.0 220.0 330.0 330.0 410.0 470.0 520.0 520.0 600.0 690.0 700.0 830.0 540.0 380.0 470.0
+## ---- the places (places.toml): 1-13 the Lowlands, 14-26 the
+## Craggy Coast; 27 Fordhall, 28 Skerryhold, 29 the bridge of the
+## king's road ----
+PL := pl:r_ead "places.toml"
+PX := pl:x_s PL
+PZ := pl:z_s PL
 
 ## ---- water and clefts ----
 dR := u:d_ist (600.0 575.0 560.0 440.0 385.0 470.0 640.0 870.0 1000.0, 0.0 200.0 440.0 540.0 700.0 830.0 885.0 905.0 930.0)

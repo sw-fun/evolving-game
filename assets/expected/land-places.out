@@ -1,0 +1,34 @@
+1 lowlands 330,150 bridge-3 | Thornfell Gorge
+2 lowlands 700,170 bridge-2 | Hollin Beck
+3 lowlands 160,380 hill-fort | Barrow Hill
+4 lowlands 560,440 bridge-1 | Millrace Bridge
+5 lowlands 355,490 ray-maze | Willow Mere
+6 lowlands 525,490 gate-maze | Fordhall Gate
+7 lowlands 760,560 on-foot | Greenwood Edge
+8 lowlands 610,590 camp | Eastmead
+9 lowlands 440,630 dungeon | The Undercroft
+10 lowlands 270,650 city | Ashby
+11 lowlands 650,720 troll | Troll Beck
+12 lowlands 220,740 fields | Southmead
+13 lowlands 470,830 crossing | Long Ford
+14 coast 1420,90 bridge-3 | Gull Chasm
+15 coast 1130,150 bridge-2 | Ravenscar Gorge
+16 coast 1480,220 hill-fort | Saltcliff
+17 coast 1255,330 ray-maze | Wolfscrag
+18 coast 1425,330 gate-maze | Skerry Gate
+19 coast 1150,410 camp | Fellfoot
+20 coast 1340,470 dungeon | The Sea Caves
+21 coast 1050,520 troll | Blackcleft
+22 coast 1200,520 city | Harrowby
+23 coast 1250,600 bridge-1 | Fjordhead
+24 coast 1370,690 fields | The Terraces
+25 coast 1010,700 on-foot | Pinemoor
+26 coast 1150,830 crossing | The Causeway
+27 lowlands 440,540  | Fordhall
+28 coast 1340,380  | Skerryhold
+29 border 890,470  | King's Bridge
+fixtures/bad-place-x.toml: place.16.x: x is a whole number of meters, 0 to 1600
+fixtures/bad-place-land.toml: place.29.land: the land is lowlands, coast or border
+fixtures/bad-place-name.toml: place.10.name: it is wanted
+fixtures/bad-place-order.toml: places: the places are numbered 1, 2, 3 ... in order
+fixtures/bad-place-venue.toml: place.11.venue: the venue is one of the castle's, or nothing

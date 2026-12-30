@@ -2863,6 +2863,20 @@ defaults drawn from the repositories above.
   enemy's. What opens what is still `levels.toml`'s mesh (D40). The
   inspiration is the adventure-game island map as a kind of map; the
   look is this game's own (D18).
+  As built in step 094: the land is 1600 by 1000 m on a 5 m grid
+  (`assets/land/land.xtl`, 7 s, a 1.6 MB JSON), the Lowlands west of
+  a border gorge and the Craggy Coast east of it, and Bloodshot's film
+  (`assets/bloodshot/land.blood`) renders it (a 4K still in about
+  10 s) and instances the forests and towns as groups. The places are
+  data, `assets/land/places.toml`, read and checked by
+  `assets/land/Places.xtl` (golden `assets/expected/land-places.out`):
+  numbered 1-26, 13 in each land, each a name, its land, where it
+  stands and the venue played there, the same place for both sides (a
+  siege of a bridge is played at the bridge); 27 and 28 the castles, 29
+  the bridge of the king's road. The names and the venues' places are
+  a first pass chosen by Claude (the user, 2026-12-30: "pick
+  reasonable names locations"), to be changed after the players' tester
+  tries them.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

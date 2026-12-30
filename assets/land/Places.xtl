@@ -1,0 +1,77 @@
+## Places: the numbered places of the land map (plan D109), read from
+## their file (places.toml): each a name, its land (lowlands, coast or
+## border), where it stands (x and z in meters) and the venue played
+## there (the castle's, castle.toml), or none for a castle or the
+## border bridge. The places are a table of texts, a row a place and
+## a column a field; what is wrong with the file is the error
+## bad-scenario, naming the file and the field.
+## Import: "pl:" u_se< "Places"
+
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+
+## The fields of a place, as the file must list them.
+h:fields := "name" "land" "x" "z" "venue"
+## The lands a place may stand in.
+h:lands := "lowlands" "coast" "border"
+## The land's size, in meters (x across, z down).
+h:wide := 1600
+h:deep := 1000
+h:f_ail := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+## The field place.ID.NAME of the k-th place and the j-th field.
+h:n_amed := { (ids, k) j -> "place." c_at (d_isclose k s_elect ids) c_at "." c_at d_isclose j s_elect h:fields }
+## A text of one to four digits as its number, or -1.
+h:n_um := { t ->
+  d := ([]U_CS t) - 48
+  ok := (0 < t_ally d) m_in (4 >= t_ally d) m_in 'm_in r_/ (0 = 0) c_at (d >= 0) m_in d <= 9
+  n_ot ok ? -1
+  '+ r_/ d * (0 - t_ally d) t_ake 1000 100 10 1
+}
+## The directory of a file, with its last /, or the empty text.
+h:d_ir := { file -> ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file }
+## A field's texts as numbers, a place each.
+h:n_ums := { t j -> '{ x -> h:n_um d_isclose x } e_ach j s_elect_2 t }
+
+# :: Char -> Box (Box Char)
+## The places of a file, checked: a row a place, a column a field.
+l:r_ead := { file ->
+  n_ot file md:h_as "places" ? (file, "places") h:f_ail "the list of places is wanted"
+  n_ot file md:h_as "place-fields" ? (file, "place-fields") h:f_ail "the list of a place's fields is wanted"
+  ids := file md:l_ist "places"
+  n_ot (r_ange t_ally ids) m_atch '{ x -> h:n_um d_isclose x } e_ach ids ? (file, "places") h:f_ail "the places are numbered 1, 2, 3 ... in order"
+  n_ot h:fields m_atch file md:l_ist "place-fields" ? (file, "place-fields") h:f_ail "the fields must be " c_at " " st:j_oin h:fields
+  t := '{ @ -> ((e_nclose file) c_at e_nclose "place") []T_ABLE ("places" "place-fields") } []T_RAP '{ err -> "bad-scenario" []S_IGNAL []E_MESSAGE err }
+  names := w_here '{ x -> 0 = t_ally d_isclose x } e_ach 1 s_elect_2 t
+  0 < t_ally names ? (file, (ids, f_irst names) h:n_amed 1) h:f_ail "it is wanted"
+  odd := w_here r_avel '{ x -> 0 < '+ r_/ 0 c_at (d_isclose x) m_ember? "<>&" } e_ach t
+  0 < t_ally odd ? (file, "place") h:f_ail "the characters < > & cannot be said"
+  land := w_here (h:lands i_ndexOf 2 s_elect_2 t) > t_ally h:lands
+  0 < t_ally land ? (file, (ids, f_irst land) h:n_amed 2) h:f_ail "the land is lowlands, coast or border"
+  xs := t h:n_ums 3
+  across := w_here (xs < 0) m_ax xs > h:wide
+  0 < t_ally across ? (file, (ids, f_irst across) h:n_amed 3) h:f_ail "x is a whole number of meters, 0 to " c_at f_ormat h:wide
+  zs := t h:n_ums 4
+  down := w_here (zs < 0) m_ax zs > h:deep
+  0 < t_ally down ? (file, (ids, f_irst down) h:n_amed 4) h:f_ail "z is a whole number of meters, 0 to " c_at f_ormat h:deep
+  n_ot file md:h_as "castle" ? (file, "castle") h:f_ail "the castle's file is wanted"
+  allowed := ((h:d_ir file) c_at file md:f_ield "castle") md:l_ist "venues"
+  venue := w_here (((e_nclose "") c_at allowed) i_ndexOf 5 s_elect_2 t) > 1 + t_ally allowed
+  0 < t_ally venue ? (file, (ids, f_irst venue) h:n_amed 5) h:f_ail "the venue is one of the castle's, or nothing"
+  t
+}
+# :: (Box (Box Char), Int, Char) -> Box Char
+## A field of the k-th place, by its name: (places, k, "venue").
+l:f_ield := { (places, k, name) -> d_isclose (h:fields i_ndexOf e_nclose name) s_elect k s_elect places }
+# :: Box (Box Char) -> Float
+## Where every place stands, across (x_s) and down (z_s), in meters.
+l:x_s := { places -> f_loat places h:n_ums 3 }
+l:z_s := { places -> f_loat places h:n_ums 4 }
+# :: Char -> Char
+## What is wrong with a places file, as a message naming the file and
+## the field, or the empty text.
+l:p_roblem := { file ->
+  '{ @ -> _ := l:r_ead file; "" } []T_RAP '{ err ->
+    n_ot "bad-scenario" m_atch []E_CODE err ? []H_ALT err
+    []R_ECOVER []E_MESSAGE err
+  }
+}
