@@ -1,0 +1,1 @@
+Land model: Bloodshot's 5.3 MB GLB repacked by scripts/land-pack.py into 8 regions (4x2 tiles, 2.2 MB; quantized ground, instanced parts), loads in the page's Three.js r170; just assets-land makes them (repeatable); check-assets checks hashes/sizes/grid; coarse data golden land-coarse.json.
