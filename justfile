@@ -92,6 +92,10 @@ assets-sculta:
 assets-holiday:
     scripts/assets-holiday.sh
 
+# make the land model with Bloodshot into assets/land-model (needs Bloodshot)
+assets-land:
+    scripts/assets-land.sh
+
 # Encode the castle's music (the user's phrase WAVs, MUSIC_SOURCE) as Ogg Opus into assets/music (needs ffmpeg)
 music:
     scripts/music.sh

@@ -44,6 +44,13 @@ if [ "${XETAL_BLESS:-}" = 1 ]; then cp "$tmp/out" expected/land-places.out; echo
 elif [ -s "$tmp/err" ]; then echo "FAIL: assets/land-places"; cat "$tmp/err"; fail=1
 elif diff -u expected/land-places.out "$tmp/out" > "$tmp/diff" 2>&1; then echo "ok: assets/land-places"
 else echo "FAIL: assets/land-places"; head -40 "$tmp/diff"; fail=1; fi
+# the land itself, a point every 25 m (--cfg coarse; the model is made
+# from the same script at 5 m): land-coarse.json
+(cd land && XETAL_PATH="$root/assets/land:$XETAL_PATH" "$xetal" run --seed 1 --cfg coarse land.xtl) > "$tmp/out" 2> "$tmp/err" || true
+if [ "${XETAL_BLESS:-}" = 1 ]; then cp "$tmp/out" expected/land-coarse.json; echo "blessed: assets/land-coarse"
+elif [ -s "$tmp/err" ]; then echo "FAIL: assets/land-coarse"; cat "$tmp/err"; fail=1
+elif cmp -s expected/land-coarse.json "$tmp/out"; then echo "ok: assets/land-coarse"
+else echo "FAIL: assets/land-coarse: the land's data differs from expected/land-coarse.json"; fail=1; fi
 head -1 expected/pieces.out > "$tmp/names"
 if [ "${XETAL_BLESS:-}" = 1 ]; then cp "$tmp/names" expected/names.txt; fi
 diff -q "$tmp/names" expected/names.txt >/dev/null || { echo "FAIL: assets/expected/names.txt is not the first line of pieces.out"; fail=1; }

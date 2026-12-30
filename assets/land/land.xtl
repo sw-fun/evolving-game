@@ -12,13 +12,17 @@
 ## 26 (13 a kingdom), each with a marker stone; what is played at each
 ## is chosen later.
 ##   cd assets/land && ../../bin/xetal run land.xtl > ../../work/land/land.json
+##   (the same with --cfg coarse: a point every 25 m)
 ## (assets/land on XETAL_PATH, for Places.xtl)
 "pl:" u_se< "Places"
 "st:" u_se< "Strings"
 
-cell := 5.0
-cols := 321
-rows := 201
+## A point every 5 m; with --cfg coarse every 25 m, for the golden
+## (assets/expected/land-coarse.json).
+coarse := @ c_fg< "coarse"
+cell := 5.0 + 20.0 * f_loat coarse
+cols := 321 - 256 * coarse
+rows := 201 - 160 * coarse
 n := cols * rows
 i := (r_ange n) - 1
 C := f_loat i m_od cols

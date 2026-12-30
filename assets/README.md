@@ -40,6 +40,17 @@ ways, a piece with clips (Sculta writes no animation) by Blender only.
 - [`pieces-holiday/`](pieces-holiday): the holiday pieces made by Bob,
   tracked: a `.glb` a piece (at most 512 KB, all of them together at
   most 4 MB), Bob's preview of it, and `manifest.toml`.
+- [`land/`](land): the land of the two kingdoms for the land map:
+  `land.xtl` writes the whole land as data (the ground, rivers, gorges,
+  forests, towns, castles, roads, bridges and the marker stones), and
+  `places.toml` holds its numbered places (each a name, its kingdom,
+  where it stands and the venue played there), read and checked by
+  `Places.xtl`. [Bloodshot](https://github.com/anomalyco/bloodshot)'s
+  land film (`bloodshot/land.blood`) builds it, and `just assets-land`
+  cuts it into regions.
+- [`land-model/`](land-model): the land model, tracked: a `.glb` a
+  region (a grid of 4 by 2, each at most 1 MB, all together at most 4
+  MB), a preview of the whole land, and `manifest.toml`.
 - [`sculta/textures.xtl`](sculta/textures.xtl): the textures as the
   page reads them, a line each (`Castle.xtl`'s `l:texturelines`).
 

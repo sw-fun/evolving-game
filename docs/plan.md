@@ -2877,6 +2877,21 @@ defaults drawn from the repositories above.
   a first pass chosen by Claude (the user, 2026-12-30: "pick
   reasonable names locations"), to be changed after the players' tester
   tries them.
+  The model (step 096): Bloodshot exports the whole land as one GLB of
+  5.3 MB (the ground's 64,521 points as floats, a node for every one of
+  6,380 parts) and has no compact export, so `scripts/land-pack.py`
+  repacks it, in under a second, into 8 regions, a grid of 4 by 2
+  tiles of 400 by 500 m (`assets/land-model/land-ROW-COL.glb`, 2.2 MB
+  in all): the ground's points as 16-bit integers with one uniform scale
+  (KHR_mesh_quantization), normals and colors as bytes, 16-bit indices,
+  no texture coordinates, and the copies of each part one instanced
+  mesh (EXT_mesh_gpu_instancing); the page's Three.js (r170) reads
+  both. `just assets-land` makes them again; the gate checks their
+  hashes, sizes (1 MB a region, 4 MB together) and the grid
+  (`scripts/check-assets.py`) and the land's data at a point every 25
+  m (`land.xtl --cfg coarse`, golden `assets/expected/land-coarse.json`).
+  The light is not baked: the player lights the regions itself, with a
+  sun from the same fixed direction.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

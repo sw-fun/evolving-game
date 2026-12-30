@@ -1,0 +1,45 @@
+# The land model, made by X_eTaL writing the land that Bloodshot builds
+# (assets/land/land.xtl, assets/bloodshot/land.blood; scripts/assets-land.sh). Do not edit: it is written.
+title = "Evolving Game: the land of the two kingdoms"
+library = "assets/land/land.xtl"
+license = "MIT"
+bloodshot = "c5612c0df46951f28f5bdbe543177db1345400e1"
+format = "glTF 2.0, binary (.glb), KHR_mesh_quantization, EXT_mesh_gpu_instancing"
+units = "meters: x east 0-1600, z south 0-1000, y up"
+regions-grid = "4 across, 2 down; land-ROW-COL.glb, 400 by 500 m each"
+preview = "preview.jpg"
+preview-sha256 = "20a8c8b10837434b913287d977ec7fa1e038858e05ea9209b031b6dbc0e78019"
+most-bytes = 1048576
+most-total = 4194304
+
+[regions.land-1-1]
+glb = "land-1-1.glb"
+glb-sha256 = "1a0b78c422610bfda4c5f398f3c5799acf6db7d369609d0002c655bade26ae4e"
+
+[regions.land-1-2]
+glb = "land-1-2.glb"
+glb-sha256 = "81c6272dcb59d7f0d2f4d561e6bb79c17ed29aa8034f5c7e8a4f3b882ca8f508"
+
+[regions.land-1-3]
+glb = "land-1-3.glb"
+glb-sha256 = "63dde6fa52c16541fcdff48c0be135ae32c95275884963cc2148ff0dbb051b61"
+
+[regions.land-1-4]
+glb = "land-1-4.glb"
+glb-sha256 = "94e4d5042001f4fbd6d6637fca38cd8178b6315f2a37f9cfd8863796eb18b5e7"
+
+[regions.land-2-1]
+glb = "land-2-1.glb"
+glb-sha256 = "19d07bb44ad4ec0934f91f7deb90891067e35d19a6712dc549ef32194c4456f2"
+
+[regions.land-2-2]
+glb = "land-2-2.glb"
+glb-sha256 = "3f94fc8d0665ea73bcb2c515918b36c594ff0bfb9539d3170d7146ac74aa4d59"
+
+[regions.land-2-3]
+glb = "land-2-3.glb"
+glb-sha256 = "c71163c05000bba6230e8ad9236c58b0a79da4c610c061cc02affb0079b20d1d"
+
+[regions.land-2-4]
+glb = "land-2-4.glb"
+glb-sha256 = "96478f4d4a170fe283dd88024b0843c45ac8a33357b56b0626af6b72a7c3800d"
