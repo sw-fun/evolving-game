@@ -696,12 +696,12 @@ h:o_wns := { legal line -> 0 < '+ r_/ 0 c_at '{ l -> (line m_atch d_isclose l) |
 ## Which of the sound's controls an event is (0 none), for a mode in a
 ## state: a click on the strip of the view it shows, or a key it does
 ## not keep.
-h:c_ontrol := { legal_ view_ s e ->
-  e sm:i_s "click" ? (view_ s) vw:s_trip 2 t_ake sm:n_umbers e
+h:c_ontrol := { l_egal v_iew s e ->
+  e sm:i_s "click" ? (v_iew s) vw:s_trip 2 t_ake sm:n_umbers e
   n_ot e sm:i_s "key" ? 0
   k := h:w_hich sm:l_ine e
   k > t_ally h:keys ? 0
-  (legal_ s) h:o_wns sm:l_ine e ? 0
+  (l_egal s) h:o_wns sm:l_ine e ? 0
   k
 }
 # :: (Any a, Any b, Num c, Num d) => ((a, Box Char, Box Char, Float, b), (c, d, e, f), Char) -> (a, Box Char, Box Char, Float, b)
@@ -718,8 +718,8 @@ l:d_ressed := { (v, sound, tune) ->
 
 ## Show a state: its picture to the host (when asked), and its text
 ## when that is not what was last printed. The text.
-h:s_how := { view_ (host, last, s) ->
-  v := view_ s
+h:s_how := { v_iew (host, last, s) ->
+  v := v_iew s
   _ := host h:d_raw v
   text := vw:t_ext v
   text m_atch last ? text
@@ -729,9 +729,9 @@ h:s_how := { view_ (host, last, s) ->
 h:d_raw := { host v -> n_ot host ? 0; _ := []S_HOW vw:p_icture v; 1 }
 ## One event applied: the clock moves on; the state only if the mode
 ## takes the event.
-h:a_pply := { legal_ step_ (clock, s) e ->
-  n_ot (legal_ s) l:a_llows e ? (clock sm:a_dvance e, s)
-  (clock sm:a_dvance e, s step_ e)
+h:a_pply := { l_egal s_tep (clock, s) e ->
+  n_ot (l_egal s) l:a_llows e ? (clock sm:a_dvance e, s)
+  (clock sm:a_dvance e, s s_tep e)
 }
 ## An event as a mode takes it: a point on the 3D board ("up X Y", the
 ## pointer let go where the page's board was clicked, under the camera
@@ -739,9 +739,9 @@ h:a_pply := { legal_ step_ (clock, s) e ->
 ## place (lib/View's vw:f_lat: a label under it, or the ground), so a mode
 ## knows only clicks, however the board is looked at. Any other event
 ## as it is.
-h:p_ointed := { view_ s e ->
+h:p_ointed := { v_iew s e ->
   n_ot e sm:i_s "up" ? e
-  xy := (view_ s) vw:f_lat 2 t_ake sm:n_umbers e
+  xy := (v_iew s) vw:f_lat 2 t_ake sm:n_umbers e
   sm:p_arse "click " c_at (f_ormat f_irst xy) c_at " " c_at f_ormat 2 s_elect xy
 }
 ## Is the event the command to leave: "choose 0 0"? It is the loop's
@@ -761,44 +761,44 @@ h:n_ext := { (host, lines) -> host ? sm:n_ext @; sm:p_arse d_isclose f_irst line
 ## ticks included, so the game is paused as it stands; its rows change
 ## the sound, resume (the same state), or exit to the start menu (the
 ## game left as "choose 0 0" leaves it; exit is then 1).
-h:l_oop := { step_ status_ legal_ view_ outcome_ (host, lines, last, clock, s, sound, tune, wish, panel) ->
-  v_ := { x -> h:p_aneled (l:d_ressed (view_ x, sound, tune), panel) }
+h:l_oop := { s_tep s_tatus l_egal v_iew o_utcome (host, lines, last, clock, s, sound, tune, wish, panel) ->
+  v_ := { x -> h:p_aneled (l:d_ressed (v_iew x, sound, tune), panel) }
   shown := 'v_ h:s_how (host, last, s)
-  l:playing != status_ s ? (clock, s, sound, 0)
+  l:playing != s_tatus s ? (clock, s, sound, 0)
   (n_ot host) & 0 = t_ally lines ? (clock, s, sound, 0)
   e := s 'v_ h:p_ointed h:n_ext (host, lines)
   e sm:i_s "end" ? (clock, s, sound, 0)
-  0 < panel ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:p_aused (host, lines, shown, clock, s, sound, tune, wish, panel, e, s 'v_ h:p_anelAt e)
+  0 < panel ? 'o_utcome 'v_iew 'l_egal 's_tatus 's_tep h:p_aused (host, lines, shown, clock, s, sound, tune, wish, panel, e, s 'v_ h:p_anelAt e)
   h:l_eave e ? (clock, s, sound, 0)
-  k := s 'v_ 'legal_ h:c_ontrol e
-  k = 4 ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, clock, s, sound, tune, wish, 1)
+  k := s 'v_ 'l_egal h:c_ontrol e
+  k = 4 ? 'o_utcome 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (host, 1 d_rop lines, shown, clock, s, sound, tune, wish, 1)
   turned := sound h:t_urn k
-  told := s 'step_ 'legal_ h:t_old (sound, k)
-  0 < k ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, clock sm:a_dvance e, told, h:k_eepIf (sound, turned), tune, h:m_usic turned, 0)
-  (c2, s2) := (clock, s) 'step_ 'legal_ h:a_pply e
-  n_ot (e sm:i_s "key") | e sm:i_s "click" ? 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, c2, s2, sound, tune, wish, 0)
-  (heard, wished) := (sound, wish) h:a_dopt 'outcome_ h:w_ish s2
-  'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, c2, s2, h:k_eepIf (sound, heard), tune, wished, 0)
+  told := s 's_tep 'l_egal h:t_old (sound, k)
+  0 < k ? 'o_utcome 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (host, 1 d_rop lines, shown, clock sm:a_dvance e, told, h:k_eepIf (sound, turned), tune, h:m_usic turned, 0)
+  (c2, s2) := (clock, s) 's_tep 'l_egal h:a_pply e
+  n_ot (e sm:i_s "key") | e sm:i_s "click" ? 'o_utcome 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (host, 1 d_rop lines, shown, c2, s2, sound, tune, wish, 0)
+  (heard, wished) := (sound, wish) h:a_dopt 'o_utcome h:w_ish s2
+  'o_utcome 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (host, 1 d_rop lines, shown, c2, s2, h:k_eepIf (sound, heard), tune, wished, 0)
 }
 ## The loop with the panel open, at an event: the event changes the
 ## panel and the sound (the mode told), closes the panel, or exits;
 ## the mode's state and clock stay as they are.
-h:p_aused := { step_ status_ legal_ view_ outcome_ (host, lines, shown, clock, s, sound, tune, wish, panel, e, at) ->
+h:p_aused := { s_tep s_tatus l_egal v_iew o_utcome (host, lines, shown, clock, s, sound, tune, wish, panel, e, at) ->
   (sound2, panel2) := (sound, panel) h:o_nPanel (e, at)
   panel2 < 0 ? (clock, s, sound2, 1)
-  told := s 'step_ 'legal_ h:t_ellIf (sound, sound2)
-  'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (host, 1 d_rop lines, shown, clock, told, h:k_eepIf (sound, sound2), tune, h:m_usic sound2, panel2)
+  told := s 's_tep 'l_egal h:t_ellIf (sound, sound2)
+  'o_utcome 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (host, 1 d_rop lines, shown, clock, told, h:k_eepIf (sound, sound2), tune, h:m_usic sound2, panel2)
 }
 ## A mode told a sound, if its music is not the one it had.
-h:t_ellIf := { legal_ step_ s (before, after) ->
+h:t_ellIf := { l_egal s_tep s (before, after) ->
   (h:m_usic before) m_atch h:m_usic after ? s
-  s 'step_ 'legal_ h:t_ell after
+  s 's_tep 'l_egal h:t_ell after
 }
 ## Where a click on the panel is: (row, strip control), 0 for none; for
 ## any other event 0 0.
-h:p_anelAt := { view_ s e ->
+h:p_anelAt := { v_iew s e ->
   n_ot e sm:i_s "click" ? 0 0
-  v := view_ s
+  v := v_iew s
   xy := 2 t_ake sm:n_umbers e
   (v vw:p_anel xy) c_at v vw:s_trip xy
 }
@@ -863,8 +863,8 @@ h:h_eard := { start (clock, s, sound, exit) ->
 }
 h:k_ept := { (start, sound) -> sound m_atch start ? l:nothing; l:s_ettings sound }
 ## The music a mode's outcome names: (named, (level, mute)).
-h:w_ish := { outcome_ s ->
-  (_, changes, _) := outcome_ s
+h:w_ish := { o_utcome s ->
+  (_, changes, _) := o_utcome s
   (names, _) := changes
   ((e_nclose "settings.music") m_ember? names, (changes l:g_et "settings.music", changes l:g_et "settings.mute"))
 }
@@ -879,19 +879,19 @@ h:a_dopt := { (sound, wish) (named, w) ->
 }
 ## A mode told a sound: the events "choose 4 LEVEL" and "choose 5 MUTE",
 ## each given if it takes it.
-h:t_ell := { legal_ step_ s (level, mute, _, _) ->
-  one := s 'step_ 'legal_ h:g_ive sm:p_arse "choose 4 " c_at f_ormat level
-  one 'step_ 'legal_ h:g_ive sm:p_arse "choose 5 " c_at f_ormat mute
+h:t_ell := { l_egal s_tep s (level, mute, _, _) ->
+  one := s 's_tep 'l_egal h:g_ive sm:p_arse "choose 4 " c_at f_ormat level
+  one 's_tep 'l_egal h:g_ive sm:p_arse "choose 5 " c_at f_ormat mute
 }
 ## A mode told the sound a control made of it (none for 0 or 4, nor
 ## for the view's, 6 and 7).
-h:t_old := { legal_ step_ s (sound, k) ->
+h:t_old := { l_egal s_tep s (sound, k) ->
   (k = 0) | (k = 4) | k >= 6 ? s
-  s 'step_ 'legal_ h:t_ell sound h:t_urn k
+  s 's_tep 'l_egal h:t_ell sound h:t_urn k
 }
 ## Given only to a mode that names the command itself ("choose 4 N"):
 ## "choose 1 N" is another command, which may not take it.
-h:g_ive := { legal_ step_ s e -> (legal_ s) h:n_ames e ? s step_ e; s }
+h:g_ive := { l_egal s_tep s e -> (l_egal s) h:n_ames e ? s s_tep e; s }
 h:n_ames := { legal e ->
   which := "choose " c_at f_ormat f_loor f_irst sm:n_umbers e
   0 < '+ r_/ 0 c_at '{ l -> which m_atch (t_ally which) t_ake d_isclose l } e_ach legal
@@ -905,15 +905,15 @@ h:n_one := { s -> (l:playing, l:nothing, l:nothing) }
 ## picture is shown at the start and after every event, with the sound's
 ## strip (from md:usual, kept nowhere). The clock and the last state;
 ## its o_utcome says how it ended.
-l:p_lay := { step_ status_ legal_ view_ s ->
-  (clock, last, _, _) := 'h:n_one 'view_ 'legal_ 'status_ 'step_ h:l_oop (1, 0 t_ake e_nclose "", "", sm:start, s, (l:usual, 0, 0, 0), "", (l:usual, 0), 0)
+l:p_lay := { s_tep s_tatus l_egal v_iew s ->
+  (clock, last, _, _) := 'h:n_one 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (1, 0 t_ake e_nclose "", "", sm:start, s, (l:usual, 0, 0, 0), "", (l:usual, 0), 0)
   (clock, last)
 }
 # :: (Any a, Any b, Num c) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> (Box Char, a) -> ((Int, Int, Int), a)
 ## The same on a script, a list of event lines (a log, a save): ...
 ## md:r_eplay (lines, state).
-l:r_eplay := { step_ status_ legal_ view_ (lines, s) ->
-  (clock, last, _, _) := 'h:n_one 'view_ 'legal_ 'status_ 'step_ h:l_oop (0, lines, "", sm:start, s, (l:usual, 0, 0, 0), "", (l:usual, 0), 0)
+l:r_eplay := { s_tep s_tatus l_egal v_iew (lines, s) ->
+  (clock, last, _, _) := 'h:n_one 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (0, lines, "", sm:start, s, (l:usual, 0, 0, 0), "", (l:usual, 0), 0)
   (clock, last)
 }
 # :: (Any a, Any b, Num c, Any d, Any e) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> (a -> (d, (Box Char, Int), e)) -> (Char, (Box Char, Int), a) -> ((Box Char, Int), a)
@@ -923,25 +923,25 @@ l:r_eplay := { step_ status_ legal_ view_ (lines, s) ->
 ## (tune, world, state). What the sound became, as the world's changes
 ## that keep it (nothing when it is as it started; with menu.go 1 when
 ## the settings panel exited to the start menu), and the last state.
-l:p_layHeard := { step_ status_ legal_ view_ outcome_ (tune, world, s) ->
+l:p_layHeard := { s_tep s_tatus l_egal v_iew o_utcome (tune, world, s) ->
   start := l:s_ound world
-  start h:h_eard 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (1, 0 t_ake e_nclose "", "", sm:start, s, start, tune, h:m_usic start, 0)
+  start h:h_eard 'o_utcome 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (1, 0 t_ake e_nclose "", "", sm:start, s, start, tune, h:m_usic start, 0)
 }
 # :: (Any a, Any b, Num c, Any d, Any e) => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (a -> (((b, Int, Int), Float, Box Char, Float, Char, c), Box Char, Box Char, Float, Char)) -> (a -> (d, (Box Char, Int), e)) -> (Char, (Box Char, Int), Box Char, a) -> ((Box Char, Int), a)
 ## The same on a script: md:r_eplayHeard (tune, world, lines, state).
-l:r_eplayHeard := { step_ status_ legal_ view_ outcome_ (tune, world, lines, s) ->
+l:r_eplayHeard := { s_tep s_tatus l_egal v_iew o_utcome (tune, world, lines, s) ->
   start := l:s_ound world
-  start h:h_eard 'outcome_ 'view_ 'legal_ 'status_ 'step_ h:l_oop (0, lines, "", sm:start, s, start, tune, h:m_usic start, 0)
+  start h:h_eard 'o_utcome 'v_iew 'l_egal 's_tatus 's_tep h:l_oop (0, lines, "", sm:start, s, start, tune, h:m_usic start, 0)
 }
 # :: Any a => (a -> (Char, Float, Char) -> a) -> (a -> Int) -> (a -> Box Char) -> (Box Char, a) -> ((Int, Int, Int), a)
 ## The same on a script, shown nowhere: for a result alone. No view is
 ## made.
-l:r_esult := { step_ status_ legal_ (lines, s) -> 'legal_ 'status_ 'step_ h:r_un (lines, sm:start, s) }
-h:r_un := { step_ status_ legal_ (lines, clock, s) ->
-  l:playing != status_ s ? (clock, s)
+l:r_esult := { s_tep s_tatus l_egal (lines, s) -> 'l_egal 's_tatus 's_tep h:r_un (lines, sm:start, s) }
+h:r_un := { s_tep s_tatus l_egal (lines, clock, s) ->
+  l:playing != s_tatus s ? (clock, s)
   0 = t_ally lines ? (clock, s)
   e := sm:p_arse d_isclose f_irst lines
   (e sm:i_s "end") | h:l_eave e ? (clock, s)
-  (c2, s2) := (clock, s) 'step_ 'legal_ h:a_pply e
-  'legal_ 'status_ 'step_ h:r_un (1 d_rop lines, c2, s2)
+  (c2, s2) := (clock, s) 's_tep 'l_egal h:a_pply e
+  'l_egal 's_tatus 's_tep h:r_un (1 d_rop lines, c2, s2)
 }

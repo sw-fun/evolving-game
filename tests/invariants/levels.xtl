@@ -37,7 +37,7 @@
 file := "castle.toml"
 roads := "levels.toml"
 ## A script played to its end, the loop's way: the mode's outcome.
-u:g_o := { step_ status_ legal_ outcome_ (lines, s) -> (_, last) := 'legal_ 'status_ 'step_ md:r_esult (lines, s); outcome_ last }
+u:g_o := { s_tep s_tatus l_egal o_utcome (lines, s) -> (_, last) := 'l_egal 's_tatus 's_tep md:r_esult (lines, s); o_utcome last }
 ## A venue (its number k) played on a script in a world: its outcome.
 u:p_lay := { (k, world, lines) ->
   kind := vn:k_ind (file, k)

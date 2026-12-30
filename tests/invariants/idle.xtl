@@ -37,41 +37,41 @@ u:b_est := { path ->
 least := 'm_in r_/ '{ p -> u:b_est d_isclose p } e_ach "../defense/level-1.toml" "../defense/defend.toml" "../defense/level-3.toml" "../defense/hill-fort.toml"
 
 ## A script played on a state, the loop's way: the last state.
-u:a_fter := { step_ status_ legal_ (lines, s) -> (_, last) := 'legal_ 'status_ 'step_ md:r_esult (lines, s); last }
+u:a_fter := { s_tep s_tatus l_egal (lines, s) -> (_, last) := 'l_egal 's_tatus 's_tep md:r_esult (lines, s); last }
 ## The count a state shows.
-u:c_ount := { view_ s -> pb:c_ount vw:c_aption view_ s }
+u:c_ount := { v_iew s -> pb:c_ount vw:c_aption v_iew s }
 ## The buying keys of an idle game: the digits it takes.
-u:b_uys := { legal_ s -> '{ k -> e_nclose "key " c_at d_isclose k } e_ach ('{ k -> f_irst (d_isclose k) m_ember? "123456789" } e_ach "" pb:k_eys legal_ s) r_eplicate "" pb:k_eys legal_ s }
+u:b_uys := { l_egal s -> '{ k -> e_nclose "key " c_at d_isclose k } e_ach ('{ k -> f_irst (d_isclose k) m_ember? "123456789" } e_ach "" pb:k_eys l_egal s) r_eplicate "" pb:k_eys l_egal s }
 
 ## idle-rises: the first thing bought, then three seconds watched.
-u:r_ises := { step_ status_ legal_ view_ (name, s) ->
-  before := 'view_ u:c_ount s
-  bought := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "key 1", s)
-  c0 := 'view_ u:c_ount bought
-  s1 := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 1.0", bought)
-  s2 := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 1.0", s1)
-  s3 := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 1.0", s2)
-  counts := c0 c_at ('view_ u:c_ount s1) c_at ('view_ u:c_ount s2) c_at 'view_ u:c_ount s3
+u:r_ises := { s_tep s_tatus l_egal v_iew (name, s) ->
+  before := 'v_iew u:c_ount s
+  bought := 'l_egal 's_tatus 's_tep u:a_fter (e_nclose "key 1", s)
+  c0 := 'v_iew u:c_ount bought
+  s1 := 'l_egal 's_tatus 's_tep u:a_fter (e_nclose "tick 1.0", bought)
+  s2 := 'l_egal 's_tatus 's_tep u:a_fter (e_nclose "tick 1.0", s1)
+  s3 := 'l_egal 's_tatus 's_tep u:a_fter (e_nclose "tick 1.0", s2)
+  counts := c0 c_at ('v_iew u:c_ount s1) c_at ('v_iew u:c_ount s2) c_at 'v_iew u:c_ount s3
   seen := @ f_ormat< "{f_loor before} at the start, {f_loor f_irst counts} after the key 1, then {f_loor 1 d_rop counts} a second apart"
   n_ot c0 < before ? pb:v_erdict ("idle-rises-" c_at name, 0 = 1, "nothing could be bought: " c_at seen)
   pb:v_erdict ("idle-rises-" c_at name, '& r_/ (1 d_rop counts) > -1 d_rop counts, seen)
 }
 ## idle-waiting: twenty minutes sat at, buying all it can, ten seconds a
 ## tick: (state, came in all, came in the last minute).
-u:t_en := { step_ status_ legal_ view_ (s, got, last) ->
-  dearest := r_ev 'legal_ u:b_uys s
-  bought := 'legal_ 'status_ 'step_ u:a_fter (dearest c_at dearest c_at dearest, s)
-  later := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 10.0", bought)
-  came := ('view_ u:c_ount later) - 'view_ u:c_ount bought
+u:t_en := { s_tep s_tatus l_egal v_iew (s, got, last) ->
+  dearest := r_ev 'l_egal u:b_uys s
+  bought := 'l_egal 's_tatus 's_tep u:a_fter (dearest c_at dearest c_at dearest, s)
+  later := 'l_egal 's_tatus 's_tep u:a_fter (e_nclose "tick 10.0", bought)
+  came := ('v_iew u:c_ount later) - 'v_iew u:c_ount bought
   (later, got + came, last + came)
 }
-u:m_inute := { step_ status_ legal_ view_ (s, got, _) ->
-  m := 6 '{ x -> 'view_ 'legal_ 'status_ 'step_ u:t_en x } p_ower (s, got, 0.0)
+u:m_inute := { s_tep s_tatus l_egal v_iew (s, got, _) ->
+  m := 6 '{ x -> 'v_iew 'l_egal 's_tatus 's_tep u:t_en x } p_ower (s, got, 0.0)
   m
 }
-u:w_aiting := { step_ status_ legal_ view_ (name, s) ->
-  nineteen := 19 '{ x -> 'view_ 'legal_ 'status_ 'step_ u:m_inute x } p_ower (s, 0.0, 0.0)
-  (_, got, last) := 'view_ 'legal_ 'status_ 'step_ u:m_inute nineteen
+u:w_aiting := { s_tep s_tatus l_egal v_iew (name, s) ->
+  nineteen := 19 '{ x -> 'v_iew 'l_egal 's_tatus 's_tep u:m_inute x } p_ower (s, 0.0, 0.0)
+  (_, got, last) := 'v_iew 'l_egal 's_tatus 's_tep u:m_inute nineteen
   seen := @ f_ormat< "{f_loor got} came in over twenty minutes sat at (a battle brings at most {f_loor least}), {f_loor last} in the twentieth minute (a battle, {f_loor least / minutes} a minute)"
   pb:v_erdict ("idle-waiting-" c_at name, (got <= least) & last <= least / minutes, seen)
 }

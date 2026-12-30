@@ -69,7 +69,7 @@ u:c_alm := { world -> (world md:s_et ("music.came", 0)) md:s_et ("music.ended", 
 ## changes, then the strip's.
 u:a_lso := { heard (status, changes, rewards) -> (status, changes md:m_erge heard, rewards) }
 ## A mode's outcome from what mu:p_lay gives (heard, last state).
-u:h_eard := { outcome_ (heard, s) -> heard u:a_lso outcome_ s }
+u:h_eard := { o_utcome (heard, s) -> heard u:a_lso o_utcome s }
 ## The profile a save's home is (front.home.NAME), or "".
 u:h_omeName := { save ->
   (names, _) := save

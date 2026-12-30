@@ -161,34 +161,34 @@ l:a_dvance := { (ticks, ms, events) e ->
 ### The loop
 
 h:e_cho := { echo e -> n_ot echo ? 0; _ := p_rint! l:l_ine e; 1 }
-h:l_oop := { step_ over_ (echo, clock, s) ->
-  over_ s ? (clock, s)
+h:l_oop := { s_tep o_ver (echo, clock, s) ->
+  o_ver s ? (clock, s)
   e := l:n_ext @
   _ := echo h:e_cho e
   e l:i_s "end" ? (clock, s)
-  'over_ 'step_ h:l_oop (echo, clock l:a_dvance e, s step_ e)
+  'o_ver 's_tep h:l_oop (echo, clock l:a_dvance e, s s_tep e)
 }
 # :: (Any a, Truthy b) => (a -> (Char, Float, Char) -> a) -> (a -> b) -> a -> ((Int, Int, Int), a)
 ## Run a game on the host's events: 'over 'step sm:r_un state. Each
 ## event but the end goes to step (state step event, the new state),
 ## until the events end or over says the state is final. The clock and
 ## the last state.
-l:r_un := { step_ over_ s -> 'over_ 'step_ h:l_oop (0, l:start, s) }
+l:r_un := { s_tep o_ver s -> 'o_ver 's_tep h:l_oop (0, l:start, s) }
 # :: (Any a, Truthy b) => (a -> (Char, Float, Char) -> a) -> (a -> b) -> a -> ((Int, Int, Int), a)
 ## The same, printing each event's line as it is read: the event log.
-l:t_race := { step_ over_ s -> 'over_ 'step_ h:l_oop (1, l:start, s) }
-h:r_eplay := { step_ over_ (lines, clock, s) ->
-  over_ s ? (clock, s)
+l:t_race := { s_tep o_ver s -> 'o_ver 's_tep h:l_oop (1, l:start, s) }
+h:r_eplay := { s_tep o_ver (lines, clock, s) ->
+  o_ver s ? (clock, s)
   0 = t_ally lines ? (clock, s)
   e := l:p_arse d_isclose f_irst lines
   e l:i_s "end" ? (clock, s)
-  'over_ 'step_ h:r_eplay (1 d_rop lines, clock l:a_dvance e, s step_ e)
+  'o_ver 's_tep h:r_eplay (1 d_rop lines, clock l:a_dvance e, s s_tep e)
 }
 # :: (Any a, Truthy b) => (a -> (Char, Float, Char) -> a) -> (a -> b) -> (Box Char, a) -> ((Int, Int, Int), a)
 ## Run a game on a script instead of the host: 'over 'step sm:r_eplay
 ## (lines, state), the lines a list of boxed texts (a log, a save). The
 ## same as r_un on a host given those lines.
-l:r_eplay := { step_ over_ (lines, s) -> 'over_ 'step_ h:r_eplay (lines, l:start, s) }
+l:r_eplay := { s_tep o_ver (lines, s) -> 'o_ver 's_tep h:r_eplay (lines, l:start, s) }
 
 # :: (Any a, Any b) => (a, b, Char) -> Char
 ## A key event's name as the games of X_eTaL-games take it: the arrows

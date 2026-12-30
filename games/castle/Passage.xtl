@@ -54,12 +54,12 @@ OPEN := 0 + cells m_ember? ".E@"
 ## A message naming a file and its field.
 h:o_ne := { (file, field, why) -> file c_at ": " c_at field c_at ": " c_at why }
 ## What is wrong with a field of so many values, each judged good or
-## not, or the empty text: 'good_ h:c_heck (file, field, n, why).
-h:c_heck := { good_ (file, field, n, why) ->
+## not, or the empty text: 'g_ood h:c_heck (file, field, n, why).
+h:c_heck := { g_ood (file, field, n, why) ->
   n_ot file md:h_as field ? h:o_ne (file, field, "missing: " c_at f_ormat n)
   list := file md:l_ist field
   n_ot n = t_ally list ? h:o_ne (file, field, (f_ormat t_ally list) c_at " given, " c_at (f_ormat n) c_at " wanted")
-  bad := w_here n_ot '{ x -> good_ x } e_ach list
+  bad := w_here n_ot '{ x -> g_ood x } e_ach list
   0 = t_ally bad ? ""
   h:o_ne (file, field, "\"" c_at (d_isclose (f_irst bad) s_elect list) c_at "\" " c_at why)
 }

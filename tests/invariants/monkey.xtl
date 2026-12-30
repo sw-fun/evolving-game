@@ -46,15 +46,15 @@ file := "castle.toml"
 events := 80
 seed := 2026
 ## An event given to a mode only if it takes it, as the loop gives it.
-u:g_ive := { legal_ step_ s line ->
+u:g_ive := { l_egal s_tep s line ->
   e := sm:p_arse line
-  n_ot (legal_ s) md:a_llows e ? s
-  s step_ e
+  n_ot (l_egal s) md:a_llows e ? s
+  s s_tep e
 }
 ## Some event lines given in turn.
-u:g_iveAll := { legal_ step_ (s, lines) ->
+u:g_iveAll := { l_egal s_tep (s, lines) ->
   0 = t_ally lines ? s
-  'step_ 'legal_ u:g_iveAll ((s 'step_ 'legal_ u:g_ive d_isclose f_irst lines), 1 d_rop lines)
+  's_tep 'l_egal u:g_iveAll ((s 's_tep 'l_egal u:g_ive d_isclose f_irst lines), 1 d_rop lines)
 }
 ## The i-th event of a mode (k its number, for its own stream of
 ## chance) among its keys: its lines, and whether it is a key or a
@@ -73,27 +73,27 @@ u:k_eyed := { lines -> 4 > t_ally lines ? lines; (2 t_ake lines) c_at -1 t_ake l
 ## One of two, by a flag.
 u:i_f := { yes (a, b) -> yes ? a; b }
 ## One event played safely: (fault, the state after it, its picture).
-u:s_afe := { step_ legal_ view_ (s, lines) ->
-  '{ @ -> n := 'step_ 'legal_ u:g_iveAll (s, lines); ("", n, vw:p_icture view_ n) } []T_RAP '{ err -> []R_ECOVER ([]E_MESSAGE err, s, "") }
+u:s_afe := { s_tep l_egal v_iew (s, lines) ->
+  '{ @ -> n := 's_tep 'l_egal u:g_iveAll (s, lines); ("", n, vw:p_icture v_iew n) } []T_RAP '{ err -> []R_ECOVER ([]E_MESSAGE err, s, "") }
 }
 ## The monkey's run: (state, i, picture shown, keys and clicks
 ## unanswered in a row, the most, the fault, the restarts).
-u:r_un := { step_ status_ legal_ view_ (start, k, keys, first) (s, i, shown, quiet, most, fault, again) ->
+u:r_un := { s_tep s_tatus l_egal v_iew (start, k, keys, first) (s, i, shown, quiet, most, fault, again) ->
   i > events ? (s, i, shown, quiet, most, fault, again)
   0 < t_ally fault ? (s, i, shown, quiet, most, fault, again)
   (lines, counted) := u:e_vent (k, keys, i)
   given := counted u:i_f (u:k_eyed lines, lines)
-  (wrong, next, picture) := 'view_ 'legal_ 'step_ u:s_afe (s, given)
-  ended := n_ot md:playing = status_ next
+  (wrong, next, picture) := 'v_iew 'l_egal 's_tep u:s_afe (s, given)
+  ended := n_ot md:playing = s_tatus next
   heard := ended | n_ot picture m_atch shown
   q := heard u:i_f (0, quiet + 0 + counted)
-  (start, k, keys, first) 'view_ 'legal_ 'status_ 'step_ u:r_un (ended u:i_f (start, next), i + 1, ended u:i_f (first, picture), q, most m_ax q, wrong, again + 0 + ended)
+  (start, k, keys, first) 'v_iew 'l_egal 's_tatus 's_tep u:r_un (ended u:i_f (start, next), i + 1, ended u:i_f (first, picture), q, most m_ax q, wrong, again + 0 + ended)
 }
 ## A mode's verdict, from its start (k its number).
-u:m_onkey := { step_ status_ legal_ view_ (name, help, k, start) ->
-  keys := help pb:k_eys legal_ start
+u:m_onkey := { s_tep s_tatus l_egal v_iew (name, help, k, start) ->
+  keys := help pb:k_eys l_egal start
   t0 := pb:n_ow @
-  (_, i, _, _, most, fault, again) := (start, k, keys, vw:p_icture view_ start) 'view_ 'legal_ 'status_ 'step_ u:r_un (start, 1, vw:p_icture view_ start, 0, 0, "", 0)
+  (_, i, _, _, most, fault, again) := (start, k, keys, vw:p_icture v_iew start) 'v_iew 'l_egal 's_tatus 's_tep u:r_un (start, 1, vw:p_icture v_iew start, 0, 0, "", 0)
   ms := (f_loat (pb:n_ow @) - t0) / f_loat events
   said := @ f_ormat< "{i - 1} events, restarted {again} times, at most {most} keys or clicks in a row unanswered, {(f_loat f_loor 0.5 + 10.0 * ms) / 10.0} ms an event"
   faulted := 0 < t_ally fault

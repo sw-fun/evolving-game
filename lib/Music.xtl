@@ -377,6 +377,6 @@ h:l_ong := { (file, set) ->
 ## 'm:s_tatus 'm:s_tep mu:p_lay state, the line mu:l_ine's and the world the one
 ## whose settings say how loud. What the strip changed (the world's
 ## changes that keep it, or nothing) and the last state.
-l:p_lay := { step_ status_ legal_ view_ outcome_ (line, world) s ->
-  'outcome_ 'view_ 'legal_ 'status_ 'step_ md:p_layHeard (line, world, s)
+l:p_lay := { s_tep s_tatus l_egal v_iew o_utcome (line, world) s ->
+  'o_utcome 'v_iew 'l_egal 's_tatus 's_tep md:p_layHeard (line, world, s)
 }

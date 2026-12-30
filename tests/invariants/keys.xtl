@@ -37,22 +37,22 @@
 file := "castle.toml"
 ## A script played on a state, the loop's way (a key the mode does not
 ## take never reaches it): the last state.
-u:a_fter := { step_ status_ legal_ (lines, s) -> (_, last) := 'legal_ 'status_ 'step_ md:r_esult (lines, s); last }
+u:a_fter := { s_tep s_tatus l_egal (lines, s) -> (_, last) := 'l_egal 's_tatus 's_tep md:r_esult (lines, s); last }
 ## Is a key answered in a state: is what is seen after it (or how the
 ## mode stands) not what a tick alone leaves? And the state after it.
-u:a_nswered := { step_ status_ legal_ view_ (s, key) ->
-  alone := 'legal_ 'status_ 'step_ u:a_fter (e_nclose "tick 0.05", s)
-  pressed := 'legal_ 'status_ 'step_ u:a_fter (pb:p_ress key, s)
-  ended := n_ot (status_ pressed) = status_ alone
-  (ended | n_ot (pb:s_een view_ alone) m_atch pb:s_een view_ pressed, pressed)
+u:a_nswered := { s_tep s_tatus l_egal v_iew (s, key) ->
+  alone := 'l_egal 's_tatus 's_tep u:a_fter (e_nclose "tick 0.05", s)
+  pressed := 'l_egal 's_tatus 's_tep u:a_fter (pb:p_ress key, s)
+  ended := n_ot (s_tatus pressed) = s_tatus alone
+  (ended | n_ot (pb:s_een v_iew alone) m_atch pb:s_een v_iew pressed, pressed)
 }
 ## Each key pressed, and again where it left the mode (while it is still
 ## played): the key, if unanswered, said ("2, ", or "2 again, "), or "".
-u:s_ilent := { step_ status_ legal_ view_ (s, key) ->
-  (once, there) := 'view_ 'legal_ 'status_ 'step_ u:a_nswered (s, key)
+u:s_ilent := { s_tep s_tatus l_egal v_iew (s, key) ->
+  (once, there) := 'v_iew 'l_egal 's_tatus 's_tep u:a_nswered (s, key)
   n_ot once ? key c_at ", "
-  n_ot md:playing = status_ there ? ""
-  (twice, _) := 'view_ 'legal_ 'status_ 'step_ u:a_nswered (there, key)
+  n_ot md:playing = s_tatus there ? ""
+  (twice, _) := 'v_iew 'l_egal 's_tatus 's_tep u:a_nswered (there, key)
   twice ? ""
   key c_at " again, "
 }
@@ -62,9 +62,9 @@ u:s_aid := { all (keys, quiet) ->
   "unanswered: " c_at -2 d_rop quiet
 }
 ## The check of one mode, from a state: its verdict.
-u:c_heck := { step_ status_ legal_ view_ (name, help, s) ->
-  keys := help pb:k_eys legal_ s
-  quiet := t:j_oin '{ k -> e_nclose 'view_ 'legal_ 'status_ 'step_ u:s_ilent (s, d_isclose k) } e_ach keys
+u:c_heck := { s_tep s_tatus l_egal v_iew (name, help, s) ->
+  keys := help pb:k_eys l_egal s
+  quiet := t:j_oin '{ k -> e_nclose 'v_iew 'l_egal 's_tatus 's_tep u:s_ilent (s, d_isclose k) } e_ach keys
   said := (0 = t_ally quiet) u:s_aid (keys, quiet)
   pb:v_erdict ("keys-" c_at name, 0 = t_ally quiet, said)
 }

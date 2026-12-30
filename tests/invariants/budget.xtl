@@ -29,31 +29,31 @@ file := "castle.toml"
 ## The budget of a tick and its view, in milliseconds.
 budget := 50.0
 ## An event given to a mode only if it takes it, as the loop gives it.
-u:g_ive := { legal_ step_ s e -> n_ot (legal_ s) md:a_llows e ? s; s step_ e }
+u:g_ive := { l_egal s_tep s e -> n_ot (l_egal s) md:a_llows e ? s; s s_tep e }
 ## One event as the loop gives it (to the mode only if it takes it), and
 ## the view then drawn: the state, and the picture's length (so the
 ## picture is made).
-u:o_ne := { step_ legal_ view_ (s, n) ->
+u:o_ne := { s_tep l_egal v_iew (s, n) ->
   e := sm:t_ick 0.05
-  next := s 'step_ 'legal_ u:g_ive e
-  (next, n + t_ally vw:p_icture view_ next)
+  next := s 's_tep 'l_egal u:g_ive e
+  (next, n + t_ally vw:p_icture v_iew next)
 }
 ## Ten ticks timed: the state after them and their mean in ms.
-u:t_en := { step_ legal_ view_ s ->
+u:t_en := { s_tep l_egal v_iew s ->
   t0 := pb:n_ow @
-  (after, _) := 10 '{ x -> 'view_ 'legal_ 'step_ u:o_ne x } p_ower (s, 0)
+  (after, _) := 10 '{ x -> 'v_iew 'l_egal 's_tep u:o_ne x } p_ower (s, 0)
   (after, (f_loat (pb:n_ow @) - t0) / 10.0)
 }
 ## A mode's time: the best of three runs of ten ticks, in ms.
-u:t_ime := { step_ legal_ view_ s ->
-  (s1, a) := 'view_ 'legal_ 'step_ u:t_en s
-  (s2, b) := 'view_ 'legal_ 'step_ u:t_en s1
-  (_, c) := 'view_ 'legal_ 'step_ u:t_en s2
+u:t_ime := { s_tep l_egal v_iew s ->
+  (s1, a) := 'v_iew 'l_egal 's_tep u:t_en s
+  (s2, b) := 'v_iew 'l_egal 's_tep u:t_en s1
+  (_, c) := 'v_iew 'l_egal 's_tep u:t_en s2
   a m_in b m_in c
 }
 ## A step given a key first (a wave or a creep sent, so the field is
 ## busy).
-u:b_usy := { step_ s -> s step_ sm:k_ey " " }
+u:b_usy := { s_tep s -> s s_tep sm:k_ey " " }
 
 names := "defense" "siege" "on-foot" "camp" "crossing" "city" "fields" "gate-maze" "dungeon" "second-maze" "roads" "treasury"
 a1 := 'df:v_iew 'df:l_egal 'df:s_tep u:t_ime 'df:s_tep u:b_usy df:n_ew ("../defense/level-3.toml", md:nothing, 6)
