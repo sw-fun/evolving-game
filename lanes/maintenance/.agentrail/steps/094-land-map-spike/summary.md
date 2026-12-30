@@ -1,1 +1,1 @@
-BLOCKED: X_eTaL's G13 (step 196) finds a library's relative data path beside the library; asked in docs/xetal-asks.md. Work so far on branch feat/pins-bcdd353.
+Spike done and route chosen with the user: X_eTaL writes the whole land (1600x1000 m, 7 s) as JSON, Bloodshot renders it (4K still, 10 s) with instanced groups; the 29 places are data (assets/land/places.toml, Places.xtl, golden land-places.out), named as a first pass. GLB export and the page's player are left to 095.

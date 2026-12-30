@@ -1,8 +1,9 @@
 number = 94
 slug = "land-map-spike"
-status = "in-progress"
+status = "completed"
 description = "D109, first: can Bloodshot make the land map? Build it here as the try repo d..."
 role = "production"
 context_files = []
 created_at = "2026-12-29T19:20:55"
-commits = []
+completed_at = "2026-12-30T11:16:31"
+commits = ["bafd7af41c84e053a922d74d3d7a4aecc5d7c9b1"]
