@@ -1,0 +1,266 @@
+#!/usr/bin/env xetal
+## The land of the two kingdoms (docs/plan.md D109, step 095), written as
+## JSON for Bloodshot's land film (assets/bloodshot/land.blood): the
+## first whole draft, from the layout drawn in step 094. 1600 m east by
+## 1000 m south, a point every 5 m; meters, y up, x east, z south.
+## The Lowlands in the west: a river from the snowy hills to the north
+## through the ford at Fordhall (the city beside it) and on to the
+## tidal sands; meadows, a marsh, woods, a hill. The Craggy Coast in the
+## east: a mountain, Skerryhold on its crag above a fjord, sea cliffs,
+## the tidal sands, the village. Between them the border gorge, which
+## the king's road crosses on one bridge. The places are numbered 1 to
+## 26 (13 a kingdom), each with a marker stone; what is played at each
+## is chosen later.
+##   bin/xetal run assets/land/land.xtl > work/land/land.json
+"st:" u_se< "Strings"
+
+cell := 5.0
+cols := 321
+rows := 201
+n := cols * rows
+i := (r_ange n) - 1
+C := f_loat i m_od cols
+R := f_loat i d_iv cols
+X := cell * C
+Z := cell * R
+
+## ---- helpers ----
+u:s_s := { v ->
+  t := 0.0 m_ax 1.0 m_in v
+  t * t * 3.0 - 2.0 * t
+}
+u:g_auss := { (x0, z0, r) -> e_xp n_eg ((((X - x0) * X - x0) + (Z - z0) * Z - z0) / r * r) }
+u:e_ll := { (cx, cz, rx, rz) ->
+  q := ((((X - cx) / rx) * (X - cx) / rx) + ((Z - cz) / rz) * (Z - cz) / rz) + 0.18 * (s_in X / 9.0) * c_os Z / 11.0
+  u:s_s (1.0 - q) / 0.3
+}
+## Every segment's value a row long, k rows.
+u:r_ow := { (v, k) -> o_\ (n c_at k) r_eshape v }
+## The distance from every point to the nearest of the segments a to b.
+u:s_egs := { (ax, az, bx, bz) ->
+  k := t_ally ax
+  ex := bx - ax
+  ez := bz - az
+  PX := ((k c_at n) r_eshape X) - u:r_ow (ax, k)
+  PZ := ((k c_at n) r_eshape Z) - u:r_ow (az, k)
+  EX := u:r_ow (ex, k)
+  EZ := u:r_ow (ez, k)
+  L := u:r_ow ((0.001 m_ax (ex * ex) + ez * ez), k)
+  T := 0.0 m_ax 1.0 m_in ((PX * EX) + PZ * EZ) / L
+  DX := PX - T * EX
+  DZ := PZ - T * EZ
+  'm_in r_/ s_qrt (DX * DX) + DZ * DZ
+}
+## One round of cutting a line's corners, its ends kept.
+u:c_ut := { v ->
+  a := -1 d_rop v
+  b := 1 d_rop v
+  q := (0.75 * a) + 0.25 * b
+  s := (0.25 * a) + 0.75 * b
+  (1 t_ake v) c_at (r_avel o_\ (2 c_at t_ally a) r_eshape q c_at s) c_at -1 t_ake v
+}
+## The distance to a line through the points, its corners rounded.
+u:d_ist := { (xs, zs) ->
+  sx := u:c_ut u:c_ut xs
+  sz := u:c_ut u:c_ut zs
+  u:s_egs ((-1 d_rop sx), (-1 d_rop sz), (1 d_rop sx), 1 d_rop sz)
+}
+u:c_m := { v -> (f_loat f_loor 0.5 + 100.0 * v) / 100.0 }
+
+## ---- the places: 1-13 the Lowlands, 14-26 the Craggy Coast; 27
+## Fordhall, 28 Skerryhold, 29 the bridge of the king's road ----
+PX := 330.0 700.0 160.0 560.0 355.0 525.0 760.0 610.0 440.0 270.0 650.0 220.0 470.0 1420.0 1130.0 1480.0 1255.0 1425.0 1150.0 1340.0 1050.0 1200.0 1250.0 1370.0 1010.0 1150.0 440.0 1340.0 890.0
+PZ := 150.0 170.0 380.0 440.0 490.0 490.0 560.0 590.0 630.0 650.0 720.0 740.0 830.0 90.0 150.0 220.0 330.0 330.0 410.0 470.0 520.0 520.0 600.0 690.0 700.0 830.0 540.0 380.0 470.0
+
+## ---- water and clefts ----
+dR := u:d_ist (600.0 575.0 560.0 440.0 385.0 470.0 640.0 870.0 1000.0, 0.0 200.0 440.0 540.0 700.0 830.0 885.0 905.0 930.0)
+dS := (u:d_ist (820.0 700.0 575.0, 60.0 170.0 215.0)) m_in (u:d_ist (880.0 650.0 560.0, 640.0 720.0 850.0)) m_in u:d_ist (1180.0 1250.0 1310.0, 620.0 600.0 550.0)
+dB := u:d_ist (880.0 860.0 905.0 875.0 900.0, 0.0 240.0 470.0 720.0 900.0)
+dG := (u:d_ist (200.0 330.0 430.0, 40.0 150.0 270.0)) m_in (u:d_ist (1060.0 1130.0 1190.0, 50.0 150.0 250.0)) m_in (u:d_ist (1370.0 1420.0 1510.0, 40.0 90.0 110.0)) m_in u:d_ist (970.0 1050.0 1110.0, 420.0 520.0 640.0)
+
+## ---- the ground ----
+noise := (3.0 * (s_in X / 53.0) * c_os Z / 41.0) + (0.9 * c_os ((0.8 * X) - 0.6 * Z) / 23.0) + 1.2 * s_in (X / 13.0) + Z / 17.0
+east := u:s_s (X - 860.0) / 60.0
+hn := u:s_s (250.0 - Z) / 220.0
+north := (75.0 * hn * hn * (1.0 + 0.3 * s_in X / 37.0) * 1.0 - east) + 12.0 * hn * a_bs (s_in X / 23.0) * c_os Z / 19.0
+## The rivers cut valleys through the hills.
+north2 := north * 1.0 - 0.75 * (e_xp n_eg (dR / 70.0) * dR / 70.0) m_ax e_xp n_eg (dS / 45.0) * dS / 45.0
+lowland := 6.0 + noise + north2 + 28.0 * u:g_auss (160.0, 380.0, 60.0)
+mtn := (150.0 * u:g_auss (1240.0, 200.0, 190.0)) + 30.0 * (a_bs (s_in X / 31.0) * c_os Z / 27.0) * u:g_auss (1240.0, 200.0, 230.0)
+dd := ((((X - 1340.0) * X - 1340.0) + (Z - 380.0) * Z - 380.0) / 75.0 * 75.0)
+crag := (58.0 + 2.0 * noise) * e_xp n_eg dd * dd
+coast := ((10.0 + 1.5 * noise) + mtn) m_ax crag
+h0 := lowland + east * coast - lowland
+## Fordhall on the flat by the ford.
+fl := u:g_auss (440.0, 540.0, 70.0)
+h1 := h0 + fl * 5.0 - h0
+## The river, the streams, the gorges.
+h2 := ((h1 - 4.0 * e_xp n_eg ((dR / 12.0) * dR / 12.0) * (dR / 12.0) * dR / 12.0) - 2.5 * e_xp n_eg ((dS / 6.0) * dS / 6.0) * (dS / 6.0) * dS / 6.0) - (35.0 * 1.0 - u:s_s dG / 18.0) m_ax 45.0 * 1.0 - u:s_s dB / 22.0
+## The floor of a cleft stays above the sea.
+h2f := 1.0 m_ax h2
+## The sea: the cliffs in the east and at the fjord, the tidal sands in
+## the south-east.
+dA := (1505.0 + 18.0 * s_in Z / 47.0) - X
+fz := 545.0 + 10.0 * s_in X / 40.0
+dF := ((a_bs Z - fz) - 24.0 * u:s_s (X - 1290.0) / 60.0) + 200.0 * u:s_s (1290.0 - X) / 10.0
+dC := ((1000.0 - 0.667 * X - 1000.0) + 30.0 * s_in X / 50.0) - Z
+sand := u:s_s dC / 90.0
+hb := -2.0 + 3.5 * u:s_s (dC + 5.0) / 15.0
+h3 := hb + sand * h2f - hb
+dCl := dA m_in dF
+h := u:c_m -8.0 + (u:s_s dCl / 6.0) * h3 + 8.0
+
+## ---- slope and hollows ----
+u:a_t := { (dc, dr) ->
+  cc := 0 m_ax (cols - 1) m_in (i m_od cols) + dc
+  rr := 0 m_ax (rows - 1) m_in (i d_iv cols) + dr
+  (1 + cc + cols * rr) s_elect h
+}
+dx := (u:a_t (1, 0)) - u:a_t (-1, 0)
+dz := (u:a_t (0, 1)) - u:a_t (0, -1)
+slope := (s_qrt (dx * dx) + dz * dz) / 2.0 * cell
+hollow := 0.0 m_ax (((u:a_t (1, 0)) + (u:a_t (-1, 0)) + (u:a_t (0, 1)) + u:a_t (0, -1)) / 4.0) - h
+steep := 0.0 m_ax 1.0 m_in (slope - 0.5) / 0.4
+
+## ---- the roads: the places they join (bent a little) ----
+RA := 1 1 1 2 3 3 4 5 6 9 6 7 7 8 9 10 9 11 12 2 14 14 15 16 17 19 17 18 20 19 22 20 21 23 23 25 24 21 6 29 19
+RB := 2 3 4 4 5 10 6 27 27 27 8 8 11 11 10 12 13 13 13 7 15 16 17 18 19 21 28 28 28 22 23 23 25 24 26 26 26 22 29 19 28
+ax := RA s_elect PX
+az := RA s_elect PZ
+bx := RB s_elect PX
+bz := RB s_elect PZ
+kk := (f_loat (((RA * 7) + RB * 3) m_od 11) - 5) / 40.0
+mx := ((ax + bx) / 2.0) - (bz - az) * kk
+mz := ((az + bz) / 2.0) + (bx - ax) * kk
+sax := ax c_at mx
+saz := az c_at mz
+sbx := mx c_at bx
+sbz := mz c_at bz
+dRoad := (u:s_egs ((41 t_ake sax), (41 t_ake saz), (41 t_ake sbx), 41 t_ake sbz)) m_in u:s_egs ((41 d_rop sax), (41 d_rop saz), (41 d_rop sbx), 41 d_rop sbz)
+
+## ---- what covers the ground ----
+fields := (u:e_ll (240.0, 760.0, 110.0, 60.0)) m_ax u:e_ll (1380.0, 690.0, 70.0, 45.0)
+marsh := u:e_ll (110.0, 560.0, 90.0, 55.0)
+forest := (u:e_ll (790.0, 420.0, 90.0, 260.0)) m_ax (u:e_ll (110.0, 880.0, 110.0, 90.0)) m_ax (u:e_ll (980.0, 650.0, 60.0, 130.0)) m_ax (u:e_ll (520.0, 300.0, 70.0, 60.0)) m_ax u:e_ll (950.0, 430.0, 50.0, 90.0)
+water := ((dR < 11.0) | (dS < 4.5) | (dCl < 0.0) | dC < 0.0)
+wet := f_loat water
+cleft := 1.0 - u:s_s (dG m_in dB) / 16.0
+road := f_loat (dRoad < 3.5) & (n_ot water) & cleft < 0.3
+snow := (1.0 - 0.6 * steep) * ((1.0 - east) * u:s_s (h - 66.0) / 12.0) + east * u:s_s (h - 120.0) / 15.0
+beach := (1.0 - u:s_s (dC - 40.0) / 40.0) * 1.0 - wet
+shade := 0.55 m_ax (1.0 - 0.15 * hollow) - 0.2 * cleft
+
+u:m_ix := { (a, b, k) -> a + k * b - a }
+u:c_olor := { k ->
+  g0 := u:m_ix (k s_elect 0.36 0.52 0.25, k s_elect 0.33 0.45 0.27, east)
+  g1 := u:m_ix (g0, k s_elect 0.72 0.65 0.33, fields)
+  g2 := u:m_ix (g1, k s_elect 0.40 0.48 0.36, marsh)
+  g3 := u:m_ix (g2, k s_elect 0.22 0.36 0.17, forest)
+  g4 := u:m_ix (g3, k s_elect 0.50 0.48 0.45, steep m_ax cleft)
+  g5 := u:m_ix (g4, k s_elect 0.93 0.94 0.96, snow)
+  g6 := u:m_ix (g5, k s_elect 0.82 0.74 0.54, beach)
+  g7 := u:m_ix (g6, k s_elect 0.55 0.43 0.30, road)
+  g8 := shade * g7
+  u:m_ix (g8, k s_elect 0.20 0.38 0.52, wet)
+}
+red := u:c_olor 1
+green := u:c_olor 2
+blue := u:c_olor 3
+tints := r_avel o_\ (3 c_at n) r_eshape red c_at green c_at blue
+
+## ---- trees, houses: a hash of each point picks them ----
+u:h_ash := { (sa, sb) ->
+  v := (s_in (C * sa) + R * sb) * 43758.5453
+  v - f_loat f_loor v
+}
+pick := u:h_ash (12.9898, 78.233)
+jx := u:h_ash (39.346, 11.135)
+jz := u:h_ash (73.156, 52.235)
+free := (n_ot water) & (dRoad > 6.0) & (cleft < 0.2) & (steep < 0.5) & snow < 0.3
+u:g_roupAt := { (at, lift, base) ->
+  xs := (at s_elect X) + cell * (at s_elect jx) - 0.5
+  zs := (at s_elect Z) + cell * (at s_elect jz) - 0.5
+  s := base * 0.8 + 0.5 * at s_elect jz
+  ys := (at s_elect h) + lift * s
+  yaw := 360.0 * at s_elect jx
+  u:c_m r_avel o_\ (5 c_at t_ally at) r_eshape xs c_at ys c_at zs c_at yaw c_at s
+}
+leafy := w_here free & (east < 0.5) & ((forest > 0.5) & pick > 0.45) | pick > 0.993
+pines := w_here free & (east > 0.5) & (h > 0.5) & ((forest > 0.5) & pick > 0.45) | pick > 0.985
+## The city beside Fordhall, the village under Skerryhold.
+town := ((u:g_auss (300.0, 615.0, 55.0)) > 0.35) | (u:g_auss (1205.0, 515.0, 42.0)) > 0.35
+homes := w_here (n_ot water) & (dR > 16.0) & (dRoad > 4.0) & (steep < 0.6) & town & pick > 0.7
+
+## ---- JSON ----
+## A list of numbers: f_ormat's spaces made commas, a code at a time
+## (a replace over a long text is slow).
+u:n_ums := { v ->
+  c := []U_CS f_ormat v
+  "[" c_at ([]U_CHAR c + 12 * c = 32) c_at "]"
+}
+u:o_bj := { fields -> "{" c_at (", " st:j_oin fields) c_at "}" }
+u:l_ist := { items -> "[" c_at (", " st:j_oin items) c_at "]" }
+u:f_ield := { (name, value) -> e_nclose "\"" c_at name c_at "\": " c_at value }
+u:p_art := { (mesh, rgb, place, yaw, scale) -> e_nclose u:o_bj (u:f_ield ("mesh", f_ormat mesh)) c_at (u:f_ield ("rgb", u:n_ums rgb)) c_at (u:f_ield ("at", u:n_ums u:c_m place)) c_at (u:f_ield ("yaw", f_ormat yaw)) c_at u:f_ield ("scale", u:n_ums scale) }
+u:g_roup := { (mesh, rgb, rough, at) -> e_nclose u:o_bj (u:f_ield ("mesh", f_ormat mesh)) c_at (u:f_ield ("rgb", u:n_ums rgb)) c_at (u:f_ield ("rough", f_ormat rough)) c_at u:f_ield ("at", u:n_ums at) }
+u:l_athe := { (profile, segs) -> e_nclose u:o_bj (u:f_ield ("kind", "\"lathe\"")) c_at (u:f_ield ("segs", f_ormat segs)) c_at u:f_ield ("profile", profile) }
+u:b_ox := { size -> e_nclose u:o_bj (u:f_ield ("kind", "\"box\"")) c_at u:f_ield ("size", u:n_ums size) }
+## Meshes: 0 a pine, 1 a leafy crown, 2 a trunk, 3 a unit box, 4 a unit
+## cylinder, 5 a unit cone, 6 a unit pyramid, 7 a house, 8 its roof.
+meshes := u:l_ist (u:l_athe ("[[0.0, 0.0], [2.6, 0.0], [0.0, 9.0]]", 10)) c_at (e_nclose u:o_bj (u:f_ield ("kind", "\"sphere\"")) c_at u:f_ield ("r", "3.6")) c_at (e_nclose u:o_bj (u:f_ield ("kind", "\"cylinder\"")) c_at (u:f_ield ("r", "0.5")) c_at (u:f_ield ("h", "3.0")) c_at u:f_ield ("segs", "6")) c_at (u:b_ox 1.0 1.0 1.0) c_at (e_nclose u:o_bj (u:f_ield ("kind", "\"cylinder\"")) c_at (u:f_ield ("r", "1.0")) c_at (u:f_ield ("h", "1.0")) c_at u:f_ield ("segs", "20")) c_at (u:l_athe ("[[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]]", 20)) c_at (u:l_athe ("[[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]]", 4)) c_at (u:b_ox 6.0 4.0 6.0) c_at u:l_athe ("[[0.0, 0.0], [4.3, 0.0], [0.0, 3.2]]", 4)
+
+## The height of the ground at a place, the highest within r of it.
+u:g_round := { (x, z, r) -> 'm_ax r_/ (w_here (((X - x) * X - x) + (Z - z) * Z - z) < (r m_ax cell) * r m_ax cell) s_elect h }
+
+## A castle: four walls, four round towers with cones, a gatehouse to the
+## south, a keep with a pyramid roof, a banner.
+u:c_astle := { (x, z, half, wall, tower, keep, stone, roof, flag) ->
+  g := u:g_round (x, z, 8.0)
+  walls := (u:p_art (3, stone, x c_at (g + wall / 2.0) c_at z - half, 0.0, (2.0 * half) c_at wall c_at 3.0)) c_at (u:p_art (3, stone, x c_at (g + wall / 2.0) c_at z + half, 0.0, (2.0 * half) c_at wall c_at 3.0)) c_at (u:p_art (3, stone, (x - half) c_at (g + wall / 2.0) c_at z, 0.0, 3.0 c_at wall c_at 2.0 * half)) c_at u:p_art (3, stone, (x + half) c_at (g + wall / 2.0) c_at z, 0.0, 3.0 c_at wall c_at 2.0 * half)
+  sx := -1.0 1.0 -1.0 1.0
+  sz := -1.0 -1.0 1.0 1.0
+  towers := '{ k -> u:p_art (4, stone, (x + half * k s_elect sx) c_at g c_at z + half * k s_elect sz, 0.0, 6.0 c_at tower c_at 6.0) } e_ach r_ange 4
+  cones := '{ k -> u:p_art (5, roof, (x + half * k s_elect sx) c_at (g + tower) c_at z + half * k s_elect sz, 0.0, 7.5 c_at 9.0 c_at 7.5) } e_ach r_ange 4
+  gate := (u:p_art (4, stone, (x - 8.0) c_at g c_at z + half, 0.0, 4.5 c_at (wall + 5.0) c_at 4.5)) c_at (u:p_art (4, stone, (x + 8.0) c_at g c_at z + half, 0.0, 4.5 c_at (wall + 5.0) c_at 4.5)) c_at (u:p_art (5, roof, (x - 8.0) c_at (g + wall + 5.0) c_at z + half, 0.0, 5.5 c_at 6.0 c_at 5.5)) c_at u:p_art (5, roof, (x + 8.0) c_at (g + wall + 5.0) c_at z + half, 0.0, 5.5 c_at 6.0 c_at 5.5)
+  hall := (u:p_art (3, stone, x c_at (g + keep / 2.0) c_at z - 4.0, 0.0, 22.0 c_at keep c_at 22.0)) c_at (u:p_art (6, roof, x c_at (g + keep) c_at z - 4.0, 45.0, 16.0 c_at 12.0 c_at 16.0)) c_at (u:p_art (4, 0.20 0.17 0.14, (x + 4.0) c_at (g + keep + 8.0) c_at z - 4.0, 0.0, 0.4 c_at 16.0 c_at 0.4)) c_at u:p_art (3, flag, (x + 9.0) c_at (g + keep + 21.0) c_at z - 4.0, 0.0, 10.0 c_at 6.0 c_at 0.5)
+  walls c_at towers c_at cones c_at gate c_at hall
+}
+fordhall := u:c_astle (440.0, 540.0, 38.0, 11.0, 18.0, 26.0, 0.74 0.70 0.62, 0.18 0.30 0.58, 0.14 0.34 0.65)
+skerryhold := u:c_astle (1340.0, 380.0, 34.0, 13.0, 24.0, 32.0, 0.46 0.44 0.43, 0.15 0.14 0.15, 0.64 0.09 0.11)
+
+## Bridges: the places on water or a cleft, the way each crosses it, its
+## length; a deck and its parapets at the height of the rims.
+bi := 1 2 4 11 13 14 15 21 23 26 29
+byaw := 45.0 -57.7 -19.4 -56.7 54.0 -116.6 33.0 32.5 -61.7 -65.6 0.0
+blen := 48.0 26.0 36.0 26.0 60.0 48.0 48.0 48.0 26.0 110.0 56.0
+u:b_ridge := { k ->
+  x := (k s_elect bi) s_elect PX
+  z := (k s_elect bi) s_elect PZ
+  y := 0.8 + u:g_round (x, z, (k s_elect blen) / 2.0)
+  a := (k s_elect byaw) / 57.29578
+  ox := 3.6 * s_in a
+  oz := 3.6 * c_os a
+  w := 0.56 0.50 0.42
+  (u:p_art (3, w, x c_at y c_at z, k s_elect byaw, (k s_elect blen) c_at 1.6 c_at 7.0)) c_at (u:p_art (3, w, (x + ox) c_at (y + 1.2) c_at z + oz, k s_elect byaw, (k s_elect blen) c_at 1.2 c_at 0.6)) c_at u:p_art (3, w, (x - ox) c_at (y + 1.2) c_at z - oz, k s_elect byaw, (k s_elect blen) c_at 1.2 c_at 0.6)
+}
+bridges := '{ k -> e_nclose ", " st:j_oin u:b_ridge k } e_ach r_ange t_ally bi
+lw := 0.14 0.34 0.65
+cw := 0.64 0.09 0.11
+## The marker stones: a round plinth, a pole, the kingdom's flag.
+u:m_arker := { k ->
+  x := k s_elect PX
+  z := k s_elect PZ
+  bl := 'm_ax r_/ 0.0 c_at (w_here bi = k) s_elect blen
+  y := (u:g_round (x, z, 6.0 m_ax bl / 2.0)) + 1.6 * f_loat bl > 0.0
+  f := f_loat k < 14
+  flag := cw + f * lw - cw
+  (u:p_art (4, 0.86 0.84 0.78, x c_at y c_at z, 0.0, 6.5 c_at 1.8 c_at 6.5)) c_at (u:p_art (4, 0.25 0.20 0.15, x c_at y c_at z, 0.0, 0.45 c_at 20.0 c_at 0.45)) c_at u:p_art (3, flag, (x + 4.0) c_at (y + 17.5) c_at z, 0.0, 8.0 c_at 5.0 c_at 0.4)
+}
+markers := '{ k -> e_nclose ", " st:j_oin u:m_arker k } e_ach r_ange 26
+sea := u:p_art (3, 0.16 0.33 0.45, 1300.0 -0.5 500.0, 0.0, 600.0 1.0 1000.0)
+parts := u:l_ist (e_nclose ", " st:j_oin fordhall) c_at (e_nclose ", " st:j_oin skerryhold) c_at bridges c_at markers c_at sea
+groups := u:l_ist (u:g_roup (2, 0.36 0.26 0.17, 0.9, u:g_roupAt (leafy, 0.0, 1.0))) c_at (u:g_roup (1, 0.24 0.42 0.20, 0.85, u:g_roupAt (leafy, 5.2, 1.0))) c_at (u:g_roup (2, 0.30 0.22 0.15, 0.9, u:g_roupAt (pines, 0.0, 1.0))) c_at (u:g_roup (0, 0.14 0.29 0.19, 0.85, u:g_roupAt (pines, 2.0, 1.0))) c_at (u:g_roup (7, 0.80 0.74 0.62, 0.9, u:g_roupAt (homes, 2.0, 1.0))) c_at u:g_roup (8, 0.55 0.24 0.18, 0.8, u:g_roupAt (homes, 4.0, 1.0))
+
+view := u:o_bj (u:f_ield ("target", "[800.0, 0.0, 540.0]")) c_at (u:f_ield ("from", "[800.0, 1380.0, 1760.0]")) c_at (u:f_ield ("fov", "30.0")) c_at u:f_ield ("sun", "[-0.6, -0.9, -0.4]")
+whole := u:o_bj (u:f_ield ("title", "\"The land\"")) c_at (u:f_ield ("cell", f_ormat cell)) c_at (u:f_ield ("cols", f_ormat cols)) c_at (u:f_ield ("rows", f_ormat rows)) c_at (u:f_ield ("heights", u:n_ums h)) c_at (u:f_ield ("tints", u:n_ums (f_loat f_loor 0.5 + 1000.0 * tints) / 1000.0)) c_at (u:f_ield ("meshes", meshes)) c_at (u:f_ield ("parts", parts)) c_at (u:f_ield ("groups", groups)) c_at u:f_ield ("view", view)
+_ := p_rint! whole

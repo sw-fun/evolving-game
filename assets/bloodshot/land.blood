@@ -29,6 +29,16 @@ priv struct PartDef {
     scale: Vec<f64> = []
 }
 
+/// Many copies of one mesh in one color: x y z yaw scale, five numbers a copy
+/// (a forest's trunks, its crowns, a town's houses).
+@derive(std.Json)
+priv struct GroupDef {
+    mesh: u64
+    rgb: Vec<f64> = []
+    rough: f64 = 0.8
+    at: Vec<f64> = []
+}
+
 @derive(std.Json)
 priv struct ViewDef {
     target: Vec<f64> = []
@@ -47,6 +57,7 @@ priv struct LandDef {
     tints: Vec<f64> = []
     meshes: Vec<MeshDef> = []
     parts: Vec<PartDef> = []
+    groups: Vec<GroupDef> = []
     view: ViewDef = ViewDef {}
 }
 
@@ -177,6 +188,17 @@ impl bloodshot.Painter for Rig {
             if p.mesh >= r.ids.len() { continue }
             let col = linear(vec3(p.rgb.view_of(), 0.6))
             stage.scene3d.instance(r.ids[p.mesh], place(p), bloodshot.Material3D { albedo: col, roughness: p.rough.to_f32() })
+        }
+        for i in 0..r.def.groups.len() {
+            let gd = r.def.groups[i]
+            if gd.mesh >= r.ids.len() { continue }
+            let mat = bloodshot.Material3D { albedo: linear(vec3(gd.rgb.view_of(), 0.6)), roughness: gd.rough.to_f32() }
+            let a = gd.at.view_of()
+            for k in 0..(gd.at.len() / 5) {
+                let s = at(a, 5 * k + 4, 1.0)
+                let t = bloodshot.Transform3D.at(v(at(a, 5 * k, 0.0), at(a, 5 * k + 1, 0.0), at(a, 5 * k + 2, 0.0)))
+                stage.scene3d.instance(r.ids[gd.mesh], t.yaw(at(a, 5 * k + 3, 0.0) * 0.017453292).scaled(s, s, s), mat)
+            }
         }
         stage.set_cinema_grade(bloodshot.gpu.CinemaGrade.studio_neutral())
     }
