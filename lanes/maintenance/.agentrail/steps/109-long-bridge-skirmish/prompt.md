@@ -1,0 +1,1 @@
+F85 (the user, 2026-12-31): the long bridge should not lead to a castle wall but be more of an RTS-like skirmish. Ask the user the design first (sides, units, what wins), record it in docs/plan.md, then build it as a mode (lib/Mode) with goldens; publish.

@@ -2930,7 +2930,31 @@ defaults drawn from the repositories above.
   the banner, the wheel zooming toward the pointer, a drag flying. A
   click there is the picture's click, as on the board (the menu bar and
   the coins; a click on a place of the land comes in step 099).
-
+- D110. The land map's interaction (the user, 2026-12-31; F81 to F83).
+  Each place shown has words (its name, its level's title and how it
+  stands), written by X_eTaL into the scene and shown by the land
+  player under the pointer; a click on a place is told to the program
+  as that place's number (an event of its own, never a point the page
+  decides), and the program walks the banner there or takes the level.
+  The arrows follow the roads leaving the place the banner stands on,
+  each road answering the arrow nearest its heading on the screen (the
+  camera never turns, so up is always the same way); a sign over each
+  road at a fork names its arrow, and the caption says where each
+  leads. A flag stands on each place by how its level stands: a black
+  and white checkered flag won; a green flag shaped as an arrowhead
+  open and not yet played; a red flag shaped as an X lost and open to
+  try again (the world then records a level lost, venue.ID.lost, until
+  it is won); the shapes differ so the colors are never the only sign.
+- D111. Where the places stand (the user, 2026-12-31; F84): near what
+  they are. Most levels are at a city, a castle, its gate or its
+  dungeon; those of the open country (the bridge troll, the long
+  bridge) away from them. Attacking, the places are near the enemy's
+  castle, on the way there, or between the castles; defending, near
+  your own castle or on its approaches farther out. Places for later
+  quests and puzzles stand away from the castles, in woods, meadows, at
+  crossroads and inns, and are kept in the places' file with their kind
+  before any quest uses them. The land and its model are made again to
+  match.
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 
