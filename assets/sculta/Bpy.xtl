@@ -103,6 +103,9 @@ l:o_ctahedronMesh := { size z ->
   f := 8 3 r_eshape 0 2 4  2 1 4  1 3 4  3 0 4  2 0 5  1 2 5  3 1 5  0 3 5
   (v, f)
 }
+## A matrix's rows as OBJ lines, "#TAG a b c" (top level, not a
+## local closure: it is used for Float vertices and Int faces, D112).
+h:r_ows := { (tag, m) -> '{ i -> e_nclose "#" c_at tag c_at " " c_at f_ormat i s_elect m } e_ach r_ange f_irst s_hape m }
 # :: (Num a, Num b, Num c, Any d) => (Char, a, Float, b, c, Float, Float) -> d -> Char
 ## A part of any shape, (name, at, corners, faces, turn, rgb, emit)
 ## bp:m_esh 0: the corners (n by 3, about its middle) and faces (rows of
@@ -122,8 +125,7 @@ l:o_ctahedronMesh := { size z ->
 ## tip = load("tip.obj", yup=false) | rot(0.0, 0.0, 0.0) | move(0.0, 0.0, 0.0) | mat("tip", color=(1.0, 1.0, 1.0))
 l:m_esh := { (name, at, v, f, turn, rgb, emit) z ->
   file := (l:n_ame name) c_at ".obj"
-  r_ows := { cut -> { (tag, m) -> '{ i -> e_nclose "#" c_at tag c_at " " c_at f_ormat i s_elect m } e_ach r_ange f_irst s_hape m } } 0
-  lines := (r_ows ("v", h:f_ine v)) c_at r_ows ("f", f + 1)
+  lines := (h:r_ows ("v", h:f_ine v)) c_at h:r_ows ("f", f + 1)
   "#obj " c_at file c_at "\n" c_at (d_isclose '{ a b -> e_nclose (d_isclose a) c_at "\n" c_at d_isclose b } r_/ lines) c_at "\n" c_at h:p_art (name, "load(\"" c_at file c_at "\", yup=false)", at, turn, rgb, emit)
 }
 # :: (Num a, Num b, Any c) => (Char, a, Float, b, Float, Float) -> c -> Char
