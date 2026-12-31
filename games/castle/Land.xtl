@@ -1,0 +1,118 @@
+## Land: the levels map on the land (plan D109). The land's places and
+## roads (assets/land/places.toml, lib/Places) carry a side's levels
+## (levels.toml's mesh, Roads.xtl): each level is played at the place
+## of its venue in the lands of the side (defending, your own
+## kingdom's; attacking, the other's); an attack version is played at
+## the place of the venue it besieges (the file's attacks). A place is
+## out of the cloud (2) where a level named on the mesh stands, and
+## along the shortest road to it from the side's castle (defending your
+## own, attacking the other kingdom's), the castle included; thinly
+## clouded (1) where only a level's outline shows; clouded (0)
+## elsewhere. The banner walks the roads between places out of the
+## cloud, the shortest way.
+##
+## The land is (places, roads, attacks): the places' table
+## (pl:r_ead), the roads a row each (pl:r_oads), and the attack
+## versions with the venues they besiege (two lists of ids).
+## Import: "ln:" u_se< "Land"
+
+"md:" u_se< "Mode"
+"pl:" u_se< "Places"
+
+## 1 for each text that is the one named, else 0.
+h:i_s := { texts name -> '{ x -> name m_atch d_isclose x } e_ach texts }
+## Farther than any walk, in meters.
+h:far := 1000000000.0
+
+## The land of a places file, checked.
+l:r_ead := { file -> (pl:r_ead file, pl:r_oads file, pl:a_ttacks file) }
+## The venue played for a level of a side: its own, or for an attack
+## version the venue it besieges.
+h:v_enue := { ((_, _, (attacks, besieged)), id) ->
+  k := attacks i_ndexOf e_nclose id
+  k > t_ally attacks ? id
+  d_isclose f_irst k s_elect besieged
+}
+## The place of each level (its id), in the lands named, or 0 where
+## the lands have none.
+l:a_t := { (land, name, ids) ->
+  (places, _, _) := land
+  lands := 2 s_elect_2 places
+  venues := 5 s_elect_2 places
+  '{ id ->
+    v := h:v_enue (land, d_isclose id)
+    f_irst (w_here (lands h:i_s name) & (venues h:i_s v)) c_at 0
+  } e_ach ids
+}
+## The castle of the lands named: their place with no venue.
+l:h_ome := { (land, name) ->
+  (places, _, _) := land
+  f_irst (w_here ((2 s_elect_2 places) h:i_s name) & (5 s_elect_2 places) h:i_s "") c_at 0
+}
+## How each place is clouded (0 under cloud, 1 thin, 2 clear), by the
+## places of the levels (at, from l:a_t) and how each level is shown on
+## the mesh (2 named, 1 an outline, 0 not at all): the side's castle,
+## the places of the levels named and every place on the shortest road
+## from the castle to each of them are clear; the places of outlines not
+## clear are thin.
+l:c_lear := { (land, name, at, shown) ->
+  (places, _, _) := land
+  n := t_ally places
+  home := l:h_ome (land, name)
+  seen := '{ p -> 'm_ax r_/ 0 c_at (at = p) r_eplicate shown } e_ach r_ange n
+  w := h:w_alks (land, 2 + 0 * r_ange n)
+  d := ((h:far * f_loat n_ot (r_ange n) = home), w) h:r_elax n
+  named := w_here (2 = seen) & d < h:far
+  on := (d, w, home, (r_ange n) = home) h:o_n named
+  (2 * on) m_ax seen
+}
+## How far the walk is along each road from place to place (a row a
+## place, a column a place): a road's length where both its places are
+## clear, else far.
+h:w_alks := { (land, clear) ->
+  (places, roads, _) := land
+  n := t_ally places
+  xs := pl:x_s places
+  zs := pl:z_s places
+  J := r_avel (n c_at n) r_eshape r_ange n
+  I := r_avel o_\ (n c_at n) r_eshape r_ange n
+  (a, b) := (1 s_elect_2 roads, 2 s_elect_2 roads)
+  road := ((I * 100) + J) m_ember? ((a * 100) + b) c_at (b * 100) + a
+  ok := road & (2 = I s_elect clear) & 2 = J s_elect clear
+  dx := (I s_elect xs) - J s_elect xs
+  dz := (I s_elect zs) - J s_elect zs
+  (n c_at n) r_eshape ((f_loat ok) * s_qrt (dx * dx) + dz * dz) + h:far * f_loat n_ot ok
+}
+## How far each place is from the first, the walks relaxed k times.
+h:r_elax := { (d, w) k ->
+  0 = k ? d
+  n := t_ally d
+  (d m_in 'm_in r_/ (o_\ (n c_at n) r_eshape d) + w, w) h:r_elax k - 1
+}
+## The places walked back from v to the first, along the shortest way.
+h:b_ack := { (d, w, from) v ->
+  v = from ? 1 r_eshape from
+  x := d + v s_elect_2 w
+  u := f_irst w_here x = 'm_in r_/ x
+  ((d, w, from) h:b_ack u) c_at v
+}
+## The places on the shortest roads from the first place to each place
+## given, 1 or 0 each (added to the mask).
+h:o_n := { (d, w, home, mask) ps ->
+  0 = t_ally ps ? mask
+  (d, w, home, mask m_ax (r_ange t_ally d) m_ember? (d, w, home) h:b_ack f_irst ps) h:o_n 1 d_rop ps
+}
+## The places the banner walks from one place to another, both ends
+## included, along roads between places clear; nothing where there is
+## no such way, or either end is not clear.
+l:p_ath := { (land, clear, from, to) ->
+  (places, _, _) := land
+  n := t_ally places
+  (2 > from s_elect clear) | 2 > to s_elect clear ? 0 t_ake 1 r_eshape from
+  w := h:w_alks (land, clear)
+  d := ((h:far * f_loat n_ot (r_ange n) = from), w) h:r_elax n
+  (to s_elect d) >= h:far ? 0 t_ake 1 r_eshape from
+  (d, w, from) h:b_ack to
+}
+## What is wrong with the land's file, or the empty text.
+l:p_roblem := { file -> pl:p_roblem file }

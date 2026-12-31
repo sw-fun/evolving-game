@@ -1,0 +1,1 @@
+D109, third of three: the arrows follow the land's roads from place to place (waypoints included) and a click on a cleared place walks there; enter plays an open level where the banner stands. Keep the invariants and bots green (never edit them). Goldens and the browser test; publish.

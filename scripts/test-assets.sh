@@ -37,7 +37,7 @@ for f in pieces Bpy Made textures holiday; do
   elif diff -u "expected/$g.out" "$tmp/out" > "$tmp/diff"; then echo "ok: assets/$g"
   else echo "FAIL: assets/$g"; head -40 "$tmp/diff"; fail=1; fi
 done
-# the land map's places (assets/land/places.toml through Places.xtl,
+# the land map's places and roads (assets/land/places.toml through lib/Places.xtl,
 # plan D109) and what is wrong with bad files: land-places.out
 (cd land && XETAL_PATH="$root/assets/land:$XETAL_PATH" "$xetal" run --seed 1 places-check.xtl) > "$tmp/out" 2> "$tmp/err" || true
 if [ "${XETAL_BLESS:-}" = 1 ]; then cp "$tmp/out" expected/land-places.out; echo "blessed: assets/land-places"

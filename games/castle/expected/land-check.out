@@ -1,0 +1,36 @@
+defend, new (lowlands)
+  at: bridge-1@4 bridge-2@2 hill-fort@3 bridge-3@1 troll@11 city@10 crossing@13 gate-maze@6 dungeon@9 ray-maze@5
+  clear: 4 6 27
+  thin: 2 3
+  home: 27
+  home to 4: 27 6 4
+  home to 1: 
+defend, all open (lowlands)
+  at: bridge-1@4 bridge-2@2 hill-fort@3 bridge-3@1 troll@11 city@10 crossing@13 gate-maze@6 dungeon@9 ray-maze@5
+  clear: 1 2 3 4 5 6 8 9 10 11 13 27
+  thin: 
+  home: 27
+  home to 4: 27 6 4
+  home to 7: 
+attack, new (coast)
+  at: camp@19 bridge-attack-1@23 on-foot@25 bridge-attack-2@15 fields@24 troll@21 city@22 crossing@26 gate-maze@18 dungeon@20 ray-maze@17
+  clear: 19 28
+  thin: 23 25
+  home: 28
+  home to 19: 28 19
+  home to 1: 
+attack, all open (coast)
+  at: camp@19 bridge-attack-1@23 on-foot@25 bridge-attack-2@15 fields@24 troll@21 city@22 crossing@26 gate-maze@18 dungeon@20 ray-maze@17
+  clear: 15 17 18 19 20 21 22 23 24 25 26 28
+  thin: 
+  home: 28
+  home to 19: 28 19
+  home to 1: 
+defend the coast, new (coast)
+  at: bridge-1@23 bridge-2@15 hill-fort@16 bridge-3@14 troll@21 city@22 crossing@26 gate-maze@18 dungeon@20 ray-maze@17
+  clear: 20 23 28
+  thin: 15 16
+  home: 28
+  home to 23: 28 20 23
+  home to 1: 
+

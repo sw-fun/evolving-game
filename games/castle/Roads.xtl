@@ -308,6 +308,13 @@ l:s_hown := { (_, _, _, (_, _, shown)) -> shown }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f) => (a, b, c, (d, e, f)) -> e
 ## The joins, a row each (from, to), both ways.
 l:j_oins := { (_, _, _, (_, joins, _)) -> joins }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k, Any l, Any m) => (a, b, (c, d, e, f, g, h, i, j, k, l), m) -> c
+## The levels' ids, in the side's order.
+l:i_ds := { (_, _, (ids, _, _, _, _, _, _, _, _, _), _) -> ids }
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => ((a, (b, c, d, e)), f, g, h) -> d
+## The kingdom whose lands the side's mesh is (its number in the
+## kingdoms' file): defending your own, attacking the other's.
+l:l_and := { ((_, (_, _, land, _)), _, _, _) -> land }
 ## The levels shown by name (won or open), 1 or 0 each.
 h:n_amed := { s -> 1 < l:s_hown s }
 ## The levels shown at all (named, or a dim outline), 1 or 0 each.

@@ -44,8 +44,9 @@ ways, a piece with clips (Sculta writes no animation) by Blender only.
   `land.xtl` writes the whole land as data (the ground, rivers, gorges,
   forests, towns, castles, roads, bridges and the marker stones), and
   `places.toml` holds its numbered places (each a name, its kingdom,
-  where it stands and the venue played there), read and checked by
-  `Places.xtl`. [Bloodshot](https://github.com/anomalyco/bloodshot)'s
+  where it stands and the venue played there), the roads between them
+  and the places where attacks are played, read and checked by
+  `lib/Places.xtl`. [Bloodshot](https://github.com/anomalyco/bloodshot)'s
   land film (`bloodshot/land.blood`) builds it, and `just assets-land`
   cuts it into regions.
 - [`land-model/`](land-model): the land model, tracked: a `.glb` a

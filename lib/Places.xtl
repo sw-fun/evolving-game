@@ -4,7 +4,8 @@
 ## there (the castle's, castle.toml), or none for a castle or the
 ## border bridge. The places are a table of texts, a row a place and
 ## a column a field; what is wrong with the file is the error
-## bad-scenario, naming the file and the field.
+## bad-scenario, naming the file and the field. The roads join the
+## places, a pair of their numbers a road (both ways), a row each.
 ## Import: "pl:" u_se< "Places"
 
 "md:" u_se< "Mode"
@@ -32,7 +33,7 @@ h:d_ir := { file -> ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file }
 ## A field's texts as numbers, a place each.
 h:n_ums := { t j -> '{ x -> h:n_um d_isclose x } e_ach j s_elect_2 t }
 
-# :: Char -> Box (Box Char)
+# :: Char -> Box Char
 ## The places of a file, checked: a row a place, a column a field.
 l:r_ead := { file ->
   n_ot file md:h_as "places" ? (file, "places") h:f_ail "the list of places is wanted"
@@ -59,18 +60,59 @@ l:r_ead := { file ->
   0 < t_ally venue ? (file, (ids, f_irst venue) h:n_amed 5) h:f_ail "the venue is one of the castle's, or nothing"
   t
 }
-# :: (Box (Box Char), Int, Char) -> Box Char
+# :: Any a => (Box a, Int, Char) -> a
 ## A field of the k-th place, by its name: (places, k, "venue").
 l:f_ield := { (places, k, name) -> d_isclose (h:fields i_ndexOf e_nclose name) s_elect k s_elect places }
-# :: Box (Box Char) -> Float
-## Where every place stands, across (x_s) and down (z_s), in meters.
+# :: Box Char -> Float
+## Where every place stands across, in meters.
 l:x_s := { places -> f_loat places h:n_ums 3 }
+# :: Box Char -> Float
+## Where every place stands down, in meters.
 l:z_s := { places -> f_loat places h:n_ums 4 }
+## A road's text as its two places' numbers, or -1 -1.
+h:p_air := { t ->
+  w := st:w_ords t
+  2 = t_ally w ? '{ x -> h:n_um d_isclose x } e_ach w
+  -1 -1
+}
+# :: Char -> Int
+## The roads of a places file, checked, a row each: the two places it
+## joins.
+l:r_oads := { file ->
+  n := t_ally l:r_ead file
+  n_ot file md:h_as "roads" ? (file, "roads") h:f_ail "the list of roads is wanted"
+  texts := file md:l_ist "roads"
+  a := '{ x -> f_irst h:p_air d_isclose x } e_ach texts
+  b := '{ x -> 2 s_elect h:p_air d_isclose x } e_ach texts
+  out := w_here (a < 1) m_ax (b < 1) m_ax (a > n) m_ax b > n
+  0 < t_ally out ? (file, "roads") h:f_ail "road " c_at (f_ormat f_irst out) c_at " joins a place that is not 1 to " c_at f_ormat n
+  self := w_here a = b
+  0 < t_ally self ? (file, "roads") h:f_ail "road " c_at (f_ormat f_irst self) c_at " joins a place to itself"
+  key := ((a m_in b) * 100) + a m_ax b
+  twice := w_here (key i_ndexOf key) < r_ange t_ally key
+  0 < t_ally twice ? (file, "roads") h:f_ail "road " c_at (f_ormat f_irst twice) c_at " is written twice"
+  o_\ (2 c_at t_ally texts) r_eshape a c_at b
+}
+# :: Char -> (Box Char, Box Char)
+## The attack versions of the castle's venues (the file's attacks, a
+## pair of venue ids each, a space between: the attack and the venue it
+## besieges, played at that venue's place), checked: the attacks' ids
+## and the venues', two lists. None where the file has no attacks.
+l:a_ttacks := { file ->
+  _ := l:r_ead file
+  n_ot file md:h_as "attacks" ? (0 t_ake e_nclose "", 0 t_ake e_nclose "")
+  texts := file md:l_ist "attacks"
+  pairs := '{ x -> e_nclose st:w_ords d_isclose x } e_ach texts
+  allowed := ((h:d_ir file) c_at file md:f_ield "castle") md:l_ist "venues"
+  wrong := w_here '{ x -> 2 > '+ r_/ 0 c_at (d_isclose x) m_ember? allowed } e_ach pairs
+  0 < t_ally wrong ? (file, "attacks") h:f_ail "attack " c_at (f_ormat f_irst wrong) c_at " is two of the castle's venues, a space between"
+  ('{ x -> e_nclose d_isclose f_irst d_isclose x } e_ach pairs, '{ x -> e_nclose d_isclose 2 s_elect d_isclose x } e_ach pairs)
+}
 # :: Char -> Char
 ## What is wrong with a places file, as a message naming the file and
-## the field, or the empty text.
+## the field, or the empty text: its places, then its roads.
 l:p_roblem := { file ->
-  '{ @ -> _ := l:r_ead file; "" } []T_RAP '{ err ->
+  '{ @ -> _ := l:r_oads file; _ := l:a_ttacks file; "" } []T_RAP '{ err ->
     n_ot "bad-scenario" m_atch []E_CODE err ? []H_ALT err
     []R_ECOVER []E_MESSAGE err
   }

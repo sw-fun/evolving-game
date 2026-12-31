@@ -1,0 +1,39 @@
+#!/usr/bin/env xetal
+## The levels map on the land (plan D109, Land.xtl): for each side, in
+## a new world and with every level open, the place each level is
+## played at, the places out of the cloud and thinly clouded, the
+## side's castle, and the way the banner walks from its castle to its
+## first level and to a place still under cloud (none).
+"ln:" u_se< "Land"
+"md:" u_se< "Mode"
+"rd:" u_se< "Roads"
+"st:" u_se< "Strings"
+"t:" u_se< "Text"
+
+L := ln:r_ead "../../assets/land/places.toml"
+names := "kingdoms.toml" md:l_ist "kingdoms"
+u:l_ist := { ks -> " " st:j_oin '{ k -> e_nclose f_ormat k } e_ach ks }
+u:s_ay := { (title, world) ->
+  s := rd:n_ew ("levels.toml", world, 1)
+  name := d_isclose (rd:l_and s) s_elect names
+  ids := rd:i_ds s
+  at := ln:a_t (L, name, ids)
+  clear := ln:c_lear (L, name, at, rd:s_hown s)
+  home := ln:h_ome (L, name)
+  first := f_irst at
+  shut := f_irst (w_here 0 = clear) c_at 0
+  _ := p_rint! title c_at " (" c_at name c_at ")"
+  _ := p_rint! "  at: " c_at " " st:j_oin '{ k -> e_nclose (d_isclose k s_elect ids) c_at "@" c_at f_ormat k s_elect at } e_ach r_ange t_ally ids
+  _ := p_rint! "  clear: " c_at u:l_ist w_here 2 = clear
+  _ := p_rint! "  thin: " c_at u:l_ist w_here 1 = clear
+  _ := p_rint! "  home: " c_at f_ormat home
+  _ := p_rint! "  home to " c_at (f_ormat first) c_at ": " c_at u:l_ist ln:p_ath (L, clear, home, first)
+  p_rint! "  home to " c_at (f_ormat shut) c_at ": " c_at u:l_ist ln:p_ath (L, clear, home, shut)
+}
+w := md:nothing
+_ := u:s_ay ("defend, new", (w md:s_et ("session.side", 1)) md:s_et ("character.kingdom", 1))
+_ := u:s_ay ("defend, all open", ((w md:s_et ("session.side", 1)) md:s_et ("character.kingdom", 1)) md:s_et ("campaign.all", 1))
+_ := u:s_ay ("attack, new", (w md:s_et ("session.side", 2)) md:s_et ("character.kingdom", 1))
+_ := u:s_ay ("attack, all open", ((w md:s_et ("session.side", 2)) md:s_et ("character.kingdom", 1)) md:s_et ("campaign.all", 1))
+_ := u:s_ay ("defend the coast, new", (w md:s_et ("session.side", 1)) md:s_et ("character.kingdom", 2))
+_ := t:l_ines e_nclose ln:p_roblem "../../assets/land/places.toml"

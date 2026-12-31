@@ -2892,6 +2892,26 @@ defaults drawn from the repositories above.
   m (`land.xtl --cfg coarse`, golden `assets/expected/land-coarse.json`).
   The light is not baked: the player lights the regions itself, with a
   sun from the same fixed direction.
+  The map's rules (step 097; the user, 2026-12-30, chose both): the
+  cloud clears place by place, not a region at a time, and the banner
+  walks the land's own roads between places out of the cloud. The roads
+  are data in `places.toml` (41, each two places; `land.xtl` reads
+  them, its land unchanged), and so are the attacks' places (an attack
+  version is played at the place of the venue it besieges).
+  `games/castle/Land.xtl` puts each level of a side at its venue's
+  place in the side's lands (defending your own kingdom's, attacking the
+  other's) and says how each place is clouded: clear are the side's
+  castle (where the banner starts: a defender's own, an attacker's the
+  enemy's), the places of the levels named on the mesh, and every place
+  on the shortest road from the castle to one of them, so the way to a
+  level shows even where it passes a level not yet open; thin are the
+  places of the levels shown only as an outline; the rest is under
+  cloud. The banner's way between two clear places is the shortest
+  along roads with both ends clear (golden
+  `games/castle/expected/land-check.out`). The roads were drawn before
+  the mesh and do not follow its joins; fitting the venues to them was
+  tried and refused, since the river and the gorges are crossed only at
+  the bridges' places, so the mesh still says only what opens what.
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

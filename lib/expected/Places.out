@@ -1,0 +1,7 @@
+l:r_ead : Char -> Box Char
+l:f_ield : Any a => (Box a, Int, Char) -> a
+l:x_s : Box Char -> Float
+l:z_s : Box Char -> Float
+l:r_oads : Char -> Int
+l:a_ttacks : Char -> (Box Char, Box Char)
+l:p_roblem : Char -> Char

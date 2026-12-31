@@ -130,9 +130,11 @@ slope := (s_qrt (dx * dx) + dz * dz) / 2.0 * cell
 hollow := 0.0 m_ax (((u:a_t (1, 0)) + (u:a_t (-1, 0)) + (u:a_t (0, 1)) + u:a_t (0, -1)) / 4.0) - h
 steep := 0.0 m_ax 1.0 m_in (slope - 0.5) / 0.4
 
-## ---- the roads: the places they join (bent a little) ----
-RA := 1 1 1 2 3 3 4 5 6 9 6 7 7 8 9 10 9 11 12 2 14 14 15 16 17 19 17 18 20 19 22 20 21 23 23 25 24 21 6 29 19
-RB := 2 3 4 4 5 10 6 27 27 27 8 8 11 11 10 12 13 13 13 7 15 16 17 18 19 21 28 28 28 22 23 23 25 24 26 26 26 22 29 19 28
+## ---- the roads: the places they join (places.toml's roads, bent a little) ----
+RR := pl:r_oads "places.toml"
+RA := 1 s_elect_2 RR
+RB := 2 s_elect_2 RR
+nR := t_ally RA
 ax := RA s_elect PX
 az := RA s_elect PZ
 bx := RB s_elect PX
@@ -144,7 +146,7 @@ sax := ax c_at mx
 saz := az c_at mz
 sbx := mx c_at bx
 sbz := mz c_at bz
-dRoad := (u:s_egs ((41 t_ake sax), (41 t_ake saz), (41 t_ake sbx), 41 t_ake sbz)) m_in u:s_egs ((41 d_rop sax), (41 d_rop saz), (41 d_rop sbx), 41 d_rop sbz)
+dRoad := (u:s_egs ((nR t_ake sax), (nR t_ake saz), (nR t_ake sbx), nR t_ake sbz)) m_in u:s_egs ((nR d_rop sax), (nR d_rop saz), (nR d_rop sbx), nR d_rop sbz)
 
 ## ---- what covers the ground ----
 fields := (u:e_ll (240.0, 760.0, 110.0, 60.0)) m_ax u:e_ll (1380.0, 690.0, 70.0, 45.0)

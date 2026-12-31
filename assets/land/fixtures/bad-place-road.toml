@@ -1,0 +1,239 @@
+# The places of the land map (plan D109): read by places.xtl, which
+# checks them, and by land.xtl, which raises a numbered stone at each
+# of 1-26, a castle at 27 and 28 and a bridge at 29. Every value is a
+# string. A place's number is its id. Its fields:
+#   name   what the map calls it (short; no < > &)
+#   land   lowlands, coast or border
+#   x, z   where it stands, in meters: x 0-1600 west to east, z 0-1000
+#          north to south
+#   venue  the castle's venue played there (castle.toml), or nothing
+#          for a castle or the border bridge. The same place serves
+#          both sides: a siege of a bridge is played at the bridge.
+# The names are a first pass, to be tried by the players and changed.
+
+# The castle's venues (a path from this file).
+castle = ["../../../games/castle/castle.toml"]
+
+places = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29"]
+
+place-fields = ["name", "land", "x", "z", "venue"]
+
+# The roads: the places each joins, a pair of numbers each, a space
+# between (both ways, so a road is written once). Every road is drawn
+# on the land (land.xtl, bent a little) and the banner walks them on
+# the map (Land.xtl).
+roads = ["1 2", "1 3", "1 4", "2 4", "3 5", "3 10", "4 6", "5 27", "6 27",
+  "9 27", "6 8", "7 8", "7 11", "8 11", "9 10", "10 12", "9 13",
+  "11 13", "12 13", "2 7", "14 15", "14 16", "15 17", "16 18", "17 19",
+  "19 21", "17 28", "18 28", "20 28", "19 22", "22 23", "20 23",
+  "21 25", "23 23", "23 26", "25 26", "24 26", "21 22", "6 29",
+  "29 19", "19 28"]
+
+# ---- the Lowlands ----
+
+[place.1]
+name = "Thornfell Gorge"
+land = "lowlands"
+x = "330"
+z = "150"
+venue = "bridge-3"
+
+[place.2]
+name = "Hollin Beck"
+land = "lowlands"
+x = "700"
+z = "170"
+venue = "bridge-2"
+
+[place.3]
+name = "Barrow Hill"
+land = "lowlands"
+x = "160"
+z = "380"
+venue = "hill-fort"
+
+[place.4]
+name = "Millrace Bridge"
+land = "lowlands"
+x = "560"
+z = "440"
+venue = "bridge-1"
+
+[place.5]
+name = "Willow Mere"
+land = "lowlands"
+x = "355"
+z = "490"
+venue = "ray-maze"
+
+[place.6]
+name = "Fordhall Gate"
+land = "lowlands"
+x = "525"
+z = "490"
+venue = "gate-maze"
+
+[place.7]
+name = "Greenwood Edge"
+land = "lowlands"
+x = "760"
+z = "560"
+venue = "on-foot"
+
+[place.8]
+name = "Eastmead"
+land = "lowlands"
+x = "610"
+z = "590"
+venue = "camp"
+
+[place.9]
+name = "The Undercroft"
+land = "lowlands"
+x = "440"
+z = "630"
+venue = "dungeon"
+
+[place.10]
+name = "Ashby"
+land = "lowlands"
+x = "270"
+z = "650"
+venue = "city"
+
+[place.11]
+name = "Troll Beck"
+land = "lowlands"
+x = "650"
+z = "720"
+venue = "troll"
+
+[place.12]
+name = "Southmead"
+land = "lowlands"
+x = "220"
+z = "740"
+venue = "fields"
+
+[place.13]
+name = "Long Ford"
+land = "lowlands"
+x = "470"
+z = "830"
+venue = "crossing"
+
+# ---- the Craggy Coast ----
+
+[place.14]
+name = "Gull Chasm"
+land = "coast"
+x = "1420"
+z = "90"
+venue = "bridge-3"
+
+[place.15]
+name = "Ravenscar Gorge"
+land = "coast"
+x = "1130"
+z = "150"
+venue = "bridge-2"
+
+[place.16]
+name = "Saltcliff"
+land = "coast"
+x = "1480"
+z = "220"
+venue = "hill-fort"
+
+[place.17]
+name = "Wolfscrag"
+land = "coast"
+x = "1255"
+z = "330"
+venue = "ray-maze"
+
+[place.18]
+name = "Skerry Gate"
+land = "coast"
+x = "1425"
+z = "330"
+venue = "gate-maze"
+
+[place.19]
+name = "Fellfoot"
+land = "coast"
+x = "1150"
+z = "410"
+venue = "camp"
+
+[place.20]
+name = "The Sea Caves"
+land = "coast"
+x = "1340"
+z = "470"
+venue = "dungeon"
+
+[place.21]
+name = "Blackcleft"
+land = "coast"
+x = "1050"
+z = "520"
+venue = "troll"
+
+[place.22]
+name = "Harrowby"
+land = "coast"
+x = "1200"
+z = "520"
+venue = "city"
+
+[place.23]
+name = "Fjordhead"
+land = "coast"
+x = "1250"
+z = "600"
+venue = "bridge-1"
+
+[place.24]
+name = "The Terraces"
+land = "coast"
+x = "1370"
+z = "690"
+venue = "fields"
+
+[place.25]
+name = "Pinemoor"
+land = "coast"
+x = "1010"
+z = "700"
+venue = "on-foot"
+
+[place.26]
+name = "The Causeway"
+land = "coast"
+x = "1150"
+z = "830"
+venue = "crossing"
+
+# ---- the castles and the border ----
+
+[place.27]
+name = "Fordhall"
+land = "lowlands"
+x = "440"
+z = "540"
+venue = ""
+
+[place.28]
+name = "Skerryhold"
+land = "coast"
+x = "1340"
+z = "380"
+venue = ""
+
+[place.29]
+name = "King's Bridge"
+land = "border"
+x = "890"
+z = "470"
+venue = ""
