@@ -41,6 +41,12 @@ const DATA: &[(&str, &str)] = &[
     ("talks.toml", "games/castle/talks.toml"),
     ("music.toml", "games/castle/music.toml"),
     ("levels.toml", "games/castle/levels.toml"),
+    // the land map's places and roads (D109), and the castle they name
+    ("../../assets/land/places.toml", "assets/land/places.toml"),
+    (
+        "../../assets/land/../../games/castle/castle.toml",
+        "games/castle/castle.toml",
+    ),
     ("maze.toml", "games/castle/maze.toml"),
     // the bridge troll's talk (Talk.xtl), its zones as the castle's
     ("troll.toml", "games/castle/troll.toml"),

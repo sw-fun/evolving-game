@@ -1257,3 +1257,41 @@ l:s_cene := { (stage, models, clips, pieces, _) ->
   calls := '{ i -> e_nclose h:p_ieceCall (d_isclose f_irst (i - 1) d_rop models, d_isclose f_irst (i - 1) d_rop clips, i s_elect now, i s_elect soon, i s_elect pieces, lift) } e_ach r_ange t_ally pieces
   ((size c_at camera) c_at h:c_lear (ground, lift)) c_at t:j_oin calls
 }
+
+### The land map
+
+## Numbers a row each as one text for a scene's nums: the columns
+## given, each a list, read across a row at a time.
+h:r_ows := { (k, columns) -> "nums('" c_at (f_ormat h:f_ine r_avel o_\ (k c_at (t_ally columns) d_iv k) r_eshape columns) c_at "', " c_at (f_ormat k) c_at ")" }
+# :: Num a => (a, Float, Float, Int, Char, Int) -> Char
+## The land map's scene (plan D109): the calls the page's land player
+## draws, a line each, text that names no renderer, from the places'
+## clouds (0 under cloud, 1 thin, 2 clear, a place each), where they
+## stand (xs and zs, in meters: x east, z south), the roads (a row
+## each: the two places), the banner's model and the places it walks
+## (it stands at the last):
+##   view(1200, 800, 'background')      the picture's size
+##   land('land', 4, 2)                 the land's regions: the models
+##     land-ROW-COLUMN, 4 columns from the west, 2 rows from the north
+##   clouds(nums('x z c ...', 3))       every place and how it is clouded
+##   ways(nums('ax az bx bz ...', 4))   the roads both of whose places
+##     are clear
+##   banner('model', nums('x z ...', 2))  the banner's walk
+l:l_andScene := { (clear, xs, zs, roads, model, path) ->
+  (a, b) := (1 s_elect_2 roads, 2 s_elect_2 roads)
+  out := w_here (2 = a s_elect clear) & 2 = b s_elect clear
+  (A, B) := (out s_elect a, out s_elect b)
+  head := "view(1200, 800, '#0e0f15')\nland('land', 4, 2)\n"
+  clouds := "clouds(" c_at (h:r_ows (3, xs c_at zs c_at f_loat clear)) c_at ")\n"
+  ways := "ways(" c_at (h:r_ows (4, (A s_elect xs) c_at (A s_elect zs) c_at (B s_elect xs) c_at B s_elect zs)) c_at ")\n"
+  walk := "banner('" c_at model c_at "', " c_at (h:r_ows (2, (path s_elect xs) c_at path s_elect zs)) c_at ")\n"
+  head c_at clouds c_at ways c_at walk
+}
+# :: (Char, Char) -> Char
+## A picture a game drew with a scene in it: the scene as its metadata
+## (the first thing in the svg), so a page that can draw the scene
+## does, and hides the picture's group of class "flat".
+l:l_anded := { (svg, scene) ->
+  k := f_irst w_here svg = f_irst ">"
+  (k t_ake svg) c_at "<metadata id=\"scene\">" c_at scene c_at "</metadata>" c_at k d_rop svg
+}

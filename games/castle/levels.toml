@@ -20,6 +20,11 @@ zone = ["realm"]
 # by their ids there.
 castle = ["castle.toml"]
 
+# The land's places and roads (a path from this file, plan D109): each
+# level is shown at the place of its venue on the land map
+# (Land.xtl).
+places = ["../../assets/land/places.toml"]
+
 # The difficulties' names (a path from this file: its levels), so the
 # map says the one played. Every level is played at the difficulty
 # chosen; a level's tier below is its place in the campaign, not a

@@ -1092,12 +1092,25 @@ await page("window.game.feed('key 3'), 1");
 check((await caption()).startsWith("Defend Fordhall"), "and then the defender's road of levels");
 check(await page("document.querySelector('#flat svg image').getAttribute('href') === 'art/block-castle-keep.jpg'"), "over the keep painting");
 await front("road");
+// The land map (plan D109): the level map's picture carries the land's
+// scene, which the page's land player draws in 3D (8 regions made with
+// Bloodshot), the land under cloud but round Fordhall, the tutorial and
+// the road between; your banner walks from the castle to the tutorial.
+const landScene = await page("document.querySelector('#flat svg metadata')?.textContent || ''");
+check(/^land\('land', 4, 2\)$/m.test(landScene) && /^banner\('banner-lowlands', nums\('440\.0 540\.0 525\.0 490\.0 560\.0 440\.0', 2\)\)$/m.test(landScene), "the level map's picture carries the land's scene: the regions, and the banner's walk from Fordhall to the tutorial");
+check(await until("window.game.player()?.land && window.game.player().count().regions === 8", 20000), "the page's land player draws it: the 8 regions of the land");
+const landCount = await page("window.game.player().count()");
+check(landCount.clouds > 800 && landCount.clouds < 1000 && landCount.thin > 0, `low cloud over most of the land, thin round the two levels ahead (${landCount.clouds} puffs, ${landCount.thin} thin)`);
+check(await until("window.game.player().count().walking === 0 && window.game.player().count().banner.join(' ') === '560 440'", 20000), "and the banner walks the road to the tutorial's place, Millrace Bridge");
+check(await page("document.body.classList.contains('solid') && getComputedStyle(document.querySelector('#flat svg g.flat')).display === 'none' && getComputedStyle(document.querySelector('#flat svg #menu')).display !== 'none'"), "the flat map gives way to the land; the title, the menu bar and the words stay over it");
 // The level map is a graph that grows (plan D40): at the start the
 // tutorial, named, and the two levels joined to it as dim outlines; the
 // page needs no scrolling and every circle is inside the picture.
+// (in the picture's own units: in 3D its flat map is not shown, but
+// the same picture is all there is in a browser without it)
 const levelsFit = () => page(`(() => {
-  const s = document.querySelector('#flat svg').getBoundingClientRect();
-  const inside = [...document.querySelectorAll('#flat svg #levels circle')].every((c) => { const r = c.getBoundingClientRect(); return r.left >= s.left && r.right <= s.right && r.top >= s.top && r.bottom <= s.bottom; });
+  const [w, h] = document.querySelector('#flat svg').getAttribute('viewBox').split(' ').slice(2).map(Number);
+  const inside = [...document.querySelectorAll('#flat svg #levels circle')].every((c) => { const x = +c.getAttribute('cx'), y = +c.getAttribute('cy'), r = +c.getAttribute('r'); return x - r >= 0 && x + r <= w && y - r >= 0 && y + r <= h; });
   return inside && document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight;
 })()`);
 check(await page("document.querySelectorAll('#flat svg #levels circle[stroke-dasharray]').length === 2 && /Summer bridge/.test(document.querySelector('#flat svg #levels').textContent) && !/Snow bridge|Hill fort/.test(document.querySelector('#flat svg #levels').textContent)"), "the level map shows the tutorial and two dim outlines, unnamed");

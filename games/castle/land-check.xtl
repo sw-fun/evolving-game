@@ -37,3 +37,15 @@ _ := u:s_ay ("attack, new", (w md:s_et ("session.side", 2)) md:s_et ("character.
 _ := u:s_ay ("attack, all open", ((w md:s_et ("session.side", 2)) md:s_et ("character.kingdom", 1)) md:s_et ("campaign.all", 1))
 _ := u:s_ay ("defend the coast, new", (w md:s_et ("session.side", 1)) md:s_et ("character.kingdom", 2))
 _ := t:l_ines e_nclose ln:p_roblem "../../assets/land/places.toml"
+## The land's scene as the map shows it (vw:l_andScene, the calls the
+## page's land player draws): a new defender's, at the start and after
+## the arrow toward the next level; and an attacker's at the start.
+u:s_cene := { (title, s) ->
+  _ := p_rint! title
+  t_ally t:l_ines '{ l -> e_nclose "  " c_at d_isclose l } e_ach st:l_ines rd:l_andScene s
+}
+fresh := rd:n_ew ("levels.toml", (w md:s_et ("session.side", 1)) md:s_et ("character.kingdom", 1), 1)
+_ := u:s_cene ("defend, new: the scene", fresh)
+u:a_fter := { (lines, s) -> (_, after) := 'rd:l_egal 'rd:s_tatus 'rd:s_tep md:r_esult (lines, s); after }
+_ := u:s_cene ("defend, new, the arrow up", u:a_fter (e_nclose "key up", fresh))
+_ := u:s_cene ("attack, new: the scene", rd:n_ew ("levels.toml", (w md:s_et ("session.side", 2)) md:s_et ("character.kingdom", 1), 1))

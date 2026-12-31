@@ -414,6 +414,21 @@ the next. This is the game the others are parts of.
   reached, the picture at the start, midway and full (drawn as text:
   `rd:s_ketch`), the arrows and clicks, the tooltips (escaped for
   SVG), and the files that are wrong.
+- **The land map.** In a browser that draws 3D, the level map is the
+  land itself ([`Land.xtl`](Land.xtl),
+  [`../../assets/land/places.toml`](../../assets/land/places.toml)):
+  the two kingdoms in 3D, each level shown at its place (defending,
+  your own kingdom's; attacking, the other's), under low cloud but
+  round your castle, the levels named and the roads from the castle to
+  them; a level shown only as a dim ring is under thin cloud. Your
+  banner walks the roads from the level chosen before to the one
+  chosen now (from the castle at first: a defender's own, an
+  attacker's the enemy's), and the camera follows it; the wheel zooms
+  toward the pointer and a drag flies over the land, always looking
+  the same way. The title, the menu bar and the words stay over it,
+  and the graph is the picture where there is no 3D (`?flat`).
+  [`land-check.xtl`](land-check.xtl) shows each side's places, clouds,
+  paths and scenes.
 - **Game slots.** The first screen is five game slots
   ([`Slots.xtl`](Slots.xtl)), empty at first. An empty slot begins a
   new game: "Good or evil?" first, each kingdom's story told under the

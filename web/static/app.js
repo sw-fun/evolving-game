@@ -19,7 +19,8 @@
 //     the castle's map the key D once, which shows every place
 //   - after each event, the picture the program showed (SVG). Its
 //     metadata is the scene, which the board player of X_eTaL-extensions
-//     (ext/board.js, Three.js) draws; the picture's own drawing of the
+//     (ext/board.js, Three.js) draws (a land scene, the land map's: the
+//     page's land.js, a workaround); the picture's own drawing of the
 //     board (class "flat") is hidden then, and is all there is to see
 //     where there is no WebGL
 //   - what the program printed, in a pane that opens when it ends
@@ -38,6 +39,7 @@
 import { board } from '../ext/board.js';
 import { music } from './music.js';
 import { laid } from './skins.js';
+import { isLand, landPlayer } from './land.js';
 
 const TICK = 0.05;
 const q = new URLSearchParams(location.search);
@@ -98,8 +100,12 @@ function draw() {
   // a picture with no scene is one a game drew itself: shown alone
   document.body.classList.toggle('drawn', !calls);
   if (solid && calls) {
+    // a land scene is drawn by the page's land player, any other by the board
+    const landed = isLand(calls);
+    if (player && !!player.land !== landed) { player.stop(); player = null; }
+    const options = { models: './models/', keep: q.has('hold'), onPoint: aimed, onFrame: (f) => { frames = `${f.rate.toFixed(0)} frames a second`; } };
     if (player) player.show(calls);
-    else player = board(view, calls, { models: './models/', keep: q.has('hold'), onPoint: aimed, onFrame: (f) => { frames = `${f.rate.toFixed(0)} frames a second`; } });
+    else player = landed ? landPlayer(view, calls, options) : board(view, calls, options);
   }
   const printed = el('printed');
   printed.textContent = wasm.printed();

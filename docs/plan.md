@@ -2912,6 +2912,24 @@ defaults drawn from the repositories above.
   the mesh and do not follow its joins; fitting the venues to them was
   tried and refused, since the river and the gorges are crossed only at
   the bridges' places, so the mesh still says only what opens what.
+  The scene (step 098): the Roads mode's picture carries the land's
+  scene as its metadata (`vw:l_andScene`, `vw:l_anded`): the regions,
+  each place's cloud, the roads out of it and the banner's walk, from
+  the place of the level chosen before (the castle at first) to the
+  chosen one's; where no road out of the cloud leads there (a dim ring
+  chosen), the banner stays. The painting and the graph are the
+  picture's flat part, given way to the land in 3D and kept as the
+  fallback; the title, the menu bar and the words stay over it. The
+  board player of X_eTaL-extensions has no land module, so the page's
+  `web/static/land.js` draws a land scene in its place (an ask, with
+  this as its workaround): the 8 regions, a puff of low cloud every 40
+  m that shrinks away round the places clear and along the roads
+  between them (to half round the thin), the kingdom's banner walking
+  the road on the ground at 90 m a second, and a camera with
+  perspective from the one direction the model was made for, following
+  the banner, the wheel zooming toward the pointer, a drag flying. A
+  click there is the picture's click, as on the board (the menu bar and
+  the coins; a click on a place of the land comes in step 099).
 
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.

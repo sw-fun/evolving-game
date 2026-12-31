@@ -39,6 +39,8 @@ cp "$root"/assets/pieces-sculta/*.glb "$root/web/models/"
 cp "$root/assets/expected/sculta-textures.out" "$root/web/models/textures.txt"
 # the holiday pieces, made with Bob (assets/pieces-holiday; D106)
 cp "$root"/assets/pieces-holiday/*.glb "$root/web/models/"
+# the land map's regions, made with Bloodshot (assets/land-model; D109)
+cp "$root"/assets/land-model/*.glb "$root/web/models/"
 mode=(--release); [ "${1:-}" = "--dev" ] && mode=()
 (cd "$root/web" && trunk build ${mode[@]+"${mode[@]}"} --public-url ./ >&2)
 echo "$root/web/dist"
