@@ -263,7 +263,7 @@ h:c_orners := { file text ->
 ## between its ends that is not open ground, is the scenario's error.
 h:b_ranch := { (file, map) text ->
   corners := file h:c_orners text
-  f_ail := { what -> (file, "branches") h:f_ail "\"" c_at text c_at "\": " c_at what }
+  f_ail := { cut -> { what -> (file, "branches") h:f_ail "\"" c_at text c_at "\": " c_at what } } 0
   rc := w:s_ize map
   off := (1 > 'm_in r_/ r_avel corners) | ((f_irst rc) < 'm_ax r_/ f_irst_2 corners) | (2 s_elect rc) < 'm_ax r_/ 2 s_elect_2 corners
   off ? f_ail "a corner is off the map"
@@ -320,7 +320,7 @@ h:r_outes := { file ->
 h:a_long := { (tiles, lengths) (file, map, road, texts) ->
   0 = t_ally texts ? (tiles, lengths)
   text := d_isclose f_irst texts
-  f_ail := { what -> (file, "branches") h:f_ail "\"" c_at text c_at "\": " c_at what }
+  f_ail := { cut -> { what -> (file, "branches") h:f_ail "\"" c_at text c_at "\": " c_at what } } 0
   b := (file, map) h:s_eenAt (file, map) h:b_ranch text
   c := 2 s_elect w:s_ize map
   on := c h:f_lat road
@@ -762,7 +762,7 @@ h:n_ext := { (host, lines) -> host ? sm:n_ext @; sm:p_arse d_isclose f_irst line
 ## the sound, resume (the same state), or exit to the start menu (the
 ## game left as "choose 0 0" leaves it; exit is then 1).
 h:l_oop := { s_tep s_tatus l_egal v_iew o_utcome (host, lines, last, clock, s, sound, tune, wish, panel) ->
-  v_ := { x -> h:p_aneled (l:d_ressed (v_iew x, sound, tune), panel) }
+  v_ := { cut -> { x -> h:p_aneled (l:d_ressed (v_iew x, sound, tune), panel) } } 0
   shown := 'v_ h:s_how (host, last, s)
   l:playing != s_tatus s ? (clock, s, sound, 0)
   (n_ot host) & 0 = t_ally lines ? (clock, s, sound, 0)

@@ -1,0 +1,8 @@
+number = 99
+slug = "leak-closure-cycle"
+status = "in-progress"
+description = "The user's crash report (2026-12-31, ~/Downloads report 4): idle at the map, ..."
+role = "production"
+context_files = []
+created_at = "2026-12-30T20:14:34"
+commits = []

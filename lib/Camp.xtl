@@ -82,9 +82,9 @@ l:c_alls := { (map, seed, fires) ->
   all := l:l_ayout (seed, f_loat 2 s_elect rc, f_loat f_irst rc, fires)
   blazes := (2.0 = 3 s_elect_2 all) r_eplicate all
   y := map vg:g_round (1 2) s_elect_2 blazes
-  b_urn := { k ->
+  b_urn := { cut -> { k ->
     at := f_ormat h:f_ine (2 t_ake k s_elect blazes) c_at 0.35 + k s_elect y
     "particles('fire', nums('" c_at at c_at "', 3)[0], 60, nums('0.2 0.1', 2)[0], " c_at (f_ormat 200 + k) c_at ")\nparticles('smoke', nums('" c_at at c_at "', 3)[0], 6, nums('0.35 0.1', 2)[0], " c_at (f_ormat 300 + k) c_at ")\n"
-  }
+  } } 0
   (vg:s_tood (map, all, "tent" "campfire" "banner" "cart")) c_at t:j_oin '{ k -> e_nclose b_urn k } e_ach r_ange t_ally blazes
 }

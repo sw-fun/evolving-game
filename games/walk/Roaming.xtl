@@ -375,7 +375,7 @@ h:t_uned := { (file, level, v) z ->
   field := "towers-" c_at d_isclose level s_elect h:levels
   n_ot file md:h_as field ? (8 7 s_elect v) c_at 0.0
   t := '{ w -> file md:r_ule (field, d_isclose w) } e_ach h:tuneWords
-  f_ail := { what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+  f_ail := { cut -> { what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what } } 0
   0 < '+ r_/ 0 c_at t < 0.0 ? f_ail "it says health, hurt and least, none below 0 (\"health 5\", \"hurt 1\", \"least 1\")"
   n_ot t m_atch f_loat f_loor t ? f_ail "health, hurt and least are whole numbers"
   0 < '+ r_/ 0 c_at (2 t_ake t) <= 0.0 ? f_ail "health and hurt are more than 0"
@@ -529,7 +529,7 @@ h:s_tarted := { (s, t) -> (1 + s + 2 * t) s_elect 0.0 25.0 26.0 27.0 }
 h:gearWords := "shield" "heal" "seconds" "fast" "burst" "strength" "unseen" "miss" "smoke"
 h:g_earOf := { (file, world, k) ->
   k = 0 ? ((11 r_eshape 0.0) c_at -1.0 c_at 12 r_eshape 0.0, 0.0 0.0 0.0)
-  f_ail := { what -> "bad-scenario" []S_IGNAL file c_at ": gear: " c_at what }
+  f_ail := { cut -> { what -> "bad-scenario" []S_IGNAL file c_at ": gear: " c_at what } } 0
   like := "(\"shield 3\", \"heal 4\", \"seconds 3\", \"fast 1.5\", \"burst 4\", \"strength 3\", \"unseen 1\", \"miss 0.25\", \"smoke 4\")"
   n_ot file md:h_as "gear" ? f_ail "where towers shoot it says " c_at (", " st:j_oin h:gearWords) c_at " " c_at like
   v := '{ w -> file md:r_ule ("gear", d_isclose w) } e_ach h:gearWords
@@ -669,7 +669,7 @@ h:f_indsOf := { (file, world, seed, map, blocked, start) ->
   down := (0 + r < R) * ((R * C) m_in i + C) s_elect open
   west := (0 + c > 1) * (1 m_ax i - 1) s_elect open
   east := (0 + c < C) * ((R * C) m_in i + 1) s_elect open
-  f_ar := { at -> 2 < (a_bs r - f_irst at) m_ax a_bs c - 2 s_elect at }
+  f_ar := { cut -> { at -> 2 < (a_bs r - f_irst at) m_ax a_bs c - 2 s_elect at } } 0
   ends := w_here (open = 1) & (1 = up + down + west + east) & (f_ar w:g_ate map) & f_ar f_loor 2 t_ake start
   (at, cards) := fd:d_eal ((h:s_eedOf (file, world, seed), 4), ends, fd:d_eck data)
   k := t_ally at

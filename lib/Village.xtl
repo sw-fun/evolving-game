@@ -299,6 +299,6 @@ l:c_alls := { (map, seed, wide, deep, south, ways) ->
   homes := ((3 s_elect_2 lots) < 3.0) r_eplicate lots
   smoking := (0 = ((r_ange t_ally homes) m_od 6)) r_eplicate homes
   y := map h:g_round (1 2) s_elect_2 smoking
-  s_moke := { j -> "particles('smoke', nums('" c_at (f_ormat h:f_ine (2 t_ake j s_elect smoking) c_at 1.5 + j s_elect y) c_at "', 3)[0], 5, nums('0.35 0.1', 2)[0], " c_at (f_ormat 100 + j) c_at ")\n" }
+  s_moke := { cut -> { j -> "particles('smoke', nums('" c_at (f_ormat h:f_ine (2 t_ake j s_elect smoking) c_at 1.5 + j s_elect y) c_at "', 3)[0], 5, nums('0.35 0.1', 2)[0], " c_at (f_ormat 100 + j) c_at ")\n" } } 0
   built c_at t:j_oin '{ j -> e_nclose s_moke j } e_ach r_ange t_ally smoking
 }

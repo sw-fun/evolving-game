@@ -19,6 +19,8 @@ section below it.
 | landed | performance | A built-in join of boxed texts (raze), and cheaper copying of long texts | every view's picture (`lib/View`), each tick | landed as `e_nlist` (X_eTaL step 205), after our pin; until the pins move, join in pairs (`t:j_oin`) |
 | open | bug | A data path a library reads for the program is found beside the library, not the program | every scenario read by `lib/` and `tests/` (`lib/Mode`, `lib/World`, ...), at the command line | none at a pin with G13 (X_eTaL step 196): the pins stay at 8c49bd8 until it is answered |
 | open | feature | Host events for the mouse wheel, and the keys Page Up and Page Down | the hall of deeds' scrolling (`games/castle/Ledger.xtl`, D41) | the page gives them as commands, `choose 6 N` (the wheel) and `choose 7 N` (the page keys), only to a picture marked `data-scrolls` |
+| open | bug | A named closure in a function body is never freed: it keeps the whole frame it was made in (every argument and local) for the rest of the run | every mode, every tick (`lib/Mode`'s loop, `lib/View`'s pictures, 56 places): idle at the level map the castle grew about 200 KB a tick and the page stopped (unreachable) after about 13 000 ticks | made in place, `n_ame := { cut -> { x -> ... } } 0`, or lifted to a top-level helper where it is used at two types; `scripts/check-leaks.sh` refuses any other (D112) |
+| open | feature | Memory instruments: the run's live values and bytes, by kind, at the command line and from a run in the page; a lint for a named closure in a body until the bug above is fixed | finding the next leak without a bisection by hand | `scripts/check-leaks.sh` measures the castle's peak memory idle at the map (the OS's figure, not the run's) |
 
 ### A built-in join of boxed texts, and cheaper text copying
 
@@ -98,3 +100,56 @@ them to a picture that says it scrolls (its svg's `data-scrolls`) as
 the commands `choose 6 N` (a notch of the wheel, N -1 up or 1 down)
 and `choose 7 N` (Page Up or Page Down); `games/castle/Ledger.xtl`
 reads both (docs/plan.md D41).
+
+### A named closure in a function body is never freed
+
+Every X_eTaL value is reference counted (`Rc`), so a value goes back
+the moment its last holder lets go, with no collector. A function
+literal bound to a name inside a function body breaks that: the
+closure holds the frame it is made in, and the frame holds the
+closure (by its name), so the pair is a cycle no count reaches zero
+on. Every call of the function then keeps its whole frame, every
+argument and local, for the rest of the run, whether the closure uses
+them or not. Found from a report of the page stopped at the castle's
+level map (the WebAssembly trapped, unreachable, after about 13 000
+ticks idle: its memory, which never shrinks, had run out).
+
+The repro, at the pin, 1000 and 3000 calls:
+
+```
+u:t_est := { big ->
+  g_ := { x -> x + 1 }
+  g_ t_ally big
+}
+u:l_oop := { k ->
+  0 = k ? 0
+  _ := u:t_est (f_ormat k) c_at 100000 r_eshape "abcdefghij"
+  u:l_oop k - 1
+}
+_ := p_rint! f_ormat u:l_oop 3000
+```
+
+Peak memory: 2328 MB at 1000 calls, 6954 MB at 3000; without the line
+`g_ := ...`, 17 MB and 18 MB. The same closure made in place, `g_ := {
+cut -> { x -> x + 1 } } 0`, holds 17 MB and 18 MB too: the frame the
+closure keeps is then the maker's, which does not hold the closure.
+
+What would fix it, any of: the closure keeps its own name by a weak
+reference, or in a letrec cell the frame does not own; or a closure
+captures only the names its body uses (`g_` above would keep
+nothing). The workaround loses one thing: a closure made in place is
+not generalized (it is an application's result), so one used at two
+types (`w_ide` in `games/defense`, at Float and at Bool) is lifted to
+a top-level helper instead. Until the fix lands, a lint for the
+shape, `name_ := {` in a body, would help every repository;
+`scripts/check-leaks.sh` is ours.
+
+### Memory instruments
+
+A leak like the one above showed only as the page stopping after
+twenty minutes. What would have found it in seconds: the run's live
+values, their bytes and their kinds, printed at the command line on a
+flag and readable from a run in the page (the debug report would
+carry it), and the debugger (DAP) showing the same at a stop. Until
+then `scripts/check-leaks.sh` compares the operating system's peak
+for the castle idle at its map at 1000 and 3000 ticks.

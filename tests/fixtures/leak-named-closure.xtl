@@ -1,0 +1,7 @@
+# A named closure in a function body, the shape scripts/check-leaks.sh
+# refuses (D112): every call of u:t_est keeps its frame, `big` with it.
+u:t_est := { big ->
+  g_ := { x -> x + 1 }
+  g_ t_ally big
+}
+_ := p_rint! f_ormat u:t_est "abc"

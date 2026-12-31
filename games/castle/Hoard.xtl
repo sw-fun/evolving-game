@@ -99,7 +99,7 @@ l:n_ew := { (file, world, seed) ->
   held := l:h_eld (file, world)
   kinds := file []L_IST "relic-kinds"
   amounts := h:n_ums (file, "relic-amounts")
-  m_ul := { kind -> '* r_/ 1.0 c_at (held & '{ k -> kind m_atch d_isclose k } e_ach kinds) r_eplicate amounts }
+  m_ul := { cut -> { kind -> '* r_/ 1.0 c_at (held & '{ k -> kind m_atch d_isclose k } e_ach kinds) r_eplicate amounts } } 0
   more := (file md:n_umber "rate") c_at (file md:n_umber "growth") c_at ((m_ul "rate") * 1.0 + deeds * file md:n_umber "renown") c_at ((m_ul "strike") * file md:n_umber "strike") c_at deeds c_at (m_ul "cost") c_at (f_loat '+ r_/ held) c_at (f_loat world md:g_et "stat.won") c_at f_loat t_ally kinds
   bare := (md:s_tage file, 0.0 0.0 0.0 0.0 c_at more, owned, ladder)
   since := f_loat 0 m_ax (world md:g_et "stat.won") - world md:g_et keep c_at "seen"
@@ -215,10 +215,10 @@ h:p_icture := { s ->
   open := l:o_pen s
   can := open & (l:c_osts s) <= f_irst n
   step := f_loor 176 / t_ally owned
-  r_ow := { k ->
+  r_ow := { cut -> { k ->
     color := d_isclose (1 + (k s_elect open) + k s_elect can) s_elect "#8f8a80" "#e9d6a6" "#f2c14e"
     "<text x=\"90\" y=\"" c_at (f_ormat 300 + step * k - 1) c_at "\" font-size=\"25\" fill=\"" c_at color c_at "\">" c_at (s l:l_ine k) c_at "</text>"
-  }
+  } } 0
   rows := t:j_oin '{ k -> e_nclose r_ow k } e_ach r_ange t_ally owned
   fame := "<text x=\"500\" y=\"470\" font-size=\"22\" text-anchor=\"middle\" fill=\"#d8c08a\">" c_at (h:f_ame s) c_at "</text>"
   found := "<text x=\"500\" y=\"535\" font-size=\"20\" text-anchor=\"middle\" fill=\"#b9c7d8\">" c_at (h:r_elics s) c_at "</text>"

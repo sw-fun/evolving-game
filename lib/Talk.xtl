@@ -161,7 +161,7 @@ h:o_f := { (tree, k) ->
 ## needs, no gold and no condition.
 h:n_ode := { (file, tree) k ->
   (ids, nodes, aids, answers, _, _, _, _, strategy, _, _, _, _) := tree
-  n_amed := { f -> "node." c_at (d_isclose k s_elect ids) c_at "." c_at f }
+  n_amed := { cut -> { f -> "node." c_at (d_isclose k s_elect ids) c_at "." c_at f } } 0
   _ := (file, n_amed "says", sg:n_ames strategy) h:s_aid (d_isclose 1 s_elect k s_elect nodes, h:wide)
   words := st:w_ords d_isclose 2 s_elect k s_elect nodes
   ((t_ally words) < 2) | (t_ally words) > 4 ? (file, n_amed "answers") h:f_ail "2 to 4 answers, there are " c_at f_ormat t_ally words
@@ -181,7 +181,7 @@ h:a_nswer := { (file, tree) j ->
   (ids, _, aids, answers, _, _, _, _, strategy, _, _, _, _) := tree
   names := sg:n_ames strategy
   row := j s_elect answers
-  n_amed := { f -> "answer." c_at (d_isclose j s_elect aids) c_at "." c_at f }
+  n_amed := { cut -> { f -> "answer." c_at (d_isclose j s_elect aids) c_at "." c_at f } } 0
   _ := (file, n_amed "says", names) h:s_aid (d_isclose 1 s_elect row, h:long)
   _ := (file, n_amed "reply", names) h:s_aid (d_isclose 2 s_elect row, h:wide)
   next := d_isclose 3 s_elect row
@@ -210,7 +210,7 @@ h:t_ree := { file ->
   aids := file md:l_ist "answers"
   answers := h:t_able (file, "answer", "answers", "answer-fields")
   strategy := sg:r_ead (file, ids c_at h:ends)
-  f_ield := { (j, f) -> "answer." c_at (d_isclose j s_elect aids) c_at "." c_at f }
+  f_ield := { cut -> { (j, f) -> "answer." c_at (d_isclose j s_elect aids) c_at "." c_at f } } 0
   k := r_ange t_ally aids
   tags := '{ j -> (file, f_ield (j, "tags"), strategy) sg:t_ags d_isclose 8 s_elect j s_elect answers } m_ap k
   whens := '{ j -> (file, f_ield (j, "when"), sg:n_ames strategy) sg:c_ondition d_isclose 9 s_elect j s_elect answers } m_ap k
@@ -283,7 +283,7 @@ h:s_hown := { s ->
   (_, tree, _, _, at, _, mind) := s
   (_, _, _, answers, _, _, _, _, strategy, _, conds, _, _) := tree
   world := h:n_ow s
-  g_iven := { a -> ((0 = t_ally d_isclose 5 s_elect a s_elect answers) | 0 < world md:g_et d_isclose 5 s_elect a s_elect answers) & (((sg:n_ames strategy, mind) h:g_old d_isclose 4 s_elect a s_elect answers) <= world md:g_et "resource.gold") & mind sg:h_olds a s_elect conds }
+  g_iven := { cut -> { a -> ((0 = t_ally d_isclose 5 s_elect a s_elect answers) | 0 < world md:g_et d_isclose 5 s_elect a s_elect answers) & (((sg:n_ames strategy, mind) h:g_old d_isclose 4 s_elect a s_elect answers) <= world md:g_et "resource.gold") & mind sg:h_olds a s_elect conds } } 0
   firsts := '{ slot -> h:f_irst (d_isclose slot, '{ a -> g_iven a } e_ach d_isclose slot) } e_ach h:o_f (tree, f_irst at)
   (firsts > 0) r_eplicate firsts
 }

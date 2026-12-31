@@ -122,7 +122,7 @@ h:p_lanned := { (file, towers, map) line ->
 h:p_lan := { (file, map) ->
   lines := file md:l_ist "defender"
   towers := file md:l_ist "towers"
-  c_olumn := { j -> '{ x -> j s_elect (file, towers, map) h:p_lanned d_isclose x } e_ach lines }
+  c_olumn := { cut -> { j -> '{ x -> j s_elect (file, towers, map) h:p_lanned d_isclose x } e_ach lines } } 0
   o_\ (4 c_at t_ally lines) r_eshape (c_olumn 1) c_at (c_olumn 2) c_at (c_olumn 3) c_at c_olumn 4
 }
 
@@ -273,6 +273,12 @@ h:p_riced := { (file, world) creeps ->
 
 ### A tick
 
+## A value per foe, the same for every tower: a towers-by-foes table
+## (top level, not a local closure: a named closure in a body keeps
+## its whole frame alive, docs/xetal-asks.md).
+h:w_ide := { (kn, fn) v -> (kn c_at fn) r_eshape fn r_eplicate v }
+## A value per tower, the same for every foe: a towers-by-foes table.
+h:t_all := { (kn, fn) v -> (kn c_at fn) r_eshape v }
 ## The towers that stand shoot: (road, tower table, creep table,
 ## towers, standing, kind, hp, prog, slow) and the seconds passed, to
 ## (towers, hp, slow). Every tower against every creep is the table of
@@ -285,8 +291,7 @@ h:s_hoot := { (road, tt, et, towers, standing, kind, hp, prog, slow) dt ->
   kn := t_ally towers
   fn := t_ally hp
   k := f_loor f_irst_2 towers
-  w_ide := { v -> (kn c_at fn) r_eshape fn r_eplicate v }
-  t_all := { v -> (kn c_at fn) r_eshape v }
+  kf := (kn, fn)
   cool := 0.0 m_ax (4 s_elect_2 towers) - dt
   out := h:o_ut (road, hp, prog)
   at := road h:o_nRoad prog
@@ -295,22 +300,22 @@ h:s_hoot := { (road, tt, et, towers, standing, kind, hp, prog, slow) dt ->
   dx := ((3 s_elect_2 towers) - 0.5) '- t_able cx
   dy := ((2 s_elect_2 towers) - 0.5) '- t_able cy
   far := ((dx * dx) + dy * dy) ^ 0.5
-  can := (far <= w_ide k s_elect 2 s_elect_2 tt) & (t_all out) & (w_ide standing) & w_ide cool <= 0.0
-  score := (f_loat can) * 1.0 + t_all prog
+  can := (far <= kf h:w_ide k s_elect 2 s_elect_2 tt) & (kf h:t_all out) & (kf h:w_ide standing) & kf h:w_ide cool <= 0.0
+  score := (f_loat can) * 1.0 + kf h:t_all prog
   best := 'm_ax r_/_2 score
   fires := best > 0.0
-  hit := can & score = w_ide best
+  hit := can & score = kf h:w_ide best
   count := 1.0 m_ax '+ r_/_2 f_loat hit
-  gx := ('+ r_/_2 (f_loat hit) * t_all cx) / count
-  gy := ('+ r_/_2 (f_loat hit) * t_all cy) / count
+  gx := ('+ r_/_2 (f_loat hit) * kf h:t_all cx) / count
+  gy := ('+ r_/_2 (f_loat hit) * kf h:t_all cy) / count
   sx := gx '- t_able cx
   sy := gy '- t_able cy
   splash := k s_elect 5 s_elect_2 tt
-  also := ((((sx * sx) + sy * sy) ^ 0.5) <= w_ide splash) & (t_all out) & w_ide fires & splash > 0.0
+  also := ((((sx * sx) + sy * sy) ^ 0.5) <= kf h:w_ide splash) & (kf h:t_all out) & kf h:w_ide fires & splash > 0.0
   struck := f_loat hit | also
-  each := 1.0 m_ax (w_ide k s_elect 3 s_elect_2 tt) - t_all (1 m_ax kind) s_elect 3 s_elect_2 et
+  each := 1.0 m_ax (kf h:w_ide k s_elect 3 s_elect_2 tt) - kf h:t_all (1 m_ax kind) s_elect 3 s_elect_2 et
   hp2 := hp - '+ r_/ struck * each
-  slow2 := slow m_ax 'm_ax r_/ struck * w_ide k s_elect 6 s_elect_2 tt
+  slow2 := slow m_ax 'm_ax r_/ struck * kf h:w_ide k s_elect 6 s_elect_2 tt
   shot := f_loat fires
   cool2 := (shot * k s_elect 4 s_elect_2 tt) + (1.0 - shot) * cool
   tx := (shot * gx) + (1.0 - shot) * 5 s_elect_2 towers
@@ -380,7 +385,7 @@ h:s_end := { s ->
   last := (1 m_ax sent) s_elect 5 s_elect_2 foes
   due := now m_ax (f_loat sent > 0) * last + 6 s_elect n
   this := f_loat (r_ange t_ally foes) = sent + 1
-  p_ut := { (v, x) -> (this * x) + (1.0 - this) * v }
+  p_ut := { cut -> { (v, x) -> (this * x) + (1.0 - this) * v } } 0
   foes2 := o_\ (6 c_at t_ally foes) r_eshape (p_ut (f_irst_2 foes, f_loat kind)) c_at (p_ut (2 s_elect_2 foes, kind s_elect 1 s_elect_2 et)) c_at (3 s_elect_2 foes) c_at (4 s_elect_2 foes) c_at (p_ut (5 s_elect_2 foes, due)) c_at 6 s_elect_2 foes
   said := (free >= 1.0) * 5 + free < 2.0
   (stage, road h:t_aking (level, sent + 1, f_loor 24 s_elect n), level, towers, foes2, ((((f_irst n) - cost) c_at (2 t_ake 1 d_rop n) c_at (f_loat sent + 1) c_at 4 d_rop n) h:s_etN (17, 0.0 m_ax free - 1.0)) h:s_aying 1 + said)

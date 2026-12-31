@@ -109,7 +109,7 @@ l:w_ins := { (file, world) ->
 ## Every venue's place on the realm's map, a row each (row, column).
 l:p_laces := { file ->
   t := h:t_able file
-  n_um := { x -> f_irst f_loor n_umbers d_isclose x }
+  n_um := { cut -> { x -> f_irst f_loor n_umbers d_isclose x } } 0
   o_\ (2 c_at t_ally t) r_eshape ('n_um e_ach 4 s_elect_2 t) c_at 'n_um e_ach 5 s_elect_2 t
 }
 # :: (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b

@@ -591,7 +591,7 @@ h:b_anners := { s ->
   (_, screen, line, name, picks, data, save) := s
   kingdoms := h:k_ingdoms data
   slots := d_isclose (1 + screen = 1) s_elect (e_nclose h:u_sed save) c_at e_nclose sl:s_lots save
-  b_y := { k -> (kingdoms, sl:k_ingdom (save, d_isclose k s_elect slots)) kg:b_anner (1120.0, f_loat 214 + 58 * k - 1, 30.0) }
+  b_y := { cut -> { k -> (kingdoms, sl:k_ingdom (save, d_isclose k s_elect slots)) kg:b_anner (1120.0, f_loat 214 + 58 * k - 1, 30.0) } } 0
   rows := t:j_oin '{ k -> 0 = t_ally d_isclose k s_elect slots ? e_nclose ""; e_nclose b_y k } e_ach r_ange t_ally slots
   screen m_ember? 1 11 ? rows
   screen m_ember? 5 6 ? (kingdoms, 13 s_elect picks) kg:b_anner (1070.0, 86.0, 64.0)

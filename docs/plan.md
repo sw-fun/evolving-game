@@ -3065,6 +3065,17 @@ keep them.
   columns, which take a color and no model (an ask).
 - **Save.** The world state, the campaign position and, for a level
   in progress, the scenario, seed and events so far.
+- D112. No named closure in a function body (the user's crash report,
+  2026-12-31; F86): at the pin such a closure and the frame it is made
+  in hold each other, so every call keeps its whole frame; the castle
+  idle at its map grew about 200 KB a tick until the page's memory ran
+  out. Every one is made in place, `n_ame := { cut -> { x -> ... } }
+  0`, or lifted to a top-level helper where it is used at two types
+  (`games/defense`'s `w_ide` and `t_all`); `scripts/check-leaks.sh`,
+  in the gate, refuses any other and checks that the castle idle at
+  its map at 3000 ticks is within 40 MB of its peak at 1000. The bug,
+  and memory instruments, are asked of X_eTaL
+  (`docs/xetal-asks.md`); the workaround goes when the fix lands.
 
 ## Layout (as built)
 

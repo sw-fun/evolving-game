@@ -29,6 +29,13 @@ pieces.
   say what was measured in a comment.
 - Recursion is for what is sequential by nature: a fixed point (the
   road found by a flood), a search, the turns of a turn-based mode.
+- Never bind a function literal to a name inside a function body
+  (`n_ame := { x -> ... }`): at our pin it keeps the whole frame it was
+  made in alive for the rest of the run (`docs/plan.md` D112). Make it
+  in place, `n_ame := { cut -> { x -> ... } } 0`, or, where it is used
+  at two types, as a top-level helper taking what it needs. An unnamed
+  literal passed straight on (`'{ x -> ... } e_ach v`) is fine.
+  `scripts/check-leaks.sh`, in the gate, refuses any other.
 
 ## Where things go
 

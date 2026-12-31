@@ -2,7 +2,8 @@
 # The pre-commit gate: every check in parallel, each to its own log
 # under work/gate/: the pins, spelling, the game tooling's self-test,
 # the shared libraries (types, tests, examples), type comments, doc
-# comments, every game's goldens (a job per game), markdown, and the
+# comments, every game's goldens (a job per game), markdown, memory
+# kept (scripts/check-leaks.sh, D112), and the
 # headless checks that judge (scripts/invariants.sh: invariants, the
 # monkey, the naive players; the known-red ones reported, not failed).
 # Needs neither Blender nor the extensions. Before every commit.
@@ -34,6 +35,7 @@ job markdown markdown
 job web scripts/check-web.sh
 job assets scripts/test-assets.sh
 job music scripts/check-music.sh
+job leaks scripts/check-leaks.sh
 job invariants scripts/invariants.sh
 while IFS= read -r slug; do
   [ -n "$slug" ] && job "game-$slug" scripts/test-games.sh "$slug"

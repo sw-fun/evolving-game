@@ -505,8 +505,8 @@ h:s_tripSvg := { (models, place) ->
   0 = t_ally "^" h:m_arked models ? ""
   (level, mute) := h:s_ound models
   (x, y, s) := place
-  b_ox := { (at, what) -> "<g data-control=\"" c_at what c_at "\"><rect x=\"" c_at at c_at "\" width=\"28\" height=\"28\" rx=\"5\" fill=\"#2b2e3d\" stroke=\"#a8a08a\"/>" }
-  s_ign := { (at, what) -> "<text x=\"" c_at at c_at "\" y=\"21\" text-anchor=\"middle\" font-size=\"20\" fill=\"#e8e6df\">" c_at what c_at "</text></g>" }
+  b_ox := { cut -> { (at, what) -> "<g data-control=\"" c_at what c_at "\"><rect x=\"" c_at at c_at "\" width=\"28\" height=\"28\" rx=\"5\" fill=\"#2b2e3d\" stroke=\"#a8a08a\"/>" } } 0
+  s_ign := { cut -> { (at, what) -> "<text x=\"" c_at at c_at "\" y=\"21\" text-anchor=\"middle\" font-size=\"20\" fill=\"#e8e6df\">" c_at what c_at "</text></g>" } } 0
   speaker := (b_ox ("0", "mute")) c_at "<path d=\"M5 11h4l6-5v16l-6-5h-4z\" fill=\"#e8e6df\"/>" c_at (h:w_aves mute) c_at "</g>"
   number := "<text x=\"80\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" fill=\"#e8e6df\">" c_at (f_ormat level) c_at "</text>"
   gear := (b_ox ("132", "settings")) c_at "<circle cx=\"146\" cy=\"14\" r=\"7\" fill=\"none\" stroke=\"#e8e6df\" stroke-width=\"4\" stroke-dasharray=\"3 2.5\"/><circle cx=\"146\" cy=\"14\" r=\"3\" fill=\"#e8e6df\"/></g>"
@@ -548,7 +548,7 @@ h:p_anelSvg := { (models, place) ->
   0 = row ? ""
   rows := h:p_anelRows models
   (x, y, s) := place
-  r_ow := { i -> "<g data-row=\"" c_at (f_ormat i) c_at "\"><rect x=\"20\" y=\"" c_at (f_ormat 34 + 46 * i) c_at "\" width=\"380\" height=\"38\" rx=\"6\" fill=\"" c_at (d_isclose (1 + i = row) s_elect "#2b2e3d" "#6b5a2e") c_at "\" stroke=\"#a8a08a\"/><text x=\"36\" y=\"" c_at (f_ormat 59 + 46 * i) c_at "\" text-anchor=\"start\" font-size=\"18\" fill=\"#e8e6df\">" c_at (d_isclose i s_elect rows) c_at "</text></g>" }
+  r_ow := { cut -> { i -> "<g data-row=\"" c_at (f_ormat i) c_at "\"><rect x=\"20\" y=\"" c_at (f_ormat 34 + 46 * i) c_at "\" width=\"380\" height=\"38\" rx=\"6\" fill=\"" c_at (d_isclose (1 + i = row) s_elect "#2b2e3d" "#6b5a2e") c_at "\" stroke=\"#a8a08a\"/><text x=\"36\" y=\"" c_at (f_ormat 59 + 46 * i) c_at "\" text-anchor=\"start\" font-size=\"18\" fill=\"#e8e6df\">" c_at (d_isclose i s_elect rows) c_at "</text></g>" } } 0
   "<g class=\"sound panel\" transform=\"translate(" c_at (f_ormat h:f_ine x) c_at " " c_at (f_ormat h:f_ine y) c_at ") scale(" c_at (f_ormat h:f_ine s) c_at ")\"><rect width=\"420\" height=\"316\" rx=\"10\" fill=\"#14151c\" fill-opacity=\"0.92\" stroke=\"#a8a08a\"/><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-size=\"20\" fill=\"#e8e6df\">Paused: settings</text>" c_at (t:j_oin '{ i -> e_nclose r_ow i } e_ach r_ange 5) c_at "</g>"
 }
 ## One snowflake's arm, of a flake ten units across from its middle:
@@ -877,7 +877,7 @@ l:m_ini := { (stage, closed) ->
   col := ((r_ange t_ally open) - 1) m_od cols
   starts := w_here open & (col = 0) | n_ot 0 c_at -1 d_rop open
   ends := w_here open & (col = cols - 1) | n_ot (1 d_rop open) c_at 0
-  r_un := { (x, y, w, what, fill) -> e_nclose "<rect class=\"" c_at what c_at "\" fill=\"" c_at fill c_at "\" x=\"" c_at (f_ormat h:f_ine x) c_at "\" y=\"" c_at (f_ormat h:f_ine y) c_at "\" width=\"" c_at (f_ormat h:f_ine w) c_at "\" height=\"" c_at (f_ormat h:f_ine s) c_at "\"/>" }
+  r_un := { cut -> { (x, y, w, what, fill) -> e_nclose "<rect class=\"" c_at what c_at "\" fill=\"" c_at fill c_at "\" x=\"" c_at (f_ormat h:f_ine x) c_at "\" y=\"" c_at (f_ormat h:f_ine y) c_at "\" width=\"" c_at (f_ormat h:f_ine w) c_at "\" height=\"" c_at (f_ormat h:f_ine s) c_at "\"/>" } } 0
   x := s * f_loat (starts - 1) m_od cols
   y := s * f_loat (starts - 1) d_iv cols
   w := s * f_loat 1 + ends - starts
@@ -895,7 +895,7 @@ l:m_iniMarks := { (mini, x, y, colors) ->
   0 = t_ally x ? mini
   gap := f_irst w_here mini = f_irst " "
   s := f_irst n_umbers 1 d_rop (gap - 1) t_ake mini
-  m_ark := { j -> e_nclose "<circle class=\"find mark\" cx=\"" c_at (f_ormat h:f_ine s * j s_elect x) c_at "\" cy=\"" c_at (f_ormat h:f_ine s * j s_elect y) c_at "\" r=\"" c_at (f_ormat h:f_ine 0.45 * s) c_at "\" fill=\"" c_at (d_isclose j s_elect colors) c_at "\" stroke=\"#1a1410\" stroke-width=\"" c_at (f_ormat h:f_ine 0.12 * s) c_at "\"/>" }
+  m_ark := { cut -> { j -> e_nclose "<circle class=\"find mark\" cx=\"" c_at (f_ormat h:f_ine s * j s_elect x) c_at "\" cy=\"" c_at (f_ormat h:f_ine s * j s_elect y) c_at "\" r=\"" c_at (f_ormat h:f_ine 0.45 * s) c_at "\" fill=\"" c_at (d_isclose j s_elect colors) c_at "\" stroke=\"#1a1410\" stroke-width=\"" c_at (f_ormat h:f_ine 0.12 * s) c_at "\"/>" } } 0
   mini c_at t:j_oin 'm_ark e_ach r_ange t_ally x
 }
 ## The mini map's SVG at the picture's top left, or nothing for a view
@@ -1099,7 +1099,7 @@ h:h_urtAt := { (models, pieces) ->
 ## narrow strong one inside it, as strong as the hurt; nothing at 0.
 h:h_urtSvg := { (a, w, h) ->
   a <= 0.0 ? ""
-  b_and := { (width, strength) -> "<rect width=\"" c_at w c_at "\" height=\"" c_at h c_at "\" fill=\"none\" stroke=\"#e63946\" stroke-width=\"" c_at width c_at "\" stroke-opacity=\"" c_at (f_ormat h:f_ine strength * a) c_at "\"/>" }
+  b_and := { cut -> { (width, strength) -> "<rect width=\"" c_at w c_at "\" height=\"" c_at h c_at "\" fill=\"none\" stroke=\"#e63946\" stroke-width=\"" c_at width c_at "\" stroke-opacity=\"" c_at (f_ormat h:f_ine strength * a) c_at "\"/>" } } 0
   "<g class=\"hurt\">" c_at (b_and ("48", 0.35)) c_at (b_and ("16", 0.75)) c_at "</g>"
 }
 ## A caption's line with a hurt's words in red, while the hurt is above
@@ -1149,7 +1149,7 @@ h:c_lear := { (calls, lift) ->
 h:f_ilter := { lift ->
   lift <= 0.0 ? ""
   e := f_ormat h:f_ine 1.0 - 0.45 * lift
-  f_unc := { c -> "<feFunc" c_at c c_at " type=\"gamma\" exponent=\"" c_at e c_at "\"/>" }
+  f_unc := { cut -> { c -> "<feFunc" c_at c c_at " type=\"gamma\" exponent=\"" c_at e c_at "\"/>" } } 0
   "<defs><filter id=\"contrast\" color-interpolation-filters=\"sRGB\"><feComponentTransfer>" c_at (f_unc "R") c_at (f_unc "G") c_at (f_unc "B") c_at "</feComponentTransfer></filter></defs>"
 }
 ## The flat group's opening tag, through the filter when lifted.

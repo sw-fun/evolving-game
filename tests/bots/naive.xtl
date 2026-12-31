@@ -35,7 +35,7 @@ u:s_pots := { k ->
 }
 ## A round: the first open level taken, played the obvious way.
 u:r_ound := { spots ->
-  w_ave := { j -> (e_nclose "key 1") c_at (pb:n_ext (spots, j)) c_at "key space" "choose 2 87" c_at pb:t_icks (0.25, 12.0) }
+  w_ave := { cut -> { j -> (e_nclose "key 1") c_at (pb:n_ext (spots, j)) c_at "key space" "choose 2 87" c_at pb:t_icks (0.25, 12.0) } } 0
   "key enter" "key enter" c_at (w_ave 1) c_at (w_ave 2) c_at (w_ave 3) c_at (w_ave 4) c_at (w_ave 5) c_at (e_nclose "choose 3 87") c_at pb:t_icks (0.25, 30.0)
 }
 ## The levels the map offers: the tutorial, then the level it would

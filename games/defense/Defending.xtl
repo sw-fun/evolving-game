@@ -179,6 +179,12 @@ h:b_onus := { (callings, c) ->
 
 ### A tick
 
+## A value per foe, the same for every tower: a towers-by-foes table
+## (top level, not a local closure: a named closure in a body keeps
+## its whole frame alive, docs/xetal-asks.md).
+h:w_ide := { (kn, fn) v -> (kn c_at fn) r_eshape fn r_eplicate v }
+## A value per tower, the same for every foe: a towers-by-foes table.
+h:t_all := { (kn, fn) v -> (kn c_at fn) r_eshape v }
 ## The towers shoot: (road, level, towers, hp, prog, slow) and the
 ## seconds passed, to (towers, hp, slow, the gold the fallen pay). Every
 ## tower against every enemy is the table of how far apart they are; a
@@ -193,8 +199,7 @@ h:s_hoot := { (road, level, towers, hp, prog, slow) dt ->
   0 = kn ? (towers, hp, slow, 0.0)
   k := f_loor f_irst_2 towers
   kind := f_loor f_irst_2 cast
-  w_ide := { v -> (kn c_at fn) r_eshape fn r_eplicate v }
-  t_all := { v -> (kn c_at fn) r_eshape v }
+  kf := (kn, fn)
   cool := 0.0 m_ax (4 s_elect_2 towers) - dt
   out := h:o_ut (road, hp, prog)
   at := road h:o_nRoad prog
@@ -203,22 +208,22 @@ h:s_hoot := { (road, level, towers, hp, prog, slow) dt ->
   dx := ((3 s_elect_2 towers) - 0.5) '- t_able cx
   dy := ((2 s_elect_2 towers) - 0.5) '- t_able cy
   far := ((dx * dx) + dy * dy) ^ 0.5
-  can := (far <= w_ide k s_elect 2 s_elect_2 tt) & (t_all out) & w_ide cool <= 0.0
-  score := (f_loat can) * 1.0 + t_all prog
+  can := (far <= kf h:w_ide k s_elect 2 s_elect_2 tt) & (kf h:t_all out) & kf h:w_ide cool <= 0.0
+  score := (f_loat can) * 1.0 + kf h:t_all prog
   best := 'm_ax r_/_2 score
   fires := best > 0.0
-  hit := can & score = w_ide best
+  hit := can & score = kf h:w_ide best
   count := 1.0 m_ax '+ r_/_2 f_loat hit
-  gx := ('+ r_/_2 (f_loat hit) * t_all cx) / count
-  gy := ('+ r_/_2 (f_loat hit) * t_all cy) / count
+  gx := ('+ r_/_2 (f_loat hit) * kf h:t_all cx) / count
+  gy := ('+ r_/_2 (f_loat hit) * kf h:t_all cy) / count
   sx := gx '- t_able cx
   sy := gy '- t_able cy
   splash := k s_elect 5 s_elect_2 tt
-  also := ((((sx * sx) + sy * sy) ^ 0.5) <= w_ide splash) & (t_all out) & w_ide fires & splash > 0.0
+  also := ((((sx * sx) + sy * sy) ^ 0.5) <= kf h:w_ide splash) & (kf h:t_all out) & kf h:w_ide fires & splash > 0.0
   struck := f_loat hit | also
-  each := 1.0 m_ax (w_ide k s_elect 3 s_elect_2 tt) - t_all kind s_elect 3 s_elect_2 et
+  each := 1.0 m_ax (kf h:w_ide k s_elect 3 s_elect_2 tt) - kf h:t_all kind s_elect 3 s_elect_2 et
   hp2 := hp - '+ r_/ struck * each
-  slow2 := slow m_ax 'm_ax r_/ struck * w_ide k s_elect 6 s_elect_2 tt
+  slow2 := slow m_ax 'm_ax r_/ struck * kf h:w_ide k s_elect 6 s_elect_2 tt
   fell := out & hp2 <= 0.0
   shot := f_loat fires
   cool2 := (shot * k s_elect 4 s_elect_2 tt) + (1.0 - shot) * cool

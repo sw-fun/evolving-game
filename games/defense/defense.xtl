@@ -132,7 +132,7 @@ u:w_allAt := { sc i ->
 }
 u:w_allRun := { sc ->
   at := "tiles('wall', '" st:f_ind sc
-  r_un := { j -> '{ i -> j s_elect sc u:w_allAt i } e_ach at }
+  r_un := { cut -> { j -> '{ i -> j s_elect sc u:w_allAt i } e_ach at } } 0
   ('m_in r_/ r_un 1) c_at ('m_ax r_/ r_un 2) c_at ('m_in r_/ r_un 3) c_at ('m_ax r_/ r_un 4) c_at '+ r_/ r_un 5
 }
 run := u:w_allRun scene

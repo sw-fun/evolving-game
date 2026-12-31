@@ -115,7 +115,7 @@ l:s_core := { (file, world) ->
   holders := ((file, world) l:h_olders 1) c_at (file, world) l:h_olders 2
   served := kg:o_f world
   deeds := '+ r_/ 0 c_at dd:d_one (file, world)
-  r_ow := { k -> ('+ r_/ 0 c_at holders = k) c_at (world md:g_et h:w_on k) c_at (world md:g_et h:l_ost k) c_at deeds * k = served }
+  r_ow := { cut -> { k -> ('+ r_/ 0 c_at holders = k) c_at (world md:g_et h:w_on k) c_at (world md:g_et h:l_ost k) c_at deeds * k = served } } 0
   (r_ow 1) c_at r_ow 2
 }
 # :: (Char, (Box Char, Int)) -> Int
