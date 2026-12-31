@@ -17,10 +17,10 @@ section below it.
 | Status | Kind | Ask | Needed by | Workaround |
 | ------ | ---- | --- | --------- | ---------- |
 | landed | performance | A built-in join of boxed texts (raze), and cheaper copying of long texts | every view's picture (`lib/View`), each tick | landed as `e_nlist` (X_eTaL step 205), after our pin; until the pins move, join in pairs (`t:j_oin`) |
-| open | bug | A data path a library reads for the program is found beside the library, not the program | every scenario read by `lib/` and `tests/` (`lib/Mode`, `lib/World`, ...), at the command line | none at a pin with G13 (X_eTaL step 196): the pins stay at 8c49bd8 until it is answered |
+| open | bug | A data path a library reads for the program is found beside the library, not the program | every scenario read by `lib/` and `tests/` (`lib/Mode`, `lib/World`, ...), at the command line | none at a pin with G13 (X_eTaL step 196): the pins stay at 8c49bd8 until it is answered; still so at d1360677 (checked 2026-12-31, the four pins moved and moved back): not in X_eTaL's list of our asks (EG1 to EG4), to be filed there as EG5; the pins stay at 8c49bd8 until it is answered |
 | open | feature | Host events for the mouse wheel, and the keys Page Up and Page Down | the hall of deeds' scrolling (`games/castle/Ledger.xtl`, D41) | the page gives them as commands, `choose 6 N` (the wheel) and `choose 7 N` (the page keys), only to a picture marked `data-scrolls` |
-| open | bug | A named closure in a function body is never freed: it keeps the whole frame it was made in (every argument and local) for the rest of the run | every mode, every tick (`lib/Mode`'s loop, `lib/View`'s pictures, 56 places): idle at the level map the castle grew about 200 KB a tick and the page stopped (unreachable) after about 13 000 ticks | made in place, `n_ame := { cut -> { x -> ... } } 0`, or lifted to a top-level helper where it is used at two types; `scripts/check-leaks.sh` refuses any other (D112) |
-| open | feature | Memory instruments: the run's live values and bytes, by kind, at the command line and from a run in the page; a lint for a named closure in a body until the bug above is fixed | finding the next leak without a bisection by hand | `scripts/check-leaks.sh` measures the castle's peak memory idle at the map (the OS's figure, not the run's) |
+| landed | bug | A named closure in a function body is never freed: it keeps the whole frame it was made in (every argument and local) for the rest of the run | every mode, every tick (`lib/Mode`'s loop, `lib/View`'s pictures, 56 places): idle at the level map the castle grew about 200 KB a tick and the page stopped (unreachable) after about 13 000 ticks | made in place, `n_ame := { cut -> { x -> ... } } 0`, or lifted to a top-level helper where it is used at two types; `scripts/check-leaks.sh` refuses any other (D112); landed as EG3 in X_eTaL 0d28135c (step 301, D264: a function holds its own name weakly), after our pin: the workaround stays until the pins move (EG5) |
+| filed | feature | Memory instruments: the run's live values and bytes, by kind, at the command line and from a run in the page; a lint for a named closure in a body until the bug above is fixed | finding the next leak without a bisection by hand | `scripts/check-leaks.sh` measures the castle's peak memory idle at the map (the OS's figure, not the run's); filed as EG4 in X_eTaL (new, not yet triaged; the lint is not needed once EG3 is pinned) |
 
 ### A built-in join of boxed texts, and cheaper text copying
 
@@ -79,6 +79,16 @@ Repro (X_eTaL bcdd353): `lib/Read.xtl` holds
 `"r:" u_se< "Read"` and `_ := p_rint! r:r_ead "data.toml"`, beside
 `prog/data.toml`; `cd prog && xetal run main.xtl` (with `XETAL_PATH`
 naming `lib`) looks for `lib/data.toml`.
+
+At X_eTaL d1360677 (checked 2026-12-31, with the three siblings
+pinned to it) it is unchanged: every game's goldens stop the same way
+(`.../lib/camp.toml: No such file or directory`). X_eTaL's `f_ile<`
+macro gives the program's path as typed (`play.xtl`, relative), so it
+cannot give a program an absolute folder either; an absolute path is
+used as written, but the libraries name the file they were handed in
+their messages, so absolute paths would put the machine's folders in
+every golden. Not in X_eTaL's list of our asks (EG1 to EG4): filed
+there as EG5 (to be filed).
 
 Wanted, any one: a relative path found beside the program being run
 (the main file) when the file that names it is a library on
