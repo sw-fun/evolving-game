@@ -1,8 +1,9 @@
 number = 104
 slug = "tablet-name-keyboard"
-status = "in-progress"
+status = "completed"
 description = "F86 (the user, 2027-01-01): on a tablet the name-your-character screen gets s..."
 role = "production"
 context_files = []
 created_at = "2027-01-01T14:34:04"
-commits = []
+completed_at = "2027-01-01T14:44:34"
+commits = ["1bfbf5cebe223703f88e5bddceb771a7afaa0b2c"]

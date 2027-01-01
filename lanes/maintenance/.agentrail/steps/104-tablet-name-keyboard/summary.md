@@ -1,0 +1,1 @@
+D114/F86: the name screen says it takes typing (data-types); a tap focuses a hidden field of the page, opening a tablet's keyboard; its typing is fed as keys, a real keyboard's never doubled; let go after. front-check red first, browser test (tap, typed text, erase, let go). Published live 1bfbf5c.
