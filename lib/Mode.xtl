@@ -620,7 +620,7 @@ h:l_evel := { world ->
   (names i_ndexOf e_nclose "settings.music") > t_ally names ? l:usual
   0 m_ax l:loudest m_in world l:g_et "settings.music"
 }
-# :: (Num a, Truthy a, Num b, Truthy b) => (Box Char, Int) -> (Int, a, b, Int)
+# :: (Box Char, Int) -> (Int, Int, Int, Int)
 ## The sound a world's settings say: settings.music (md:usual when it
 ## is not set), settings.mute, settings.contrast and settings.view.
 ## >> "md:" u_se< "Mode"

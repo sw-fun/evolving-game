@@ -115,7 +115,7 @@ l:l_ines := { (file, world) ->
   } } 0
   (s_ection 1) c_at (e_nclose "") c_at (s_ection 2) c_at (e_nclose "") c_at s_ection 3
 }
-# :: (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
+# :: Num a => (Char, (Box Char, a)) -> Int
 ## How many quests are done and how many there are, and the same for
 ## achievements: four numbers.
 l:t_ally := { (file, world) ->

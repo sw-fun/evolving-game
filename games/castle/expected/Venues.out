@@ -12,9 +12,9 @@ l:l_ost : (Char, Int) -> Char
 l:p_assed : (Char, Int) -> Char
 l:p_ass : Num a => (Char, (Box Char, a), Int) -> (Box Char, a)
 l:e_nded : (Num a, Truthy a) => (Char, (Box Char, a), Int) -> Int -> (Box Char, a)
-l:w_ins : (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
+l:w_ins : Num a => (Char, (Box Char, a)) -> Int
 l:p_laces : Char -> Int
-l:s_tanding : (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
+l:s_tanding : Num a => (Char, (Box Char, a)) -> Int
 l:n_eeds : (Char, Int) -> Char
 l:u_nlocked : (Num a, Num b) => (Char, (Box Char, a), (Box Char, b)) -> Int
 l:i_dle : Truthy a => Char -> a

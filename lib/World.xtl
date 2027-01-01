@@ -197,7 +197,7 @@ h:g_row := { d n ->
   rows := d m_ax (h:a_bove d) m_ax h:b_elow d
   (rows m_ax o_\ (h:a_bove o_\ rows) m_ax h:b_elow o_\ rows) h:g_row n - 1
 }
-# :: (Num a, Num b, Truthy b) => (Char, Int, Int) -> a -> b
+# :: Num a => (Char, Int, Int) -> a -> Int
 ## The tiles along the roads (from every entrance to the gate) and
 ## within n tiles of them, the diagonal counted as one: map w:a_long n,
 ## a matrix of 1s and 0s.

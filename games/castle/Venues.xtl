@@ -108,7 +108,7 @@ l:e_nded := { (file, world, k) status ->
   status = md:lost ? world md:s_et (l:l_ost (file, k), 1 + 2 = world md:g_et "session.side")
   world
 }
-# :: (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
+# :: Num a => (Char, (Box Char, a)) -> Int
 ## How many venues a world has won: done and not passed (the world's
 ## stat.won).
 l:w_ins := { (file, world) ->
@@ -122,7 +122,7 @@ l:p_laces := { file ->
   n_um := { cut -> { x -> f_irst f_loor n_umbers d_isclose x } } 0
   o_\ (2 c_at t_ally t) r_eshape ('n_um e_ach 4 s_elect_2 t) c_at 'n_um e_ach 5 s_elect_2 t
 }
-# :: (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b
+# :: Num a => (Char, (Box Char, a)) -> Int
 ## What the world says of every venue, a row each of three 0s and 1s:
 ## known (it is known from the start, or the venue it comes from has
 ## been won, or it has), open (known, and what it needs is set in the

@@ -30,5 +30,5 @@ outcome: won
 outcome: left
 fixtures/bad-cast-cell.toml: character.grubb.cell: row 13, column 44 is off the map (20 rows, 20 columns)
 fixtures/bad-cast-words.toml: character.grubb.cell: "by the bridge" is not a row and a column (two whole numbers)
-fixtures/bad-cast-talk.toml: character.grubb.talk: the talk fixtures/../grubb.toml is wrong: []T_ABLE: fixtures/../grubb.toml: No such file or directory (os error 2)
+fixtures/bad-cast-talk.toml: character.grubb.talk: the talk fixtures/../grubb.toml is wrong: No such file or directory (os error 2)
 fixtures/bad-cast-fields.toml: character-fields: the fields must be cell talk model

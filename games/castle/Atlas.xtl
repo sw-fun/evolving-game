@@ -27,7 +27,7 @@ l:mode := "map"
 ## How it is used, a line a thing to know.
 l:help := "This is the castle and its country. Each marker is a game or a place.\nClick a marker to go there. You see the ones you have found; winning one shows where it leads.\nA place that is not open yet says what it needs.\nD shows every place and opens them all (to try any of them); D again goes back to what you have earned."
 
-# :: (Num a, Truthy a, Any b, Num c, Num d, Truthy d) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Char, Int, d, a)
+# :: (Num a, Truthy a, Any b, Num c) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Char, Int, Int, a)
 ## The map from the castle's file, in a world: every venue's place and
 ## what that world says of it. All are shown if the world's
 ## campaign.all is set (the key D was pressed on an earlier visit).

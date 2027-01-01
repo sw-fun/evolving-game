@@ -52,10 +52,17 @@ h:c_ell := { (file, field, size) text ->
   ((f_irst rc) < 1) | ((2 s_elect rc) < 1) | ((f_irst rc) > f_irst size) | (2 s_elect rc) > 2 s_elect size ? (file, field) h:f_ail "row " c_at (f_ormat f_irst rc) c_at ", column " c_at (f_ormat 2 s_elect rc) c_at " is off the map (" c_at (f_ormat f_irst size) c_at " rows, " c_at (f_ormat 2 s_elect size) c_at " columns)"
   rc
 }
+## A reading error's reason alone: the runtime names the file by the
+## whole path it found (the machine's folders), and the message already
+## names the talk as written. Any other message is kept whole.
+h:r_eason := { m ->
+  n_ot "[]T_ABLE: " m_atch 10 t_ake m c_at "          " ? m
+  (1 + 'm_ax r_/ 0 c_at w_here m = f_irst ":") d_rop m
+}
 ## A talk's file checked: there, and a good talk (its own message).
 h:t_alk := { (file, field) talk ->
   wrong := '{ @ -> tk:p_roblem talk } []T_RAP '{ err -> []R_ECOVER []E_MESSAGE err }
-  0 < t_ally wrong ? (file, field) h:f_ail "the talk " c_at talk c_at " is wrong: " c_at wrong
+  0 < t_ally wrong ? (file, field) h:f_ail "the talk " c_at talk c_at " is wrong: " c_at h:r_eason wrong
   0
 }
 ## A model checked: one word.

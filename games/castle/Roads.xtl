@@ -221,7 +221,7 @@ h:s_hown := { (joins, open) ->
 ## What kind of coin a venue is, said before what it is about: an idle
 ## game, unlocked (a reward), or the market (known from the start).
 h:k_ind := { (castle, i) -> "market" m_atch vn:k_ind (castle, i) ? ": "; " (an idle game, unlocked): " }
-# :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g, Num h, Truthy h, Num i, Truthy i) => (Char, (Box Char, Int), a) -> ((((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int, Int), ((Box Char, Int, (Box Char, Box Char)), Int, c, Int, Char, d)), Int, (Box Char, Box Char, Box Char, e, f, g, Int, Box Char, h, Box Char), (Int, Int, i))
+# :: (Any a, Num b) => (Char, (Box Char, Int), a) -> ((((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int, Int), ((Box Char, Int, (Box Char, Box Char)), Int, Int, Int, Char, Int)), Int, (Box Char, Box Char, Box Char, Int, Int, Int, Int, Box Char, Int, Box Char), (Int, Int, Int))
 ## The road of a world, from the file: (stage, numbers, road, mesh),
 ## the next level to play chosen (the first open one not done). The
 ## first level is open; a level joined to one won opens if what it
