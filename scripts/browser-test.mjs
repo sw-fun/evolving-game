@@ -1103,6 +1103,30 @@ const landCount = await page("window.game.player().count()");
 check(landCount.clouds > 800 && landCount.clouds < 1000 && landCount.thin > 0, `low cloud over most of the land, thin round the two levels ahead (${landCount.clouds} puffs, ${landCount.thin} thin)`);
 check(await until("window.game.player().count().walking === 0 && window.game.player().count().banner.join(' ') === '560 440'", 20000), "and the banner walks the road to the tutorial's place, Millrace Bridge");
 check(await page("document.body.classList.contains('solid') && getComputedStyle(document.querySelector('#flat svg g.flat')).display === 'none' && getComputedStyle(document.querySelector('#flat svg #menu')).display !== 'none'"), "the flat map gives way to the land; the title, the menu bar and the words stay over it");
+// The land map's interaction (plan D110): a flag on each place by how
+// its level stands, its words under the pointer, a click on a place
+// told as its number; the flat map's hidden circles take no click.
+const landAt = (n, what) => page(`(() => {
+  const p = window.game.player().places().find((q) => q.n === ${n});
+  const [x, y] = window.game.player().screen(p.x, p.z), c = document.querySelector('#view canvas');
+  c.dispatchEvent(new MouseEvent('${what}', { bubbles: true, clientX: x, clientY: y }));
+  return true;
+})()`);
+check(await page("(() => { const ps = window.game.player().places(); return ps.length === 3 && ps.filter((p) => p.flag === 2).length === 1 && ps.filter((p) => p.flag === 0).length === 2 && window.game.player().count().flags === 1; })()"), "the land shows the three places, the tutorial's a green arrowhead (open, not yet played), the outlines none");
+await landAt(4, 'pointermove');
+check(await page("[...document.querySelectorAll('#view div')].some((d) => d.style.display === 'block' && d.textContent === 'Millrace Bridge: Defend the Bridge: summer, open, the tutorial')"), "resting the pointer on the tutorial's place shows its words: the place, its level, how it stands");
+const beforeCircle = await caption();
+check(await page(`(() => {
+  const svg = document.querySelector('#flat svg'), c = [...svg.querySelectorAll('#levels circle[stroke-dasharray]')][0];
+  const m = svg.getScreenCTM(), x = m.a * +c.getAttribute('cx') + m.e, y = m.d * +c.getAttribute('cy') + m.f;
+  document.querySelector('#view canvas').dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y }));
+  return true;
+})()`) && (await caption()) === beforeCircle, "a click on the land where the flat map's outline is hidden does nothing");
+await landAt(2, 'click');
+const chosenLine = (words) => `[...document.querySelectorAll('#flat svg text:not([text-anchor])')].some((x) => x.textContent === '${words}')`;
+check(await until(chosenLine("Not yet known: locked, win a level joined to it first"), 5000), "a click on an outline's place chooses it and says what opens it");
+await landAt(4, 'click');
+check(await until(chosenLine("Summer bridge: open, the tutorial"), 5000), "a click on the tutorial's place chooses it again");
 // The level map is a graph that grows (plan D40): at the start the
 // tutorial, named, and the two levels joined to it as dim outlines; the
 // page needs no scrolling and every circle is inside the picture.

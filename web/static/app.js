@@ -3,7 +3,8 @@
 // decides nothing about the game:
 //   - twenty times a second, the line "tick 0.05"; a key, "key NAME";
 //     a click on the flat picture, "click X Y" in its own units, and
-//     on the 3D board, "up X Y" (the program unprojects it);
+//     on the 3D board, "up X Y" (the program unprojects it); on a
+//     place of the land map, "choose 9 N" (its number);
 //     for a game that holds keys, each key as it goes down and comes
 //     up, "choose 2 CODE" and "choose 3 CODE" (the key's number), and
 //     how far a locked pointer went since the last tick, "move DX DY";
@@ -103,7 +104,7 @@ function draw() {
     // a land scene is drawn by the page's land player, any other by the board
     const landed = isLand(calls);
     if (player && !!player.land !== landed) { player.stop(); player = null; }
-    const options = { models: './models/', keep: q.has('hold'), onPoint: aimed, onFrame: (f) => { frames = `${f.rate.toFixed(0)} frames a second`; } };
+    const options = { models: './models/', keep: q.has('hold'), onPoint: landed ? overAimed : aimed, onPlace: chose, onFrame: (f) => { frames = `${f.rate.toFixed(0)} frames a second`; } };
     if (player) player.show(calls);
     else player = landed ? landPlayer(view, calls, options) : board(view, calls, options);
   }
@@ -230,6 +231,20 @@ function keep() {
 // board is seen: the pointer let go there, "up X Y" (the program knows
 // how it looks at the board and makes it the click on its flat picture).
 function aimed(x, y) { feed(`up ${x.toFixed(1)} ${y.toFixed(1)}`); }
+// A click on a place of the land map: its number, "choose 9 N".
+function chose(n) { answered('click'); feed(`choose 9 ${n}`); }
+// A click on the land elsewhere is the picture's only where the picture
+// draws something over the land there (the menu bar, a coin): its flat
+// drawing (class "flat", the mesh's circles) is hidden under the land
+// and takes no click.
+function overAimed(x, y, e) {
+  const svg = flat.querySelector('svg');
+  if (!svg || !e) return;
+  flat.style.pointerEvents = 'auto';
+  const hit = document.elementsFromPoint(e.clientX, e.clientY);
+  flat.style.pointerEvents = '';
+  if (hit.some((n) => n !== svg && svg.contains(n))) aimed(x, y);
+}
 // A click on the flat picture, in its units.
 function point(x, y) { feed(`click ${x.toFixed(1)} ${y.toFixed(1)}`); }
 

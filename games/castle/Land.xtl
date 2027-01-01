@@ -114,5 +114,24 @@ l:p_ath := { (land, clear, from, to) ->
   (to s_elect d) >= h:far ? 0 t_ake 1 r_eshape from
   (d, w, from) h:b_ack to
 }
+## For each place given, the road the banner takes toward it from one
+## place (the first place after that one on the shortest way, along
+## roads between places clear) and how far the walk is, a row each
+## (first, meters): 0 and far where there is no such way, or the place
+## is the one it starts from.
+l:s_teps := { (land, clear, from) tos ->
+  (places, _, _) := land
+  n := t_ally places
+  0 = t_ally tos ? o_\ (0 c_at 2) r_eshape 0.0
+  2 > from s_elect clear ? o_\ (2 c_at t_ally tos) r_eshape ((t_ally tos) r_eshape 0.0) c_at (t_ally tos) r_eshape h:far
+  w := h:w_alks (land, clear)
+  d := ((h:far * f_loat n_ot (r_ange n) = from), w) h:r_elax n
+  first := '{ to ->
+    (to = from) | (to < 1) | (to s_elect d) >= h:far ? 0
+    2 s_elect (d, w, from) h:b_ack to
+  } e_ach tos
+  far := '{ to -> (to = from) | to < 1 ? h:far; to s_elect d } e_ach tos
+  o_\ (2 c_at t_ally tos) r_eshape (f_loat first) c_at far
+}
 ## What is wrong with the land's file, or the empty text.
 l:p_roblem := { file -> pl:p_roblem file }

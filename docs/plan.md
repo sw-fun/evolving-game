@@ -2945,6 +2945,18 @@ defaults drawn from the repositories above.
   open and not yet played; a red flag shaped as an X lost and open to
   try again (the world then records a level lost, venue.ID.lost, until
   it is won); the shapes differ so the colors are never the only sign.
+  As built (step 101): the scene gains `place(N, x, z, flag, 'words')`
+  (flag 0 none, 1 won, 2 open, 3 lost) and, at a fork, `sign(x, z,
+  'up')`; a click on a place is the event "choose 9 N", and a click
+  on the place the banner stands on takes its level. Any other click
+  on the land reaches the program only where the picture draws
+  something over the land (the menu bar, a coin), so the mesh's
+  hidden circles take no click in 3D. An arrow answers a road out of
+  the banner's place within 45 degrees of its heading (the nearest
+  heading if two do) and goes to the nearest level named along it; a
+  level chosen under cloud leaves the banner where it stood.
+  venue.ID.lost holds the side it was lost on (1 defending, 2
+  attacking) and is cleared when the venue is won.
 - D111. Where the places stand (the user, 2026-12-31; F84): near what
   they are. Most levels are at a city, a castle, its gate or its
   dungeon; those of the open country (the bridge troll, the long

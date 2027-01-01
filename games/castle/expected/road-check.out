@@ -10,7 +10,7 @@ Not yet known: locked, pass the troll first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
 Winter camp: open, the tutorial
 Not yet known: locked, win a level joined to it first
 Not yet known: locked, win a level joined to it first
@@ -88,7 +88,7 @@ joins: 1-? 1-?
 522 678 678
 405 249 561
 fits
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
   .  [ 2] ( 4) (  ) 
 [ 1]   .    .    .  
   .  ( 3)*[ 5] (  ) 
@@ -96,7 +96,7 @@ joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
 366 522 522 678 678 834 834
 405 249 561 249 561 249 561
 fits
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: done. Hill fort: open. Storm bridge: open. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Hill fort: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: done. Hill fort: open. Storm bridge: open. Bridge troll: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Hill fort: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
   .  ( 2) ( 4) ( 6)   .  ( 9) 
 ( 1)*  .    .    .  ( 8)   .  
   .  ( 3) ( 5) ( 7)   .  (10) 
@@ -156,17 +156,17 @@ playing
 ( 1)*  .  
   .  (  ) 
 joins: 1-? 1-?
+  .  [ 2] ( 4)*(  ) 
+[ 1]   .    .    .  
+  .  ( 3) [ 5] (  ) 
+joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
   .  [ 2] ( 4) (  ) 
 [ 1]*  .    .    .  
   .  ( 3) [ 5] (  ) 
 joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
-  .  [ 2] ( 4) (  ) 
-[ 1]   .    .    .  
-  .  ( 3) [ 5] (  )*
-joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-? 5-?
   .  ( 2) ( 4)   .  ( 7)   .  (10) 
 ( 1)   .    .  ( 6)   .  ( 9)   .  
-  .  ( 3) ( 5)   .  ( 8)*  .  (11) 
+  .  ( 3) ( 5)*  .  ( 8)   .  (11) 
 joins: 1-2 1-3 2-4 2-5 3-4 3-5 4-6 4-7 5-6 6-8 7-9 7-10 8-9 8-11 9-10 9-11
 outcome: won
   changes campaign.go 1
@@ -185,7 +185,7 @@ Storm the Bridge: summer
 attack
 0 0 0
 1 1 0
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: open. Hill fort: open. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Snow bridge: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: open. Hill fort: open. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Snow bridge: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
 Defend the Bridge: summer (the tutorial), won, held by the Lowlands
 Defend the Bridge: snow, held by the Lowlands
 The hill fort, held by the Lowlands
@@ -210,7 +210,7 @@ outcome: won
   changes campaign.go 19
 1 0 1
 1 1 0
-Attack Skerryhold. Places held: 1 by the Lowlands, 3 by the Craggy Coast. Winter camp: open, the tutorial. Summer siege: done. Snow siege: open. The fields: open. 3 places ahead, not yet known. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: Winter camp: open, the tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Attack Skerryhold. Places held: 1 by the Lowlands, 3 by the Craggy Coast. Winter camp: open, the tutorial. Summer siege: done. Snow siege: open. The fields: open. 3 places ahead, not yet known. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: Winter camp: open, the tutorial. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
 outcome: won
   changes campaign.go 19
 outcome: left
@@ -229,7 +229,7 @@ outcome: left
 left
 outcome: won
   changes campaign.go 1
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Not yet known: locked, win a level joined to it first. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Not yet known: locked, win a level joined to it first. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
   .  (  ) 
 ( 1)*  .  
   .  (  ) 
@@ -247,9 +247,9 @@ outcome: left
   changes menu.go 4
 outcome: left
   changes menu.go 2
-Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: move along a path to the level that way. Enter, space or a click on it: go there; rest the pointer on a level to read what it is. An idle game unlocked, or the market (a coin at the top right): its letter or a click. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Help. The levels for your side, joined in a mesh: the tutorial is open first, and a level opens when a level joined to it is won; a dim ring is a level joined to one you see, not yet known; a locked one says what it needs. Arrows: along a road to the level that way (at a fork, a sign names each arrow). A click on a place: walk there; again, Enter or space: go there. Rest the pointer on a place to read what it is. The flags: checkered won, a green arrowhead open and not yet played, a red X lost (try again). An idle game unlocked, or the market (a coin at the top right): its letter or a click. B, Backspace or Esc: back. Menu bar: H home, D hall of deeds, S settings, ? help, Q leave (or click it). Any key or a click closes this.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
 Summer bridge: done
 Snow bridge: open
 Hill fort: done
@@ -270,15 +270,15 @@ outcome: won
   changes campaign.go 9
 outcome: won
   changes campaign.go 9
-Attack Skerryhold. Places held: 4 by the Lowlands, 2 by the Craggy Coast. Winter camp: done. Summer siege: open. On foot: done. Snow siege: open. The fields: done. Bridge troll: done. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer siege: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Attack Skerryhold. Places held: 4 by the Lowlands, 2 by the Craggy Coast. Winter camp: done. Summer siege: open. On foot: done. Snow siege: open. The fields: done. Bridge troll: done. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer siege: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
 3 0
 2 3
 0 3
 3 2
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: open. Hill fort: open. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Snow bridge: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Attack Skerryhold. Places held: 2 by the Lowlands, 3 by the Craggy Coast. Winter camp: done. Summer siege: done. On foot: open. Snow siege: open. The fields: open. 2 places ahead, not yet known. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: On foot: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Defend Skerryhold. Every place shown is held by the Craggy Coast. Summer bridge: done. Snow bridge: open. Cliff fort: open. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Snow bridge: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Attack Fordhall. Places held: 2 by the Craggy Coast, 3 by the Lowlands. Winter camp: done. Summer siege: done. On foot: open. Snow siege: open. The fields: open. 2 places ahead, not yet known. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: On foot: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: open. Hill fort: open. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Snow bridge: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
+Attack Skerryhold. Places held: 2 by the Lowlands, 3 by the Craggy Coast. Winter camp: done. Summer siege: done. On foot: open. Snow siege: open. The fields: open. 2 places ahead, not yet known. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: On foot: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
+Defend Skerryhold. Every place shown is held by the Craggy Coast. Summer bridge: done. Snow bridge: open. Cliff fort: open. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Snow bridge: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
+Attack Fordhall. Places held: 2 by the Craggy Coast, 3 by the Lowlands. Winter camp: done. Summer siege: done. On foot: open. Snow siege: open. The fields: open. 2 places ahead, not yet known. The war chest, unlocked: press W or click it. The market: press M or click it. Chosen: On foot: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
 The winter camp (the tutorial), won, held by the Craggy Coast
 Storm the Bridge: summer, won, held by the Craggy Coast
 The battlefield on foot, held by the Lowlands
@@ -317,10 +317,10 @@ Not yet known: locked, win a level joined to it first
 1
 1 4 7 9 10
 0 1
-Defend Fordhall. You play on Novice. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: done. Hill fort: open. Storm bridge: done. Bridge troll: done. The city: done. Gate maze: open. The dungeon: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Hill fort: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Defend Fordhall. You play on Hard. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: done. Hill fort: open. Storm bridge: done. Bridge troll: done. The city: done. Gate maze: open. The dungeon: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Hill fort: open. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Attack Skerryhold. You play on Impossible. Every place shown is held by the Craggy Coast. Winter camp: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Winter camp: open, the tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
-Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help.
+Defend Fordhall. You play on Novice. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: done. Hill fort: open. Storm bridge: done. Bridge troll: done. The city: done. Gate maze: open. The dungeon: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Hill fort: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
+Defend Fordhall. You play on Hard. Every place shown is held by the Lowlands. Summer bridge: done. Snow bridge: done. Hill fort: open. Storm bridge: done. Bridge troll: done. The city: done. Gate maze: open. The dungeon: done. 2 places ahead, not yet known. The treasury, unlocked: press T or click it. The market: press M or click it. Chosen: Hill fort: open. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
+Attack Skerryhold. You play on Impossible. Every place shown is held by the Craggy Coast. Winter camp: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Winter camp: open, the tutorial. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
+Defend Fordhall. Every place shown is held by the Lowlands. Summer bridge: open, the tutorial. 2 places ahead, not yet known. The market: press M or click it. Chosen: Summer bridge: open, the tutorial. Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back.
 Defend the Bridge: summer (the tutorial), won, held by the Lowlands
 Defend the Bridge: snow, won, held by the Lowlands
 The hill fort, held by the Lowlands

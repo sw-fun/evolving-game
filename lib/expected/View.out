@@ -31,4 +31,6 @@ l:l_ight : (Any a, Any b, Any c, Any d, Any e) => (a, b, c, d, Char, e) -> Float
 l:d_ark : (Any a, Any b) => (a, Box Char, Box Char, Float, b) -> (a, Box Char, Box Char, Float, b)
 l:s_cene : (Any a, Num b) => (((a, Int, Int), Float, Box Char, Float, Char, b), Box Char, Box Char, Float, Char) -> Char
 l:l_andScene : Num a => (a, Float, Float, Int, Char, Int) -> Char
+l:l_andPlaces : (a, Float, Float, b, Box Char) -> Char
+l:l_andSigns : (Float, Float, Box Char) -> Char
 l:l_anded : (Char, Char) -> Char

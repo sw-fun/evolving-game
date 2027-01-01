@@ -49,3 +49,33 @@ _ := u:s_cene ("defend, new: the scene", fresh)
 u:a_fter := { (lines, s) -> (_, after) := 'rd:l_egal 'rd:s_tatus 'rd:s_tep md:r_esult (lines, s); after }
 _ := u:s_cene ("defend, new, the arrow up", u:a_fter (e_nclose "key up", fresh))
 _ := u:s_cene ("attack, new: the scene", rd:n_ew ("levels.toml", (w md:s_et ("session.side", 2)) md:s_et ("character.kingdom", 1), 1))
+## The land map's interaction (plan D110): where the arrows' roads
+## lead from where the banner stands and the signs at a fork, a click
+## on a place (it walks there; again, it takes the level), and the
+## flags by how each level stands (1 won, 2 open, 3 lost).
+u:m_arks := { s ->
+  ls := st:l_ines rd:l_andScene s
+  keep := '{ l -> ("banner(" m_atch 7 t_ake d_isclose l) | ("sign(" m_atch 5 t_ake d_isclose l) | "place(" m_atch 6 t_ake d_isclose l } e_ach ls
+  t_ally t:l_ines '{ l -> e_nclose "  " c_at d_isclose l } e_ach (w_here keep) s_elect ls
+}
+u:a_t := { (title, s) ->
+  (_, n, _, _) := s
+  _ := p_rint! title c_at ": " c_at s rd:l_ine f_irst n
+  _ := p_rint! "  caption: " c_at rd:c_aption s
+  u:m_arks s
+}
+open := rd:n_ew ("levels.toml", ((w md:s_et ("session.side", 1)) md:s_et ("character.kingdom", 1)) md:s_et ("campaign.all", 1), 1)
+_ := u:a_t ("defend, all open", open)
+_ := '{ k -> u:a_t ("defend, all open, the arrow " c_at d_isclose k, u:a_fter (e_nclose "key " c_at d_isclose k, open)) } e_ach "up" "down" "left" "right"
+_ := u:a_t ("defend, all open, up then left", u:a_fter ("key up" "key left", open))
+_ := u:a_t ("defend, new, a click on Hollin Beck (an outline)", u:a_fter (e_nclose "choose 9 2", fresh))
+clicked := u:a_fter (e_nclose "choose 9 10", open)
+_ := u:a_t ("defend, all open, a click on place 10", clicked)
+again := u:a_fter ("choose 9 10" "choose 9 10", open)
+(_, went, _) := rd:o_utcome again
+_ := p_rint! "  again: " c_at (f_ormat rd:s_tatus again) c_at " (won: " c_at (f_ormat md:won) c_at "), the campaign goes to " c_at f_ormat went md:g_et "campaign.go"
+won := ((w md:s_et ("session.side", 1)) md:s_et ("character.kingdom", 1)) md:s_et ("venue.bridge-1.done", 1)
+_ := u:a_t ("defend, the tutorial won", rd:n_ew ("levels.toml", won, 1))
+lost := ((w md:s_et ("session.side", 1)) md:s_et ("character.kingdom", 1)) md:s_et ("venue.bridge-1.lost", 1)
+_ := u:a_t ("defend, the tutorial lost", rd:n_ew ("levels.toml", lost, 1))
+_ := u:a_t ("attack, the tutorial lost defending (not this side's)", rd:n_ew ("levels.toml", (lost md:s_et ("session.side", 2)), 1))

@@ -133,22 +133,22 @@ marks := vw:p_icture rd:v_iew rd:n_ew ("fixtures/tooltip-escape.toml", defender,
 _ := u:t_ips marks
 '{ part -> (d_isclose part) st:o_ccurrences marks } e_ach ">Moat &amp; &lt;keep&gt;</text>" "<keep>" "\"yes\""
 
-# The arrows move to the joined level nearest that way, shown: right
-# from the summer bridge, the snow bridge's outline (chosen, not
-# taken: enter does nothing); left, nothing is that way.
-_ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "key right", defender)
-vw:c_aption rd:v_iew u:r_oad ("key right" "key enter", defender)
-md:s_tatusName rd:s_tatus u:r_oad ("key right" "key enter", defender)
+# The arrows follow the land's roads to the levels named (plan D110),
+# and a click on a place chooses its level: a click on the snow
+# bridge's place (its outline, "choose 9 2") chooses it, not taken:
+# enter does nothing; left, no road leads that way.
+_ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "choose 9 2", defender)
+vw:c_aption rd:v_iew u:r_oad ("choose 9 2" "key enter", defender)
+md:s_tatusName rd:s_tatus u:r_oad ("choose 9 2" "key enter", defender)
 _ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "key left", defender)
-# Midway (the hill fort chosen, the next to play): up goes to the
-# summer bridge, the nearer that way of the two joined above it; right,
-# the troll, won; right again, the long bridge's outline.
+# Midway (the hill fort chosen, the next to play): up, no road leads
+# that way from its place; right twice, along the roads to the summer
+# bridge.
 mid := defender u:w_on "bridge-1" "bridge-2" "troll"
 _ := t:l_ines rd:s_ketch u:r_oad (1 r_eshape e_nclose "key up", mid)
 _ := t:l_ines rd:s_ketch u:r_oad ("key right" "key right", mid)
-# Every level shown, attacking: right twice, along the top; down, the
-# troll, not on foot (joined, but farther across); right, the long
-# bridge, joined to him (the city is not).
+# Every level shown, attacking: right twice, down and right, each along
+# the road out of the banner's place that answers the arrow.
 full := attacker md:s_et ("campaign.all", 1)
 _ := t:l_ines rd:s_ketch u:r_oad ("key right" "key right" "key down" "key right", full)
 

@@ -1287,6 +1287,33 @@ l:l_andScene := { (clear, xs, zs, roads, model, path) ->
   walk := "banner('" c_at model c_at "', " c_at (h:r_ows (2, (path s_elect xs) c_at path s_elect zs)) c_at ")\n"
   head c_at clouds c_at ways c_at walk
 }
+## Words as a quoted text for a scene's call: in single quotes, a
+## backslash and a quote escaped, and & < > " written as code escapes
+## (the scene stands in the picture's SVG as it is).
+h:q_uoted := { t -> "'" c_at (h:c_oded ("'" "\\'") st:r_eplace ("\\" "\\\\") st:r_eplace t) c_at "'" }
+h:c_oded := { t -> ("\"" "\\x22") st:r_eplace (">" "\\x3e") st:r_eplace ("<" "\\x3c") st:r_eplace ("&" "\\x26") st:r_eplace t }
+# :: (a, Float, Float, b, Box Char) -> Char
+## The land map's places shown, a line each (plan D110): the place's
+## number, where it stands (x, z, meters), its flag (0 none, 1 won:
+## checkered, 2 open and not yet played: a green arrowhead, 3 lost and
+## open to try again: a red X) and its words (shown under the pointer):
+##   place(N, x, z, flag, 'words')
+## A click on it is told to the program as "choose 9 N".
+l:l_andPlaces := { (ns, xs, zs, flags, words) ->
+  t:j_oin '{ k ->
+    e_nclose "place(" c_at (f_ormat k s_elect ns) c_at ", " c_at (f_ormat h:f_ine k s_elect xs) c_at ", " c_at (f_ormat h:f_ine k s_elect zs) c_at ", " c_at (f_ormat k s_elect flags) c_at ", " c_at (h:q_uoted d_isclose k s_elect words) c_at ")\n"
+  } e_ach r_ange t_ally ns
+}
+# :: (Float, Float, Box Char) -> Char
+## The signs over the roads at a fork, a line each (plan D110): where
+## each stands (x, z, meters) and the arrow key it answers (up, down,
+## left, right):
+##   sign(x, z, 'up')
+l:l_andSigns := { (xs, zs, keys) ->
+  t:j_oin '{ k ->
+    e_nclose "sign(" c_at (f_ormat h:f_ine k s_elect xs) c_at ", " c_at (f_ormat h:f_ine k s_elect zs) c_at ", " c_at (h:q_uoted d_isclose k s_elect keys) c_at ")\n"
+  } e_ach r_ange t_ally keys
+}
 # :: (Char, Char) -> Char
 ## A picture a game drew with a scene in it: the scene as its metadata
 ## (the first thing in the svg), so a page that can draw the scene

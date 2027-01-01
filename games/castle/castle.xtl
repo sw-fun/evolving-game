@@ -66,6 +66,12 @@ vn:u_nlocked (file, one, one md:s_et ("venue.bridge-2.done", 1))
 vn:u_nlocked (file, md:nothing, stormed)
 vn:u_nlocked (file, md:nothing, md:nothing md:s_et ("venue.camp.done", 1))
 vn:u_nlocked (file, md:nothing, md:nothing md:s_et ("venue.dungeon.done", 1))
+# A venue lost is marked lost on the side played (plan D110, its red X
+# on the land map) until it is won: lost defending the first bridge
+# (venue 1), lost attacking it, then won (the mark gone).
+(file, md:nothing, 1) vn:e_nded md:lost
+(file, md:nothing md:s_et ("session.side", 2), 1) vn:e_nded md:lost
+(file, md:nothing md:s_et ("venue.bridge-1.lost", 1), 1) vn:e_nded md:won
 
 # The map in an empty world, shown: two places. The fourth is not known,
 # so choosing it does nothing; the second is open, and is chosen.

@@ -398,11 +398,15 @@ the next. This is the game the others are parts of.
   defender's is played); chosen, a dim ring says what opens it. An
   idle game unlocked (the treasury, the war chest), and the market,
   is a coin at the top right, outside the mesh: it opens nothing. The
-  arrows move to the level joined to the chosen one that lies that
-  way; enter, space or a click on its circle goes
-  there, if it is open, by setting `campaign.go`; B, backspace or Esc
-  goes back. A key that does nothing (an arrow with no level that
-  way, Enter on a locked level) says why at the foot, and pressed
+  arrows follow the land's roads out of the place your banner stands
+  on: each road answers the arrow nearest its heading (up is north,
+  as the land is always seen), and goes to the nearest level named
+  along it; at a fork a sign over each road names its arrow, and a
+  line above the chosen one says where each leads. Enter, space or a
+  click on its circle goes there, if it is open, by setting
+  `campaign.go`; B, backspace or Esc goes back. A key that does
+  nothing (an arrow with no road that way, Enter on a locked level)
+  says why at the foot, and pressed
   again counts the tries
   ([`why-check.xtl`](why-check.xtl), with the hall's, the idle games'
   and Castle Defense's). The file is
@@ -425,10 +429,17 @@ the next. This is the game the others are parts of.
   chosen now (from the castle at first: a defender's own, an
   attacker's the enemy's), and the camera follows it; the wheel zooms
   toward the pointer and a drag flies over the land, always looking
-  the same way. The title, the menu bar and the words stay over it,
-  and the graph is the picture where there is no 3D (`?flat`).
-  [`land-check.xtl`](land-check.xtl) shows each side's places, clouds,
-  paths and scenes.
+  the same way. Each place shown has a flag: black and white checkered
+  won, a green arrowhead open and not yet played, a red X lost and
+  open to try again (kept as `venue.ID.lost` until it is won); the
+  shapes differ, so the colors are never the only sign. Resting the
+  pointer on a place shows its name, its level and how it stands; a
+  click on a place walks the banner there, and a click on the place
+  it stands on goes to its level, if it is open. The title, the menu
+  bar and the words stay over it, and the graph is the picture where
+  there is no 3D (`?flat`). [`land-check.xtl`](land-check.xtl) shows
+  each side's places, clouds, paths and scenes, the arrows' roads and
+  signs, a click on a place, and the flags won, open and lost.
 - **Game slots.** The first screen is five game slots
   ([`Slots.xtl`](Slots.xtl)), empty at first. An empty slot begins a
   new game: "Good or evil?" first, each kingdom's story told under the

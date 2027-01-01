@@ -65,9 +65,17 @@ l:s_ided := { (id, side) -> "venue." c_at id c_at ".done." c_at d_isclose side s
 l:w_on := { (file, world, k) ->
   side := 1 + 2 = world md:g_et "session.side"
   done := (world md:s_et (l:d_one (file, k), 1)) md:s_et (l:s_ided (d_isclose k s_elect l:n_ames file, side), 1)
-  n_ot 0 < world md:g_et l:p_assed (file, k) ? done
-  done md:s_et (l:p_assed (file, k), 0)
+  kept := (n_ot 0 < world md:g_et l:l_ost (file, k)) h:o_r (done, done md:s_et (l:l_ost (file, k), 0))
+  n_ot 0 < world md:g_et l:p_assed (file, k) ? kept
+  kept md:s_et (l:p_assed (file, k), 0)
 }
+## The first when a flag is set, else the second.
+h:o_r := { flag (a, b) -> flag ? a; b }
+# :: (Char, Int) -> Char
+## The name in the world state that says a venue was lost and is not
+## yet won (plan D110, its red X on the land map): venue.ID.lost, the
+## side it was lost on (1 defending, 2 attacking).
+l:l_ost := { (file, k) -> "venue." c_at (d_isclose k s_elect l:n_ames file) c_at ".lost" }
 # :: (Char, Int) -> Char
 ## The name in the world state that says a venue was passed, not won (a
 ## way bought through it: docs/plan.md D79): venue.ID.done.passed. Its
@@ -89,13 +97,15 @@ h:k_ept := { now (before, file, k) ->
   n_ot 0 < before md:g_et l:p_assed (file, k) ? now
   now md:s_et (l:p_assed (file, k), 1)
 }
-# :: Num a => (Char, (Box Char, a), Int) -> Int -> (Box Char, a)
+# :: (Num a, Truthy a) => (Char, (Box Char, a), Int) -> Int -> (Box Char, a)
 ## A world after venue k ended so (lib/Mode's status): won, it is won
-## (l:w_on); passed, it is passed (l:p_ass); anything else changes
+## (l:w_on); passed, it is passed (l:p_ass); lost, it is marked lost
+## on the side played (l:l_ost) until won; anything else changes
 ## nothing here.
 l:e_nded := { (file, world, k) status ->
   status = md:passed ? l:p_ass (file, world, k)
   status = md:won ? l:w_on (file, world, k)
+  status = md:lost ? world md:s_et (l:l_ost (file, k), 1 + 2 = world md:g_et "session.side")
   world
 }
 # :: (Num a, Num b, Truthy b) => (Char, (Box Char, a)) -> b

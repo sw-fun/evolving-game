@@ -22,19 +22,20 @@ won := (md:nothing md:s_et ("stat.won", 1)) md:s_et ("venue.bridge-1.done", 1)
 defender := md:nothing md:s_et ("session.side", 1)
 attacker := md:nothing md:s_et ("session.side", 2)
 
-# The level maps. Left from the tutorial: no level lies that way; again,
-# the tries; right then (the snow bridge's outline) takes the line away;
-# enter on it, locked, says what opens it. Attacking, left from the camp.
+# The level maps. Left from the tutorial: no road leads that way; again,
+# the tries; a click on the snow bridge's place (its outline, under thin
+# cloud: "choose 9 2") takes the line away; enter on it, locked, says
+# what opens it. Attacking, left from the camp.
 u:r_oad := { (lines, world) -> vw:c_aption rd:v_iew u:l_ast 'rd:l_egal 'rd:s_tatus 'rd:s_tep md:r_esult (lines, rd:n_ew ("levels.toml", world, 1)) }
 u:r_oad (1 r_eshape e_nclose "key left", defender)
 u:r_oad ("key left" "key left", defender)
-u:r_oad ("key left" "key right", defender)
-u:r_oad ("key right" "key enter", defender)
-u:r_oad ("key right" "key enter" "key enter" "key enter", defender)
+u:r_oad ("key left" "choose 9 2", defender)
+u:r_oad ("choose 9 2" "key enter", defender)
+u:r_oad ("choose 9 2" "key enter" "key enter" "key enter", defender)
 u:r_oad (1 r_eshape e_nclose "key left", attacker)
 # The line is drawn on the picture too, in place of the keys at the foot.
 road := u:l_ast 'rd:l_egal 'rd:s_tatus 'rd:s_tep md:r_esult (1 r_eshape e_nclose "key left", rd:n_ew ("levels.toml", defender, 1))
-"No level lies left of Summer bridge" st:i_nfix? vw:p_icture rd:v_iew road
+"No road leads left from Summer bridge" st:i_nfix? vw:p_icture rd:v_iew road
 
 # The hall of deeds: its foot (the caption's last line) after Up and
 # Home at the top, End at the end and End again, a wheel notch up at

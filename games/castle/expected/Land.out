@@ -3,4 +3,5 @@ l:a_t : (Eq a, Any b) => ((Box a, b, (Box a, Box a)), a, Box a) -> Int
 l:h_ome : (Any a, Any b) => ((Box Char, a, b), Char) -> Int
 l:c_lear : (Any a, Num b, Truthy b) => ((Box Char, Int, a), Char, Int, b) -> b
 l:p_ath : Any a => ((Box Char, Int, a), Int, Int, Int) -> Int
+l:s_teps : Any a => ((Box Char, Int, a), Int, Int) -> Int -> Float
 l:p_roblem : Char -> Char

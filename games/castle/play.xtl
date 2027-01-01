@@ -296,10 +296,12 @@ u:v_isit := { (world, k) ->
 ## through it, D79), marked done as a win is, so the places after it
 ## open, but marked passed and not counted (vn:e_nded, vn:w_ins); and
 ## every deed it has now earned awarded (Deeds.xtl: none that needs the
-## place passed).
+## place passed). Lost, the venue marked lost on the side played until
+## it is won (vn:l_ost: the land map's red X, plan D110).
 u:a_fter := { (world, k) outcome ->
   (status, changes, rewards) := outcome
   next := (file, world md:a_fter (status, changes, (file, world) cl:r_ewarded rewards)) wa:r_ecord (k, status)
+  status = md:lost ? dd:a_ward (file, (file, next, k) vn:e_nded status)
   n_ot (status = md:won) | status = md:passed ? dd:a_ward (file, next)
   done := (file, next, k) vn:e_nded status
   dd:a_ward (file, done md:s_et ("stat.won", vn:w_ins (file, done)))

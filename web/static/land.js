@@ -11,12 +11,19 @@
 //   ways(nums('ax az bx bz ...', 4))    the roads out of the cloud
 //   banner(model, nums('x z ...', 2))   the banner walks these places,
 //                                       first to last, and stands there
+//   place(n, x, z, flag, 'words')       a place shown: its flag (0 none,
+//                                       1 won: checkered, 2 open: a green
+//                                       arrowhead, 3 lost: a red X) and
+//                                       its words, shown under the pointer
+//   sign(x, z, 'up')                    a sign over a road at a fork,
+//                                       naming the arrow key it answers
 // Low cloud covers the land but round the places clear and along the
 // roads between them; it parts slowly as they clear. The camera looks
 // from one fixed direction and never turns: the wheel zooms toward the
 // pointer, a drag flies, and it follows the banner while it walks. A
-// click (not a drag) is told in the picture's units, as the board's is
-// (so the menu bar and the coins over the land are clicked as ever).
+// click (not a drag) on a place is told as its number (onPlace); any
+// other is told in the picture's units, as the board's is (so the menu
+// bar and the coins over the land are clicked as ever).
 //
 // A workaround, as small as can be: the board player of
 // X_eTaL-extensions has no land module (docs/xetal-extensions-asks.md,
@@ -55,7 +62,7 @@ export function landPlayer(host, calls, options = {}) {
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 8000);
   const look = { w: 1200, h: 800, target: new THREE.Vector3(800, 0, 540), dist: 1300, follow: true };
   const loader = new GLTFLoader(), gone = new AbortController(), until = { signal: gone.signal };
-  const ground = [], state = { regions: 0, loaded: 0, name: '', clouds: '', ways: '', banner: '' };
+  const ground = [], state = { regions: 0, loaded: 0, name: '', clouds: '', ways: '', banner: '', marks: '' };
   let running = true;
 
   const nums = (text, k) => {
@@ -82,6 +89,7 @@ export function landPlayer(host, calls, options = {}) {
         scene.add(g.scene);
         state.loaded += 1;
         stand();
+        restand();
         if (state.loaded === state.regions) for (const p of puffs) p.y = height(p.x, p.z) + 45 + p.u * 20;
       });
     }
@@ -153,6 +161,63 @@ export function landPlayer(host, calls, options = {}) {
     stand();
   };
 
+  // the places' flags and the signs at a fork: sprites standing on the
+  // ground, drawn once each kind on a canvas
+  const marks = { root: new THREE.Group(), places: [], signs: [], next: [], nextSigns: [] };
+  scene.add(marks.root);
+  const skins = {};
+  const skin = (kind) => {
+    if (skins[kind]) return skins[kind];
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 96;
+    const g = c.getContext('2d');
+    if (kind.startsWith('sign-')) {
+      c.height = 64;
+      g.fillStyle = '#6e5530'; g.fillRect(29, 34, 6, 30);
+      g.fillStyle = '#e8d6a8'; g.strokeStyle = '#3a2a14'; g.lineWidth = 4;
+      g.fillRect(6, 4, 52, 34); g.strokeRect(6, 4, 52, 34);
+      g.fillStyle = '#2a1c0c'; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText({ 'sign-up': '\u2191', 'sign-down': '\u2193', 'sign-left': '\u2190', 'sign-right': '\u2192' }[kind] || '?', 32, 22);
+    } else {
+      g.fillStyle = '#3a2a14'; g.fillRect(6, 4, 5, 92);
+      if (kind === 'flag-1') {
+        for (let r = 0; r < 4; r++) for (let q = 0; q < 5; q++) { g.fillStyle = (r + q) % 2 ? '#111111' : '#f4f4f4'; g.fillRect(11 + q * 10, 6 + r * 10, 10, 10); }
+        g.strokeStyle = '#111111'; g.lineWidth = 2; g.strokeRect(11, 6, 50, 40);
+      } else if (kind === 'flag-2') {
+        g.fillStyle = '#2f9e44'; g.strokeStyle = '#0b3d18'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(11, 4); g.lineTo(60, 26); g.lineTo(11, 48); g.lineTo(24, 26); g.closePath(); g.fill(); g.stroke();
+      } else if (kind === 'flag-3') {
+        g.strokeStyle = '#5c0f0f'; g.lineWidth = 16; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(20, 10); g.lineTo(56, 44); g.moveTo(56, 10); g.lineTo(20, 44); g.stroke();
+        g.strokeStyle = '#d63a3a'; g.lineWidth = 10;
+        g.beginPath(); g.moveTo(20, 10); g.lineTo(56, 44); g.moveTo(56, 10); g.lineTo(20, 44); g.stroke();
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    skins[kind] = new THREE.SpriteMaterial({ map: tex, depthWrite: false });
+    return skins[kind];
+  };
+  const stood = (kind, x, z, w, h) => {
+    const s = new THREE.Sprite(skin(kind));
+    s.center.set(kind.startsWith('sign-') ? 0.5 : 0.09, 0);
+    s.scale.set(w, h, 1);
+    s.position.set(x, height(x, z) + 2, z);
+    s.userData = { x, z, w, h };
+    marks.root.add(s);
+  };
+  const remark = () => {
+    const key = JSON.stringify([marks.next, marks.nextSigns]);
+    if (key === state.marks) return;
+    state.marks = key;
+    marks.root.clear();
+    marks.places = marks.next;
+    marks.signs = marks.nextSigns;
+    for (const p of marks.places) if (p.flag) stood(`flag-${p.flag}`, p.x, p.z, 40, 60);
+    for (const s of marks.signs) stood(`sign-${s.key}`, s.x, s.z, 34, 34);
+  };
+  const restand = () => marks.root.children.forEach((s) => s.position.setY(height(s.userData.x, s.userData.z) + 2));
+
   const api = {
     nums,
     view(w, h) { look.w = w; look.h = h; },
@@ -160,12 +225,16 @@ export function landPlayer(host, calls, options = {}) {
     clouds(rows) { state.clouds = rows.map((r) => r.join(' ')).join(' '); },
     ways(rows) { state.ways = rows.map((r) => r.join(' ')).join(' '); },
     banner(model, rows) { state.banner = model; flag(model, rows.map((r) => r.join(' ')).join(' ')); },
+    place(n, x, z, f, words) { marks.next.push({ n, x, z, flag: f, words }); },
+    sign(x, z, key) { marks.nextSigns.push({ x, z, key }); },
   };
   // nums gives rows here, and the calls take them as they come
   const show = (text) => {
     const before = state.clouds + '|' + state.ways;
+    marks.next = []; marks.nextSigns = [];
     for (const line of text.split('\n').filter((l) => l.trim())) new Function(...Object.keys(api), line)(...Object.values(api));
     if (state.clouds + '|' + state.ways !== before) part();
+    remark();
   };
 
   // the camera: one direction always, the wheel zooms toward the pointer, a drag flies
@@ -183,9 +252,34 @@ export function landPlayer(host, calls, options = {}) {
     look.dist = d;
     look.follow = false;
   }, { passive: false, signal: gone.signal });
+  // the place under the pointer: the nearest shown within 28 pixels of
+  // its foot on the screen
+  const under = (e) => {
+    let best = null, d = 28;
+    for (const p of marks.places) {
+      const [sx, sy] = api2.screen(p.x, p.z), dd = Math.hypot(sx - e.clientX, sy - e.clientY);
+      if (dd < d) { d = dd; best = p; }
+    }
+    return best;
+  };
+  const tip = document.createElement('div');
+  Object.assign(tip.style, { position: 'absolute', pointerEvents: 'none', display: 'none', maxWidth: '320px', padding: '5px 9px', background: 'rgba(14, 15, 21, 0.88)', color: '#f2ead8', border: '1px solid #6e5530', borderRadius: '6px', font: '15px Georgia, serif', zIndex: 3 });
+  host.appendChild(tip);
+  const hover = (e) => {
+    const p = drag ? null : under(e);
+    el.style.cursor = p ? 'pointer' : '';
+    if (!p) { tip.style.display = 'none'; return; }
+    const r = host.getBoundingClientRect();
+    tip.textContent = p.words;
+    tip.style.left = `${e.clientX - r.left + 14}px`;
+    tip.style.top = `${e.clientY - r.top + 14}px`;
+    tip.style.display = 'block';
+  };
+  el.addEventListener('pointerleave', () => { tip.style.display = 'none'; }, until);
   let drag = null, moved = 0;
   el.addEventListener('pointerdown', (e) => { drag = onGround(e); moved = 0; }, until);
   el.addEventListener('pointermove', (e) => {
+    hover(e);
     if (!drag) return;
     const p = onGround(e);
     if (!p) return;
@@ -195,7 +289,10 @@ export function landPlayer(host, calls, options = {}) {
   }, until);
   el.addEventListener('pointerup', () => { drag = null; }, until);
   el.addEventListener('click', (e) => {
-    if (moved > 4 || !options.onPoint) return;
+    if (moved > 4) return;
+    const p = under(e);
+    if (p && options.onPlace) { options.onPlace(p.n); return; }
+    if (!options.onPoint) return;
     const r = el.getBoundingClientRect(), fit = Math.min(r.width / look.w, r.height / look.h);
     options.onPoint(look.w / 2 + (e.clientX - r.left - r.width / 2) / fit, look.h / 2 + (e.clientY - r.top - r.height / 2) / fit, e);
   }, until);
@@ -231,19 +328,26 @@ export function landPlayer(host, calls, options = {}) {
     clouds: puffs.filter((p) => p.want > 0).length,
     thin: puffs.filter((p) => p.want > 0 && p.want < 1).length,
     walking: banner.route.length,
+    flags: marks.places.filter((p) => p.flag).length,
+    signs: marks.signs.length,
     banner: banner.at ? [Math.round(banner.at.x), Math.round(banner.at.z)] : null,
   });
   requestAnimationFrame(frame);
 
-  return {
-    land: true,
-    show,
-    count,
+  const api2 = {
     // where a point of the land (meters) is in the window (for tests)
     screen(x, z) {
       const r = el.getBoundingClientRect(), v = new THREE.Vector3(x, height(x, z), z).project(camera);
       return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
     },
+  };
+  return {
+    land: true,
+    show,
+    count,
+    screen: api2.screen,
+    // the places shown and their words (for tests)
+    places: () => marks.places.map((p) => ({ ...p })),
     stop() {
       running = false;
       gone.abort();
@@ -251,6 +355,7 @@ export function landPlayer(host, calls, options = {}) {
       renderer.dispose();
       renderer.forceContextLoss();
       el.remove();
+      tip.remove();
     },
   };
 }

@@ -82,7 +82,7 @@
 l:mode := "roads"
 # :: Char
 ## How it is used, a line a thing to know.
-l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won; a dim ring is a level\njoined to one you see, not yet known; a locked one says what it needs.\nArrows: move along a path to the level that way. Enter, space\nor a click on it: go there; rest the pointer on a level to read what it is.\nAn idle game unlocked, or the market (a coin at the top right): its letter or a click.\nB, Backspace or Esc: back.\n" c_at mn:help
+l:help := "The levels for your side, joined in a mesh: the tutorial is open first,\nand a level opens when a level joined to it is won; a dim ring is a level\njoined to one you see, not yet known; a locked one says what it needs.\nArrows: along a road to the level that way (at a fork, a sign names each arrow).\nA click on a place: walk there; again, Enter or space: go there. Rest the\npointer on a place to read what it is. The flags: checkered won, a green\narrowhead open and not yet played, a red X lost (try again).\nAn idle game unlocked, or the market (a coin at the top right): its letter or a click.\nB, Backspace or Esc: back.\n" c_at mn:help
 
 h:tiers := "tutorial" "easy" "normal" "hard"
 ## The places of the grid, as written: a column or a row is a digit.
@@ -221,7 +221,7 @@ h:s_hown := { (joins, open) ->
 ## What kind of coin a venue is, said before what it is about: an idle
 ## game, unlocked (a reward), or the market (known from the start).
 h:k_ind := { (castle, i) -> "market" m_atch vn:k_ind (castle, i) ? ": "; " (an idle game, unlocked): " }
-# :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g, Num h, Truthy h) => (Char, (Box Char, Int), a) -> ((((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int, Int), ((Box Char, Int, (Box Char, Box Char)), Int, c, Int, Char)), Int, (Box Char, Box Char, Box Char, d, e, f, Int, Box Char, g, Box Char), (Int, Int, h))
+# :: (Any a, Num b, Num c, Truthy c, Num d, Truthy d, Num e, Truthy e, Num f, Truthy f, Num g, Truthy g, Num h, Truthy h, Num i, Truthy i) => (Char, (Box Char, Int), a) -> ((((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Int, Int, Int), ((Box Char, Int, (Box Char, Box Char)), Int, c, Int, Char, d)), Int, (Box Char, Box Char, Box Char, e, f, g, Int, Box Char, h, Box Char), (Int, Int, i))
 ## The road of a world, from the file: (stage, numbers, road, mesh),
 ## the next level to play chosen (the first open one not done). The
 ## first level is open; a level joined to one won opens if what it
@@ -250,19 +250,21 @@ l:n_ew := { (file, world, seed) ->
   lands := h:l_ands (file, world, side, ids)
   (_, _, land, _) := lands
   own := '{ x -> e_nclose h:f_or (land, d_isclose x) } e_ach labels
-  map := h:m_ap (file, world, lands, ids, h:s_hown (joins, open))
+  lost := '{ k -> (side = world md:g_et "venue." c_at (d_isclose k s_elect ids) c_at ".lost") & n_ot 0 < k s_elect done } e_ach r_ange t_ally ids
+  map := h:m_ap (file, world, lands, ids, h:s_hown (joins, open), 0 + lost)
   ((md:s_tage file, lands, map), (f_irst next c_at 1) c_at 0 0 c_at side c_at 0 0 0 0, (ids, own, tiers, coming, done, open, index c_at idle, why c_at about, met, titles c_at named c_at (e_nclose h:p_layed (file, world)) c_at e_nclose h:h_eading (lands, side)), (places, joins, h:s_hown (joins, open)))
 }
 ## The levels on the land (Land.xtl, plan D109; the places' file, a
 ## path from this file, its places): the land, each level's place, how
 ## each place is clouded, the side's castle (where the banner starts:
 ## defending, your own; attacking, the enemy's), and the banner of the
-## kingdom you serve (its model).
-h:m_ap := { (file, world, (_, _, land, _), ids, shown) ->
+## kingdom you serve (its model); and each level lost and not yet won,
+## 1 or 0 (venue.ID.lost on this side: its red X, plan D110).
+h:m_ap := { (file, world, (_, _, land, _), ids, shown, lost) ->
   map := ln:r_ead (h:d_ir file) c_at file md:f_ield "places"
   name := d_isclose land s_elect ((h:d_ir file) c_at file md:f_ield "kingdoms") md:l_ist "kingdoms"
   at := ln:a_t (map, name, ids)
-  (map, at, ln:c_lear (map, name, at, shown), ln:h_ome (map, name), d_isclose (kg:o_f world) s_elect "banner-lowlands" "banner-coast")
+  (map, at, ln:c_lear (map, name, at, shown), ln:h_ome (map, name), d_isclose (kg:o_f world) s_elect "banner-lowlands" "banner-coast", lost)
 }
 ## A text when a flag is set, else the empty text.
 h:w_hen := { flag text -> flag ? text; "" }
@@ -333,8 +335,25 @@ l:l_and := { ((_, (_, _, land, _), _), _, _, _) -> land }
 h:n_amed := { s -> 1 < l:s_hown s }
 ## The levels shown at all (named, or a dim outline), 1 or 0 each.
 h:s_een := { s -> 0 < l:s_hown s }
-## The state with the k-th level chosen.
-h:c_hoose := { (stage, n, road, mesh) k -> (stage, (k c_at 1 d_rop 7 t_ake n) c_at f_irst n, road, mesh) }
+## The state with the k-th level chosen, the banner's level kept as
+## where it stood before (the level chosen, if the banner stands at its
+## place: a place out of the cloud; else where it stood).
+h:c_hoose := { s k ->
+  (stage, n, road, mesh) := s
+  (stage, (k c_at 1 d_rop 7 t_ake n) c_at h:s_tood s, road, mesh)
+}
+## The level the banner stands at (0 the castle): the one chosen, when
+## its place is out of the cloud, else the one it stood at before.
+h:s_tood := { s ->
+  ((_, _, (_, at, clear, home, _, _)), n, _, _) := s
+  2 = (h:p_laceOr (at, home, f_irst n)) s_elect clear ? f_irst n
+  8 s_elect n
+}
+## The place the banner stands on.
+h:s_tands := { s ->
+  ((_, _, (_, at, _, home, _, _)), _, _, _) := s
+  h:p_laceOr (at, home, h:s_tood s)
+}
 ## The state with the k-th level chosen, and taken if it is open; a
 ## number that is no level changes nothing.
 h:t_ake := { s k ->
@@ -394,24 +413,51 @@ h:i_dleAt := { s xy ->
   near := '{ j -> d := (h:c_oin j) - f_loor xy; 900 >= '+ r_/ d * d } e_ach r_ange h:i_dles s
   f_irst (w_here near) c_at 0
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any h, Any i, Any j, Any k, Num l, Truthy l, Num m) => (a, Int, (b, c, d, e, f, g, h, i, j, k), (l, Int, m)) -> (l, l) -> (a, Int, (b, c, d, e, f, g, h, i, j, k), (l, Int, m))
-## The state with the choice moved by an arrow, a step (dx, dy) of the
-## grid: to the level joined to the chosen one that lies that way and
-## is nearest (along the way, and twice as dear across it); if no
-## joined level lies that way, the nearest shown one that does; if
-## none, it stays. All the levels are weighed at once, a row each.
-l:m_ove := { s (dx, dy) ->
-  (_, n, _, (places, joins, _)) := s
-  c := f_irst n
-  along := ((dx * 1 s_elect_2 places) + dy * 2 s_elect_2 places) - (dx * 1 s_elect c s_elect places) + dy * 2 s_elect c s_elect places
-  across := a_bs ((dy * 1 s_elect_2 places) - dx * 2 s_elect_2 places) - (dy * 1 s_elect c s_elect places) - dx * 2 s_elect c s_elect places
-  ahead := (h:s_een s) & along > 0
-  joined := (r_ange l:c_ount s) m_ember? ((c = 1 s_elect_2 joins) r_eplicate 2 s_elect_2 joins)
-  pick := ahead & joined
-  some := d_isclose (1 + 0 < '+ r_/ 0 c_at pick) s_elect (e_nclose ahead) c_at e_nclose pick
-  0 = '+ r_/ 0 c_at some ? s
-  cost := (along + 2 * across) + 1000 * n_ot some
-  s h:c_hoose f_irst w_here cost = 'm_in r_/ cost
+## The roads the arrows follow from the place the banner stands on
+## (plan D110), a row an arrow (left, right, up, down: a step dx, dz on
+## the land, x east and z south, as the camera never turns): the level
+## it goes to (0 none) and the place the road leads to first. Each road
+## out (toward a level named) answers the arrow nearest its heading
+## (within 45 degrees of it); an arrow answered by more than one takes
+## the nearest heading; along a road, the nearest level. All the levels
+## weighed at once, a row each.
+h:w_ays := { s ->
+  ((_, _, (map, at, clear, _, _, _)), _, _, _) := s
+  (places, _, _) := map
+  (xs, zs) := (pl:x_s places, pl:z_s places)
+  here := h:s_tands s
+  levels := w_here (h:n_amed s) & (0 < at) & here != at
+  0 = t_ally levels ? 4 2 r_eshape 0
+  steps := (map, clear, here) ln:s_teps levels s_elect at
+  first := f_loor 1 s_elect_2 steps
+  far := 2 s_elect_2 steps
+  ok := 0 < first
+  hx := ((first m_ax 1) s_elect xs) - here s_elect xs
+  hz := ((first m_ax 1) s_elect zs) - here s_elect zs
+  long := 1.0 m_ax s_qrt (hx * hx) + hz * hz
+  js := '{ a ->
+    (dx, dz) := (f_irst a s_elect h:steps, 2 s_elect a s_elect h:steps)
+    near := ((dx * hx) + dz * hz) / long
+    fits := ok & near >= 0.7071
+    0 = '+ r_/ 0 c_at fits ? 0
+    cost := ((1.0 - near) * 10000000.0) + far + h:far * f_loat n_ot fits
+    f_irst w_here cost = 'm_in r_/ cost
+  } e_ach r_ange 4
+  pick := js m_ax 1
+  some := 0 + 0 < js
+  o_\ (2 c_at 4) r_eshape (some * pick s_elect levels) c_at some * pick s_elect first
+}
+## Farther than any walk, in meters.
+h:far := 1000000000.0
+# :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> (Float, Float) -> ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h))
+## The state with the choice moved by an arrow, a step (dx, dz) on the
+## land: to the level the road that way leads to (h:w_ays); if no road
+## goes that way, it stays.
+l:m_ove := { s (dx, dz) ->
+  a := f_irst w_here (dx = 1 s_elect_2 h:steps) & dz = 2 s_elect_2 h:steps
+  k := f_irst a s_elect h:w_ays s
+  0 = k ? s
+  s h:c_hoose k
 }
 ## The grid's span over the levels shown: (first column, first row,
 ## columns, rows).
@@ -424,7 +470,7 @@ h:s_pan := { s ->
 }
 ## The picture's room for the mesh, between the title and the foot.
 h:room := 1080 470
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any i, Any j, Any k, Any l, Num m, Any n, Num o) => (a, b, (c, d, e, f, g, h, i, j, k, l), (m, n, o)) -> Int
+# :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> Int
 ## Where each level's circle stands in the picture, a row each (x, y):
 ## the grid scaled to the levels shown and centered in the room for it
 ## (1080 by 470, its middle at 600 405), at most 220 from place to
@@ -438,7 +484,7 @@ l:c_enters := { s ->
   y := 405 + f_loor (f_loat pitch) * (f_loat (2 s_elect_2 places) - r0) - 0.5 * f_loat rows - 1
   o_\ (2 c_at l:c_ount s) r_eshape x c_at y
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Num k) => (a, Int, (b, c, d, e, Int, f, g, h, i, j), (Int, Int, k)) -> Box Char
+# :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> Box Char
 ## The mesh as text, a line a row of the grid over the columns shown,
 ## a cell a place: [N] a level won (N its place in the side's list, a
 ## name for tests: the picture shows no number), (N) one open, (  ) a dim outline, . nothing shown, a * after the one
@@ -506,7 +552,18 @@ h:c_licked := { s xy ->
   0 < s h:i_dleAt xy ? s h:t_akeIdle s h:i_dleAt xy
   s h:c_lick xy
 }
-## The arrows' steps on the grid, by key name.
+## The state after a click on a place of the land (its number, plan
+## D110: "choose 9 N"): the level shown there chosen, the banner walking
+## to it; the level chosen already, taken if it is open. A place with
+## no level shown changes nothing.
+h:p_lace := { s p ->
+  ((_, _, (_, at, _, _, _, _)), n, _, _) := s
+  k := f_irst (w_here (h:s_een s) & at = p) c_at 0
+  0 = k ? s
+  k = f_irst n ? s h:t_ake k
+  s h:c_hoose k
+}
+## The arrows' steps on the land (dx, dz), by key name.
 h:arrows := "left" "right" "up" "down"
 h:steps := 4 2 r_eshape -1 0 1 0 0 -1 0 1
 ## The state after an event: with the help shown, a key or a click
@@ -520,6 +577,7 @@ h:s_tep := { s e ->
   felt := (e sm:i_s "click") | e sm:i_s "key"
   (0 < 5 s_elect n) & felt ? s h:h_elp 0
   e sm:i_s "click" ? s h:c_licked 2 t_ake sm:n_umbers e
+  (e sm:i_s "choose") & 9 = f_irst (sm:n_umbers e) c_at 0 ? s h:p_lace f_loor 2 s_elect sm:n_umbers e
   n_ot e sm:i_s "key" ? s
   0 < mn:k_ey sm:t_ext e ? s h:m_enu mn:k_ey sm:t_ext e
   key := st:l_ower sm:t_ext e
@@ -544,7 +602,7 @@ h:w_hy := { (s, after) e ->
   (key m_atch "enter") | key m_atch " " ? 5
   6
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g, Any i, Any j, Num k) => (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k)) -> (Char, Float, Char) -> (a, Int, (b, c, d, e, f, g, h, i, j, Box Char), (Int, Int, k))
+# :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> (Char, Float, Char) -> ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h))
 ## The state after an event (h:s_tep), with what it says it did not
 ## do and how many times in a row.
 l:s_tep := { s e ->
@@ -562,14 +620,22 @@ h:w_hyLine := { s ->
   0 = said ? ""
   k := f_irst n
   here := (s h:l_abel k) h:o_r 0 = k s_elect h:n_amed s
-  way := d_isclose (said m_in 4) s_elect "left of " "right of " "above " "below "
+  way := d_isclose (said m_in 4) s_elect "left" "right" "up" "down"
   times := 7 s_elect n
-  said <= 4 ? ("No level lies " c_at way c_at here c_at ": the arrows follow the paths.") wy:l_ine times
+  said <= 4 ? ("No road leads " c_at way c_at " from " c_at here c_at ": the arrows follow the roads.") wy:l_ine times
   said = 5 ? ("Cannot go there: " c_at (s h:s_tanding k) c_at ".") wy:l_ine times
   "That key does nothing here: arrows move, Enter goes, B goes back." wy:l_ine times
 }
 ## A level's label, or "this place" for one not named.
 h:o_r := { label unnamed -> unnamed ? "this place"; label }
+# :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> Char
+## Where each arrow's road leads, said ("Up: Bridge 1. Left: The
+## city."), or nothing where no road leads on.
+l:c_aption := { s ->
+  ways := h:w_ays s
+  ks := w_here 0 < 1 s_elect_2 ways
+  t:j_oin '{ a -> e_nclose (d_isclose a s_elect "Left: " "Right: " "Up: " "Down: ") c_at (s h:l_abel f_irst a s_elect ways) c_at ". " } e_ach ks
+}
 ## What the foot of the picture says: why the last key did nothing,
 ## else the keys.
 h:f_oot := { s ->
@@ -582,8 +648,9 @@ h:f_oot := { s ->
 ## space, B, backspace and an idle game's letter do something, the rest
 ## nothing;
 ## the host names a key in small letters, a script's line in capitals;
-## H D S ? Q are the menu bar's).
-l:l_egal := { s -> "click X Y" "key NAME" }
+## H D S ? Q are the menu bar's); and a click on a place of the land,
+## its number ("choose 9 N").
+l:l_egal := { s -> "click X Y" "key NAME" "choose 9 N" }
 # :: (Any a, Num b, Any c, Any d) => (a, b, c, d) -> Int
 ## Won when a level is taken (it is then played); left when left.
 l:s_tatus := { (_, n, _, _) -> 0 < 2 s_elect n ? md:won; 0 < 3 s_elect n ? md:left; md:playing }
@@ -617,7 +684,7 @@ h:l_abel := { s k ->
   (_, _, (_, labels, _, _, _, _, _, _, _, _), _) := s
   d_isclose k s_elect labels
 }
-# :: (Any a, Any b, Num c, Num d, Num e, Any f, Num g, Any h, Any i, Any j, Num k) => (a, Int, (b, Box Char, Box Char, c, d, e, f, Box Char, g, h), (i, j, k)) -> Int -> Char
+# :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> Int -> Char
 ## The k-th level's line: its label and how it stands; a level not named (a dim outline, or not shown) is "not yet
 ## known", and says only what opens it.
 l:l_ine := { s k ->
@@ -628,7 +695,7 @@ l:l_ine := { s k ->
 h:t_itle := { (_, _, (_, _, _, _, _, _, _, _, _, titles), _) -> d_isclose f_irst -1 t_ake titles }
 ## The difficulty played, said (next to last of the titles: h:p_layed).
 h:p_lay := { (_, _, (_, _, _, _, _, _, _, _, _, titles), _) -> d_isclose f_irst -2 t_ake titles }
-h:how := "Arrows: move along a path. Enter, space or a click: go. B or Esc: back. ?: help."
+h:how := "Arrows: along a road. A click on a place: walk there; again, or Enter: go. B: back."
 ## A drawing when a flag is 1, else nothing.
 h:i_f := { yes drawing -> 0 = yes ? ""; drawing }
 ## A text drawn at a point: x, y, size, color, anchored in the middle
@@ -753,26 +820,69 @@ h:p_icture := { s ->
   title := (60, 110, 54, "#f2ead8", 0) h:t_ext h:t_itle s
   roads := "<g id=\"joins\">" c_at (t:j_oin '{ j -> e_nclose s h:p_ath j } e_ach w_here h:d_rawn s) c_at "</g>"
   levels := "<g id=\"levels\">" c_at (t:j_oin '{ k -> e_nclose s h:l_evel k } e_ach w_here h:s_een s) c_at "</g>"
-  said := (60, 712, 28, "#f2c14e", 0) h:t_ext s l:l_ine f_irst n
+  said := ((60, 668, 20, "#cfe3bf", 0) h:t_ext l:c_aption s) c_at (60, 712, 28, "#f2c14e", 0) h:t_ext s l:l_ine f_irst n
   told := 0 < 6 s_elect n
   how := (60, 756, 22, d_isclose (1 + told) s_elect "#d8d2c4" "#f0a060", 0) h:t_ext h:f_oot s
   help := (5 s_elect n) h:i_f mn:o_verlay l:help
   idle := "<g id=\"idle\">" c_at (t:j_oin '{ j -> e_nclose s h:i_dleSvg j } e_ach r_ange h:i_dles s) c_at "</g>"
   head c_at roads c_at levels c_at "</g>" c_at mn:bar c_at title c_at idle c_at said c_at how c_at help c_at "</svg>"
 }
-# :: (Any a, Any b, Any c, Any d, Any e) => ((a, b, ((Box Char, Int, c), Int, Int, Int, Char)), Int, d, e) -> Char
+# :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> Char
 ## The land map's scene (vw:l_andScene): every place's cloud, the roads
 ## out of it, and the banner walking from the place of the level chosen
 ## before (the castle at first) to the chosen one's, along the roads
 ## (where there is no way out of the cloud, it stays).
 l:l_andScene := { s ->
-  ((_, _, (map, at, clear, home, banner)), n, _, _) := s
+  ((_, _, (map, at, clear, home, banner, _)), n, _, _) := s
   (places, roads, _) := map
+  (xs, zs) := (pl:x_s places, pl:z_s places)
   from := h:p_laceOr (at, home, 8 s_elect n)
   to := h:p_laceOr (at, home, f_irst n)
   path := ln:p_ath (map, clear, from, to)
   walk := (0 = t_ally path) h:p_ick (1 r_eshape from, path)
-  vw:l_andScene (clear, pl:x_s places, pl:z_s places, roads, banner, walk)
+  shown := w_here (h:s_een s) & 0 < at
+  ps := shown s_elect at
+  flags := '{ k -> s h:f_lagOf k } e_ach shown
+  words := '{ k -> e_nclose s h:w_ords k } e_ach shown
+  ways := h:w_ays s
+  fork := w_here 0 < 1 s_elect_2 ways
+  signs := h:s_igns (s, xs, zs, fork, ways)
+  (vw:l_andScene (clear, xs, zs, roads, banner, walk)) c_at (vw:l_andPlaces (ps, ps s_elect xs, ps s_elect zs, flags, words)) c_at signs
+}
+## A level's flag on the land (plan D110): 1 won (checkered), 3 lost
+## and not yet won (a red X), 2 open (a green arrowhead), 0 none (a dim
+## outline, or locked).
+h:f_lagOf := { s k ->
+  ((_, _, (_, _, _, _, _, lost)), _, (_, _, _, _, done, open, _, _, _, _), _) := s
+  0 = k s_elect h:n_amed s ? 0
+  0 < k s_elect done ? 1
+  0 < k s_elect lost ? 3
+  0 < k s_elect open ? 2
+  0
+}
+## A level's words on the land, shown under the pointer: its place's
+## name, its venue's title and how it stands; a level not yet known,
+## its place's name and what opens it.
+h:w_ords := { s k ->
+  ((_, _, (map, at, _, _, _, _)), _, (_, _, _, _, _, _, _, _, _, titles), _) := s
+  (places, _, _) := map
+  name := pl:f_ield (places, k s_elect at, "name")
+  0 = k s_elect h:n_amed s ? name c_at ": not yet known, " c_at s h:s_tanding k
+  name c_at ": " c_at (d_isclose k s_elect titles) c_at ", " c_at s h:s_tanding k
+}
+## The signs at a fork, over each road the arrows answer: 60 meters
+## along it from the banner's place (or half way, for a short road);
+## none where only one road leads on.
+h:s_igns := { (s, xs, zs, fork, ways) ->
+  2 > t_ally fork ? ""
+  here := h:s_tands s
+  to := f_loor fork s_elect 2 s_elect_2 ways
+  dx := (to s_elect xs) - here s_elect xs
+  dz := (to s_elect zs) - here s_elect zs
+  long := 1.0 m_ax s_qrt (dx * dx) + dz * dz
+  go := (60.0 m_in 0.5 * long) / long
+  keys := '{ a -> e_nclose d_isclose a s_elect h:arrows } e_ach fork
+  vw:l_andSigns ((here s_elect xs) + go * dx, (here s_elect zs) + go * dz, keys)
 }
 ## The place of the k-th level, or the castle for none (0) or a level
 ## with no place.
@@ -790,7 +900,7 @@ h:a_head := { s ->
   1 = ahead ? "1 place ahead, not yet known. "
   (f_ormat ahead) c_at " places ahead, not yet known. "
 }
-# :: (Any a, Any b, Any c, Num d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char)), Int, (c, Box Char, Box Char, d, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the mesh's picture, and in words its title, the line
 ## of every level named, how many are outlines ahead, each idle game
 ## known and how to go there, the chosen one and what to do (or the
