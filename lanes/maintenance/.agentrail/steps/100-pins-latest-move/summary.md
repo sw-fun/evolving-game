@@ -1,0 +1,1 @@
+Four pins moved to X_eTaL b5587e34 (EG5 landed): games 6117f29c, libraries 904538d7, extensions ded28544. Goldens re-blessed after review (simpler comparison types, quoted tuple text, lib/Cast keeps a table error's reason, not the machine path). Published live 403bc0b. Leak workaround (D112) and EG1 e_nlist left for later steps.
