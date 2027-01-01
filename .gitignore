@@ -48,3 +48,6 @@ web/music/
 
 # frames a program draws when run without --draw (into its own folder)
 games/*/play-[0-9]*.svg
+
+# scripts/invariants.sh: a check program linked into the castle for a run
+games/castle/.check-*.xtl

@@ -25,10 +25,22 @@ logs="$root/work/invariants"; rm -rf "$logs"; mkdir -p "$logs"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 castle="$root/games/castle"
 
+# A check program run as the castle's: X_eTaL finds a data path beside
+# the program (EG5), so each program in tests/ runs through a link of
+# its own in the castle's folder, removed after.
+#   beside LINKNAME PROGRAM ARGS...   (in the castle's folder)
+beside() {
+  local link="$castle/.check-$1.xtl" program="$2"; shift 2
+  ln -sf "$program" "$link"
+  local rc=0
+  (cd "$castle" && "$xetal" run "$@" "$(basename "$link")") || rc=$?
+  rm -f "$link"
+  return $rc
+}
 # An invariant program: its output and how long it took.
 invariant() {
   local name="$1" t=$SECONDS
-  (cd "$castle" && "$xetal" run --seed 1 --draw "$tmp/draw-$name" "$root/tests/invariants/$name.xtl") \
+  beside "$name" "$root/tests/invariants/$name.xtl" --seed 1 --draw "$tmp/draw-$name" \
     >"$logs/$name.out" 2>"$logs/$name.err" || true
   echo "$((SECONDS - t))" >"$logs/$name.time"
 }
@@ -37,14 +49,14 @@ bot() {
   local side="$1" level="$2" name="bot-$1-$2" t=$SECONDS flags=()
   [ "$side" = attack ] && flags+=(--cfg attack)
   [ "$level" = novice ] && flags+=(--cfg novice)
-  (cd "$castle" && "$xetal" run --seed 1 ${flags[@]+"${flags[@]}"} "$root/tests/bots/naive.xtl") >"$logs/$name.in" 2>"$logs/$name.err" || true
+  beside "$name-naive" "$root/tests/bots/naive.xtl" --seed 1 ${flags[@]+"${flags[@]}"} >"$logs/$name.in" 2>"$logs/$name.err" || true
   (cd "$castle" && "$xetal" run --seed 1 --draw "$tmp/draw-$name" play.xtl) <"$logs/$name.in" >"$logs/$name.play" 2>"$logs/$name.play.err" || true
   rm -rf "$tmp/draw-$name"
   if grep -q '^error\[' "$logs/$name.play.err"; then
     echo "FAIL: $name: the castle's program stopped: $(grep -m1 '^error\[' "$logs/$name.play.err")" >"$logs/$name.out"
   else
     grep -E '^(Defend|Attack) [A-Z][a-z]+\. ' "$logs/$name.play" >"$logs/$name.maps" || true
-    (cd "$castle" && "$xetal" run --seed 1 ${flags[@]+"${flags[@]}"} "$root/tests/bots/judge.xtl") <"$logs/$name.maps" >"$logs/$name.out" 2>>"$logs/$name.err" || true
+    beside "$name-judge" "$root/tests/bots/judge.xtl" --seed 1 ${flags[@]+"${flags[@]}"} <"$logs/$name.maps" >"$logs/$name.out" 2>>"$logs/$name.err" || true
   fi
   echo "$((SECONDS - t))" >"$logs/$name.time"
 }
