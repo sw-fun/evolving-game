@@ -3134,6 +3134,19 @@ keep them.
   own video (not tracked). Proven by games/castle/talk-check.xtl (every
   tier, the floor, the plea and its two coins, the looks and the voice)
   and the browser test.
+- D114. A tablet types the name (the user, 2027-01-01: on a new tablet
+  the name screen was a dead end, a tap opening no keyboard). A picture
+  that takes typing says so (its svg's data-types; only the name screen,
+  Front.xtl); there a tap focuses a hidden text field of the page, which
+  opens a tablet's on-screen keyboard, and what is typed in it is given
+  to the game as the keys a keyboard gives (letters and digits, a space,
+  an erase as Backspace; Enter comes as a key). A real keyboard's keys
+  never reach the field (the page takes them first), so none is typed
+  twice; the field is let go when the picture no longer takes typing.
+  Host code kept small (app.js), an ask of X_eTaL-extensions. Proven by
+  games/castle/front-check.xtl (the name screen alone takes typing) and
+  the browser test (a tap, text typed as a tablet types it, an erase,
+  the field let go).
 
 ## Layout (as built)
 

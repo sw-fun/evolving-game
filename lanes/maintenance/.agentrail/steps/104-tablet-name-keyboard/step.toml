@@ -1,0 +1,8 @@
+number = 104
+slug = "tablet-name-keyboard"
+status = "in-progress"
+description = "F86 (the user, 2027-01-01): on a tablet the name-your-character screen gets s..."
+role = "production"
+context_files = []
+created_at = "2027-01-01T14:34:04"
+commits = []

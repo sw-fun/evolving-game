@@ -85,6 +85,30 @@ document.body.classList.toggle('solid', solid);
 const sceneOf = (svg) => (svg.match(/<metadata id="scene">([\s\S]*?)<\/metadata>/) || ['', ''])[1];
 
 let shown = '';
+// A picture that takes typing (its svg's data-types, as the name screen,
+// F86) gets a keyboard even on a tablet: a tap focuses a hidden text
+// field, which opens the on-screen keyboard, and what is typed there is
+// given to the game as a keyboard's keys (letters and digits, a space,
+// Backspace; Enter comes as a key). A real keyboard's keys still come
+// as keydown, which keeps them out of the field, so none comes twice.
+// The field is let go when the picture no longer takes typing.
+const KEEP = '  ';  // kept in the field, so Backspace always has something to erase
+const typer = Object.assign(document.createElement('input'), { id: 'typer', type: 'text', value: KEEP, autocomplete: 'off', spellcheck: false, tabIndex: -1 });
+for (const [k, v] of Object.entries({ autocapitalize: 'off', autocorrect: 'off', inputmode: 'text', enterkeyhint: 'go', 'aria-label': 'Type the name' })) typer.setAttribute(k, v);
+Object.assign(typer.style, { position: 'absolute', left: '0', top: '0', width: '1px', height: '1px', opacity: '0', border: '0', padding: '0', fontSize: '16px', pointerEvents: 'none' });
+document.body.appendChild(typer);
+const types = () => !!flat.querySelector('svg[data-types]');
+typer.addEventListener('input', () => {
+  const v = typer.value;
+  if (v.length < KEEP.length) feed('key backspace', true);
+  else for (const ch of v.slice(KEEP.length)) {
+    const k = /^[a-z0-9]$/i.test(ch) ? ch.toLowerCase() : ch === ' ' ? 'space' : '';
+    if (k) feed(`key ${k}`, true);
+  }
+  typer.value = KEEP;
+  typer.setSelectionRange(KEEP.length, KEEP.length);
+  draw();
+});
 // A voice's moving picture, shown afresh from its start (music.js): in
 // the picture drawn, and as soon as its copy is here.
 function faced() {
@@ -97,6 +121,7 @@ function draw() {
   // only when it changed: a picture swapped under a pressed button eats
   // the click (the press and the release land on different elements)
   if (svg !== shown) { flat.innerHTML = svg; shown = svg; if (!WATCH.fault) banner.hidden = true; }
+  if (document.activeElement === typer && !types()) typer.blur();
   tunes.show(svg);
   faced();
   const calls = sceneOf(svg);
@@ -400,6 +425,9 @@ let refused = '';
 const refuse = () => { if (refused) feed(refused); refused = ''; };
 document.addEventListener('pointerlockchange', () => { refused = ''; });
 document.addEventListener('pointerlockerror', refuse);
+// A tap on a picture that takes typing opens the keyboard (F86): in the
+// tap itself, as a tablet asks, after the picture has taken it.
+el('stage').addEventListener('click', () => { if (types()) typer.focus({ preventScroll: true }); });
 // A click the picture took (a card's, going on into a walk) is not
 // also the walk's (F75).
 el('stage').addEventListener('click', (e) => {

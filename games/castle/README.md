@@ -455,7 +455,8 @@ the next. This is the game the others are parts of.
   ([`Slots.xtl`](Slots.xtl)), empty at first. An empty slot begins a
   new game: "Good or evil?" first, each kingdom's story told under the
   choice and its banner drawn, then a typed name, the calling and the
-  look; the game is kept in its slot at once. While a new game is
+  look (on a tablet, a tap on the name screen opens its on-screen
+  keyboard); the game is kept in its slot at once. While a new game is
   made, Backspace or B steps back a screen (from good or evil, to the
   slots, keeping nothing), and Esc leaves. Until a level of the game
   is played, its home has Change character: good or evil, the calling

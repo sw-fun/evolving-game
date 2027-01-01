@@ -558,13 +558,15 @@ h:f_igure := { (_, screen, _, name, picks, data, _) ->
 }
 ## The screen's picture: a painting behind, darkened; the menu bar; the
 ## heading; the lines, the chosen one lit; how to choose; and the help
-## over it when it is shown.
+## over it when it is shown. The name screen's says it takes typing
+## (data-types="name"), so a page without a keyboard can open one.
 h:p_icture := { s ->
   (_, screen, line, _, picks, _, _) := s
   (head, under) := h:h_eading s
   lines := l:l_ines s
   how := h:h_ow screen
-  back := "<svg id=\"front\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><image href=\"art/block-castle-bazaar.jpg\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.74\"/>"
+  typing := (screen = 2) r_eplicate " data-types=\"name\""
+  back := "<svg id=\"front\"" c_at typing c_at " xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><image href=\"art/block-castle-bazaar.jpg\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.74\"/>"
   words := "<text x=\"100\" y=\"115\" font-size=\"54\" fill=\"#f2ead8\">" c_at head c_at "</text><text x=\"102\" y=\"165\" font-size=\"25\" fill=\"#c9b98f\">" c_at under c_at "</text>" c_at h:t_hird h:m_ore s
   rows := t:j_oin '{ k -> e_nclose (lines, line) h:r_ow k } e_ach r_ange t_ally lines
   foot := "<text x=\"100\" y=\"765\" font-size=\"22\" fill=\"#a8a08a\">" c_at how c_at "</text>"

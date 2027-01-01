@@ -1041,9 +1041,21 @@ for (const k of ["a", "l", "d", "r", "x"]) await key("keyDown", k, `Key${k.toUpp
 await key("keyDown", "Backspace", "Backspace", 8); await key("keyUp", "Backspace", "Backspace", 8);
 await key("keyDown", "a", "KeyA", 65); await key("keyUp", "a", "KeyA", 65);
 check((await caption()).includes("Name: aldra_"), "a name is typed with real keys, Backspace erasing");
+// On a tablet (F86) there are no keys until the page opens the on-screen
+// keyboard: the name screen says it takes typing, a tap focuses the
+// page's hidden field, and what is typed there (as a tablet's keyboard
+// types: text, no keys) and erased is the name's, once each.
+check(await page("!!document.querySelector('#flat svg[data-types]')"), "the name screen says it takes typing");
+await click(600, 500);
+check(await page("document.activeElement?.id === 'typer'"), "a tap on it focuses the field that opens a tablet's keyboard");
+await send("Input.insertText", { text: "N" });
+check((await caption()).includes("Name: aldran_"), `a letter typed as a tablet types it is the name's, once (${(await caption()).match(/Name: \S*/)?.[0]})`);
+await page("(() => { const t = document.getElementById('typer'); t.value = t.value.slice(0, -1); t.dispatchEvent(new InputEvent('input', { inputType: 'deleteContentBackward' })); return 1; })()");
+check((await caption()).includes("Name: aldra_"), "and the tablet's erase erases it");
 await front("name");
 await key("keyDown", "Enter", "Enter", 13); await key("keyUp", "Enter", "Enter", 13);
 check((await caption()).startsWith("Choose a calling"), "Enter goes on to the calling");
+check(await page("document.activeElement?.id !== 'typer'"), "and the field is let go, the calling taking no typing");
 await front("calling");
 await page("window.game.feed('key 5'), 1");
 check((await caption()).startsWith("Aldra the Witch (they)"), "a Witch/Warlock is called by the title chosen");
