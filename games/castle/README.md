@@ -427,7 +427,13 @@ the next. This is the game the others are parts of.
   land itself ([`Land.xtl`](Land.xtl),
   [`../../assets/land/places.toml`](../../assets/land/places.toml)):
   the two kingdoms in 3D, each level shown at its place (defending,
-  your own kingdom's; attacking, the other's), under low cloud but
+  your own kingdom's; attacking, the other's), near what it is: the gate
+  maze at the castle's gate, the dungeon and the second maze by its
+  walls, the city in its town, the battlefield before the castle and
+  the winter camp on the way from the border; the bridges, the troll and
+  the long bridge out at the water and the clefts. A few more places
+  (woods, a meadow, a crossroads and an inn in each kingdom) are kept
+  for quests to come and not shown yet. The land is under low cloud but
   round your castle, the levels named and the roads from the castle to
   them; a level shown only as a dim ring is under thin cloud. Your
   banner walks the roads from the level chosen before to the one

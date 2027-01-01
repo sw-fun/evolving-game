@@ -1,6 +1,6 @@
 number = 103
 slug = "land-places-near"
-status = "pending"
+status = "in-progress"
 description = "D111 (the user, 2026-12-31; F84): move the places to stand near what they are..."
 role = "production"
 context_files = []

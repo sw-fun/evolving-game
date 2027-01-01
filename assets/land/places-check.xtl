@@ -1,14 +1,14 @@
 ## The places of the land map (places.toml, read and checked by
 ## Places.xtl), a line each: its number, land, where it stands and the
-## venue played there, then its name; then what is wrong with bad files.
+## venue played there and its kind (a quest's), then its name; then what is wrong with bad files.
 ##   bin/xetal run places-check.xtl   (from assets/land)
 
 "pl:" u_se< "Places"
 "t:" u_se< "Text"
 
 P := pl:r_ead "places.toml"
-_ := t:l_ines '{ k -> e_nclose (f_ormat k) c_at " " c_at (pl:f_ield (P, k, "land")) c_at " " c_at (pl:f_ield (P, k, "x")) c_at "," c_at (pl:f_ield (P, k, "z")) c_at " " c_at (pl:f_ield (P, k, "venue")) c_at " | " c_at pl:f_ield (P, k, "name") } e_ach r_ange t_ally P
-_ := t:l_ines '{ f -> e_nclose pl:p_roblem "fixtures/" c_at d_isclose f } e_ach "bad-place-x.toml" "bad-place-land.toml" "bad-place-name.toml" "bad-place-order.toml" "bad-place-venue.toml"
+_ := t:l_ines '{ k -> e_nclose (f_ormat k) c_at " " c_at (pl:f_ield (P, k, "land")) c_at " " c_at (pl:f_ield (P, k, "x")) c_at "," c_at (pl:f_ield (P, k, "z")) c_at " " c_at (pl:f_ield (P, k, "venue")) c_at " " c_at (pl:f_ield (P, k, "kind")) c_at " | " c_at pl:f_ield (P, k, "name") } e_ach r_ange t_ally P
+_ := t:l_ines '{ f -> e_nclose pl:p_roblem "fixtures/" c_at d_isclose f } e_ach "bad-place-x.toml" "bad-place-land.toml" "bad-place-name.toml" "bad-place-order.toml" "bad-place-venue.toml" "bad-place-kind.toml" "bad-place-quest.toml"
 R := pl:r_oads "places.toml"
 _ := p_rint! "roads: " c_at f_ormat t_ally R
 _ := t:l_ines '{ k -> e_nclose (f_ormat f_irst k s_elect R) c_at "-" c_at f_ormat 2 s_elect k s_elect R } e_ach 1 2 41

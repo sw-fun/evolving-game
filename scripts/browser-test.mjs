@@ -1103,7 +1103,7 @@ await front("road");
 // Bloodshot), the land under cloud but round Fordhall, the tutorial and
 // the road between; your banner walks from the castle to the tutorial.
 const landScene = await page("document.querySelector('#flat svg metadata')?.textContent || ''");
-check(/^land\('land', 4, 2\)$/m.test(landScene) && /^banner\('banner-lowlands', nums\('440\.0 540\.0 525\.0 490\.0 560\.0 440\.0', 2\)\)$/m.test(landScene), "the level map's picture carries the land's scene: the regions, and the banner's walk from Fordhall to the tutorial");
+check(/^land\('land', 4, 2\)$/m.test(landScene) && /^banner\('banner-lowlands', nums\('440\.0 540\.0 470\.0 605\.0 560\.0 440\.0', 2\)\)$/m.test(landScene), "the level map's picture carries the land's scene: the regions, and the banner's walk from Fordhall to the tutorial");
 check(await until("window.game.player()?.land && window.game.player().count().regions === 8", 20000), "the page's land player draws it: the 8 regions of the land");
 const landCount = await page("window.game.player().count()");
 check(landCount.clouds > 800 && landCount.clouds < 1000 && landCount.thin > 0, `low cloud over most of the land, thin round the two levels ahead (${landCount.clouds} puffs, ${landCount.thin} thin)`);

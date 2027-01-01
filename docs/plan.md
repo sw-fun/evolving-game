@@ -2967,6 +2967,26 @@ defaults drawn from the repositories above.
   crossroads and inns, and are kept in the places' file with their kind
   before any quest uses them. The land and its model are made again to
   match.
+  As built (step 103): the bridges, the troll's beck and cleft and the
+  long ford stay where the water and the clefts are. Both castles'
+  gatehouses face south: the gate maze stands before the gate (Fordhall
+  470,605; Skerryhold 1340,440), the dungeon and the second maze beside
+  the walls (west and north-west; west and north), the city in its town
+  (300,615; 1205,515), the battlefield on foot before the castle (545,600;
+  1270,455), the winter camp on the way from the border (Lowlands
+  660,430; the Coast's stays at Fellfoot); the hill fort on its hill and
+  the fields in the fields. Two places were renamed for where they now
+  stand (7 Fordhall Green, 25 Skerry Heights). Roads relaid to match:
+  Fordhall's gate leads to the battlefield before it and down to the long
+  ford (the arrows from the gate: the troll right, the dungeon up, the
+  long bridge down); the snow bridge's road goes to the camp; the Coast's
+  battlefield joins the gate and the village. Places 30-37 (a kind each:
+  woods, meadow, crossroads, inn, in each kingdom, on or near a road and
+  away from the castles) are in places.toml with a new field, kind (a
+  place with a kind has no venue), and no stone yet. Proven by
+  assets/expected/land-places.out (and two bad files), land-check and
+  road-check, and the browser test (the banner's walk from Fordhall's
+  gate).
 Designed in Saga 1 and proven in Sagas 2 to 4; every later saga must
 keep them.
 

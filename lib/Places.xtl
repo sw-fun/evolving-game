@@ -1,8 +1,9 @@
 ## Places: the numbered places of the land map (plan D109), read from
 ## their file (places.toml): each a name, its land (lowlands, coast or
 ## border), where it stands (x and z in meters) and the venue played
-## there (the castle's, castle.toml), or none for a castle or the
-## border bridge. The places are a table of texts, a row a place and
+## there (the castle's, castle.toml), or none for a castle, the border
+## bridge or a place kept for a quest; and the kind of a place kept for
+## a quest or a puzzle (woods, meadow, crossroads or inn), or none. The places are a table of texts, a row a place and
 ## a column a field; what is wrong with the file is the error
 ## bad-scenario, naming the file and the field. The roads join the
 ## places, a pair of their numbers a road (both ways), a row each.
@@ -12,7 +13,9 @@
 "st:" u_se< "Strings"
 
 ## The fields of a place, as the file must list them.
-h:fields := "name" "land" "x" "z" "venue"
+h:fields := "name" "land" "x" "z" "venue" "kind"
+## The kinds of a place kept for a quest or a puzzle.
+h:kinds := "woods" "meadow" "crossroads" "inn"
 ## The lands a place may stand in.
 h:lands := "lowlands" "coast" "border"
 ## The land's size, in meters (x across, z down).
@@ -58,6 +61,10 @@ l:r_ead := { file ->
   allowed := ((h:d_ir file) c_at file md:f_ield "castle") md:l_ist "venues"
   venue := w_here (((e_nclose "") c_at allowed) i_ndexOf 5 s_elect_2 t) > 1 + t_ally allowed
   0 < t_ally venue ? (file, (ids, f_irst venue) h:n_amed 5) h:f_ail "the venue is one of the castle's, or nothing"
+  kind := w_here (((e_nclose "") c_at h:kinds) i_ndexOf 6 s_elect_2 t) > 1 + t_ally h:kinds
+  0 < t_ally kind ? (file, (ids, f_irst kind) h:n_amed 6) h:f_ail "the kind is woods, meadow, crossroads or inn, or nothing"
+  both := w_here ('{ x -> 0 < t_ally d_isclose x } e_ach 5 s_elect_2 t) & '{ x -> 0 < t_ally d_isclose x } e_ach 6 s_elect_2 t
+  0 < t_ally both ? (file, (ids, f_irst both) h:n_amed 6) h:f_ail "a place kept for a quest has no venue"
   t
 }
 # :: Any a => (Box a, Int, Char) -> a
