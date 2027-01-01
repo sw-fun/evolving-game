@@ -183,13 +183,19 @@ fn named(path: &Path) -> (String, PathBuf) {
     (name.into_owned(), path.to_path_buf())
 }
 
-/// The .xtl and .xtlm files of a directory, in order of name.
+/// The .xtl and .xtlm files of a directory, in order of name; a hidden
+/// file (a name starting with a dot, as the invariants' links to their
+/// check programs) is never a source.
 fn sources(dir: &Path) -> Vec<(String, PathBuf)> {
     println!("cargo:rerun-if-changed={}", dir.display());
     let mut found: Vec<PathBuf> = std::fs::read_dir(dir)
         .map(|d| d.flatten().map(|e| e.path()).collect())
         .unwrap_or_default();
     found.retain(|p| p.extension().is_some_and(|e| e == "xtl" || e == "xtlm"));
+    found.retain(|p| {
+        !p.file_name()
+            .is_some_and(|n| n.to_string_lossy().starts_with('.'))
+    });
     found.sort();
     found.iter().map(|p| named(p)).collect()
 }
