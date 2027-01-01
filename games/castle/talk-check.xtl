@@ -10,10 +10,12 @@
 ## (Strategy.xtl): flattery lowering his toll to its floor, insults
 ## using up his patience until he is angry, an apology that calms him,
 ## a wrong answer to the riddle that makes him willing to haggle, the
-## toll shown in his words; a full purse that raises his toll and gets
-## a hard riddle; his riddles dealt by the seed and the gold carried;
-## his toll in tiers (paid, two under taken with a remark, a few coins
-## refused); a sneak past him that slips by, and one caught and fined;
+## toll shown in his words; fifty asked of all, haggled to forty at
+## most; a full purse that gets a hard riddle; his riddles dealt by the
+## seed and the gold carried; his toll in tiers (paid, two under taken
+## with a remark, all you carry when less and two coins off it at most,
+## a few coins refused); a sneak past him that slips by, and one caught
+## and fined;
 ## a talk lost had again and won; and talk files that are wrong, each a
 ## message naming the file and the field.
 "md:" u_se< "Mode"
@@ -25,8 +27,8 @@
 file := "troll.toml"
 u:l_ast := { (_, s) -> s }
 ## The game's seed: 97 deals his first riddle to the world below with
-## no gold, and the fourth to eight gold (his riddles, and his luck,
-## are dealt by the seed and the gold carried).
+## no gold, and the fourth to forty-nine gold (his riddles, and his
+## luck, are dealt by the seed and the gold carried).
 seed := 97
 ## The talk after a script of events, in a world.
 u:t_alk := { (lines, world) -> u:l_ast 'tk:l_egal 'tk:s_tatus 'tk:s_tep md:r_esult (lines, tk:n_ew (file, world, seed)) }
@@ -41,8 +43,9 @@ u:e_nd := { (lines, world) ->
   _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
   t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
 }
-rich := md:nothing md:s_et ("resource.gold", 20)
-eight := md:nothing md:s_et ("resource.gold", 8)
+rich := md:nothing md:s_et ("resource.gold", 50)
+eight := md:nothing md:s_et ("resource.gold", 49)
+spare := md:nothing md:s_et ("resource.gold", 47)
 poor := md:nothing
 none := 0 t_ake e_nclose "x"
 
@@ -52,13 +55,13 @@ t_ally tk:p_roblem file
 tk:l_egal tk:n_ew (file, rich, 1)
 _ := u:m_ind (none, poor)
 
-# Grubb's greeting: with ten gold or more the toll is an answer...
+# Grubb's greeting: with fifty gold or more the toll is an answer...
 _ := u:s_ays (none, rich)
 # ...and without it, it is not.
 _ := u:s_ays (none, poor)
 
 # The gold you carry, in the talk's picture (and in its words), so his
-# toll can be weighed: none, twenty and 150; and, once paid, what is
+# toll can be weighed: none, fifty and 150; and, once paid, what is
 # left.
 u:p_urse := { (lines, world) ->
   (_, models, _, _, _) := tk:v_iew u:t_alk (lines, world)
@@ -80,27 +83,29 @@ _ := u:s_ays (1 r_eshape e_nclose "key 1", poor)
 _ := u:e_nd ("key 1" "key 2" "key enter", poor)
 
 # A wrong answer makes him willing to haggle: the haggle is an answer
-# after it, and at the riddle again (not before). (With eight gold the
-# riddle is the second answer: the first is an offer, below.)
+# after it, and at the riddle again (not before). (With forty-nine gold
+# the riddle is the second answer: the first is an offer, below.)
 _ := u:s_ays ("key 2" "key 1", eight)
 _ := u:s_ays ("key 2" "key 1" "key 1", eight)
 _ := u:m_ind ("key 2" "key 1", eight)
-# Through, by haggling: the toll down by two, paid with the eight gold
-# there is.
+# Through, by haggling: the toll down by two, paid from the forty-nine
+# gold there is.
 _ := u:s_ays ("key 2" "key 1" "key 2", eight)
 _ := u:e_nd ("key 2" "key 1" "key 2" "key 1" "key space", eight)
 
 # Flattery lowers the toll, a gold a time, and his words say it:
 # praising his bridge, then calling it damp (an insult he lets go),
-# the greeting asks nine, and paying pays nine.
+# the greeting asks forty-nine, and paying pays forty-nine.
 _ := u:s_ays ("key 3" "key 3", rich)
 _ := u:e_nd ("key 3" "key 3" "key 1" "key space", rich)
-# Down to its floor, and no lower: haggled to eight, flattered to seven,
-# to six (his floor, which he says), and again, still six.
-_ := u:s_ays ("key 1" "key 1" "key 2" "key 2", poor)
-_ := u:s_ays ("key 1" "key 1" "key 2" "key 2" "key 2", poor)
-_ := u:s_ays ("key 1" "key 1" "key 2" "key 2" "key 2" "key 2", poor)
-_ := u:m_ind ("key 1" "key 1" "key 2" "key 2" "key 2" "key 2", poor)
+# Down to its floor, and no lower: haggled to forty-eight, flattered a
+# gold a time to forty-one, to forty (his floor, which he says), and
+# again, still forty.
+floor := "key 1" "key 1" "key 2" "key 2" "key 2" "key 2" "key 2" "key 2" "key 2"
+_ := u:s_ays (floor, poor)
+_ := u:s_ays (floor c_at e_nclose "key 2", poor)
+_ := u:s_ays (floor c_at "key 2" "key 2", poor)
+_ := u:m_ind (floor c_at "key 2" "key 2", poor)
 
 # Through, by flattery: not knowing his name, the poem of it is not an
 # answer...
@@ -112,8 +117,8 @@ _ := u:s_ays ("key 2" "key 1" "key 2", poor)
 # there, leading nowhere), and the poem is still an answer.
 _ := u:s_ays ("key 2" "key 1" "key 1", poor)
 _ := u:e_nd ("key 2" "key 1" "key 1" "key 1" "key 1" "key space", poor)
-# Asked about the toll, he says it as it stands (nine: praising his
-# bridge lowered it).
+# Asked about the toll, he says it as it stands (forty-nine: praising
+# his bridge lowered it).
 _ := u:s_ays ("key 2" "key 1" "key 3", poor)
 
 # Insults use up his patience: the first (chosen by the arrows and
@@ -137,39 +142,40 @@ _ := u:e_nd ("key 1" "key 3" "key 3" "key space", poor)
 # Walking away when he is angry: left.
 _ := u:e_nd ("key 3" "key 3" "key 4" "key space", poor)
 
-# A full purse: carrying sixty gold or more, his toll is a quarter of
-# it (here 150, so thirty-seven), up to fifty however full.
-wealthy := md:nothing md:s_et ("resource.gold", 150)
+# A full purse: carrying sixty gold or more (here sixty-five), his toll
+# is fifty as ever, however full (400)...
+wealthy := md:nothing md:s_et ("resource.gold", 65)
 _ := u:m_ind (none, wealthy)
 _ := u:s_ays (none, wealthy)
 _ := u:m_ind (none, md:nothing md:s_et ("resource.gold", 400))
-# Under sixty, ten as ever (fifty-nine: a quarter is fourteen, but the
-# purse is not full).
+# ...and under sixty the purse is not full (fifty-nine).
 _ := u:m_ind (none, md:nothing md:s_et ("resource.gold", 59))
-# ...and asked for his riddle, a full purse gets a hard one (here the
-# third), said with his reply for the rich; answered right, through.
+# Asked for his riddle, a full purse gets a hard one (here the third),
+# said with his reply for the rich; answered right, through.
 _ := u:s_ays (1 r_eshape e_nclose "key 2", wealthy)
 _ := u:e_nd ("key 2" "key 3" "key space", wealthy)
 # A wrong answer to a hard riddle: another go asks the same one.
 _ := u:s_ays ("key 2" "key 1" "key 1", wealthy)
-# Sixty gold deals the same hard riddle (the third), sixty-two another
-# (the first), sixty-one another (the second).
+# Sixty-six gold deals another hard riddle (the first), sixty another
+# (the second), sixty-one another (the fourth).
+_ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 66))
 _ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 60))
-_ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 62))
 _ := u:s_ays (1 r_eshape e_nclose "key 2", md:nothing md:s_et ("resource.gold", 61))
 
-# His four riddles, dealt by the gold carried: three gold the second,
-# four the third, one the fourth; each answered right is through. (With
-# a few coins the riddle is the second answer: the first offers them.)
+# His four riddles, dealt by the gold carried: forty-six gold the
+# second, four the third, three the fourth; each answered right is
+# through. (With any gold the riddle is the second answer: the first
+# offers it.)
 one := md:nothing md:s_et ("resource.gold", 1)
 three := md:nothing md:s_et ("resource.gold", 3)
 four := md:nothing md:s_et ("resource.gold", 4)
-_ := u:s_ays (1 r_eshape e_nclose "key 2", three)
-_ := u:e_nd ("key 2" "key 2" "key space", three)
+most := md:nothing md:s_et ("resource.gold", 46)
+_ := u:s_ays (1 r_eshape e_nclose "key 2", most)
+_ := u:e_nd ("key 2" "key 2" "key space", most)
 _ := u:s_ays (1 r_eshape e_nclose "key 2", four)
 _ := u:e_nd ("key 2" "key 1" "key space", four)
-_ := u:s_ays (1 r_eshape e_nclose "key 2", one)
-_ := u:e_nd ("key 2" "key 3" "key space", one)
+_ := u:s_ays (1 r_eshape e_nclose "key 2", three)
+_ := u:e_nd ("key 2" "key 3" "key space", three)
 # A wrong answer to one is wrong, and he is willing to haggle.
 _ := u:s_ays ("key 2" "key 2", four)
 _ := u:m_ind ("key 2" "key 2", four)
@@ -177,12 +183,13 @@ _ := u:m_ind ("key 2" "key 2", four)
 # His toll in tiers: carrying his toll or more, paying it is the first
 # answer (above); carrying a little less, two under his toll, an offer
 # of that takes its place, and he lets you by with a remark...
-nine := md:nothing md:s_et ("resource.gold", 9)
+nine := md:nothing md:s_et ("resource.gold", 48)
 _ := u:s_ays (none, nine)
 _ := u:e_nd ("key 1" "key space", nine)
-# ...flattered down to nine, two under is seven, paid from eight...
-_ := u:s_ays ("key 3" "key 3", eight)
-_ := u:e_nd ("key 3" "key 3" "key 1" "key space", eight)
+# ...flattered down to forty-nine, two under is forty-seven, paid from
+# forty-seven...
+_ := u:s_ays ("key 3" "key 3", spare)
+_ := u:e_nd ("key 3" "key 3" "key 1" "key space", spare)
 # ...and far under, a few coins, he will not: back to his greeting.
 # With none, there is no offer at all (his greeting above).
 _ := u:s_ays (none, three)
@@ -192,15 +199,16 @@ _ := u:e_nd (1 r_eshape e_nclose "key 1", three)
 # A sneak past him while he admires his bridge (praise it, then tiptoe
 # by): by his luck, dealt one to three by the seed and the gold carried
 # as his riddle is, at three you slip by, the way open and no gold
-# paid (five gold deals three)...
-five := md:nothing md:s_et ("resource.gold", 5)
+# paid (forty-five gold deals three)...
+five := md:nothing md:s_et ("resource.gold", 45)
 _ := u:m_ind (none, five)
 _ := u:s_ays ("key 3" "key 4", five)
 _ := u:e_nd ("key 3" "key 4" "key space", five)
-# ...else he catches you: a fine of three on the toll (here nine, after
-# the praise, so twelve) and back to his greeting, never thrown in (no
-# gold deals one). Caught once, the same luck catches you again (the
-# toll fourteen); you may still answer his riddle, and win.
+# ...else he catches you: a fine of three on the toll, past fifty (here
+# forty-nine, after the praise, so fifty-two) and back to his greeting,
+# never thrown in (no gold deals one). Caught once, the same luck
+# catches you again (the toll fifty-four); you may still answer his
+# riddle, and win.
 _ := u:m_ind (none, poor)
 _ := u:s_ays ("key 2" "key 4", poor)
 _ := u:m_ind ("key 2" "key 4", poor)
@@ -239,3 +247,50 @@ tk:p_roblem "fixtures/bad-talk-deal.toml"
 # less a number, and a slot of answers naming one there is not.
 tk:p_roblem "fixtures/bad-talk-amount.toml"
 tk:p_roblem "fixtures/bad-talk-slot.toml"
+
+# D113: Grubb asks fifty, whatever you carry, as his greeting's voice
+# says. With fifty or more, fifty is an answer; haggled and flattered
+# he comes down to forty, no lower.
+flush := md:nothing md:s_et ("resource.gold", 150)
+_ := u:s_ays (none, flush)
+_ := u:s_ays (1 r_eshape e_nclose "key 2", flush)
+_ := u:s_ays ("key 2" "key 2" "key 2" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3", flush)
+_ := u:m_ind ("key 2" "key 2" "key 2" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3" "key 3", flush)
+# Carrying less (forty-five), you say so: all you carry is an answer.
+short := md:nothing md:s_et ("resource.gold", 45)
+_ := u:s_ays (none, short)
+# ...he comes down to all of it, and paying pays forty-five.
+_ := u:s_ays (1 r_eshape e_nclose "key 1", short)
+_ := u:e_nd ("key 1" "key 1" "key space", short)
+# Haggled, a coin off, then another; then not one more, and he says
+# to earn some and come back.
+_ := u:s_ays ("key 1" "key 2", short)
+_ := u:s_ays ("key 1" "key 2" "key 2", short)
+_ := u:s_ays ("key 1" "key 2" "key 2" "key 2", short)
+_ := u:e_nd ("key 1" "key 2" "key 2" "key 2" "key 1" "key space", short)
+# Forty-eight: two under his toll he takes, with a remark, as ever.
+_ := u:s_ays (none, md:nothing md:s_et ("resource.gold", 48))
+# Only a few coins (three): he sends you off to earn some; the riddle
+# is still there.
+few := md:nothing md:s_et ("resource.gold", 3)
+_ := u:s_ays (none, few)
+_ := u:s_ays (1 r_eshape e_nclose "key 1", few)
+
+# D113: his greeting moves and is heard while it is up with nothing
+# said yet: the moving picture, and the picture's voice line; once you
+# have answered (here the riddle), the painting, and no voice; back at
+# his greeting after a few coins refused, still the painting (it was
+# said once).
+u:l_ooks := { (lines, world) ->
+  (_, models, _, _, _) := tk:v_iew u:t_alk (lines, world)
+  svg := d_isclose f_irst models
+  image := d_isclose f_irst "\"" st:s_plit d_isclose 2 s_elect "class=\"portrait\" href=\"" st:s_plit svg
+  voices := 1 d_rop "<metadata id=\"voice\">" st:s_plit svg
+  heard := d_isclose f_irst "</metadata>" st:s_plit d_isclose f_irst voices c_at e_nclose "</metadata>"
+  p_rint! "looks: " c_at image c_at "; voice: " c_at ((0 = t_ally heard) r_eplicate "none") c_at heard
+}
+_ := u:l_ooks (none, poor)
+_ := u:l_ooks (1 r_eshape e_nclose "key 1", poor)
+_ := u:l_ooks (1 r_eshape e_nclose "key 1", few)
+# A greeting of one file, not two, is wrong.
+tk:p_roblem "fixtures/bad-talk-greeting.toml"

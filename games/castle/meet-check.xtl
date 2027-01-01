@@ -45,7 +45,7 @@ u:e_nd := { (lines, world) ->
   _ := t:l_ines '{ l -> e_nclose "  changes " c_at d_isclose l } e_ach md:l_ines changes
   t_ally t:l_ines '{ l -> e_nclose "  brings " c_at d_isclose l } e_ach md:l_ines rewards
 }
-rich := md:nothing md:s_et ("resource.gold", 20)
+rich := md:nothing md:s_et ("resource.gold", 50)
 ## Ticks of a tenth of a second, n of them.
 u:t_icks := { n -> n r_eshape e_nclose "tick 0.1" }
 
@@ -59,7 +59,7 @@ _ := u:s_een (u:t_icks 30, rich)
 # his greeting is still what is seen).
 _ := u:s_een (u:t_icks 75, rich)
 _ := u:s_een (u:t_icks 120, rich)
-# His toll paid (the first answer, to one with twenty gold): the talk's
+# His toll paid (the first answer, to one with fifty gold): the talk's
 # end is shown; a key goes on, and the walk goes on to the gate.
 _ := u:s_een ((u:t_icks 75) c_at 1 r_eshape e_nclose "key 1", rich)
 paid := (u:t_icks 75) c_at "key 1" "key space"

@@ -1,0 +1,52 @@
+# A talk that is wrong (talk-check.xtl): a greeting of one file (a
+# moving picture, and no voice).
+mode = ["talk"]
+title = ["A bad talk"]
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+way = ["fact.bad-way"]
+reward = ["xp 1"]
+ends = ["Through.", "Barred.", "Left."]
+portrait = ["art/bridge-troll.webp"]
+greeting = ["art/bridge-troll-greet.webp"]
+nodes = ["greet"]
+node-fields = ["says", "answers"]
+answers = ["greet-pay", "greet-leave"]
+answer-fields = ["says", "reply", "next", "gold", "needs", "learn", "way", "tags", "when"]
+measures = ["toll"]
+measure-fields = ["start", "least", "most", "deal", "purse"]
+tags = ["pay", "leave"]
+tag-fields = ["moves"]
+rules = []
+rule-fields = ["tag", "when", "next", "reply"]
+
+[measure.toll]
+start = "5"
+least = "1"
+most = "5"
+deal = "0"
+purse = "0"
+
+[tag.pay]
+moves = ""
+
+[tag.leave]
+moves = ""
+
+[node.greet]
+says = "Hello. {Toll} gold."
+answers = "greet-pay greet-leave"
+
+[answer.greet-pay]
+says = "Here is {toll} gold."
+reply = "Thank you."
+next = "won"
+gold = "toll"
+way = "open"
+tags = "pay"
+
+[answer.greet-leave]
+says = "Goodbye."
+reply = "Goodbye."
+next = "left"
+tags = "leave"

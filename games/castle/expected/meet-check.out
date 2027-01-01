@@ -5,15 +5,15 @@ status: playing
 Row 16, column 8; 37 steps to walk, 7 walked.
 talking to: grubb
 status: playing
-The bridge troll. You carry 20 gold.
+The bridge troll. You carry 50 gold.
   ...   4. Out of my way, you overgrown turnip.
 talking to: grubb
 status: playing
-The bridge troll. You carry 20 gold.
+The bridge troll. You carry 50 gold.
   ...   4. Out of my way, you overgrown turnip.
 talking to: grubb
 status: playing
-The bridge troll. You carry 10 gold.
+The bridge troll. You carry no gold.
   ... Grubb waves you over his bridge. The way is open. Any key: go on.
 talking to: nobody
 status: playing
@@ -22,7 +22,7 @@ talking to: nobody
 status: won
 Row 4, column 11; 37 steps to walk, 37 walked. At the gate.
 outcome: won
-  changes resource.gold 10
+  changes resource.gold 0
   changes fact.troll-way 1
   changes resource.xp 5
   changes zone.battlefield.gate-open 1

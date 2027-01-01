@@ -100,7 +100,7 @@ h:a_t := { (_, cells, _, _) rc -> f_irst (w_here ((f_irst rc) = f_irst_2 cells) 
 ## The world now: the one the walk began in, with the talks' changes.
 h:n_ow := { (_, _, _, _, world, changes) -> world md:m_erge changes }
 
-# :: (Any a, Num b, Num c) => ((Char, (Box Char, Int), Int) -> a) -> (Char, (Box Char, Int), Int) -> (a, (Box Char, Int, Box Char, Box Char), (((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), c, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Num b, Num c) => ((Char, (Box Char, Int), Int) -> a) -> (Char, (Box Char, Int), Int) -> (a, (Box Char, Int, Box Char, Box Char), (((Char, Int, Int), Float, Box Char, Float, Char, b), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Box Char, Box Char), (Box Char, Int), (Box Char, Int), c, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
 ## A walk with its cast, from the scenario's file, in a world, with a
 ## seed: n_ew the walk's n_ew.
 l:n_ew := { n_ew (file, world, seed) ->
@@ -108,7 +108,7 @@ l:n_ew := { n_ew (file, world, seed) ->
   (_, _, talks, _) := cast
   (n_ew (file, world, seed), cast, tk:n_ew (d_isclose f_irst talks, world, seed), 0 c_at seed c_at 0, world, md:nothing)
 }
-# :: (Any a, Eq b, Any c, Any d, Num e) => (a -> (Char, Float, Char) -> a) -> (a -> b) -> (a, (c, b, Box Char, d), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int)) -> (Char, Float, Char) -> (a, (c, b, Box Char, d), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
+# :: (Any a, Eq b, Any c, Any d, Num e) => (a -> (Char, Float, Char) -> a) -> (a -> b) -> (a, (c, b, Box Char, d), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Box Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int)) -> (Char, Float, Char) -> (a, (c, b, Box Char, d), (((Char, Int, Int), Float, Box Char, Float, Char, e), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Box Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), Int, (Box Char, Int), (Box Char, Int))
 ## The state after an event (s_tep the walk's s_tep, p_lace where its
 ## walker stands): while a talk is open, the talk takes it, and when it
 ## ends what it changed is kept and the walk goes on; else the walk
@@ -159,7 +159,7 @@ l:t_alking := { (_, (ids, _, _, _), _, n, _, _) ->
   0 = f_irst n ? ""
   d_isclose (f_irst n) s_elect ids
 }
-# :: (Any a, Any b, Num d, Any e, Eq f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Num p, Any q, Any r) => (a -> (b, Box Char, Box Char, Float, Char)) -> (a, (c, d, e, Box Char), (b, (Box f, Box Char, Box Char, Box Char, g, h, Char, Box Char, (Box Char, i, j, k, l, m, n), o, Int, Char, Box f), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), p, q, r) -> (b, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num d, Any e, Eq f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Num p, Any q, Any r) => (a -> (b, Box Char, Box Char, Float, Char)) -> (a, (c, d, e, Box Char), (b, (Box f, Box Char, Box Char, Box Char, g, h, Char, Box Char, (Box Char, i, j, k, l, m, n), o, Int, Box Char, Box f), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), p, q, r) -> (b, Box Char, Box Char, Float, Char)
 ## What to show: the talk while one is open; else the walk's view with
 ## every character standing on its cell, a piece of its model.
 l:v_iew := { v_iew s ->

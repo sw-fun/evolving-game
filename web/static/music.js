@@ -23,12 +23,21 @@
 // start only after a key or a click: the first one starts it. A phrase
 // that cannot be fetched or decoded (a browser without Opus) is
 // silence, and nothing is said.
+//
+// A character's voice (a talk's greeting, D113): a picture's metadata
+// id="voice" says voice('art/NAME.ogg') while the words it speaks are
+// up. When it first appears it is heard once, at the sound strip's
+// level, and the moving picture shown with it (the portrait) is shown
+// afresh from its start (a new in-memory copy: an animated image shown
+// again at the same address would not start over), so the two begin
+// together. A workaround: the board player has no voice call
+// (docs/xetal-extensions-asks.md).
 
 const AHEAD = 2;    // seconds before a phrase ends that the next is scheduled
 const FADE = 0.75;  // the fade out at a bridge
 const FADE_IN = 0.3;
 
-export function music() {
+export function music(faced = () => {}) {
   let ctx = null, gain = null;
   let line = '';      // the last metadata seen
   let want = null;    // the plan it says
@@ -41,6 +50,10 @@ export function music() {
   const sounding = [];  // the phrases scheduled: { source, level, start, end, bar }
   const buffers = new Map();
   let heard = [];     // the phrases scheduled last: { name, step, start, seconds }
+  let voiced = '';    // the voice line last seen ('' none)
+  let spoken = null;  // the last voice heard, for tests: { name, at }
+  let face = null;    // the moving picture shown with it: { href, url }
+  const faces = new Map();  // a moving picture's address: its bytes, fetched once
 
   const parse = (text) => {
     const m = /music\('([^']*)', '([^']*)'\)/.exec(text);
@@ -136,6 +149,31 @@ export function music() {
   };
   setInterval(tick, 250);
 
+  // A voice first seen: its sound and its moving picture fetched (once
+  // each), then both started at once.
+  const speak = (name, href) => {
+    if (!buffers.has(name)) {
+      buffers.set(name, fetch(name)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
+        .then((b) => (ctx ? ctx.decodeAudioData(b) : null))
+        .catch(() => null));
+    }
+    if (href && !faces.has(href)) faces.set(href, fetch(href).then((r) => (r.ok ? r.blob() : null)).catch(() => null));
+    Promise.all([buffers.get(name), href ? faces.get(href) : null]).then(([sound, blob]) => {
+      if (voiced !== name) return; // gone before it was here
+      if (face) URL.revokeObjectURL(face.url);
+      face = blob ? { href, url: URL.createObjectURL(blob) } : null;
+      if (sound && ctx) {
+        const source = ctx.createBufferSource();
+        source.buffer = sound;
+        source.connect(gain);
+        source.start(ctx.currentTime + 0.02);
+      }
+      spoken = { name, at: ctx ? ctx.currentTime : 0, sounded: !!(sound && ctx) };
+      faced();
+    });
+  };
+
   // Sound starts with the first key or click.
   const wake = () => {
     if (!ctx) {
@@ -154,6 +192,12 @@ export function music() {
   return {
     // The picture shown: its music lines, if they have changed.
     show(svg) {
+      const v = (/<metadata id="voice">voice\('([^']*)'\)<\/metadata>/.exec(svg) || ['', ''])[1];
+      if (v !== voiced) {
+        voiced = v;
+        if (v) speak(v, (/class="portrait" href="([^"]*)"/.exec(svg) || ['', ''])[1]);
+        else if (face) { URL.revokeObjectURL(face.url); face = null; }
+      }
       const text = (svg.match(/<metadata id="music">([\s\S]*?)<\/metadata>/) || ['', ''])[1];
       if (text === line) return;
       line = text;
@@ -162,6 +206,11 @@ export function music() {
       volume = +((/volume\(([\d.]+)\)/.exec(text) || ['', '0'])[1]);
       if (gain) gain.gain.setTargetAtTime(volume, ctx.currentTime, 0.1);
     },
+    // The moving picture to show afresh in the picture, while its voice
+    // line is up: { href, url }, or null.
+    face: () => (voiced ? face : null),
+    // For tests: the last voice heard.
+    spoken: () => spoken,
     // For tests and the debug panel: the line, what is playing (the set,
     // the phrase sounding), and the last bridge played.
     state: () => {

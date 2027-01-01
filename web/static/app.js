@@ -59,7 +59,7 @@ let wasm = null, player = null, timer = 0, cost = 0, frames = '', eyed = false;
 let wasmMemory = null;
 let program = { walk: 'play.xtl', foot: 'explore.xtl', defense: 'defense/play.xtl' }[q.get('game')] || 'castle/play.xtl';
 const held = new Set(), look = [0, 0];
-const tunes = music();
+const tunes = music(() => faced());
 // the browser's store for the one text the game keeps
 const KEPT = 'evolving-game/castle.save';
 const store = q.has('fresh') || q.has('debug') ? null : (() => { try { return window.localStorage; } catch { return null; } })();
@@ -85,6 +85,12 @@ document.body.classList.toggle('solid', solid);
 const sceneOf = (svg) => (svg.match(/<metadata id="scene">([\s\S]*?)<\/metadata>/) || ['', ''])[1];
 
 let shown = '';
+// A voice's moving picture, shown afresh from its start (music.js): in
+// the picture drawn, and as soon as its copy is here.
+function faced() {
+  const face = tunes.face();
+  if (face) for (const im of flat.querySelectorAll('image.portrait')) if (im.getAttribute('href') === face.href) im.setAttribute('href', face.url);
+}
 // Show what the program last drew, and what it has printed.
 function draw() {
   const svg = wasm.picture();
@@ -92,6 +98,7 @@ function draw() {
   // the click (the press and the release land on different elements)
   if (svg !== shown) { flat.innerHTML = svg; shown = svg; if (!WATCH.fault) banner.hidden = true; }
   tunes.show(svg);
+  faced();
   const calls = sceneOf(svg);
   // a scene seen through an eye is one the pointer can look round in
   eyed = /^eye\(/m.test(calls);
@@ -504,7 +511,7 @@ const ready = () => {
   el('build').textContent = `Build: ${wasm.build()}`;
   el('about-build').textContent = wasm.build();
   el('pins').textContent = wasm.pins().split('\n').join(', ');
-  window.game = { feed, start, said: () => said.slice(-20), program: () => program, picture: () => wasm.picture(), printed: () => wasm.printed(), player: () => player, skins: () => laid, music: () => tunes.state(), debug: () => (debugOn ? debugBox.textContent : ''), recover, report, stuck: () => (banner.hidden ? '' : banner.textContent) };
+  window.game = { feed, start, said: () => said.slice(-20), program: () => program, picture: () => wasm.picture(), printed: () => wasm.printed(), player: () => player, skins: () => laid, music: () => tunes.state(), spoken: () => tunes.spoken(), debug: () => (debugOn ? debugBox.textContent : ''), recover, report, stuck: () => (banner.hidden ? '' : banner.textContent) };
   start();
   if (q.has('sources')) sources();
   if (q.has('help')) help();

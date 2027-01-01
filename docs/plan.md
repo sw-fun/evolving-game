@@ -3089,6 +3089,32 @@ keep them.
   and memory instruments, are asked of X_eTaL
   (`docs/xetal-asks.md`); the workaround goes when the fix lands.
 
+- D113. The bridge troll asks fifty, in his own voice (the user,
+  2026-12-31: a picture and a short video of Grubb speaking his
+  greeting). His toll starts at fifty for everyone, as he says it
+  (D28's quarter of the purse is gone; a full purse still gets the hard
+  riddles). Carrying fifty or more, haggling (-2) and flattery (-1)
+  bring it to forty at the least; a fine for sneaking raises it past
+  fifty, to sixty at most. Carrying less, two under his toll is still
+  an offer he takes (D43); else, with five gold or more, you say you
+  only have so much (a measure, means: the gold you carry, up to fifty)
+  and he comes down to all of it, then a coin off, then another, and
+  not one more; with a few coins he sends you to earn some (the
+  treasury is open by then) and the riddle, praise and sneak stay. The
+  numbers in his words go to ninety-nine ("forty-three"). A talk's file
+  may name a greeting with its portrait: a moving picture played once
+  (an 8 fps animated WebP at the portrait's size, 0.8 MB) and a voice
+  (Ogg Opus, 16 KB), shown and heard only while the first node's words
+  are up with nothing said yet (the picture's metadata id="voice");
+  every later line has the painting. Only the greeting moves and
+  speaks; more video waits for the desktop version (the user). The page
+  speaks it once and shows the moving picture from a fresh copy in
+  memory, so both start together (music.js, a workaround: an ask of
+  X_eTaL-extensions). Made by scripts/troll-greet.sh from the user's
+  own video (not tracked). Proven by games/castle/talk-check.xtl (every
+  tier, the floor, the plea and its two coins, the looks and the voice)
+  and the browser test.
+
 ## Layout (as built)
 
 ```

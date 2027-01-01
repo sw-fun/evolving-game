@@ -219,10 +219,11 @@ the next. This is the game the others are parts of.
   [`world/hill-fort.toml`](../../world/hill-fort.toml)).
 - **The bridge troll.** A talk ([`lib/Talk.xtl`](../../lib/Talk.xtl), `talk`,
   [`troll.toml`](troll.toml)) with Grubb, who keeps the long bridge
-  and wants ten gold, or the answer to his riddle, before you cross.
-  He sizes up your purse: carrying more than forty gold, his toll is a
-  quarter of it (up to fifty), and carrying sixty or more, he asks one
-  of his hard riddles. He has eight riddles, four of them hard, and
+  and wants fifty gold, or the answer to his riddle, before you cross.
+  His greeting moves and is spoken in his own voice (heard once, at the
+  sound strip's level); his later lines have his painting. Carrying
+  sixty gold or more, he asks one of his hard riddles. He has eight
+  riddles, four of them hard, and
   which one he asks is dealt by the game's seed and the gold you
   carry, so coming back with other gold may bring another.
   The talk shows the gold you carry at its top right, so his toll can
@@ -233,8 +234,10 @@ the next. This is the game the others are parts of.
   The ways past him: pay his toll, answer his riddle, haggle (once a
   wrong answer to the riddle has made him willing), or ask his name and
   make a poem of it. Carrying a little less than his toll, you may offer
-  two under it, and he takes it with a remark; a few coins, far under,
-  he will not take. Or praise his bridge and sneak past while he admires
+  two under it, and he takes it with a remark. Carrying less (five gold
+  or more), say so: he comes down to all you carry, and you may haggle
+  a coin off, then another, and no more. A few coins, far under, he will
+  not take: earn some more (the treasury) and come back. Or praise his bridge and sneak past while he admires
   it: a chance, dealt by the game's seed and the gold you carry, that
   he never looks up; else he catches you, adds three to the toll as a
   fine and sends you back to his greeting (caught once, he watches you:
@@ -248,9 +251,9 @@ the next. This is the game the others are parts of.
   the character's strategy chooses the reaction among the written
   ones. Grubb's strategy ([`lib/Strategy.xtl`](../../lib/Strategy.xtl), its
   measures, tags and rules in `troll.toml`) is greed and pride: flattery
-  lowers his toll a gold a time, and haggling by two, never below six
-  (his lines say the toll as it stands: "Ten gold" becomes "Eight
-  gold"); each insult uses up his patience, and out of it he is angry
+  lowers his toll a gold a time, and haggling by two, never below forty
+  (his lines say the toll as it stands: "Fifty gold" becomes
+  "Forty-eight gold"); each insult uses up his patience, and out of it he is angry
   until you apologize or go; a wrong answer to the riddle makes him
   willing to haggle. Some answers depend on the world: paying is one
   only with the gold for it, and some are only there once you have
@@ -271,7 +274,9 @@ the next. This is the game the others are parts of.
   not, is a message naming the file and the field. His portrait is the
   user's own painting, `docs/images/bridge-troll.webp` (served as
   `art/bridge-troll.webp`), tinted red when he is angry or you have
-  lost. [`talk-check.xtl`](talk-check.xtl) walks every ending and his
+  lost; his greeting (`greeting` in `troll.toml`) is
+  `docs/images/bridge-troll-greet.webp` and `.ogg`, made from the
+  user's own video by `scripts/troll-greet.sh`. [`talk-check.xtl`](talk-check.xtl) walks every ending and his
   strategy; [`images/look/troll.png`](../../images/look/troll.png)
   shows the talk.
 

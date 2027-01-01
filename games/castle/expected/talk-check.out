@@ -4,33 +4,33 @@
 │ │key KEY│ │click X Y│ │
 │ └───────┘ └─────────┘ │
 └∊──────────────────────┘
-measures: patience 2, toll 10, haggle 0, riddle 1, purse 0, luck 1
-The bridge troll. You carry 20 gold.
+measures: patience 2, toll 50, haggle 0, riddle 1, purse 0, luck 1, means 0
+The bridge troll. You carry 50 gold.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
-> 1. Ten gold it is. Here.
+> 1. Fifty gold it is. Here.
   2. I will take the riddle.
   3. Before that: what a magnificent bridge!
   4. Out of my way, you overgrown turnip.
 The bridge troll. You carry no gold.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
   3. Out of my way, you overgrown turnip.
 purse: You carry no gold.
-purse: You carry 20 gold.
+purse: You carry 50 gold.
 purse: You carry 150 gold.
-purse: You carry 10 gold.
-The bridge troll. You carry 10 gold.
-You: Ten gold it is. Here.
+purse: You carry no gold.
+The bridge troll. You carry no gold.
+You: Fifty gold it is. Here.
 Grubb bites every coin. Twice.
 Fine. Cross, and wipe your boots on the way.
 Grubb waves you over his bridge. The way is open. Any key: go on.
 outcome: won
-  changes resource.gold 10
+  changes resource.gold 0
   changes fact.troll-way 1
   brings resource.xp 5
 The bridge troll. You carry no gold.
@@ -45,7 +45,7 @@ outcome: won
   changes fact.troll-riddle 1
   changes fact.troll-way 1
   brings resource.xp 5
-The bridge troll. You carry 8 gold.
+The bridge troll. You carry 49 gold.
 You: A cat.
 Cats hate a drink. But no. Wrong!
 Grubb gives another go, because Grubb is generous.
@@ -53,7 +53,7 @@ Or Grubb takes the toll. Grubb is flexible.
 > 1. Ask the riddle again.
   2. Is there a cheaper toll for a poor traveler?
   3. I will just run past you.
-The bridge troll. You carry 8 gold.
+The bridge troll. You carry 49 gold.
 You: Ask the riddle again.
 Listen closer this time.
 Feed me and I grow. Give me a drink and I die.
@@ -62,61 +62,60 @@ What am I?
   2. A plant.
   3. A fire.
   4. Forget the riddle. Will you take less gold?
-measures: patience 2, toll 10, haggle 1, riddle 4, purse 0, luck 1
-The bridge troll. You carry 8 gold.
+measures: patience 2, toll 50, haggle 1, riddle 4, purse 0, luck 3, means 49
+The bridge troll. You carry 49 gold.
 You: Is there a cheaper toll for a poor traveler?
 Cheaper? Grubb's mother says Grubb is too soft.
-For you, a special price: eight gold.
+For you, a special price: forty-eight gold.
 Do not tell the goats. The goats pay full.
-> 1. Eight it is.
-  2. I do not have eight gold.
+> 1. Forty-eight it is.
+  2. I do not have forty-eight gold.
   3. Surely a troll so handsome can do better than that?
-  4. Eight gold for a damp plank? Thief!
+  4. Forty-eight gold for a damp plank? Thief!
 outcome: won
-  changes resource.gold 0
+  changes resource.gold 1
   changes fact.troll-way 1
   brings resource.xp 5
-The bridge troll. You carry 20 gold.
+The bridge troll. You carry 50 gold.
 You: It is a little damp, though.
 DAMP? It is a RIVER bridge!
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Nine gold, or the answer to Grubb's riddle.
+Forty-nine gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
-> 1. Nine gold it is. Here.
+> 1. Forty-nine gold it is. Here.
   2. I will take the riddle.
   3. Before that: what a magnificent bridge!
   4. Out of my way, you overgrown turnip.
 outcome: won
-  changes resource.gold 11
+  changes resource.gold 1
   changes fact.troll-way 1
   brings resource.xp 5
 The bridge troll. You carry no gold.
 You: Surely a troll so handsome can do better than that?
-Grubb is handsome. Fine: seven.
-For you, a special price: seven gold.
+Grubb is handsome. Fine: forty-two.
+For you, a special price: forty-two gold.
 Do not tell the goats. The goats pay full.
-> 1. I do not have seven gold.
+> 1. I do not have forty-two gold.
   2. Surely a troll so handsome can do better than that?
-  3. Seven gold for a damp plank? Thief!
+  3. Forty-two gold for a damp plank? Thief!
 The bridge troll. You carry no gold.
 You: Surely a troll so handsome can do better than that?
-Grubb is flattered. But six gold is
-as low as Grubb goes, however handsome.
-For you, a special price: six gold.
+Grubb is handsome. Fine: forty-one.
+For you, a special price: forty-one gold.
 Do not tell the goats. The goats pay full.
-> 1. I do not have six gold.
+> 1. I do not have forty-one gold.
   2. Surely a troll so handsome can do better than that?
-  3. Six gold for a damp plank? Thief!
+  3. Forty-one gold for a damp plank? Thief!
 The bridge troll. You carry no gold.
 You: Surely a troll so handsome can do better than that?
-Grubb is flattered. But six gold is
+Grubb is flattered. But forty gold is
 as low as Grubb goes, however handsome.
-For you, a special price: six gold.
+For you, a special price: forty gold.
 Do not tell the goats. The goats pay full.
-> 1. I do not have six gold.
+> 1. I do not have forty gold.
   2. Surely a troll so handsome can do better than that?
-  3. Six gold for a damp plank? Thief!
-measures: patience 2, toll 6, haggle 1, riddle 1, purse 0, luck 1
+  3. Forty gold for a damp plank? Thief!
+measures: patience 2, toll 40, haggle 1, riddle 1, purse 0, luck 1, means 0
 The bridge troll. You carry no gold.
 You: It deserves a poem. May I?
 A poem! For Grubb's bridge! Go on, go on.
@@ -144,9 +143,9 @@ outcome: won
   brings resource.xp 5
 The bridge troll. You carry no gold.
 You: So, about this toll.
-Ah. Yes. The toll. Nine gold.
+Ah. Yes. The toll. Forty-nine gold.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Nine gold, or the answer to Grubb's riddle.
+Forty-nine gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
@@ -155,12 +154,12 @@ The bridge troll. You carry no gold.
 You: Out of my way, you overgrown turnip.
 TURNIP? Grubb lets that go. Once.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
   3. Out of my way, you overgrown turnip.
-measures: patience 1, toll 10, haggle 0, riddle 1, purse 0, luck 1
+measures: patience 1, toll 50, haggle 0, riddle 1, purse 0, luck 1, means 0
 The bridge troll. You carry no gold.
 You: Out of my way, you overgrown turnip.
 TURNIP? Grubb lets that go. Once.
@@ -170,22 +169,22 @@ Say sorry, or say goodbye.
   2. Make me, mushroom.
   3. Run for the far bank!
   4. Never mind. I will find another way.
-measures: patience 0, toll 10, haggle 0, riddle 1, purse 0, luck 1
+measures: patience 0, toll 50, haggle 0, riddle 1, purse 0, luck 1, means 0
 The bridge troll. You carry no gold.
 You: Sorry. That was rude of me, and you are very handsome.
 ...Grubb will allow it.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
   3. Out of my way, you overgrown turnip.
-measures: patience 2, toll 10, haggle 0, riddle 1, purse 0, luck 1
+measures: patience 2, toll 50, haggle 0, riddle 1, purse 0, luck 1, means 0
 The bridge troll. You carry no gold.
 You: Out of my way, you overgrown turnip.
 TURNIP? Grubb lets that go. Once.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
@@ -197,18 +196,18 @@ outcome: lost
 outcome: lost
   changes fact.troll-way -1
 outcome: left
-measures: patience 2, toll 37, haggle 0, riddle 3, purse 1, luck 1
-The bridge troll. You carry 150 gold.
+measures: patience 2, toll 50, haggle 0, riddle 3, purse 1, luck 3, means 50
+The bridge troll. You carry 65 gold.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-37 gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
-> 1. 37 gold it is. Here.
+> 1. Fifty gold it is. Here.
   2. I will take the riddle.
   3. Before that: what a magnificent bridge!
   4. Out of my way, you overgrown turnip.
-measures: patience 2, toll 50, haggle 0, riddle 3, purse 1, luck 1
-measures: patience 2, toll 14, haggle 0, riddle 3, purse 0, luck 3
-The bridge troll. You carry 150 gold.
+measures: patience 2, toll 50, haggle 0, riddle 4, purse 1, luck 2, means 50
+measures: patience 2, toll 50, haggle 0, riddle 4, purse 0, luck 3, means 50
+The bridge troll. You carry 65 gold.
 You: I will take the riddle.
 A full purse, a hard riddle. Grubb saves the best
 for travelers who can afford to lose.
@@ -221,7 +220,7 @@ outcome: won
   changes fact.troll-riddle 1
   changes fact.troll-way 1
   brings resource.xp 5
-The bridge troll. You carry 150 gold.
+The bridge troll. You carry 65 gold.
 You: Ask the riddle again.
 A full purse, a hard riddle. Grubb saves the best
 for travelers who can afford to lose.
@@ -231,16 +230,7 @@ What am I?
   2. A stone.
   3. A ton.
   4. Forget the riddle. Will you take less gold?
-The bridge troll. You carry 60 gold.
-You: I will take the riddle.
-A full purse, a hard riddle. Grubb saves the best
-for travelers who can afford to lose.
-Forward I am heavy, but backward I am not.
-What am I?
-> 1. A sack of gold.
-  2. A stone.
-  3. A ton.
-The bridge troll. You carry 62 gold.
+The bridge troll. You carry 66 gold.
 You: I will take the riddle.
 A full purse, a hard riddle. Grubb saves the best
 for travelers who can afford to lose.
@@ -249,7 +239,7 @@ never uses me. The one who uses me never knows. What am I?
 > 1. A crown.
   2. A coffin.
   3. A toll.
-The bridge troll. You carry 61 gold.
+The bridge troll. You carry 60 gold.
 You: I will take the riddle.
 A full purse, a hard riddle. Grubb saves the best
 for travelers who can afford to lose.
@@ -258,7 +248,16 @@ Up and up I go, and yet I never grow. What am I?
 > 1. A mountain.
   2. A tower.
   3. A beanstalk.
-The bridge troll. You carry 3 gold.
+The bridge troll. You carry 61 gold.
+You: I will take the riddle.
+A full purse, a hard riddle. Grubb saves the best
+for travelers who can afford to lose.
+You can hold me in your right hand,
+but never in your left. What am I?
+> 1. A sword.
+  2. A secret.
+  3. Your left elbow.
+The bridge troll. You carry 46 gold.
 You: I will take the riddle.
 Ooh. Grubb loves a riddle. Grubb made this one himself.
 The more of me you take, the more of me you leave behind.
@@ -282,7 +281,7 @@ outcome: won
   changes fact.troll-riddle 1
   changes fact.troll-way 1
   brings resource.xp 5
-The bridge troll. You carry 1 gold.
+The bridge troll. You carry 3 gold.
 You: I will take the riddle.
 Ooh. Grubb loves a riddle. Grubb made this one himself.
 Feed me and I grow. Give me a drink and I die.
@@ -302,36 +301,36 @@ Or Grubb takes the toll. Grubb is flexible.
 > 1. Ask the riddle again.
   2. Is there a cheaper toll for a poor traveler?
   3. I will just run past you.
-measures: patience 2, toll 10, haggle 1, riddle 3, purse 0, luck 1
-The bridge troll. You carry 9 gold.
+measures: patience 2, toll 50, haggle 1, riddle 3, purse 0, luck 2, means 4
+The bridge troll. You carry 48 gold.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
-> 1. Would you take eight gold? It is all I can spare.
+> 1. Would you take forty-eight gold? It is all I can spare.
   2. I will take the riddle.
   3. Before that: what a magnificent bridge!
   4. Out of my way, you overgrown turnip.
 outcome: won
-  changes resource.gold 1
+  changes resource.gold 0
   changes fact.troll-way 1
   brings resource.xp 5
-The bridge troll. You carry 8 gold.
+The bridge troll. You carry 47 gold.
 You: It is a little damp, though.
 DAMP? It is a RIVER bridge!
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Nine gold, or the answer to Grubb's riddle.
+Forty-nine gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
-> 1. Would you take seven gold? It is all I can spare.
+> 1. Would you take forty-seven gold? It is all I can spare.
   2. I will take the riddle.
   3. Before that: what a magnificent bridge!
   4. Out of my way, you overgrown turnip.
 outcome: won
-  changes resource.gold 1
+  changes resource.gold 0
   changes fact.troll-way 1
   brings resource.xp 5
 The bridge troll. You carry 3 gold.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. All I have is a few coins. Will they do?
   2. I will take the riddle.
@@ -340,17 +339,17 @@ Grubb is not fussy which.
 The bridge troll. You carry 3 gold.
 You: All I have is a few coins. Will they do?
 A few coins? Grubb does not get out of bed for that.
-Ten gold, or the riddle.
+Go and earn some more, and come back. Or try the riddle.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. All I have is a few coins. Will they do?
   2. I will take the riddle.
   3. Before that: what a magnificent bridge!
   4. Out of my way, you overgrown turnip.
 outcome: left
-measures: patience 2, toll 10, haggle 0, riddle 3, purse 0, luck 3
-The bridge troll. You carry 5 gold.
+measures: patience 2, toll 50, haggle 0, riddle 2, purse 0, luck 3, means 45
+The bridge troll. You carry 45 gold.
 You: (While he gazes at his bridge, tiptoe past him.)
 Grubb never looks up from his bridge.
 You are over it before he is done admiring it.
@@ -358,24 +357,24 @@ Grubb waves you over his bridge. The way is open. Any key: go on.
 outcome: won
   changes fact.troll-way 1
   brings resource.xp 5
-measures: patience 2, toll 10, haggle 0, riddle 1, purse 0, luck 1
+measures: patience 2, toll 50, haggle 0, riddle 1, purse 0, luck 1, means 0
 The bridge troll. You carry no gold.
 You: (While he gazes at his bridge, tiptoe past him.)
 A hand like a shovel takes your collar. Sneaks pay
-a fine: the toll is twelve gold now.
+a fine: the toll is fifty-two gold now.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Twelve gold, or the answer to Grubb's riddle.
+Fifty-two gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
   3. Out of my way, you overgrown turnip.
-measures: patience 2, toll 12, haggle 0, riddle 1, purse 0, luck 1
+measures: patience 2, toll 52, haggle 0, riddle 1, purse 0, luck 1, means 0
 The bridge troll. You carry no gold.
 You: (While he gazes at his bridge, tiptoe past him.)
 A hand like a shovel takes your collar. Sneaks pay
-a fine: the toll is fourteen gold now.
+a fine: the toll is fifty-four gold now.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Fourteen gold, or the answer to Grubb's riddle.
+Fifty-four gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
@@ -390,7 +389,7 @@ outcome: won
   brings resource.xp 5
 The bridge troll. You carry no gold.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
   1. I will take the riddle.
   2. Before that: what a magnificent bridge!
@@ -406,7 +405,7 @@ and nobody ever says one nice thing about it.
   4. (While he gazes at his bridge, tiptoe past him.)
 The bridge troll. You carry no gold.
 Halt! This is Grubb's bridge, and Grubb wants his toll.
-Ten gold, or the answer to Grubb's riddle.
+Fifty gold, or the answer to Grubb's riddle.
 Grubb is not fussy which.
 > 1. I will take the riddle.
   2. Before that: what a magnificent bridge!
@@ -422,3 +421,112 @@ fixtures/bad-talk-when.toml: answer.greet-praise.when: a condition is a measure,
 fixtures/bad-talk-deal.toml: measure.toll: a deal or a purse is 0 or more
 fixtures/bad-talk-amount.toml: answer.greet-pay.gold: "toll-two" is not a whole number of gold, nor a measure (as toll, or toll-2)
 fixtures/bad-talk-slot.toml: node.greet.answers: no answer "greet-near"
+The bridge troll. You carry 150 gold.
+Halt! This is Grubb's bridge, and Grubb wants his toll.
+Fifty gold, or the answer to Grubb's riddle.
+Grubb is not fussy which.
+> 1. Fifty gold it is. Here.
+  2. I will take the riddle.
+  3. Before that: what a magnificent bridge!
+  4. Out of my way, you overgrown turnip.
+The bridge troll. You carry 150 gold.
+You: I will take the riddle.
+A full purse, a hard riddle. Grubb saves the best
+for travelers who can afford to lose.
+My roots nobody sees. I am taller than trees.
+Up and up I go, and yet I never grow. What am I?
+> 1. A mountain.
+  2. A tower.
+  3. A beanstalk.
+The bridge troll. You carry 150 gold.
+You: Surely a troll so handsome can do better than that?
+Grubb is flattered. But forty gold is
+as low as Grubb goes, however handsome.
+For you, a special price: forty gold.
+Do not tell the goats. The goats pay full.
+> 1. Forty it is.
+  2. I do not have forty gold.
+  3. Surely a troll so handsome can do better than that?
+  4. Forty gold for a damp plank? Thief!
+measures: patience 2, toll 40, haggle 1, riddle 2, purse 1, luck 1, means 50
+The bridge troll. You carry 45 gold.
+Halt! This is Grubb's bridge, and Grubb wants his toll.
+Fifty gold, or the answer to Grubb's riddle.
+Grubb is not fussy which.
+> 1. I only have forty-five gold. Would you take that?
+  2. I will take the riddle.
+  3. Before that: what a magnificent bridge!
+  4. Out of my way, you overgrown turnip.
+The bridge troll. You carry 45 gold.
+You: I only have forty-five gold. Would you take that?
+Forty-five? Grubb's children will go hungry.
+Sigh.
+All you carry, then: forty-five gold.
+Grubb is being very generous.
+> 1. Forty-five gold it is. Here.
+  2. All of it? Leave me a coin for bread.
+  3. I will take the riddle.
+outcome: won
+  changes resource.gold 0
+  changes fact.troll-way 1
+  brings resource.xp 5
+The bridge troll. You carry 45 gold.
+You: All of it? Leave me a coin for bread.
+Bread. Grubb likes bread. Fine.
+Forty-four gold, then. Grubb is too kind,
+everybody says so.
+> 1. Forty-four gold it is. Here.
+  2. One more coin off, for the road?
+  3. I will take the riddle.
+The bridge troll. You carry 45 gold.
+You: One more coin off, for the road?
+The road! Grubb knows roads. Fine.
+Forty-three gold, and not one coin less.
+Grubb has a bridge to keep.
+> 1. Forty-three gold it is. Here.
+  2. Just one more coin off?
+  3. I will take the riddle.
+The bridge troll. You carry 45 gold.
+You: Just one more coin off?
+Not one. Go and earn some more,
+and come back when you can pay.
+Forty-three gold, and not one coin less.
+Grubb has a bridge to keep.
+> 1. Forty-three gold it is. Here.
+  2. Just one more coin off?
+  3. I will take the riddle.
+outcome: won
+  changes resource.gold 2
+  changes fact.troll-way 1
+  brings resource.xp 5
+The bridge troll. You carry 48 gold.
+Halt! This is Grubb's bridge, and Grubb wants his toll.
+Fifty gold, or the answer to Grubb's riddle.
+Grubb is not fussy which.
+> 1. Would you take forty-eight gold? It is all I can spare.
+  2. I will take the riddle.
+  3. Before that: what a magnificent bridge!
+  4. Out of my way, you overgrown turnip.
+The bridge troll. You carry 3 gold.
+Halt! This is Grubb's bridge, and Grubb wants his toll.
+Fifty gold, or the answer to Grubb's riddle.
+Grubb is not fussy which.
+> 1. All I have is a few coins. Will they do?
+  2. I will take the riddle.
+  3. Before that: what a magnificent bridge!
+  4. Out of my way, you overgrown turnip.
+The bridge troll. You carry 3 gold.
+You: All I have is a few coins. Will they do?
+A few coins? Grubb does not get out of bed for that.
+Go and earn some more, and come back. Or try the riddle.
+Halt! This is Grubb's bridge, and Grubb wants his toll.
+Fifty gold, or the answer to Grubb's riddle.
+Grubb is not fussy which.
+> 1. All I have is a few coins. Will they do?
+  2. I will take the riddle.
+  3. Before that: what a magnificent bridge!
+  4. Out of my way, you overgrown turnip.
+looks: art/bridge-troll-greet.webp; voice: voice('art/bridge-troll-greet.ogg')
+looks: art/bridge-troll.webp; voice: none
+looks: art/bridge-troll.webp; voice: none
+fixtures/bad-talk-greeting.toml: greeting: a moving picture and a voice: two files

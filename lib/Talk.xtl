@@ -45,8 +45,12 @@
 ## nodes and answers, each a table (node-fields: says, answers;
 ## answer-fields: says, reply, next, gold, needs, learn, way, tags,
 ## when); the strategy (Strategy.xtl); and, if it likes, portrait, the
-## painting in the frame (art/NAME), and cross, the nodes where the
-## character is shown cross (tinted red, as when you have lost). It is
+## painting in the frame (art/NAME); greeting, with a portrait, the
+## moving picture (played once) and the voice (.ogg) of the first
+## node's words, shown and heard only while they are up with nothing
+## said yet (the picture's metadata id="voice": voice('art/NAME.ogg'));
+## and cross, the nodes where the character is shown cross (tinted red,
+## as when you have lost). It is
 ## checked when it is read; what is wrong is the error bad-scenario,
 ## naming the file and the field.
 ##
@@ -197,7 +201,8 @@ h:a_nswer := { (file, tree) j ->
 ## The tree read from a file and checked: (node ids, nodes, answer ids,
 ## answers, the way's name, the experience winning brings, the title,
 ## what each end says, the strategy, each answer's tags (their numbers),
-## each answer's condition a row, the portrait, the cross nodes).
+## each answer's condition a row, the looks: the portrait, then the
+## greeting's moving picture and voice, if any; the cross nodes).
 h:t_ree := { file ->
   _ := h:f_ields (file, "node-fields", h:nodeFields)
   _ := h:f_ields (file, "answer-fields", h:answerFields)
@@ -215,7 +220,11 @@ h:t_ree := { file ->
   tags := '{ j -> (file, f_ield (j, "tags"), strategy) sg:t_ags d_isclose 8 s_elect j s_elect answers } m_ap k
   whens := '{ j -> (file, f_ield (j, "when"), sg:n_ames strategy) sg:c_ondition d_isclose 9 s_elect j s_elect answers } m_ap k
   conds := k '{ j c -> c s_elect d_isclose j s_elect whens } t_able r_ange 9
-  portrait := t:j_oin h:o_ptional (file, "portrait")
+  still := h:o_ptional (file, "portrait")
+  greeting := h:o_ptional (file, "greeting")
+  (0 < t_ally greeting) & n_ot 2 = t_ally greeting ? (file, "greeting") h:f_ail "a moving picture and a voice: two files"
+  (0 < t_ally greeting) & 0 = t_ally still ? (file, "greeting") h:f_ail "a greeting needs a portrait"
+  portrait := still c_at greeting
   cross := h:o_ptional (file, "cross")
   far := w_here n_ot cross m_ember? ids
   0 < t_ally far ? (file, "cross") h:f_ail "no node \"" c_at (d_isclose (f_irst far) s_elect cross) c_at "\""
@@ -239,7 +248,7 @@ l:p_roblem := { file ->
 
 ### Playing
 
-# :: (Num a, Num b) => (Char, (Box Char, Int), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Char, Box Char), (Box Char, Int), (Box Char, Int), b, (Char, Char), Int)
+# :: (Num a, Num b) => (Char, (Box Char, Int), Int) -> (((Char, Int, Int), Float, Box Char, Float, Char, a), (Box Char, Box Char, Box Char, Box Char, Char, Int, Char, Box Char, (Box Char, Int, Int, Int, Box Char, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Box Char, Box Char), (Box Char, Int), (Box Char, Int), b, (Char, Char), Int)
 ## The talk from its file, in a world: at its first node, the
 ## character's measures where its strategy starts them.
 l:n_ew := { (file, world, seed) ->
@@ -250,8 +259,19 @@ l:n_ew := { (file, world, seed) ->
 ## The world as it stands in the talk: the one it began in, with what
 ## it has changed.
 h:n_ow := { (_, _, start, changes, _, _, _) -> start md:m_erge changes }
-## A number in words (its figures past twenty).
-h:n_umeral := { n -> (n < 0) | n >= t_ally h:numerals ? f_ormat n; d_isclose (1 + n) s_elect h:numerals }
+## The tens in words, from twenty.
+h:tens := "twenty" "thirty" "forty" "fifty" "sixty" "seventy" "eighty" "ninety"
+## A number in words, up to ninety-nine (forty-three); its figures
+## past that, or below zero.
+h:n_umeral := { n ->
+  (n < 0) | n > 99 ? f_ormat n
+  n < t_ally h:numerals ? d_isclose (1 + n) s_elect h:numerals
+  t := n d_iv 10
+  u := n - 10 * t
+  word := d_isclose (t - 1) s_elect h:tens
+  0 = u ? word
+  word c_at "-" c_at d_isclose (1 + u) s_elect h:numerals
+}
 ## A text with the measures it shows written in: {toll} as the toll in
 ## words, {Toll} the same capitalized, {toll-2} two less.
 h:f_ill := { (names, mind) text ->
@@ -404,6 +424,20 @@ h:e_nding := { (_, tree, _, _, at, _, _) ->
   0 = 3 s_elect at ? ""
   d_isclose (3 s_elect at) s_elect ends
 }
+## Whether the greeting is up with nothing said yet: at the first node,
+## no answer given, the talk not ended.
+h:g_reeting := { (_, _, _, _, at, words, _) ->
+  (you, _) := words
+  (0 = t_ally you) & (1 = f_irst at) & 0 = 3 s_elect at
+}
+## The looks shown now: the painting, or while the greeting is up the
+## moving picture; and the voice to be heard ("" none).
+h:l_ooks := { (looks, greeting) ->
+  0 = t_ally looks ? ("", "")
+  3 > t_ally looks ? (d_isclose f_irst looks, "")
+  n_ot greeting ? (d_isclose f_irst looks, "")
+  (d_isclose 2 s_elect looks, d_isclose 3 s_elect looks)
+}
 ## The character's portrait in its frame: the painting the file names
 ## (for the bridge troll, art/bridge-troll.webp, the user's own painting
 ## docs/images/bridge-troll.webp: Grubb full length with his staff, on a
@@ -466,7 +500,9 @@ h:p_icture := { s ->
   ended := (0 < t_ally ending) r_eplicate ((90, 575, 26, "#f2c14e") h:w_ords ending) c_at (90, 630, 22, "#c9b98f") h:w_ords "Any key or a click: go on."
   foot := (60, 780, 20, "#a8a08a") h:w_ords "1 to " c_at (f_ormat t_ally choices) c_at ", Up Down and Enter, or a click: answer. Esc: walk away."
   footed := (0 = t_ally ending) r_eplicate foot
-  back c_at (h:p_ortrait (portrait, h:c_ross s)) c_at name c_at head c_at (h:c_oin s) c_at yours c_at said c_at rows c_at ended c_at footed c_at "</svg>"
+  (href, voice) := h:l_ooks (portrait, h:g_reeting s)
+  heard := (0 < t_ally voice) r_eplicate "<metadata id=\"voice\">voice('" c_at voice c_at "')</metadata>"
+  back c_at heard c_at (h:p_ortrait (href, h:c_ross s)) c_at name c_at head c_at (h:c_oin s) c_at yours c_at said c_at rows c_at ended c_at footed c_at "</svg>"
 }
 ## The talk in words: the title and the gold you carry, your last
 ## words, the character's, and the answers (the chosen one marked), or
@@ -484,7 +520,7 @@ h:c_aption := { s ->
   0 < t_ally ending ? head c_at yours c_at said c_at "\n" c_at ending c_at " Any key: go on."
   head c_at yours c_at said c_at rows
 }
-# :: (Any a, Eq b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Box b, Box Char, Box Char, Box Char, c, d, Char, Box Char, (Box Char, e, f, g, h, i, j), k, Int, Char, Box b), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Eq b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Box b, Box Char, Box Char, Box Char, c, d, Char, Box Char, (Box Char, e, f, g, h, i, j), k, Int, Box Char, Box b), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the talk's picture, and the same in words.
 l:v_iew := { s ->
   (stage, _, _, _, _, _, _) := s
