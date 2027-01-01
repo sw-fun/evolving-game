@@ -604,9 +604,11 @@ h:w_hy := { (s, after) e ->
 }
 # :: (Any a, Any b, Num c, Any d, Num e, Num g, Num h) => ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h)) -> (Char, Float, Char) -> ((a, (Box Char, Int, Int, Int), ((Box Char, Int, b), Int, Int, Int, Char, c)), Int, (d, Box Char, Box Char, Int, Int, e, f, Box Char, g, Box Char), (Int, Int, h))
 ## The state after an event (h:s_tep), with what it says it did not
-## do and how many times in a row.
+## do and how many times in a row. A command other than a click on a
+## place ("choose 9 N"; a key held, the sound told) leaves it as it is.
 l:s_tep := { s e ->
   (stage, n, road, mesh) := s
+  (e sm:i_s "choose") & n_ot 9 = f_irst (sm:n_umbers e) c_at 0 ? s
   after := s h:s_tep e
   (_, m, _, _) := after
   said := (s, after) h:w_hy e
