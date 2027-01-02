@@ -1,0 +1,1 @@
+D116: a replay button on the troll's greeting. Talk.xtl draws it while the greeting is up; a click counts a replay and numbers the voice line, so music.js speaks it again and restarts the moving picture. Fixed a stale blob copy being put back on redraw. talk-check goldens, browser check; published.
