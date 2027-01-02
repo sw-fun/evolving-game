@@ -221,7 +221,8 @@ the next. This is the game the others are parts of.
   [`troll.toml`](troll.toml)) with Grubb, who keeps the long bridge
   and wants fifty gold, or the answer to his riddle, before you cross.
   His greeting moves and is spoken in his own voice (heard once, at the
-  sound strip's level); his later lines have his painting. Carrying
+  sound strip's level); the round button at the foot of its frame, on
+  the right, plays it again. His later lines have his painting. Carrying
   sixty gold or more, he asks one of his hard riddles. He has eight
   riddles, four of them hard, and
   which one he asks is dealt by the game's seed and the gold you

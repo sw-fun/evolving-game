@@ -1,0 +1,8 @@
+number = 106
+slug = "troll-greeting-replay"
+status = "in-progress"
+description = "D116 (the user, 2027-01-02): the troll's greeting video needs a small replay ..."
+role = "production"
+context_files = []
+created_at = "2027-01-02T09:45:01"
+commits = []

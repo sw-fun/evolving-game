@@ -30,7 +30,9 @@
 // level, and the moving picture shown with it (the portrait) is shown
 // afresh from its start (a new in-memory copy: an animated image shown
 // again at the same address would not start over), so the two begin
-// together. A workaround: the board player has no voice call
+// together. A replay of it (the greeting's replay button, D116) numbers
+// the line, voice('art/NAME.ogg', N): a new line, so heard again, the
+// picture again from its start. A workaround: the board player has no voice call
 // (docs/xetal-extensions-asks.md).
 
 const AHEAD = 2;    // seconds before a phrase ends that the next is scheduled
@@ -50,7 +52,7 @@ export function music(faced = () => {}) {
   const sounding = [];  // the phrases scheduled: { source, level, start, end, bar }
   const buffers = new Map();
   let heard = [];     // the phrases scheduled last: { name, step, start, seconds }
-  let voiced = '';    // the voice line last seen ('' none)
+  let voiced = '';    // the voice line last seen ('' none): its name and number
   let spoken = null;  // the last voice heard, for tests: { name, at }
   let face = null;    // the moving picture shown with it: { href, url }
   const faces = new Map();  // a moving picture's address: its bytes, fetched once
@@ -151,7 +153,7 @@ export function music(faced = () => {}) {
 
   // A voice first seen: its sound and its moving picture fetched (once
   // each), then both started at once.
-  const speak = (name, href) => {
+  const speak = (name, href, line) => {
     if (!buffers.has(name)) {
       buffers.set(name, fetch(name)
         .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
@@ -160,7 +162,7 @@ export function music(faced = () => {}) {
     }
     if (href && !faces.has(href)) faces.set(href, fetch(href).then((r) => (r.ok ? r.blob() : null)).catch(() => null));
     Promise.all([buffers.get(name), href ? faces.get(href) : null]).then(([sound, blob]) => {
-      if (voiced !== name) return; // gone before it was here
+      if (voiced !== line) return; // gone before it was here
       if (face) URL.revokeObjectURL(face.url);
       face = blob ? { href, url: URL.createObjectURL(blob) } : null;
       if (sound && ctx) {
@@ -192,11 +194,14 @@ export function music(faced = () => {}) {
   return {
     // The picture shown: its music lines, if they have changed.
     show(svg) {
-      const v = (/<metadata id="voice">voice\('([^']*)'\)<\/metadata>/.exec(svg) || ['', ''])[1];
+      const m = /<metadata id="voice">voice\('([^']*)'(?:, \d+)?\)<\/metadata>/.exec(svg);
+      const v = m ? m[0] : '';
       if (v !== voiced) {
         voiced = v;
-        if (v) speak(v, (/class="portrait" href="([^"]*)"/.exec(svg) || ['', ''])[1]);
-        else if (face) { URL.revokeObjectURL(face.url); face = null; }
+        // the copy shown with the last line goes at once: the picture
+        // drawn keeps its own address until the new copy is here
+        if (face) { URL.revokeObjectURL(face.url); face = null; }
+        if (v) speak(m[1], (/class="portrait" href="([^"]*)"/.exec(svg) || ['', ''])[1], v);
       }
       const text = (svg.match(/<metadata id="music">([\s\S]*?)<\/metadata>/) || ['', ''])[1];
       if (text === line) return;

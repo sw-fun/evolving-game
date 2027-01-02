@@ -57,7 +57,8 @@
 ## The state is (stage, tree, start, changes, at, words, mind): the
 ## tree read from the file; the world the talk began in, and what it
 ## has changed so far; at, the numbers: the node, the answer chosen, the
-## end (0 none, 1 won, 2 lost, 3 left) and 1 once the end has been seen;
+## end (0 none, 1 won, 2 lost, 3 left), 1 once the end has been seen,
+## and how often the greeting has been played again (its replay button);
 ## words, what you said last and the character's reply; and mind, the
 ## character's measures.
 ## Import: "tk:" u_se< "Talk"
@@ -254,7 +255,7 @@ l:p_roblem := { file ->
 l:n_ew := { (file, world, seed) ->
   tree := h:t_ree file
   (_, _, _, _, _, _, _, _, strategy, _, _, _, _) := tree
-  (md:s_tage file, tree, world, md:nothing, 1 1 0 0, ("", ""), sg:s_tart (strategy, world md:g_et "resource.gold", seed))
+  (md:s_tage file, tree, world, md:nothing, 1 1 0 0 0, ("", ""), sg:s_tart (strategy, world md:g_et "resource.gold", seed))
 }
 ## The world as it stands in the talk: the one it began in, with what
 ## it has changed.
@@ -370,10 +371,10 @@ h:r_ow := { (n, xy) ->
 ## and say an answer.
 l:s_tep := { s e ->
   (stage, tree, start, changes, at, words, mind) := s
-  0 < 3 s_elect at ? (stage, tree, start, changes, (3 t_ake at) c_at 1, words, mind)
+  0 < 3 s_elect at ? (stage, tree, start, changes, (3 t_ake at) c_at 1 c_at 4 d_rop at, words, mind)
   n := t_ally h:s_hown s
   chosen := 2 s_elect at
-  e sm:i_s "click" ? h:c_licked (s, h:r_ow (n, 2 t_ake sm:n_umbers e))
+  e sm:i_s "click" ? h:c_lick (s, n, 2 t_ake sm:n_umbers e)
   key := sm:t_ext e
   key m_atch "UP" ? s h:m_ove 1 + (chosen - 2) m_od n
   key m_atch "DOWN" ? s h:m_ove 1 + chosen m_od n
@@ -381,6 +382,13 @@ l:s_tep := { s e ->
   digit := ("1" "2" "3" "4") i_ndexOf e_nclose key
   digit <= n ? s h:s_ay digit
   s
+}
+## A click on the greeting's replay button plays it again; elsewhere
+## as on the answers.
+h:c_lick := { (s, n, xy) ->
+  (stage, tree, start, changes, at, words, mind) := s
+  (h:r_eplays s) & h:o_nReplay xy ? (stage, tree, start, changes, (4 t_ake at) c_at 1 + h:a_gain s, words, mind)
+  h:c_licked (s, h:r_ow (n, xy))
 }
 ## A click on an answer's row says it; elsewhere nothing.
 h:c_licked := { (s, k) -> k = 0 ? s; s h:s_ay k }
@@ -430,6 +438,22 @@ h:g_reeting := { (_, _, _, _, at, words, _) ->
   (you, _) := words
   (0 = t_ally you) & (1 = f_irst at) & 0 = 3 s_elect at
 }
+## Whether the greeting's replay button is shown: while the greeting,
+## moving and heard, is up.
+h:r_eplays := { s ->
+  (_, tree, _, _, _, _, _) := s
+  (_, _, _, _, _, _, _, _, _, _, _, portrait, _) := tree
+  (2 < t_ally portrait) & h:g_reeting s
+}
+## How often the greeting has been played again.
+h:a_gain := { (_, _, _, _, at, _, _) -> '+ r_/ 0 c_at 4 d_rop at }
+## Whether a click is on the replay button (the frame's foot, right).
+h:o_nReplay := { xy ->
+  (x, y) := (f_irst xy, 2 s_elect xy)
+  (x >= 340.0) & (x <= 384.0) & (y >= 420.0) & y <= 464.0
+}
+## The replay button: a dark disc, a circling arrow.
+h:replay := "<g class=\"replay\"><circle cx=\"362\" cy=\"442\" r=\"18\" fill=\"#0e0f15\" fill-opacity=\"0.72\" stroke=\"#c9a66b\" stroke-width=\"2\"/><path d=\"M 370 436 A 9 9 0 1 0 371 447\" fill=\"none\" stroke=\"#f2ead8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M 365 435 L 372 435 L 371 428 Z\" fill=\"#f2ead8\"/><title>Play his greeting again</title></g>"
 ## The looks shown now: the painting, or while the greeting is up the
 ## moving picture; and the voice to be heard ("" none).
 h:l_ooks := { (looks, greeting) ->
@@ -501,8 +525,11 @@ h:p_icture := { s ->
   foot := (60, 780, 20, "#a8a08a") h:w_ords "1 to " c_at (f_ormat t_ally choices) c_at ", Up Down and Enter, or a click: answer. Esc: walk away."
   footed := (0 = t_ally ending) r_eplicate foot
   (href, voice) := h:l_ooks (portrait, h:g_reeting s)
-  heard := (0 < t_ally voice) r_eplicate "<metadata id=\"voice\">voice('" c_at voice c_at "')</metadata>"
-  back c_at heard c_at (h:p_ortrait (href, h:c_ross s)) c_at name c_at head c_at (h:c_oin s) c_at yours c_at said c_at rows c_at ended c_at footed c_at "</svg>"
+  again := h:a_gain s
+  numbered := (0 < again) r_eplicate ", " c_at f_ormat again
+  heard := (0 < t_ally voice) r_eplicate "<metadata id=\"voice\">voice('" c_at voice c_at "'" c_at numbered c_at ")</metadata>"
+  button := (h:r_eplays s) r_eplicate h:replay
+  back c_at heard c_at (h:p_ortrait (href, h:c_ross s)) c_at button c_at name c_at head c_at (h:c_oin s) c_at yours c_at said c_at rows c_at ended c_at footed c_at "</svg>"
 }
 ## The talk in words: the title and the gold you carry, your last
 ## words, the character's, and the answers (the chosen one marked), or

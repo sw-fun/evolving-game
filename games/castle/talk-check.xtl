@@ -292,5 +292,22 @@ u:l_ooks := { (lines, world) ->
 _ := u:l_ooks (none, poor)
 _ := u:l_ooks (1 r_eshape e_nclose "key 1", poor)
 _ := u:l_ooks (1 r_eshape e_nclose "key 1", few)
+# D116: while his greeting is up, a replay button at the foot of its
+# frame, on the right; a click on it plays the greeting again (its voice
+# line numbered, so the page hears it anew), a click beside it nothing;
+# once you have answered, no button.
+u:r_eplay := { (lines, world) ->
+  (_, models, _, _, _) := tk:v_iew u:t_alk (lines, world)
+  svg := d_isclose f_irst models
+  button := 1 < t_ally "class=\"replay\"" st:s_plit svg
+  voices := 1 d_rop "<metadata id=\"voice\">" st:s_plit svg
+  heard := d_isclose f_irst "</metadata>" st:s_plit d_isclose f_irst voices c_at e_nclose "</metadata>"
+  p_rint! "replay: " c_at (f_ormat button) c_at "; voice: " c_at ((0 = t_ally heard) r_eplicate "none") c_at heard
+}
+_ := u:r_eplay (none, poor)
+_ := u:r_eplay (1 r_eshape e_nclose "click 362 442", poor)
+_ := u:r_eplay ("click 362 442" "click 366 446", poor)
+_ := u:r_eplay (1 r_eshape e_nclose "click 300 442", poor)
+_ := u:r_eplay (1 r_eshape e_nclose "key 1", poor)
 # A greeting of one file, not two, is wrong.
 tk:p_roblem "fixtures/bad-talk-greeting.toml"

@@ -904,6 +904,13 @@ check(await until("window.game.spoken()?.name === 'art/bridge-troll-greet.ogg'")
 check(await until("(document.querySelector('#flat svg#talk image.portrait')?.getAttribute('href') || '').startsWith('blob:')"), "and his moving greeting is shown afresh with it");
 check(await page("Promise.all(['art/bridge-troll-greet.webp', 'art/bridge-troll-greet.ogg', 'art/bridge-troll.webp'].map((f) => fetch(f).then((r) => r.status))).then((s) => s.every((x) => x === 200))"), "the page serves the moving greeting, the voice and the painting");
 check(await page("new Promise((ok) => { const i = new Image(); i.onload = () => ok(i.naturalWidth > 0); i.onerror = () => ok(false); i.src = 'art/bridge-troll.webp'; })"), "and the painting loads as a picture");
+// A replay button at the foot of his greeting's frame (D116): a click
+// on it plays the greeting again, voice and moving picture anew.
+check(await page("!!document.querySelector('#flat svg#talk g.replay')"), "his greeting has a replay button");
+const firstFace = await page("document.querySelector('#flat svg#talk image.portrait')?.getAttribute('href')");
+await click(362, 442);
+check(await until("document.querySelector('#flat svg#talk metadata#voice')?.textContent === \"voice('art/bridge-troll-greet.ogg', 1)\""), "a click on it plays the greeting again");
+check(await until(`(() => { const h = document.querySelector('#flat svg#talk image.portrait')?.getAttribute('href') || ''; return h.startsWith('blob:') && h !== ${JSON.stringify(firstFace)}; })()`), "and its moving picture starts afresh");
 if (capture) {
   await sleep(800);
   const img = await send("Page.captureScreenshot", { format: "png" });

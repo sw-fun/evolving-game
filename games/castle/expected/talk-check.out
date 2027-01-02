@@ -529,4 +529,9 @@ Grubb is not fussy which.
 looks: art/bridge-troll-greet.webp; voice: voice('art/bridge-troll-greet.ogg')
 looks: art/bridge-troll.webp; voice: none
 looks: art/bridge-troll.webp; voice: none
+replay: 1; voice: voice('art/bridge-troll-greet.ogg')
+replay: 1; voice: voice('art/bridge-troll-greet.ogg', 1)
+replay: 1; voice: voice('art/bridge-troll-greet.ogg', 2)
+replay: 1; voice: voice('art/bridge-troll-greet.ogg')
+replay: 0; voice: none
 fixtures/bad-talk-greeting.toml: greeting: a moving picture and a voice: two files

@@ -3174,6 +3174,19 @@ keep them.
   painting, the turn), turn-check (the card, both ways, a bad file),
   front-check, rally-check, market-check and the browser test (the
   side chosen over the bright street, the gloom served).
+- D116. A replay button on the troll's greeting (the user, 2027-01-02:
+  "a small replay icon button near the bottom right of the troll video
+  rectangle"). While a talk's greeting (moving picture and voice) is
+  up, Talk.xtl draws a small round button with a circling arrow at the
+  foot of the portrait's frame, on the right (class replay, centered at
+  362 442, a 44-unit square takes the click). A click on it counts a
+  replay in the talk's state (at's fifth number) and numbers the voice
+  line, voice('art/NAME.ogg', N); the page (music.js) hears a new line
+  as a new voice: it speaks it again and shows the moving picture anew
+  from its start. Once an answer is said, no button (the painting is
+  still). Proven by talk-check (the button, one and two replays, a
+  click beside it, gone once answered) and the browser test (a real
+  click on it: the line numbered, the picture a fresh copy).
 
 ## Layout (as built)
 
