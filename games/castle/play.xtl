@@ -43,6 +43,7 @@
 "t:" u_se< "Text"
 "tk:" u_se< "Talk"
 "un:" u_se< "Unlock"
+"tn:" u_se< "Turn"
 "vn:" u_se< "Venues"
 "wa:" u_se< "War"
 
@@ -316,6 +317,19 @@ u:t_old := { world new ->
   (heard, _) := (u:t_une ("roads", world)) 'un:o_utcome 'un:v_iew 'un:l_egal 'un:s_tatus 'un:s_tep mu:p_lay start
   u:k_eep world md:m_erge heard
 }
+## The war turns (turns.toml, Turn.xtl, plan D115): when a game changed
+## a castle's fortunes (War.xtl: wa:t_urned, from the world before it),
+## the card that fades its painting to the new mood, with the map's
+## music, until any key or a click goes on; what the sound's strip
+## changed kept. Nothing turned, nothing is shown.
+turns := "turns.toml"
+u:t_urned := { world before ->
+  k := wa:t_urned (file, before, world)
+  k = 0 ? world
+  at := (world md:s_et ("turn.kingdom", k)) md:s_et ("turn.to", (file, world) wa:m_ood k)
+  (heard, _) := (u:t_une ("roads", world)) 'tn:o_utcome 'tn:v_iew 'tn:l_egal 'tn:s_tatus 'tn:s_tep mu:p_lay tn:n_ew (turns, at, 1)
+  u:k_eep world md:m_erge heard
+}
 ## "Why we fight" (talks.toml, Rally.xtl): the m-th moment's talk, in
 ## the voice of the kingdom the world serves, with the map's music,
 ## until any key or a click goes on; the moment then marked said
@@ -343,13 +357,15 @@ u:r_ound := { world ->
 ## After a venue: its outcome taken into the world and kept; the reward
 ## said, when the win made an idle game known (plan D27: the treasury,
 ## the first bridge held; the war chest, the first bridge stormed); the
-## king's word on a first place won, or a first place lost; then
+## war turning, when a castle's fortunes changed; the king's word on a
+## first place won, or a first place lost; then
 ## the map again, or the profile's home when the settings panel
 ## (lib/Mode) exited to the start menu (menu.go 1, not kept).
 u:o_n := { (world, k) outcome ->
   (status, changes, _) := outcome
   kept := u:k_eep ((((world, k) u:a_fter outcome) md:s_et ("menu.go", 0)) md:s_et ("music.came", k)) md:s_et ("music.ended", status)
-  told := kept u:t_old vn:u_nlocked (file, world, kept)
+  turned := kept u:t_urned world
+  told := turned u:t_old vn:u_nlocked (file, world, turned)
   after := told u:s_ay told ry:a_fter status
   1 = changes md:g_et "menu.go" ? u:h_ome after
   u:r_ound after

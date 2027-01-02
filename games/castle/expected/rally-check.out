@@ -68,3 +68,6 @@ fixtures/bad-rally-missing.toml: talks: no talk for north at hard when defending
 fixtures/bad-rally-eve.toml: eve: no venue the-keep in fixtures/../castle.toml
 fixtures/bad-rally-blank.toml: talk.lost.speaker: it is wanted
 fixtures/bad-rally-sign.toml: talk.hard.says: the characters < > & cannot be said
+image href="art/fordhall-bright.jpg" wid
+image href="art/fordhall-gloom.jpg" widt
+image href="art/block-castle-keep.jpg" w

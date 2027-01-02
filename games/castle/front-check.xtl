@@ -197,3 +197,21 @@ u:s_ays ("key 1" "key 8", ann md:s_et ("p.ann.resource.xp", 10))
 # screen does (the slots, or the calling after the name): 0 1 0.
 u:t_ypes := { (lines, save) -> "data-types=\"name\"" st:i_nfix? vw:p_icture fr:v_iew u:f_ront (lines, save) }
 (u:t_ypes (none, md:nothing)) c_at (u:t_ypes ("key 1" "key 1", md:nothing)) c_at u:t_ypes ("key 1" "key 1" "key a" "key enter", md:nothing)
+
+# The painting behind (plan D115): choosing the side, defending your own
+# castle is its painting bright (Fordhall's, serving the Lowlands), and
+# attacking a castle is its painting in gloom (Skerryhold has none: the
+# bazaar); on good or evil, the kingdom chosen's castle bright (the
+# Coast's none). A Coast game attacking Fordhall sees it in gloom.
+u:a_rt := { (lines, save) ->
+  p := vw:p_icture fr:v_iew u:f_ront (lines, save)
+  at := "<image href=\"" st:f_ind p
+  55 t_ake (f_irst at) d_rop p
+}
+u:a_rt ("key 1" "key 1", ann)
+u:a_rt ("key 1" "key 1" "key down", ann)
+u:a_rt (1 r_eshape e_nclose "key 1", md:nothing)
+u:a_rt ("key 1" "key down", md:nothing)
+coast := ann md:s_et ("p.ann.character.kingdom", 2)
+u:a_rt ("key 1" "key 1", coast)
+u:a_rt ("key 1" "key 1" "key down", coast)

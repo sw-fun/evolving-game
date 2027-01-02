@@ -105,6 +105,29 @@ l:r_ecord := { (file, world) (k, status) ->
   winner := (1 + won) s_elect foe c_at served
   (held md:a_dd (h:w_on winner, 1)) md:a_dd (h:l_ost kg:f_oe winner, 1)
 }
+# :: (Char, (Box Char, Int)) -> Int -> Int
+## How the war goes for the k-th kingdom (plan D115): 2, in gloom,
+## while the other kingdom holds any place of its lands; else 1, bright.
+l:m_ood := { (file, world) k -> 1 + 0 < '+ r_/ 0 c_at k != (file, world) l:h_olders k }
+# :: (Char, (Box Char, Int)) -> Int -> Char
+## The k-th kingdom's castle's painting as its war goes (kingdoms.toml's
+## paintings: bright, then gloom), or the empty text if it has none.
+l:p_ainting := { (file, world) k ->
+  paints := kg:p_aintings (l:k_ingdoms file, k)
+  0 = t_ally paints ? ""
+  d_isclose ((file, world) l:m_ood k) s_elect paints
+}
+# :: (Char, (Box Char, Int), (Box Char, Int)) -> Int
+## After a game (the world before and after it), the kingdom whose
+## castle's fortunes changed (l:m_ood) and that has paintings to show
+## it, its number; else 0 (plan D115: the card of Turn.xtl).
+l:t_urned := { (file, before, after) ->
+  changed := '{ k -> ((file, before) l:m_ood k) != (file, after) l:m_ood k } e_ach 1 2
+  shown := '{ k -> 0 < t_ally (file, after) l:p_ainting k } e_ach 1 2
+  ks := w_here changed & shown
+  0 = t_ally ks ? 0
+  f_irst ks
+}
 # :: (Char, (Box Char, Int)) -> Int
 ## The war's score, four numbers a kingdom, the kingdoms in their
 ## file's order: the places of both kingdoms' lands it holds, the

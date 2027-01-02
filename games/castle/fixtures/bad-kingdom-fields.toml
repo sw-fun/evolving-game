@@ -13,7 +13,7 @@ banner = "band"
 castle = "Fordhall"
 lands = "inland"
 story = "The tribes."
-
+paintings = "none"
 [kingdom.coast]
 name = "the Kingdom of the Craggy Coast"
 short = "the Craggy Coast"
@@ -24,3 +24,4 @@ banner = "chevron"
 castle = "Skerryhold"
 lands = "the coast"
 story = "The raiders."
+paintings = "none"

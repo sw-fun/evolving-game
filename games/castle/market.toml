@@ -11,8 +11,12 @@ zones = ["../../world/zones.toml"]
 zone = ["realm"]
 time = ["11.0"]
 
-# The painting behind the stall (docs/images, served as art/), and the
-# line saying what to do.
+# The castle the market is in (a path from this file): behind the stall
+# is its kingdom's castle's painting as the war goes (plan D115), for
+# the kingdom you serve; the picture where that castle has none. Then
+# the painting (docs/images, served as art/), and the line saying what
+# to do.
+castle = ["castle.toml"]
 picture = ["art/block-castle-bazaar.jpg"]
 how = ["1 to 8, a click, or Enter on the chosen line: buy.   Space or B: done."]
 

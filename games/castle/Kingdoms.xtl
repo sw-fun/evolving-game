@@ -18,7 +18,7 @@
 "st:" u_se< "Strings"
 
 ## The fields of a kingdom, as the file must list them.
-h:fields := "name" "short" "king" "side" "colors" "banner" "castle" "lands" "story" "motives"
+h:fields := "name" "short" "king" "side" "colors" "banner" "castle" "lands" "story" "motives" "paintings"
 ## The sides, one kingdom each.
 h:sides := "good" "evil"
 ## The devices a banner may bear.
@@ -37,6 +37,13 @@ h:c_olor := { c -> (7 = t_ally c) & ("#" m_atch 1 t_ake c) & '& r_/ (0 = 0) c_at
 h:c_olors := { text ->
   w := st:w_ords text
   (2 = t_ally w) & '& r_/ (0 = 0) c_at '{ c -> h:c_olor d_isclose c } e_ach w
+}
+## A castle's paintings as written: none, or two art/ jpg files, a
+## space between (bright, then gloom).
+h:p_aints := { text ->
+  "none" m_atch text ? 0 = 0
+  w := st:w_ords text
+  (2 = t_ally w) & '& r_/ (0 = 0) c_at '{ p -> ("art/" m_atch 4 t_ake d_isclose p) & ".jpg" m_atch (-4) t_ake d_isclose p } e_ach w
 }
 ## The longest line of a story.
 h:l_ongest := { lines -> 'm_ax r_/ 0 c_at '{ l -> t_ally d_isclose l } e_ach lines }
@@ -71,6 +78,8 @@ l:r_ead := { file ->
   0 < t_ally tall ? (file, (ids, f_irst tall) h:n_amed 9) h:f_ail "at most " c_at (f_ormat h:tall) c_at " lines, a | between"
   long := w_here '{ x -> h:wide < h:l_ongest d_isclose x } e_ach lines
   0 < t_ally long ? (file, (ids, f_irst long) h:n_amed 9) h:f_ail "a line of more than " c_at (f_ormat h:wide) c_at " characters"
+  paints := w_here '{ x -> n_ot h:p_aints d_isclose x } e_ach 11 s_elect_2 t
+  0 < t_ally paints ? (file, (ids, f_irst paints) h:n_amed 11) h:f_ail "none, or two paintings (bright, then gloom), a space between, each art/NAME.jpg"
   t
 }
 # :: Char -> Char
@@ -85,6 +94,13 @@ l:p_roblem := { file ->
 # :: Any a => (Box a, Int, Char) -> a
 ## A field of the k-th kingdom, by its name: (kingdoms, k, "castle").
 l:f_ield := { (kingdoms, k, name) -> d_isclose (h:fields i_ndexOf e_nclose name) s_elect k s_elect kingdoms }
+# :: (Box Char, Int) -> Box Char
+## The k-th kingdom's castle's paintings, bright then gloom, or none.
+l:p_aintings := { (kingdoms, k) ->
+  text := l:f_ield (kingdoms, k, "paintings")
+  "none" m_atch text ? 0 t_ake e_nclose ""
+  st:w_ords text
+}
 # :: Num a => (Box Char, a) -> a
 ## The kingdom a world serves, its number: character.kingdom, and the
 ## first (the Lowlands) for a world from before the kingdoms.

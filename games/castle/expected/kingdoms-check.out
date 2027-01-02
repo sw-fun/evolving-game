@@ -48,5 +48,8 @@ fixtures/bad-kingdom-color.toml: kingdom.lowlands.colors: two colors, a space be
 fixtures/bad-kingdom-banner.toml: kingdom.coast.banner: the device is one of band, chevron, cross
 fixtures/bad-kingdom-story.toml: kingdom.lowlands.story: at most 6 lines, a | between
 fixtures/bad-kingdom-long.toml: kingdom.lowlands.story: a line of more than 64 characters
-fixtures/bad-kingdom-fields.toml: kingdom-fields: the fields must be name short king side colors banner castle lands story motives
+fixtures/bad-kingdom-fields.toml: kingdom-fields: the fields must be name short king side colors banner castle lands story motives paintings
 fixtures/bad-kingdom-sign.toml: kingdom.lowlands.king: the characters < > & cannot be said
+fixtures/bad-kingdom-paintings.toml: kingdom.lowlands.paintings: none, or two paintings (bright, then gloom), a space between, each art/NAME.jpg
+art/fordhall-bright.jpg art/fordhall-gloom.jpg
+0

@@ -3147,6 +3147,33 @@ keep them.
   games/castle/front-check.xtl (the name screen alone takes typing) and
   the browser test (a tap, text typed as a tablet types it, an erase,
   the field let go).
+- D115. Fordhall bright and in gloom (the user, 2026-12-30: two paintings
+  of the same street in two moods, all four uses). Each kingdom's castle
+  may have two paintings, bright then gloom (kingdoms.toml's paintings,
+  checked: none, or two art/ jpg files; Fordhall's are
+  docs/images/fordhall-bright.jpg and fordhall-gloom.jpg, recompressed
+  from the user's own, about 300 KB each; Skerryhold has none). How the
+  war goes for a kingdom (War.xtl's mood) is gloom while the other
+  kingdom holds any place of its lands, else bright: a new game is
+  bright; in a match a place lost turns Fordhall to gloom, and won back
+  it is bright again; a Coast game that takes a place of the Lowlands'
+  turns it too. The four uses: (1) a card between levels, before the
+  map (Turn.xtl, the mode turn, turns.toml's words), when a game changed
+  the mood of a castle that has paintings (wa:t_urned, the world before
+  and after): the painting fades from one mood to the other (an SVG
+  animation of its opacity, drawn once; the page only shows it) and
+  says why; any key or a click goes on. (2) The side choice: defending
+  your own castle over its bright painting, attacking the other's over
+  its gloom (a castle without paintings keeps the bazaar). (3) A
+  kingdom's why-we-fight talks over its castle's painting as the war
+  goes (the keep's where it has none), and the story on good or evil
+  over the bright one (a new game's war). (4) The market (market.toml
+  names the castle it is in) behind the stall, for the kingdom served,
+  the same way; the bazaar where its castle has none. Proven by
+  kingdoms-check (the field, a bad file), war-check (the mood, the
+  painting, the turn), turn-check (the card, both ways, a bad file),
+  front-check, rally-check, market-check and the browser test (the
+  side chosen over the bright street, the gloom served).
 
 ## Layout (as built)
 

@@ -45,4 +45,8 @@ u:t_itle := { (side, k) ->
 }
 _ := t_ally t:l_ines '{ k -> e_nclose u:t_itle (1 + (k - 1) m_od 2, 1 + (k - 1) d_iv 2) } e_ach 1 2 3 4
 # What is wrong is said, naming the file and the field.
-_ := t:l_ines '{ f -> e_nclose kg:p_roblem "fixtures/" c_at d_isclose f } e_ach "bad-kingdom-count.toml" "bad-kingdom-blank.toml" "bad-kingdom-side.toml" "bad-kingdom-both.toml" "bad-kingdom-color.toml" "bad-kingdom-banner.toml" "bad-kingdom-story.toml" "bad-kingdom-long.toml" "bad-kingdom-fields.toml" "bad-kingdom-sign.toml"
+_ := t:l_ines '{ f -> e_nclose kg:p_roblem "fixtures/" c_at d_isclose f } e_ach "bad-kingdom-count.toml" "bad-kingdom-blank.toml" "bad-kingdom-side.toml" "bad-kingdom-both.toml" "bad-kingdom-color.toml" "bad-kingdom-banner.toml" "bad-kingdom-story.toml" "bad-kingdom-long.toml" "bad-kingdom-fields.toml" "bad-kingdom-sign.toml" "bad-kingdom-paintings.toml"
+# The castles' paintings (plan D115): Fordhall's, bright then gloom;
+# Skerryhold has none.
+" " st:j_oin kg:p_aintings (realm, 1)
+t_ally kg:p_aintings (realm, 2)

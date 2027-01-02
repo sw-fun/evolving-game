@@ -62,3 +62,15 @@ ends := md:won c_at md:lost c_at md:left
 0 = t_ally ry:p_roblem file
 # What is wrong is said, naming the file and the field.
 _ := t:l_ines '{ f -> e_nclose ry:p_roblem "fixtures/" c_at d_isclose f } e_ach "bad-rally-kingdom.toml" "bad-rally-moment.toml" "bad-rally-side.toml" "bad-rally-long.toml" "bad-rally-measure.toml" "bad-rally-missing.toml" "bad-rally-eve.toml" "bad-rally-blank.toml" "bad-rally-sign.toml"
+
+# The painting behind (plan D115): a Lowlands talk over Fordhall's, as
+# its war goes (bright; in gloom once the Coast holds a place of the
+# Lowlands'); the Coast's over the keep (Skerryhold has none).
+u:a_rt := { world ->
+  p := vw:p_icture ry:v_iew ry:n_ew (file, world md:s_et ("rally.moment", 1), 1)
+  at := "<image href=\"" st:f_ind p
+  40 t_ake (f_irst at) d_rop p
+}
+u:a_rt u:w_orld (1, 1)
+u:a_rt (u:w_orld (1, 1)) md:s_et ("war.held.1.bridge-1", 2)
+u:a_rt u:w_orld (2, 1)

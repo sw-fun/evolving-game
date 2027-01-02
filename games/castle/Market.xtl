@@ -26,6 +26,8 @@
 "st:" u_se< "Strings"
 "t:" u_se< "Text"
 "vw:" u_se< "View"
+"kg:" u_se< "Kingdoms"
+"wa:" u_se< "War"
 
 # :: Char
 ## The mode's name in scenarios.
@@ -69,6 +71,18 @@ h:g_oods := { file ->
   words := '{ f -> e_nclose file md:f_ield d_isclose f } e_ach "picture" "how"
   (names, gear, h:c_ounts (file, "costs"), h:c_ounts (file, "most"), file md:l_ist "spent", words)
 }
+## The painting behind the stall (plan D115): in a castle (the file's
+## castle, a path from it), the castle of the kingdom served as its war
+## goes (War.xtl); the file's picture where that castle has none, or
+## the market names no castle.
+h:a_rt := { (file, world) ->
+  own := d_isclose f_irst file md:l_ist "picture"
+  n_ot file md:h_as "castle" ? own
+  dir := ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file
+  art := (dir c_at file md:f_ield "castle", world) wa:p_ainting kg:o_f world
+  0 = t_ally art ? own
+  art
+}
 # :: Char -> Char
 ## What is wrong with a market's file, as a message naming the file and
 ## the field, or the empty text: the mode's checks, then the goods'.
@@ -80,14 +94,17 @@ l:p_roblem := { file ->
     []R_ECOVER []E_MESSAGE err
   }
 }
-# :: (Num a, Any b, Num c) => (Char, (Box Char, a), b) -> (((Char, Int, Int), Float, Box Char, Float, Char, c), Float, Float, (Box Char, Box Char, Float, Float, Box Char, Box Char))
+# :: (Any a, Num b) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Float, Float, (Box Char, Box Char, Float, Float, Box Char, Box Char))
 ## The market from its file and the world: the gold you carry, and the
 ## goods you already hold (the world's gear).
 l:n_ew := { (file, world, seed) ->
   goods := h:g_oods file
   (_, gear, _, _, _, _) := goods
   held := f_loat '{ g -> world md:g_et d_isclose g } e_ach gear
-  (md:s_tage file, (f_loat world md:g_et "resource.gold") c_at 0.0 1.0 0.0 0.0, held, goods)
+  (names, _, costs, most, spent, words) := goods
+  art := h:a_rt (file, world)
+  shown := (names, gear, costs, most, spent, (e_nclose art) c_at 1 d_rop words)
+  (md:s_tage file, (f_loat world md:g_et "resource.gold") c_at 0.0 1.0 0.0 0.0, held, shown)
 }
 
 ### Events

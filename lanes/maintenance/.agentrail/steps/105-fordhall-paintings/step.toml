@@ -1,6 +1,6 @@
 number = 105
 slug = "fordhall-paintings"
-status = "pending"
+status = "in-progress"
 description = "The user (2026-12-30, all four uses chosen): the two Fordhall paintings (repo..."
 role = "production"
 context_files = []

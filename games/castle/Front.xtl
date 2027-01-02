@@ -566,7 +566,7 @@ h:p_icture := { s ->
   lines := l:l_ines s
   how := h:h_ow screen
   typing := (screen = 2) r_eplicate " data-types=\"name\""
-  back := "<svg id=\"front\"" c_at typing c_at " xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><image href=\"art/block-castle-bazaar.jpg\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.74\"/>"
+  back := "<svg id=\"front\"" c_at typing c_at " xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><image href=\"" c_at (h:a_rt s) c_at "\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.74\"/>"
   words := "<text x=\"100\" y=\"115\" font-size=\"54\" fill=\"#f2ead8\">" c_at head c_at "</text><text x=\"102\" y=\"165\" font-size=\"25\" fill=\"#c9b98f\">" c_at under c_at "</text>" c_at h:t_hird h:m_ore s
   rows := t:j_oin '{ k -> e_nclose (lines, line) h:r_ow k } e_ach r_ange t_ally lines
   foot := "<text x=\"100\" y=\"765\" font-size=\"22\" fill=\"#a8a08a\">" c_at how c_at "</text>"
@@ -576,6 +576,21 @@ h:p_icture := { s ->
   first := 0 + 1 = screen
   bar := mn:b_ar ((1 - h:w_ho s) * 0 1 0 0 0) + first * 0 0 0 0 1
   back c_at bar c_at words c_at rows c_at (h:b_anners s) c_at (h:f_igure s) c_at foot c_at help c_at "</svg>"
+}
+## The painting behind a screen (plan D115): on good or evil, the
+## kingdom chosen's castle bright (a new game's war); choosing the side,
+## defending your own castle bright, attacking the other's castle in
+## gloom; a castle without paintings, and every other screen, the
+## bazaar.
+h:bazaar := "art/block-castle-bazaar.jpg"
+h:o_r := { (paints, i) -> 0 = t_ally paints ? h:bazaar; d_isclose i s_elect paints }
+h:a_rt := { (_, screen, line, _, picks, data, _) ->
+  kingdoms := h:k_ingdoms data
+  k := 13 s_elect picks
+  screen = 10 ? h:o_r (kg:p_aintings (kingdoms, line), 1)
+  (screen = 6) & line = 1 ? h:o_r (kg:p_aintings (kingdoms, k), 1)
+  screen = 6 ? h:o_r (kg:p_aintings (kingdoms, kg:f_oe k), 2)
+  h:bazaar
 }
 ## The kingdom chosen on the screen of good or evil, its story and what
 ## it fights for: lines of words (said, and drawn under the choice).

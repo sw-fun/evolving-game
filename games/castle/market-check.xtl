@@ -89,7 +89,7 @@ first := vw:c_aption mk:v_iew mk:n_ew (file, u:g_old 100, 1)
 # The picture: every good's line and where it is spent, the gold, the
 # painting.
 pic := vw:p_icture mk:v_iew mk:n_ew (file, u:g_old 100, 1)
-'{ x -> (d_isclose x) st:i_nfix? pic } e_ach "The market" "100 gold" "Scroll of smoke" "art/block-castle-bazaar.jpg" "blinds the towers a few seconds"
+'{ x -> (d_isclose x) st:i_nfix? pic } e_ach "The market" "100 gold" "Scroll of smoke" "art/fordhall-bright.jpg" "blinds the towers a few seconds"
 
 # Every good bought once, as a world: what the market sets, a gear name
 # each.
@@ -151,3 +151,15 @@ _ := "'& r_/ 100 >= '{ x -> t_ally d_isclose x } e_ach spentLines" a_ssert< "eve
 _ := "(f_irst costs) > 2 s_elect costs" a_ssert< "armor costs more than a shield"
 _ := "(3 s_elect costs) > 4 s_elect costs" a_ssert< "a potion of strength costs more than a health kit"
 _ := "(3 s_elect costs) > 5 s_elect costs" a_ssert< "a potion of strength costs more than a potion of agility"
+
+# The painting behind the stall (plan D115): serving the Lowlands,
+# Fordhall's as its war goes (bright; in gloom once the Coast holds a
+# place of the Lowlands'); serving the Coast, the bazaar.
+u:a_rt := { world ->
+  p := vw:p_icture mk:v_iew mk:n_ew (file, world, 1)
+  at := "<image href=\"" st:f_ind p
+  40 t_ake (f_irst at) d_rop p
+}
+u:a_rt u:g_old 100
+u:a_rt (u:g_old 100) md:s_et ("war.held.1.bridge-1", 2)
+u:a_rt (u:g_old 100) md:s_et ("character.kingdom", 2)

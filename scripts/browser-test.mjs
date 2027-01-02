@@ -1102,6 +1102,11 @@ await page("window.game.feed('key down'), 1");
 check(!(await page("!!document.querySelector('#flat svg #help')")) && (await caption()).startsWith("Aldra the Witch (he) For Blue-blood the Pure and the Lowlands. Level 1 Witch:"), "and a key closes it");
 await page("window.game.feed('key 1'), 1");
 check((await caption()).startsWith("Defend or attack?"), "Play asks for the side");
+// The painting behind (plan D115): defending Fordhall, its street
+// bright; the painting is served.
+const behind = () => page("document.querySelector('#flat svg image')?.getAttribute('href') || ''");
+check((await behind()) === "art/fordhall-bright.jpg", `defending Fordhall, the side is chosen over its bright painting (${await behind()})`);
+check(await page("fetch('art/fordhall-gloom.jpg').then((r) => r.ok && r.headers.get('content-type').startsWith('image/'))"), "and its painting in gloom is served");
 await front("side");
 await page("window.game.feed('key 1'), 1");
 check((await caption()).startsWith("How hard?"), "then how hard");

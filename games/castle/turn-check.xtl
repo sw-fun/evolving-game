@@ -1,0 +1,36 @@
+#!/usr/bin/env xetal
+## The war turns (turns.toml, Turn.xtl), scripted: the card when
+## Fordhall's fortunes change, fading its painting from one mood to the
+## other, the words said, any key going on; and the file checked.
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"tn:" u_se< "Turn"
+"vw:" u_se< "View"
+
+file := "turns.toml"
+## The card for the k-th kingdom's castle turning to a mood (1 bright,
+## 2 gloom).
+u:c_ard := { (k, to) -> tn:n_ew (file, (md:nothing md:s_et ("turn.kingdom", k)) md:s_et ("turn.to", to), 1) }
+## Where each painting is in a card's picture, in the order drawn.
+u:h_refs := { card ->
+  p := vw:p_icture tn:v_iew card
+  at := "<image href=\"" st:f_ind p
+  '{ i -> e_nclose 23 t_ake (i + 12) d_rop p } e_ach at
+}
+# Fordhall falls on dark days: bright fades to gloom, the words said.
+vw:c_aption tn:v_iew u:c_ard (1, 2)
+u:h_refs u:c_ard (1, 2)
+# The siege lifted: gloom fades to bright.
+vw:c_aption tn:v_iew u:c_ard (1, 1)
+u:h_refs u:c_ard (1, 1)
+# The second painting fades in (an animation of its opacity, drawn
+# once: the page shows the picture until it changes).
+"<animate attributeName=\"opacity\"" st:i_nfix? vw:p_icture tn:v_iew u:c_ard (1, 2)
+# Any key or a click goes on.
+md:s_tatusName tn:s_tatus u:c_ard (1, 2)
+md:s_tatusName tn:s_tatus (u:c_ard (1, 2)) tn:s_tep ("key", 0.0, "x")
+md:s_tatusName tn:s_tatus (u:c_ard (1, 2)) tn:s_tep ("click", 600.0, "400")
+# The file is checked: none wrong here; what is wrong is said, naming
+# the file and the field.
+0 = t_ally tn:p_roblem file
+tn:p_roblem "fixtures/bad-turn-long.toml"

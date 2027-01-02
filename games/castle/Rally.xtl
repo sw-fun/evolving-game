@@ -23,6 +23,7 @@
 "t:" u_se< "Text"
 "vn:" u_se< "Venues"
 "vw:" u_se< "View"
+"wa:" u_se< "War"
 
 # :: Char
 ## The mode's name in scenarios.
@@ -190,7 +191,8 @@ l:n_ew := { (file, world, seed) ->
   side := d_isclose (1 + 2 = world md:g_et "session.side") s_elect "defend" "attack"
   row := f_irst h:r_ows (t, d_isclose k s_elect h:k_ingdoms file, d_isclose m s_elect l:moments, side)
   said := "|" st:s_plit (h:w_ho world) h:p_ut d_isclose 5 s_elect row s_elect t
-  (md:s_tage file, d_isclose 4 s_elect row s_elect t, said, (realm, k) kg:b_anner (120.0, 190.0, 150.0), 1 r_eshape 0)
+  ground := h:g_round (h:p_ath (file, "castle"), world) wa:p_ainting k
+  (md:s_tage file, d_isclose 4 s_elect row s_elect t, said, ground c_at (realm, k) kg:b_anner (120.0, 190.0, 150.0), 1 r_eshape 0)
 }
 # :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g) => (a, b, c, d, e) -> f -> (a, b, c, d, g)
 ## The state after an event: any key or click goes on.
@@ -201,11 +203,18 @@ l:l_egal := { s -> "key KEY" "click X Y" }
 # :: (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> Int
 ## Won when gone on; shown until then.
 l:s_tatus := { (_, _, _, _, gone) -> 0 < f_irst gone ? md:won; md:playing }
-## The talk's picture: the keep's painting darkened, the banner large
-## at the left, who speaks and what is said beside it, and how to go
-## on at the foot.
+## The painting behind a talk, darkened (plan D115): the castle of the
+## kingdom that speaks, as its war goes (War.xtl), or the keep's for a
+## castle without paintings.
+h:g_round := { art ->
+  href := d_isclose (1 + 0 = t_ally art) s_elect (e_nclose art) c_at e_nclose "art/block-castle-keep.jpg"
+  "<image href=\"" c_at href c_at "\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.8\"/>"
+}
+## The talk's picture: the painting behind (with the banner, as the
+## talk has it: h:g_round), the banner large at the left, who speaks and
+## what is said beside it, and how to go on at the foot.
 h:p_icture := { (speaker, said, banner) ->
-  head := "<svg id=\"rally\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/><image href=\"art/block-castle-keep.jpg\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"/><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\" opacity=\"0.8\"/>"
+  head := "<svg id=\"rally\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\"><rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/>"
   who := "<text x=\"340\" y=\"210\" font-size=\"40\" fill=\"#f2c14e\">" c_at speaker c_at "</text>"
   lines := t:j_oin '{ k -> e_nclose "<text x=\"340\" y=\"" c_at (f_ormat 275 + 46 * k - 1) c_at "\" font-size=\"27\" fill=\"#f2ead8\">" c_at (d_isclose k s_elect said) c_at "</text>" } e_ach r_ange t_ally said
   how := "<text x=\"340\" y=\"740\" font-size=\"22\" fill=\"#c9a66b\">" c_at h:how c_at "</text>"

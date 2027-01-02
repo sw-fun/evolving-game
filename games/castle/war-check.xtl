@@ -84,3 +84,29 @@ md:s_tatusName sb:s_tatus board
 (_, gone) := 'sb:l_egal 'sb:s_tatus 'sb:s_tep md:r_esult (1 r_eshape e_nclose "key b", board)
 md:s_tatusName sb:s_tatus gone
 vw:c_aption sb:v_iew sb:n_ew (file, coast, u:a_t "scoreboard")
+
+# How the war goes for each kingdom (plan D115): in gloom (2) while the
+# other kingdom holds any place of its lands, else bright (1). A new
+# game: both bright. The Coast takes the summer bridge: the Lowlands in
+# gloom; won back, bright again. The Lowlands storm a place of the
+# Coast's: the Coast in gloom.
+'{ k -> (file, u:s_erving (1, 1)) wa:m_ood k } e_ach 1 2
+fallen := (u:s_erving (1, 1)) md:s_et ("war.held.1.bridge-1", 2)
+'{ k -> (file, fallen) wa:m_ood k } e_ach 1 2
+(file, fallen u:p_layed ("bridge-1", md:won)) wa:m_ood 1
+'{ k -> (file, stormed) wa:m_ood k } e_ach 1 2
+# Its castle's painting as its war goes: Fordhall's bright, then in
+# gloom; Skerryhold has none (an empty text).
+(file, u:s_erving (1, 1)) wa:p_ainting 1
+(file, fallen) wa:p_ainting 1
+t_ally (file, stormed) wa:p_ainting 2
+# The war turns (plan D115): after a game, the kingdom whose castle's
+# fortunes changed and has paintings (its number), or 0: the summer
+# bridge taken by the Coast turns Fordhall; won back, again; a place of
+# the Coast's stormed turns Skerryhold, which has no paintings: 0; and a
+# game that changes no holder, 0.
+back := fallen u:p_layed ("bridge-1", md:won)
+wa:t_urned (file, u:s_erving (1, 1), fallen)
+wa:t_urned (file, fallen, back)
+wa:t_urned (file, u:s_erving (1, 2), stormed)
+wa:t_urned (file, back, back)

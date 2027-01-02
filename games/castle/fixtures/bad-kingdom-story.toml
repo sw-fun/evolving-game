@@ -1,6 +1,6 @@
 # Kingdoms that are wrong (kingdoms-check.xtl): a story of seven lines.
 kingdoms = ["lowlands", "coast"]
-kingdom-fields = ["name", "short", "king", "side", "colors", "banner", "castle", "lands", "story", "motives"]
+kingdom-fields = ["name", "short", "king", "side", "colors", "banner", "castle", "lands", "story", "motives", "paintings"]
 
 [kingdom.lowlands]
 name = "the Kingdom of the Lowlands"
@@ -13,7 +13,7 @@ castle = "Fordhall"
 lands = "inland"
 story = "One.|Two.|Three.|Four.|Five.|Six.|Seven."
 motives = "peace"
-
+paintings = "none"
 [kingdom.coast]
 name = "the Kingdom of the Craggy Coast"
 short = "the Craggy Coast"
@@ -25,3 +25,4 @@ castle = "Skerryhold"
 lands = "the coast"
 story = "The raiders."
 motives = "conquest"
+paintings = "none"

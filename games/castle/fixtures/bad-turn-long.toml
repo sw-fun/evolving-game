@@ -1,0 +1,22 @@
+# A turns file that is wrong (turn-check.xtl): a line too long.
+# when a castle's fortunes change (War.xtl: in gloom while the other
+# kingdom holds any place of its kingdom's lands). Read by Turn.xtl
+# through lib/Mode; every value is a string. The card fades the castle's
+# painting from one mood to the other (kingdoms.toml's paintings); any
+# key or a click goes on. A castle without paintings has no card.
+mode = ["turn"]
+title = ["The war turns"]
+
+# Where: the castle's zones (a path from this file) and the zone the
+# stage is made from.
+zones = ["../../../world/zones.toml"]
+zone = ["realm"]
+
+# The castle's file (a path from this file): its kingdoms and levels.
+castle = ["../castle.toml"]
+
+# What is said (at most 64 characters each, none of < > &; {castle} is
+# the castle's name): when its last place held by the other kingdom is
+# won back (bright again), and when the other kingdom takes one (gloom).
+lifted = ["The siege is lifted: {castle} takes heart again."]
+fallen = ["Dark days: the enemy holds land of {castle}, and the people grieve for it."]

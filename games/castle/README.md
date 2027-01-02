@@ -496,6 +496,21 @@ the next. This is the game the others are parts of.
   message naming the file and the field
   ([`rally-check.xtl`](rally-check.xtl)). The profile named debug
   hears none.
+- **Fordhall bright and in gloom.** Fordhall has two paintings of the
+  same street, one bright and one in gloom (`paintings` in
+  [`kingdoms.toml`](kingdoms.toml); Skerryhold has none). Which one is
+  shown follows the war ([`War.xtl`](War.xtl)): Fordhall is in gloom
+  while the Craggy Coast holds any of the Lowlands' places, and bright
+  otherwise. The Lowlands' why-we-fight talks and the market's stall
+  stand over the painting that matches. Choosing the side, defending
+  Fordhall is its bright street and attacking it is its street in
+  gloom; on good or evil, the Lowlands' story is told over the bright
+  one. When a game changes Fordhall's fortunes, a card comes up before
+  the map ([`Turn.xtl`](Turn.xtl), `turn`,
+  [`turns.toml`](turns.toml)): the painting fades from one mood to the
+  other and says why (the siege lifted, or dark days); any key or a
+  click goes on ([`turn-check.xtl`](turn-check.xtl),
+  [`war-check.xtl`](war-check.xtl)).
 - **The kingdoms' lands.** The level maps are the kingdoms' lands:
   the defender's mesh is the places of the kingdom you serve, the
   attacker's the other kingdom's (a Crimson player defends the

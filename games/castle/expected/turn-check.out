@@ -1,0 +1,18 @@
+Dark days: the enemy holds land of Fordhall. Any key or a click: go on.
+┌→────────────────────────────────────────────────────┐
+│ ┌→──────────────────────┐ ┌→──────────────────────┐ │
+│ │art/fordhall-bright.jpg│ │art/fordhall-gloom.jpg"│ │
+│ └───────────────────────┘ └───────────────────────┘ │
+└∊────────────────────────────────────────────────────┘
+The siege is lifted: Fordhall takes heart again. Any key or a click: go on.
+┌→────────────────────────────────────────────────────┐
+│ ┌→──────────────────────┐ ┌→──────────────────────┐ │
+│ │art/fordhall-gloom.jpg"│ │art/fordhall-bright.jpg│ │
+│ └───────────────────────┘ └───────────────────────┘ │
+└∊────────────────────────────────────────────────────┘
+1
+playing
+won
+won
+1
+fixtures/bad-turn-long.toml: fallen: at most 64 characters

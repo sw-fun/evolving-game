@@ -1,0 +1,101 @@
+## Turn: the war turns (the mode "turn"), a card between levels, before
+## the map, when a castle's fortunes change (plan D115): its painting
+## fades from one mood to the other (kingdoms.toml's paintings, bright
+## then gloom; War.xtl: in gloom while the other kingdom holds any
+## place of its kingdom's lands), and what is said (turns.toml: lifted,
+## bright again; fallen, in gloom). Any key or a click goes on. Which
+## castle and which mood is the world's turn.kingdom (the kingdom's
+## number) and turn.to (1 bright, 2 gloom), as the castle's program set
+## them; the play that changed it kept nothing here.
+##
+## The state is (stage, from, to, said, numbers): the painting faded
+## from and the one faded to, what is said, 1 when gone on.
+## Import: "tn:" u_se< "Turn"
+
+"kg:" u_se< "Kingdoms"
+"md:" u_se< "Mode"
+"st:" u_se< "Strings"
+"vw:" u_se< "View"
+
+# :: Char
+## The mode's name in scenarios.
+l:mode := "turn"
+# :: Char
+## How it is used, a line a thing to know.
+l:help := "The war turns: a castle's fortunes change.\nAny key or a click: go on."
+## The longest line said.
+h:wide := 64
+h:f_ail := { (file, field) what -> "bad-scenario" []S_IGNAL file c_at ": " c_at field c_at ": " c_at what }
+## The folder a file is in, with its last /.
+h:d_ir := { file -> ('m_ax r_/ 0 c_at w_here file = f_irst "/") t_ake file }
+## A line said, checked: at most so long, none of < > &.
+h:l_ine := { (file, field) ->
+  line := file md:f_ield field
+  h:wide < t_ally line ? (file, field) h:f_ail "at most " c_at (f_ormat h:wide) c_at " characters"
+  0 < '+ r_/ 0 c_at line m_ember? "<>&" ? (file, field) h:f_ail "the characters < > & cannot be said"
+  line
+}
+## The kingdoms of the castle the file names.
+h:k_ingdoms := { file ->
+  castle := (h:d_ir file) c_at file md:f_ield "castle"
+  kg:r_ead (h:d_ir castle) c_at castle md:f_ield "kingdoms"
+}
+# :: Char -> Char
+## What is wrong with a turns file, as a message naming the file and
+## the field, or the empty text: the mode's checks, then the lines.
+l:p_roblem := { file ->
+  wrong := l:mode md:p_roblem file
+  0 < t_ally wrong ? wrong
+  '{ @ -> _ := h:l_ine (file, "lifted"); _ := h:l_ine (file, "fallen"); _ := h:k_ingdoms file; "" } []T_RAP '{ err ->
+    n_ot "bad-scenario" m_atch []E_CODE err ? []H_ALT err
+    []R_ECOVER []E_MESSAGE err
+  }
+}
+# :: (Any a, Num b, Num c) => (Char, (Box Char, Int), a) -> (((Char, Int, Int), Float, Box Char, Float, Char, b), Char, Char, Char, c)
+## The card of the world's turn: the castle of the kingdom turn.kingdom,
+## its painting faded from the other mood to turn.to, and the line said
+## for that mood, the castle named.
+l:n_ew := { (file, world, seed) ->
+  kingdoms := h:k_ingdoms file
+  k := 1 m_ax 2 m_in world md:g_et "turn.kingdom"
+  to := 1 m_ax 2 m_in world md:g_et "turn.to"
+  paints := kg:p_aintings (kingdoms, k)
+  p_ick := { cut -> { i -> 0 = t_ally paints ? ""; d_isclose i s_elect paints } } 0
+  line := h:l_ine (file, d_isclose to s_elect "lifted" "fallen")
+  said := ((e_nclose "{castle}") c_at e_nclose kg:f_ield (kingdoms, k, "castle")) st:r_eplace line
+  (md:s_tage file, (p_ick 3 - to), (p_ick to), said, 1 r_eshape 0)
+}
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Num g) => (a, b, c, d, e) -> f -> (a, b, c, d, g)
+## The state after an event: any key or click goes on.
+l:s_tep := { (stage, from, to, said, n) e -> (stage, from, to, said, 1 r_eshape 1) }
+# :: Any a => a -> Box Char
+## The events it takes: any key, and a click.
+l:l_egal := { s -> "key KEY" "click X Y" }
+# :: (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> Int
+## Won when gone on; shown until then.
+l:s_tatus := { (_, _, _, _, n) -> 0 < f_irst n ? md:won; md:playing }
+## A painting over the whole picture, and what more it holds (its fade).
+h:i_mage := { painting more ->
+  0 = t_ally painting ? ""
+  "<image href=\"" c_at painting c_at "\" x=\"0\" y=\"0\" width=\"1200\" height=\"800\" preserveAspectRatio=\"xMidYMid slice\"" c_at more
+}
+## The fade: the second painting's opacity from none to whole, once, a
+## moment after the card comes up (the page animates it; the program
+## draws the picture once).
+h:fade := " opacity=\"0\"><animate attributeName=\"opacity\" from=\"0\" to=\"1\" begin=\"0.8s\" dur=\"3s\" fill=\"freeze\"/></image>"
+## The card's picture: the painting faded from, the one faded to over
+## it, darkened at the foot, and the words there.
+h:c_ard := { (from, to, said) ->
+  head := "<svg id=\"turn\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 800\" width=\"1200\" height=\"800\" font-family=\"Georgia, serif\">"
+  ground := "<rect width=\"1200\" height=\"800\" fill=\"#0e0f15\"/>"
+  shade := "<rect y=\"600\" width=\"1200\" height=\"200\" fill=\"#0e0f15\" opacity=\"0.78\"/>"
+  line := "<text x=\"60\" y=\"680\" font-size=\"34\" fill=\"#f2ead8\">" c_at said c_at "</text>"
+  how := "<text x=\"60\" y=\"750\" font-size=\"22\" fill=\"#c9a66b\">Any key or a click: go on.</text>"
+  head c_at ground c_at (from h:i_mage "/>") c_at (to h:i_mage h:fade) c_at shade c_at line c_at how c_at "</svg>"
+}
+# :: (Any a, Any b) => (a, Char, Char, Char, b) -> (a, Box Char, Box Char, Float, Char)
+## What to show: the card, and its words as text.
+l:v_iew := { (stage, from, to, said, _) -> vw:d_rawn (stage, h:c_ard (from, to, said), said c_at " Any key or a click: go on.") }
+# :: (Any a, Any b, Any c, Any d, Num e) => (a, b, c, d, e) -> (Int, (Box Char, Int), (Box Char, Int))
+## A card brings nothing: the war turned where it was fought.
+l:o_utcome := { s -> (l:s_tatus s, md:nothing, md:nothing) }
