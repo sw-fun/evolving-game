@@ -159,7 +159,7 @@ l:t_alking := { (_, (ids, _, _, _), _, n, _, _) ->
   0 = f_irst n ? ""
   d_isclose (f_irst n) s_elect ids
 }
-# :: (Any a, Any b, Num d, Any e, Eq f, Any g, Any h, Any i, Any j, Any k, Any l, Any m, Any n, Any o, Num p, Any q, Any r) => (a -> (b, Box Char, Box Char, Float, Char)) -> (a, (c, d, e, Box Char), (b, (Box f, Box Char, Box Char, Box Char, g, h, Char, Box Char, (Box Char, i, j, k, l, m, n), o, Int, Box Char, Box f), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), p, q, r) -> (b, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Num d, Any e, Any f, Any g, Any h, Num i, Any j, Any k) => (a -> (b, Box Char, Box Char, Float, Char)) -> (a, (c, d, e, Box Char), (b, (Box Char, Box Char, Box Char, Box Char, Char, f, Char, Box Char, (Box Char, g, Int, Int, h, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Box Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int), i, j, k) -> (b, Box Char, Box Char, Float, Char)
 ## What to show: the talk while one is open; else the walk's view with
 ## every character standing on its cell, a piece of its model.
 l:v_iew := { v_iew s ->

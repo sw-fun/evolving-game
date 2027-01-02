@@ -365,7 +365,7 @@ h:r_ow := { (n, xy) ->
   (x < 60.0) | (x > 1140.0) | (k < 1) | k > n ? 0
   k
 }
-# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any g, Any h) => (a, (Box Char, Box Char, Box Char, Box Char, Char, b, c, d, (Box Char, e, Int, Int, f, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, g, h), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int) -> (Char, Float, Char) -> (a, (Box Char, Box Char, Box Char, Box Char, Char, b, c, d, (Box Char, e, Int, Int, f, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, g, h), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int)
+# :: (Any a, Any b, Any c, Any d, Any e, Any f, Any h) => (a, (Box Char, Box Char, Box Char, Box Char, Char, b, c, d, (Box Char, e, Int, Int, f, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, g, h), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int) -> (Char, Float, Char) -> (a, (Box Char, Box Char, Box Char, Box Char, Char, b, c, d, (Box Char, e, Int, Int, f, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, g, h), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int)
 ## The state after an event: once ended, any key or click goes on;
 ## else a number, the arrows and Enter or space, or a click, choose
 ## and say an answer.
@@ -547,7 +547,7 @@ h:c_aption := { s ->
   0 < t_ally ending ? head c_at yours c_at said c_at "\n" c_at ending c_at " Any key: go on."
   head c_at yours c_at said c_at rows
 }
-# :: (Any a, Eq b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Any j, Any k) => (a, (Box b, Box Char, Box Char, Box Char, c, d, Char, Box Char, (Box Char, e, f, g, h, i, j), k, Int, Box Char, Box b), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int) -> (a, Box Char, Box Char, Float, Char)
+# :: (Any a, Any b, Any c, Any d) => (a, (Box Char, Box Char, Box Char, Box Char, Char, b, Char, Box Char, (Box Char, c, Int, Int, d, Int, (Int, Int, Box Char, Box Char)), Box Int, Int, Box Char, Box Char), (Box Char, Int), (Box Char, Int), Int, (Char, Char), Int) -> (a, Box Char, Box Char, Float, Char)
 ## What to show: the talk's picture, and the same in words.
 l:v_iew := { s ->
   (stage, _, _, _, _, _, _) := s
